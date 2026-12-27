@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: core | Listed Files: 238 (3.24M) | Collapsed Cache Dirs: 2 (8 files)
+Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 
 ## core (4 files, 2.0K)
 - .gitignore | 904B 65L 12-26
@@ -7,24 +7,24 @@ Scope: core | Listed Files: 238 (3.24M) | Collapsed Cache Dirs: 2 (8 files)
 - package.json | 173B 7L 12-26 | json:dict(name,version,private,+2)
 - project.json | 265B 13L 12-26 | json:dict(schema_version,name,version,+5)
 
-## core/bin (8 files, 72.2K)
+## core/bin (8 files, 75.8K)
 - codemod_style.py | 24.4K 716L 12-26 | cli; fn:isClassToken,rewriteDirectImports,loadRenameMap,+6
 - count_tokens.py | 8.3K 254L 12-26 | cli; fn:configureUtf8Streams,buildParser,resolveInputs,+2
 - fill_pdf.py | 3.2K 104L 12-26 | cli; fn:buildParser,main
 - init_mail_credentials.py | 8.3K 248L 12-26 | cli; fn:buildParser,runCli,main
 - install_workspace_env.py | 5.5K 159L 12-26 | cli; fn:buildParser,formatReport,main
-- mxy_repos.py | 9.5K 284L 12-26 | cli; fn:buildParser,runCli,main
+- mxy_repos.py | 13.1K 319L 12-27 | cli; fn:buildParser,runCli,main
 - sync_prompts.py | 3.7K 128L 12-26 | cli; fn:buildParser,runCli,main
 - sync_vendor.py | 9.4K 277L 12-26 | cli; fn:configureUtf8Streams,computeLfSha256,snapshotPreSyncShas,+3
 
-## core/data (2 files, 5.1K)
+## core/data (2 files, 5.4K)
 - vendor_targets.json | 3.5K 99L 12-26 | json:dict(schemaVersion,sourceDir,targets)
-- workspace_root_policy.json | 1.6K 71L 12-13 | json:dict(schemaVersion,files)
+- workspace_root_policy.json | 1.9K 83L 12-27 | json:dict(schemaVersion,files)
 
 ## core/docs (8 files, 234.9K)
 - AGENTS.md | 3.2K 50L 12-26
 - CHANGELOG.md | 27.0K 493L 12-24
-- CLI.md | 8.4K 158L 12-26
+- CLI.md | 8.4K 160L 12-27
 - DECISIONS.md | 5.9K 107L 12-07
 - DESIGN.md | 6.6K 106L 12-26
 - IMPLEMENTATION.md | 2.6K 40L 12-26
@@ -72,11 +72,11 @@ Scope: core | Listed Files: 238 (3.24M) | Collapsed Cache Dirs: 2 (8 files)
 ## core/lib/javascript/mxy/core/prompts (1 files, 12.7K)
 - PromptCatalog.js | 12.7K 370L 12-26 | ✓test; cls:PromptCatalog(12m:normalizeStem,resetCache,setCatalog,loadFromFile,preload,getCatalog,extractSection,hydrateVars,+4)
 
-## core/lib/javascript/mxy/core/sprint (4 files, 91.9K)
+## core/lib/javascript/mxy/core/sprint (4 files, 92.2K)
 - SprintManifestValidator.js | 43.6K 722L 12-16 | ✓test; cls:SprintManifestValidator(16m:isValidSprintId,checkExpectedFilesCap,normalizeRelPath,isAlwaysGatedPath,isSafeRelPath,deriveTestMirrorPath,normalizeGear,normalizeAutonomyMode,+8)
 - SprintPlanReducer.js | 22.7K 474L 12-15 | ✓test; cls:SprintPlanReducer(26m:normalizeRelPath,isAlwaysGatedPath,isSafeRelPath,deriveTestMirrorPath,isDataOnlyArtifactPath,isDataOnlyManifestOrSeed,formatSprintPackName,normalizeGear,+18)
 - SprintUpdateNormalizer.js | 22.9K 541L 12-16 | ✓test; cls:SprintUpdateNormalizer(9m:deriveTestMirrorPath,pairFilesWithTestMirrors,partitionBatchFiles,autoSplitBatches,autoSplitSplitCurrent,dedupeBatchesById,normalizeSplitCurrent,dedupeUpdateBatches,+1)
-- WorkspaceRootPolicy.js | 2.7K 107L 12-26 | ✓test; cls:WorkspaceRootPolicy(3m:rootModeBFiles,rootGovernanceFiles,isRootAllowedFile)
+- WorkspaceRootPolicy.js | 3.0K 121L 12-27 | ✓test; cls:WorkspaceRootPolicy(3m:rootModeBFiles,rootGovernanceFiles,isRootAllowedFile)
 
 ## core/lib/python/mxy/core (1 files, 4.7K)
 - __init__.py | 4.7K 141L 12-26 | cls:_CommonPackageModule(0m)
@@ -150,10 +150,10 @@ Scope: core | Listed Files: 238 (3.24M) | Collapsed Cache Dirs: 2 (8 files)
 - PortalBundlePublisher.py | 11.8K 346L 12-26 | ✓test; cls:PortalBundlePublisher(5m:computeFileSha256,stageRoleBundles,buildRsyncCommand,publishStagedDir,publishArtifacts)
 - RolePolicyEngine.py | 13.7K 362L 12-07 | ✓test; cls:RolePolicyEngine(13m:fromDict,toDict,defineRole,bindUser,isUserAuthorized,resolveUserRoles,expandRoles,effectiveScopes,+5)
 
-## core/lib/python/mxy/core/workspace (18 files, 333.1K)
+## core/lib/python/mxy/core/workspace (18 files, 333.4K)
 - __init__.py | 385B 13L 12-26
 - AtomicFileWriter.py | 3.2K 105L 12-20 | ✓test; cls:AtomicFileWriter(2m:writeTextAtomic,writeJsonAtomic)
-- BaseWorkspacePaths.py | 15.7K 404L 12-26 | ✓test; cls:BaseWorkspacePaths(13m:inferProjectsRoot,resolveWorkspaceRoot,discoverFormalProjects,clearRootPolicyCache,loadRootPolicy,rootModeBFiles,rootGovernanceFiles,rootCatalogFiles,+5)
+- BaseWorkspacePaths.py | 16.1K 416L 12-27 | ✓test; cls:BaseWorkspacePaths(13m:inferProjectsRoot,resolveWorkspaceRoot,discoverFormalProjects,clearRootPolicyCache,loadRootPolicy,rootModeBFiles,rootGovernanceFiles,rootCatalogFiles,+5)
 - CliWrapperCatalog.py | 10.5K 281L 12-26 | ✓test; cls:CliWrapperCatalog(6m:primaryTarget,subcommandTargets,prependArgs,projectDirForSuite,allPrunableNames,isGeneratedWrapper)
 - GeminiTokenCounter.py | 16.4K 458L 12-26 | ✓test; cls:GeminiTokenCounter(10m:getDefault,resetSingleton,discoverHfTokenizerJson,resolveTokenizerPath,ensureWorkspaceCache,estimateTokensFromBytes,countText,countTokens,+2)
 - NamespaceCodemod.py | 20.8K 504L 12-26 | ✓test; cls:NamespaceCodemod(8m:discoverNamespaceMoves,mapPostMovePath,shouldTransformFile,transformText,planWorkspace,validatePlan,applyPlan,rollbackReceipt)
@@ -284,10 +284,10 @@ Scope: core | Listed Files: 238 (3.24M) | Collapsed Cache Dirs: 2 (8 files)
 - TestPortalBundlePublisher.py | 8.6K 216L 12-27 | cli; cls:TestPortalBundlePublisher(6m)
 - TestRolePolicyEngine.py | 7.0K 176L 12-27 | cli; cls:TestRolePolicyEngine(7m)
 
-## core/tests/python/mxy/core/workspace (19 files, 248.4K)
+## core/tests/python/mxy/core/workspace (19 files, 251.1K)
 - __init__.py | 1003B 27L 12-26
 - TestAtomicFileWriter.py | 4.1K 115L 12-26 | cli; cls:TestAtomicFileWriter(3m)
-- TestBaseWorkspacePaths.py | 20.0K 478L 12-26 | cli; cls:TestBaseWorkspacePaths(15m)
+- TestBaseWorkspacePaths.py | 20.3K 488L 12-27 | cli; cls:TestBaseWorkspacePaths(15m)
 - TestCliWrapperCatalog.py | 6.0K 134L 12-27 | cli; cls:TestCliWrapperCatalog(7m)
 - TestCodemodStyle.py | 11.2K 277L 12-26 | cli; cls:TestCodemodStyle(7m)
 - TestGeminiTokenCounter.py | 13.3K 339L 12-26 | cli; cls:_FakeEncoded(0m),_FakeRustTokenizer(3m),+1
@@ -299,7 +299,7 @@ Scope: core | Listed Files: 238 (3.24M) | Collapsed Cache Dirs: 2 (8 files)
 - TestPromptLoader.py | 8.6K 209L 12-27 | cli; cls:TestPromptLoader(5m)
 - TestPromptSyncEngine.py | 11.4K 290L 12-27 | cli; cls:TestPromptSyncEngine(7m)
 - TestPublicLeakAuditor.py | 10.1K 226L 12-26 | cli; cls:TestPublicLeakAuditor(5m)
-- TestRepoManifest.py | 17.0K 433L 12-27 | cli; cls:TestRepoManifest(10m)
+- TestRepoManifest.py | 19.4K 477L 12-27 | cli; cls:TestRepoManifest(11m)
 - TestStage6Cutover.py | 18.0K 416L 12-26 | cli; cls:TestStage6Cutover(10m)
 - TestVendorSyncEngine.py | 19.1K 469L 12-26 | cli; cls:TestVendorSyncEngine(9m)
 - TestWorkspaceEnvInstaller.py | 24.6K 560L 12-26 | cli; cls:TestWorkspaceEnvInstaller(11m)

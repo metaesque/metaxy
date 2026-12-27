@@ -66,6 +66,18 @@
       "mode_b_allowed": true,
       "catalog_category": null,
       "inventory_governance": false
+    },
+    {
+      "name": "LICENSE",
+      "mode_b_allowed": true,
+      "catalog_category": null,
+      "inventory_governance": true
+    },
+    {
+      "name": "README.md",
+      "mode_b_allowed": true,
+      "catalog_category": "doc",
+      "inventory_governance": true
     }
   ]
 }

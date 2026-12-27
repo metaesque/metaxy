@@ -1,6 +1,6 @@
 # core Project Interface Index
 
-Auto-generated on 2026-12-27 12:16:47. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
+Auto-generated on 2026-12-27 16:38:26. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
 so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 1. CLI Entrypoints (bin/)
@@ -667,7 +667,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - writeTextAtomic(cls, target_path: Path, content: str, create_backup: bool = False, backup_suffix: str = '.bak', normalize_newlines: bool = False) -> bool - Write UTF-8 LF text atomically; return False when bytes match.
   - writeJsonAtomic(cls, target_path: Path, payload: Any, indent: int = 2, sort_keys: bool = False, create_backup: bool = False) -> bool - Serialize canonical UTF-8 JSON with LF newline and write safely.
 
-### core/lib/python/mxy/core/workspace/BaseWorkspacePaths.py (404 lines, 16,118 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestBaseWorkspacePaths.py))
+### core/lib/python/mxy/core/workspace/BaseWorkspacePaths.py (416 lines, 16,457 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestBaseWorkspacePaths.py))
 
 - Summary: Zero-CWD workspace root anchor, project discovery, and root policy helpers.
 - Class BaseWorkspacePaths - Shared zero-CWD workspace path utilities across MetaClaw projects.
@@ -1476,7 +1476,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static dedupeUpdateBatches(rawBatches, validateBatchFn) - Validates and deduplicates batches[] in insert_next, append, or replace_remaining updates.
   - static applyValidatedUpdate(planState, update, rawCurIdx, cloneBatchFn, normalizePathFn) - Computes idempotent queue transition for a validated [SPRINT_UPDATE] directive.
 
-### core/lib/javascript/mxy/core/sprint/WorkspaceRootPolicy.js (107 lines, 2,815 bytes | Test: OK (core/tests/javascript/mxy/core/sprint/TestWorkspaceRootPolicy.js))
+### core/lib/javascript/mxy/core/sprint/WorkspaceRootPolicy.js (121 lines, 3,108 bytes | Test: OK (core/tests/javascript/mxy/core/sprint/TestWorkspaceRootPolicy.js))
 
 - Class WorkspaceRootPolicy - Query helpers over the generated workspace root file policy.
   - static rootModeBFiles() - Returns ordered root filenames permitted in Mode B operations.

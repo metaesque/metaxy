@@ -1,13 +1,13 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files)
+Scope: ALL | Listed Files: 2106 (47.30M) | Collapsed Cache Dirs: 23 (63727 files)
 
 ## / (7 files, 1.07M)
 - .gitignore | 2.6K 134L 12-27
 - .Makefile.inherit | 4.3K 75L 12-26
 - AGENTS.md | 24.8K 379L 12-26
-- Makefile | 8.1K 158L 12-26
-- project_state.json | 41.3K 1129L 12-27 | json:dict(schema_version,projects_root,namespace_conventions,+4)
-- WORKSPACE_CLI.md | 29.0K 479L 12-27
+- Makefile | 8.4K 161L 12-27
+- project_state.json | 41.2K 1129L 12-27 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- WORKSPACE_CLI.md | 29.0K 480L 12-27
 - WORKSPACE_INTERFACE.md | 986.2K 8364L 12-27
 
 ## config (6 files, 25.5K)
@@ -368,9 +368,9 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - .gitignore | 482B 36L 12-27
 - LICENSE | 10.5K 190L 12-27
 - Makefile | 1.2K 27L 12-26
-- manifest.json | 1.2K 55L 12-26 | json:dict(manifest_version,name,version,+8)
-- package.json | 307B 7L 12-26 | json:dict(name,version,private,+2)
-- project.json | 732B 34L 12-26 | json:dict(schema_version,name,version,+5)
+- manifest.json | 1.2K 55L 12-27 | json:dict(manifest_version,name,version,+8)
+- package.json | 307B 7L 12-27 | json:dict(name,version,private,+2)
+- project.json | 732B 34L 12-27 | json:dict(schema_version,name,version,+5)
 - README.md | 547B 21L 12-27
 - Start-ChelaX.bat | 591B bin 12-26
 - Start-ChelaX.command | 775B bin 12-19
@@ -383,7 +383,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 
 ## chatx/data (3 files, 136.5K)
 - dom_canary_goldens.json | 5.9K 79L 12-22 | json:dict(schema_version,updated_at,surfaces)
-- gemx_defaults.json | 799B 28L 12-24 | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
+- gemx_defaults.json | 799B 28L 12-27 | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
 - prompts_catalog.json | 129.8K 448L 12-27 | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
@@ -431,7 +431,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - FormCaptureController.js | 17.4K 379L 12-26 | ✓test; cls:FormCaptureController
 - GeminiChatHarvester.js | 40.9K 623L 12-26 | ✓test; cls:GeminiChatHarvester
 - GeminiHarvestTurnCache.js | 36.6K 723L 12-26 | ✓test; cls:GeminiHarvestTurnCache
-- GemxConfig.js | 44.1K 718L 12-24 | ✓test; cls:GemxConfig
+- GemxConfig.js | 44.1K 718L 12-27 | ✓test; cls:GemxConfig
 - GemxHudView.js | 163.1K 2937L 12-26 | ✓test; cls:GemxHudView
 - GemxRouteGate.js | 5.5K 127L 12-26 | ✓test; cls:GemxRouteGate
 - HarvestSettlementThinkingHelper.js | 21.4K 432L 12-19 | ✓test; cls:HarvestSettlementThinkingHelper
@@ -563,11 +563,11 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 ## chatx/lib/javascript/mxy/core/prompts (1 files, 12.9K)
 - PromptCatalog.js | 12.9K 373L 12-26 | ✓vendored-test; cls:PromptCatalog
 
-## chatx/lib/javascript/mxy/core/sprint (4 files, 92.4K)
+## chatx/lib/javascript/mxy/core/sprint (4 files, 92.7K)
 - SprintManifestValidator.js | 43.7K 725L 12-26 | ✓vendored-test; cls:SprintManifestValidator
 - SprintPlanReducer.js | 22.9K 477L 12-26 | ✓vendored-test; cls:SprintPlanReducer
 - SprintUpdateNormalizer.js | 23.1K 544L 12-26 | ✓vendored-test; cls:SprintUpdateNormalizer
-- WorkspaceRootPolicy.js | 2.8K 107L 12-26 | ✓vendored-test; cls:WorkspaceRootPolicy
+- WorkspaceRootPolicy.js | 3.1K 121L 12-27 | ✓vendored-test; cls:WorkspaceRootPolicy
 
 ## chatx/lib/python/mxy/chatx/server (7 files, 86.8K)
 - __init__.py | 1.3K 46L 12-19
@@ -727,24 +727,24 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - package.json | 173B 7L 12-26 | json:dict(name,version,private,+2)
 - project.json | 265B 13L 12-26 | json:dict(schema_version,name,version,+5)
 
-## core/bin (8 files, 72.2K)
+## core/bin (8 files, 75.8K)
 - codemod_style.py | 24.4K 716L 12-26 | cli; fn:isClassToken,rewriteDirectImports,loadRenameMap,+6
 - count_tokens.py | 8.3K 254L 12-26 | cli; fn:configureUtf8Streams,buildParser,resolveInputs,+2
 - fill_pdf.py | 3.2K 104L 12-26 | cli; fn:buildParser,main
 - init_mail_credentials.py | 8.3K 248L 12-26 | cli; fn:buildParser,runCli,main
 - install_workspace_env.py | 5.5K 159L 12-26 | cli; fn:buildParser,formatReport,main
-- mxy_repos.py | 9.5K 284L 12-26 | cli; fn:buildParser,runCli,main
+- mxy_repos.py | 13.1K 319L 12-27 | cli; fn:buildParser,runCli,main
 - sync_prompts.py | 3.7K 128L 12-26 | cli; fn:buildParser,runCli,main
 - sync_vendor.py | 9.4K 277L 12-26 | cli; fn:configureUtf8Streams,computeLfSha256,snapshotPreSyncShas,+3
 
-## core/data (2 files, 5.1K)
+## core/data (2 files, 5.4K)
 - vendor_targets.json | 3.5K 99L 12-26 | json:dict(schemaVersion,sourceDir,targets)
-- workspace_root_policy.json | 1.6K 71L 12-13 | json:dict(schemaVersion,files)
+- workspace_root_policy.json | 1.9K 83L 12-27 | json:dict(schemaVersion,files)
 
 ## core/docs (8 files, 234.9K)
 - AGENTS.md | 3.2K 50L 12-26
 - CHANGELOG.md | 27.0K 493L 12-24
-- CLI.md | 8.4K 158L 12-26
+- CLI.md | 8.4K 160L 12-27
 - DECISIONS.md | 5.9K 107L 12-07
 - DESIGN.md | 6.6K 106L 12-26
 - IMPLEMENTATION.md | 2.6K 40L 12-26
@@ -792,11 +792,11 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 ## core/lib/javascript/mxy/core/prompts (1 files, 12.7K)
 - PromptCatalog.js | 12.7K 370L 12-26 | ✓test; cls:PromptCatalog
 
-## core/lib/javascript/mxy/core/sprint (4 files, 91.9K)
+## core/lib/javascript/mxy/core/sprint (4 files, 92.2K)
 - SprintManifestValidator.js | 43.6K 722L 12-16 | ✓test; cls:SprintManifestValidator
 - SprintPlanReducer.js | 22.7K 474L 12-15 | ✓test; cls:SprintPlanReducer
 - SprintUpdateNormalizer.js | 22.9K 541L 12-16 | ✓test; cls:SprintUpdateNormalizer
-- WorkspaceRootPolicy.js | 2.7K 107L 12-26 | ✓test; cls:WorkspaceRootPolicy
+- WorkspaceRootPolicy.js | 3.0K 121L 12-27 | ✓test; cls:WorkspaceRootPolicy
 
 ## core/lib/python/mxy/core (1 files, 4.7K)
 - __init__.py | 4.7K 141L 12-26 | cls:_CommonPackageModule(0m)
@@ -870,10 +870,10 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - PortalBundlePublisher.py | 11.8K 346L 12-26 | ✓test; cls:PortalBundlePublisher
 - RolePolicyEngine.py | 13.7K 362L 12-07 | ✓test; cls:RolePolicyEngine
 
-## core/lib/python/mxy/core/workspace (18 files, 333.1K)
+## core/lib/python/mxy/core/workspace (18 files, 333.4K)
 - __init__.py | 385B 13L 12-26
 - AtomicFileWriter.py | 3.2K 105L 12-20 | ✓test; cls:AtomicFileWriter
-- BaseWorkspacePaths.py | 15.7K 404L 12-26 | ✓test; cls:BaseWorkspacePaths
+- BaseWorkspacePaths.py | 16.1K 416L 12-27 | ✓test; cls:BaseWorkspacePaths
 - CliWrapperCatalog.py | 10.5K 281L 12-26 | ✓test; cls:CliWrapperCatalog
 - GeminiTokenCounter.py | 16.4K 458L 12-26 | ✓test; cls:GeminiTokenCounter
 - NamespaceCodemod.py | 20.8K 504L 12-26 | ✓test; cls:NamespaceCodemod
@@ -1004,10 +1004,10 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - TestPortalBundlePublisher.py | 8.6K 216L 12-27 | cli; cls:TestPortalBundlePublisher(6m)
 - TestRolePolicyEngine.py | 7.0K 176L 12-27 | cli; cls:TestRolePolicyEngine(7m)
 
-## core/tests/python/mxy/core/workspace (19 files, 248.4K)
+## core/tests/python/mxy/core/workspace (19 files, 251.1K)
 - __init__.py | 1003B 27L 12-26
 - TestAtomicFileWriter.py | 4.1K 115L 12-26 | cli; cls:TestAtomicFileWriter(3m)
-- TestBaseWorkspacePaths.py | 20.0K 478L 12-26 | cli; cls:TestBaseWorkspacePaths(15m)
+- TestBaseWorkspacePaths.py | 20.3K 488L 12-27 | cli; cls:TestBaseWorkspacePaths(15m)
 - TestCliWrapperCatalog.py | 6.0K 134L 12-27 | cli; cls:TestCliWrapperCatalog(7m)
 - TestCodemodStyle.py | 11.2K 277L 12-26 | cli; cls:TestCodemodStyle(7m)
 - TestGeminiTokenCounter.py | 13.3K 339L 12-26 | cli; cls:_FakeEncoded(0m),_FakeRustTokenizer(3m),+1
@@ -1019,7 +1019,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - TestPromptLoader.py | 8.6K 209L 12-27 | cli; cls:TestPromptLoader(5m)
 - TestPromptSyncEngine.py | 11.4K 290L 12-27 | cli; cls:TestPromptSyncEngine(7m)
 - TestPublicLeakAuditor.py | 10.1K 226L 12-26 | cli; cls:TestPublicLeakAuditor(5m)
-- TestRepoManifest.py | 17.0K 433L 12-27 | cli; cls:TestRepoManifest(10m)
+- TestRepoManifest.py | 19.4K 477L 12-27 | cli; cls:TestRepoManifest(11m)
 - TestStage6Cutover.py | 18.0K 416L 12-26 | cli; cls:TestStage6Cutover(10m)
 - TestVendorSyncEngine.py | 19.1K 469L 12-26 | cli; cls:TestVendorSyncEngine(9m)
 - TestWorkspaceEnvInstaller.py | 24.6K 560L 12-26 | cli; cls:TestWorkspaceEnvInstaller(11m)
@@ -2171,7 +2171,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - project.json | 446B 23L 12-26 | json:dict(schema_version,name,version,+5)
 - README.md | 528B 21L 12-27
 
-## tasks/bin (20 files, 222.2K)
+## tasks/bin (20 files, 222.5K)
 - bump_version.py | 8.2K 238L 12-26 | cli; fn:build_parser,select_highest_semver,read_versions,+2
 - bundle_project.py | 10.2K 306L 12-27 | cli; fn:build_parser,main
 - chatx_bridge.py | 17.5K 484L 12-26 | cli; fn:raise_nofile_limit,run_self_check,build_parser,+1
@@ -2182,7 +2182,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - chatx_sprint.py | 35.3K 721L 12-26 | cli; fn:resolve_store,iter_all_ledgers,sync_active_scopes,+13
 - chatx_tabs.py | 1.0K 38L 12-26 | cli; fn:build_parser,main
 - launch_chrome.py | 5.4K 138L 12-26 | cli; fn:build_parser,main
-- mxy_git.py | 9.9K 283L 12-26 | cli; fn:build_parser,main
+- mxy_git.py | 10.2K 293L 12-27 | cli; fn:build_parser,main
 - mxy_health.py | 6.9K 175L 12-26 | cli; fn:buildParser,main
 - mxy_node_test_reporter.mjs | 22.7K 620L 12-26 | fn:middleElideLabel,splitNodeTestLabel,formatNodeTestLabel,+5
 - mxy_release.py | 6.7K 202L 12-26 | cli; fn:build_parser,main
@@ -2193,14 +2193,15 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - setup_gcloud_probe_ro.py | 3.4K 95L 12-27 | cli; fn:build_parser,main
 - sync_todos.py | 24.7K 592L 12-26 | cli; fn:build_parser,read_clipboard_capture,main
 
-## tasks/data (6 files, 11.40M)
+## tasks/data (7 files, 13.13M)
 - .gitignore | 152B 11L 12-26
-- file_attributions.json | 1.11M 26567L 12-27
+- file_attributions.json | 1.12M 26727L 12-27
+- index_mtime_cache.json | 1.71M 213L 12-27
 - operator_runbook.json | 274.8K 6479L 12-26 | json:dict(schema_version,updated_at,sprints)
 - OPERATOR_RUNBOOK.md | 186.0K 3252L 12-26
 - RECENT_FEATURES.md | 120.7K 2298L 12-24
-- symbol_index.json | 9.72M large 12-27
-- [cache/archive] logs/ | 9 files, 15.82M (collapsed)
+- symbol_index.json | 9.74M large 12-27
+- [cache/archive] logs/ | 9 files, 16.04M (collapsed)
 - [cache/archive] sprints/ | 344 files, 10.16M (collapsed)
 - [cache/archive] ui_snapshots/ | 3 files, 44.0K (collapsed)
 
@@ -2342,7 +2343,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - SprintArchetypeValidator.py | 18.5K 434L 12-15 | ✓test; cls:SprintArchetypeValidator
 - SprintAuditSeedBuilder.py | 11.4K 260L 12-26 | ✓test; cls:SprintAuditSeedBuilder
 - SprintFeatureDigestCompiler.py | 24.1K 651L 12-26 | ✓test; cls:SprintFeatureDigestCompiler
-- SprintGitSealer.py | 30.2K 746L 12-26 | ✓test; cls:SprintGitSealer
+- SprintGitSealer.py | 31.1K 708L 12-27 | ✓test; cls:SprintGitSealer
 - SprintLedgerSuperseder.py | 15.0K 370L 12-06 | ✓test; cls:SprintLedgerSuperseder
 - SprintQueueScheduler.py | 35.8K 748L 12-26 | ✓test; cls:SprintQueueScheduler
 - SprintStateLedger.py | 45.8K 878L 12-26 | ✓test; cls:SprintStateLedger
@@ -2377,7 +2378,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - HealthMatrixAssets.py | 12.0K 259L 12-17 | ✓test; cls:HealthMatrixAssets
 - HealthPortalServer.py | 15.0K 372L 12-26 | ✓test; cls:HealthPortalServer
 
-## tasks/tests/python/mxy/tasks (154 files, 2.22M)
+## tasks/tests/python/mxy/tasks (154 files, 2.23M)
 - __init__.py | 1.0K 29L 12-26
 - TestAddendumNumberer.py | 1.6K 46L 12-26 | cli; cls:TestAddendumNumberer(2m)
 - TestAppendDirectiveApplier.py | 7.1K 167L 12-26 | cli; cls:TestAppendDirectiveApplier(8m)
@@ -2463,7 +2464,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - TestMemDirectiveApplier.py | 8.2K 190L 12-26 | cli; cls:TestMemDirectiveApplier(4m)
 - TestModelCatalogDriftVerifier.py | 4.8K 106L 12-26 | cli; cls:TestModelCatalogDriftVerifier(6m)
 - TestModelTierResolver.py | 12.1K 219L 12-26 | cli; cls:TestModelTierResolver(15m)
-- TestMxyGitCli.py | 6.8K 164L 12-26 | cli; cls:TestMxyGitCli(6m)
+- TestMxyGitCli.py | 8.3K 199L 12-27 | cli; cls:TestMxyGitCli(7m)
 - TestMxyReleaseCli.py | 9.4K 241L 12-26 | cli; cls:TestMxyReleaseCli(5m)
 - TestNetworkEgressDoctor.py | 8.3K 199L 12-26 | cli; cls:TestNetworkEgressDoctor(12m)
 - TestOoGranularityVerifier.py | 23.9K 574L 12-26 | cli; cls:TestOoGranularityVerifier(10m)
@@ -2504,7 +2505,7 @@ Scope: ALL | Listed Files: 2105 (45.55M) | Collapsed Cache Dirs: 23 (63727 files
 - TestSprintArchetypeValidator.py | 10.9K 256L 12-26 | cli; cls:TestSprintArchetypeValidator(11m)
 - TestSprintAuditSeedBuilder.py | 9.8K 204L 12-26 | cli; cls:TestSprintAuditSeedBuilder(4m)
 - TestSprintFeatureDigestCompiler.py | 11.5K 273L 12-26 | cli; cls:TestSprintFeatureDigestCompiler(8m)
-- TestSprintGitSealer.py | 12.8K 308L 12-26 | cli; cls:TestSprintGitSealer(8m)
+- TestSprintGitSealer.py | 16.0K 375L 12-27 | cli; cls:TestSprintGitSealer(10m)
 - TestSprintLedgerSuperseder.py | 9.4K 229L 12-26 | cli; cls:TestSprintLedgerSuperseder(5m)
 - TestSprintQueueScheduler.py | 13.1K 329L 12-26 | cli; cls:TestSprintQueueScheduler(8m)
 - TestSprintStateLedger.py | 35.0K 763L 12-26 | cli; cls:TestSprintStateLedger(15m)

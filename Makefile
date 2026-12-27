@@ -19,7 +19,7 @@ MAIL_PROJECTS ?= $(shell $(PYTHON) -c 'from pathlib import Path; r=Path("$(PROJE
 
 .PHONY: help list-projects install-env check-env sync-core check-core \
 	sync-prompts check-prompts test build index bundle bundle-dl \
-	bundle-tests pack clean verify cockpit chatx-serve chatx-bridge \
+	bundle-tests pack clean verify git-status cockpit chatx-serve chatx-bridge \
 	ingest ingest-clip ingest-draft scan scan-copy yt-status yt-sync \
 	mail-status mail-sync mail-draft audio-serve audio-clean
 
@@ -103,6 +103,9 @@ verify: check-core check-prompts test ## Pre-compaction gate across core, prompt
 	fi
 	@printf "\n\033[1;32m[VERIFY OK]\033[0m All tests, prompt DRY gates, simulator invariants, and artifacts green.\n"
 
+git-status: ## Show Git branch, HEAD, dirty state, and sync across all present repos
+	@$(PYTHON) "$(PROJECTS_ROOT)/core/bin/mxy_repos.py" status --projects-root "$(PROJECTS_ROOT)" $(ARGS)
+
 cockpit: ## Offline daily sitrep across tasks, mail campaigns, YT watermarks, and git
 	@printf "\n=== 1. TASKS DAG & TELEMETRY ===\n"
 	@$(MAKE) --no-print-directory -C "$(PROJECTS_ROOT)/tasks" dashboard
@@ -114,7 +117,7 @@ cockpit: ## Offline daily sitrep across tasks, mail campaigns, YT watermarks, an
 	@printf "\n=== 3. YOUTUBE TRANSCRIPT CHANNELS (OFFLINE) ===\n"
 	@$(MAKE) --no-print-directory -C "$(PROJECTS_ROOT)/hcip" yt-status-offline
 	@printf "\n=== 4. GIT WORKTREE STATUS ===\n"
-	@git -C "$(PROJECTS_ROOT)" status -sb || true
+	@$(PYTHON) "$(PROJECTS_ROOT)/core/bin/mxy_repos.py" status --projects-root "$(PROJECTS_ROOT)" || git -C "$(PROJECTS_ROOT)" status -sb || true
 
 chatx-serve: ## Launch localhost:8766 ChatX companion HTTP bridge
 	@$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/chatx_bridge.py" --serve $(ARGS)

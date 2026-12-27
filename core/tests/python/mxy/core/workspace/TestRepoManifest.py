@@ -428,6 +428,50 @@ class TestRepoManifest(unittest.TestCase):
                     0,
                 )
 
+    def test_flow_status(self) -> None:
+        """Exercise mxy_repos.py status across initialized and dirty nested repos."""
+        import shutil
+        import subprocess
+
+        if shutil.which("git") is None:
+            self.skipTest("git binary unavailable")
+        cli_path = Path(__file__).resolve().parents[5] / "bin" / "mxy_repos.py"
+        spec = importlib.util.spec_from_file_location("mxy_repos_st", cli_path)
+        assert spec is not None and spec.loader is not None
+        cli_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli_mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            self._seedCore(root, ("core", "tasks"))
+            manifest = workspace.RepoManifest(projects_root=root)
+            manifest.registerRepo({"id": "metaxy", "dir": ".", "visibility": "public"})
+            manifest.registerRepo({"id": "tasks", "dir": "tasks", "visibility": "public"})
+            git_env = {
+                "PATH": "/usr/bin:/bin:/opt/homebrew/bin:/usr/local/bin",
+                "HOME": str(root),
+                "GIT_AUTHOR_NAME": "Tester",
+                "GIT_AUTHOR_EMAIL": "tester@example.com",
+                "GIT_COMMITTER_NAME": "Tester",
+                "GIT_COMMITTER_EMAIL": "tester@example.com",
+            }
+            subprocess.run(["git", "-C", str(root / "tasks"), "init", "-b", "main"], env=git_env, check=True, capture_output=True)
+            (root / "tasks" / "README.md").write_text("# tasks\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(root / "tasks"), "add", "README.md"], env=git_env, check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(root / "tasks"), "commit", "-m", "init"], env=git_env, check=True, capture_output=True)
+
+            json_buf = io.StringIO()
+            with contextlib.redirect_stdout(json_buf):
+                rc = cli_mod.runCli(["status", "--json", "--projects-root", str(root)])
+            self.assertEqual(rc, 0)
+            payload = json.loads(json_buf.getvalue())
+            self.assertEqual(payload["total_present"], 2)
+            by_id = {r["id"]: r for r in payload["repos"]}
+            self.assertFalse(by_id["metaxy"]["git"])
+            self.assertTrue(by_id["tasks"]["git"])
+            self.assertEqual(by_id["tasks"]["branch"], "main")
+            self.assertEqual(by_id["tasks"]["dirty"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

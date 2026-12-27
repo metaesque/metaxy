@@ -43,6 +43,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **make pack**
 - **make clean**
 - **make verify**
+- **make git-status**
 - **make cockpit**
 - **make chatx-serve**
 - **make chatx-bridge**
@@ -206,10 +207,10 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### core/bin/mxy_repos.py
 
-- **Summary:** Zero-CWD CLI for split repository manifests and two-tier public leak audits.
+- **Summary:** Zero-CWD CLI for split repository manifests, Git status, and OPSEC leak audits.
 - **Invoke:** python3 core/bin/mxy_repos.py
-- **Subcommands:** list, register, unregister, verify, audit
-- **Flags:** --projects-root, --visibility, --present-only, --json, --id, --dir, --target-dir, --owner, --repo, --license, --ssh-host, --remote-url
+- **Subcommands:** register, unregister, list, status, verify, audit
+- **Flags:** --id, --dir, --target-dir, --owner, --repo, --visibility, --license, --ssh-host, --remote-url, --package, --cli, --port
 
 ### core/bin/sync_prompts.py
 

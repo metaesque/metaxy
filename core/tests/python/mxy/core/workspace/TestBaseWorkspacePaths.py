@@ -262,6 +262,7 @@ class TestBaseWorkspacePaths(unittest.TestCase):
     def test_rootModeBFiles(self) -> None:
         """Return canonical, default-fallback, and omitted WORKSPACE_CLI.md entries."""
         cls_p = workspace.BaseWorkspacePaths
+        cls_p.clearRootPolicyCache()
         expected_mode_b = (
             "AGENTS.md",
             "DESIGN.md",
@@ -274,6 +275,8 @@ class TestBaseWorkspacePaths(unittest.TestCase):
             "WORKSPACE_CLI.md",
             "WORKSPACE_INTERFACE.md",
             "WORKSPACE_INVENTORY.md",
+            "LICENSE",
+            "README.md",
         )
         self.assertEqual(cls_p.rootModeBFiles(), expected_mode_b)
         self.assertEqual(cls_p.root_mode_b_files(), expected_mode_b)
@@ -287,10 +290,13 @@ class TestBaseWorkspacePaths(unittest.TestCase):
                 fallback_mode_b = cls_p.rootModeBFiles(root)
             self.assertEqual(fallback_mode_b, expected_mode_b)
             self.assertIn("WORKSPACE_CLI.md", fallback_mode_b)
+            self.assertIn("LICENSE", fallback_mode_b)
+            self.assertIn("README.md", fallback_mode_b)
 
     def test_rootGovernanceFiles(self) -> None:
         """Return root governance files and support workspace policy overrides."""
         cls_p = workspace.BaseWorkspacePaths
+        cls_p.clearRootPolicyCache()
         self.assertEqual(
             cls_p.rootGovernanceFiles(),
             (
@@ -302,6 +308,8 @@ class TestBaseWorkspacePaths(unittest.TestCase):
                 ".gitignore",
                 "Dockerfile",
                 "WORKSPACE_CLI.md",
+                "LICENSE",
+                "README.md",
             ),
         )
         with tempfile.TemporaryDirectory() as td:
@@ -369,6 +377,7 @@ class TestBaseWorkspacePaths(unittest.TestCase):
     def test_rootCatalogFiles(self) -> None:
         """Filter root catalog tuples by doc and manifest categories."""
         cls_p = workspace.BaseWorkspacePaths
+        cls_p.clearRootPolicyCache()
         self.assertEqual(
             cls_p.rootCatalogFiles("doc"),
             (
@@ -376,6 +385,7 @@ class TestBaseWorkspacePaths(unittest.TestCase):
                 ("DESIGN.md", "doc"),
                 ("DECISIONS.md", "doc"),
                 ("WORKSPACE_CLI.md", "doc"),
+                ("README.md", "doc"),
             ),
         )
         self.assertEqual(

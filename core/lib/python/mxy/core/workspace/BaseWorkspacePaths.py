@@ -83,6 +83,18 @@ class BaseWorkspacePaths:
             "catalog_category": None,
             "inventory_governance": False,
         },
+        {
+            "name": "LICENSE",
+            "mode_b_allowed": True,
+            "catalog_category": None,
+            "inventory_governance": True,
+        },
+        {
+            "name": "README.md",
+            "mode_b_allowed": True,
+            "catalog_category": "doc",
+            "inventory_governance": True,
+        },
     )
     _ROOT_POLICY_CACHE: Dict[Path, Tuple[int, int, Tuple[Dict[str, Any], ...]]] = {}
 

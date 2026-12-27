@@ -2449,8 +2449,8 @@ Legend (generated 2026-12-27 12:17:05; full types in <proj>/docs/INTERFACE.md or
 - buildParser(): Build zero-CWD argument parser with backtick-free help descriptions
 - formatReport(mode,payload): Format human-readable single-screen summary for install or check runs
 - main(argv=None): Execute install, check, or dispatch workflow for MetaClaw CLI environment
-### core/bin/mxy_repos.py (284L) - Zero-CWD CLI for split repository manifests and two-tier public leak audits
-- buildParser(): Build CLI parser for list, register, unregister, verify, and audit
+### core/bin/mxy_repos.py (319L) - Zero-CWD CLI for split repository manifests, Git status, and OPSEC leak audits
+- buildParser(): Build CLI parser for list, status, register, unregister, verify, and audit
 - runCli(argv=None): Parse argv, execute requested subcommand, and return POSIX exit code
 - main(): CLI entrypoint raising SystemExit with runCli return status
 ### core/bin/sync_prompts.py (128L) - Zero-CWD CLI to compile, prune, or verify MV3 prompts_catalog.json files
@@ -2914,7 +2914,7 @@ Legend (generated 2026-12-27 12:17:05; full types in <proj>/docs/INTERFACE.md or
 ### workspace/AtomicFileWriter.py (105L) - Writes UTF-8 LF text and JSON payloads atomically via sibling .tmp
 - writeTextAtomic(target_path,content,create_backup=False,backup_suffix='.bak',normalize_newlines=False): Write UTF-8 LF text atomically; return False when bytes match
 - writeJsonAtomic(target_path,payload,indent=2,sort_keys=False,create_backup=False): Serialize canonical UTF-8 JSON with LF newline and write safely
-### workspace/BaseWorkspacePaths.py (404L) - Shared zero-CWD workspace path utilities across MetaClaw projects
+### workspace/BaseWorkspacePaths.py (416L) - Shared zero-CWD workspace path utilities across MetaClaw projects
 - __init__(anchor_file=None,projects_root=None,project_name=None,environ=None): Resolve PROJECTS_ROOT and project_root via anchor, env, or explicit root
 - inferProjectsRoot(anchor_file): Walk upward from anchor_file inside <proj>/{bin,lib,tests} to root
 - resolveWorkspaceRoot(anchor_file=None,projects_root=None,environ=None): Resolve PROJECTS_ROOT honoring explicit root, in-tree anchor, and env
@@ -3519,7 +3519,7 @@ Legend (generated 2026-12-27 12:17:05; full types in <proj>/docs/INTERFACE.md or
 - static normalizeSplitCurrent(obj,curPatch,appendManualActions,reason,validateBatchFn): Validates and normalizes a split_current update, merging repeated current_batch.id entries
 - static dedupeUpdateBatches(rawBatches,validateBatchFn): Validates and deduplicates batches[] in insert_next, append, or replace_remaining updates
 - static applyValidatedUpdate(planState,update,rawCurIdx,cloneBatchFn,normalizePathFn): Computes idempotent queue transition for a validated [SPRINT_UPDATE] directive
-### sprint/WorkspaceRootPolicy.js (107L) - Query helpers over the generated workspace root file policy
+### sprint/WorkspaceRootPolicy.js (121L) - Query helpers over the generated workspace root file policy
 - static rootModeBFiles(): Returns ordered root filenames permitted in Mode B operations
 - static rootGovernanceFiles(): Returns ordered root governance and build filenames for inventories
 - static isRootAllowedFile(relPath): Returns true when relPath is an allowed workspace-root filename
@@ -6649,7 +6649,7 @@ Legend (generated 2026-12-27 12:17:05; full types in <proj>/docs/INTERFACE.md or
 ### tasks/bin/launch_chrome.py (138L) - Zero-CWD single-stack IPv4 MetaClaw Chrome launcher with silent debugger flag
 - build_parser(): Build argument parser for launch_chrome.py
 - main(argv=None): Execute preflight, start/verify forwarder + PAC, and launch Chrome
-### tasks/bin/mxy_git.py (283L) - Zero-CWD CLI for path-scoped per-sprint git sealing, status, log, and push
+### tasks/bin/mxy_git.py (293L) - Zero-CWD CLI for path-scoped per-sprint git sealing, status, log, and push
 - build_parser(): Build zero-CWD argument parser for wmc_git subcommands
 - main(argv=None,stdout=None,stderr=None,sealer_factory=None): Execute zero-CWD wmc_git CLI and return POSIX exit status
 ### tasks/bin/mxy_health.py (175L) - Zero-CWD CLI for workspace test/canary health sweeps and port-7707 portal
@@ -7915,11 +7915,11 @@ Legend (generated 2026-12-27 12:17:05; full types in <proj>/docs/INTERFACE.md or
 - writeDigest(rendered,output_path=None): Atomically write rendered digest to output_path or RECENT_FEATURES.md
 - registerSubcommand(subparsers,shared_parent): Register the digest subcommand on chatx_sprint.py argparse subparsers
 - runCliCommand(ns,store,json_output,out,err,today_fn=None): Execute chatx_sprint.py digest subcommand and return POSIX exit code
-### SprintGitSealer.py (746L) - Seals and pushes path-scoped per-sprint branches safely under concurrency
+### SprintGitSealer.py (708L) - Seals and pushes path-scoped per-sprint branches safely under concurrency
 - __init__(paths,config_store=None,attr_ledger=None,sprint_ledger=None,git_bin=None,run_cmd=None,clock_fn=None): Bind workspace paths, ledgers, VCS config, and injectable seams
 - collectSprintPaths(sprint_id,extra_paths=()): Collect sprint-attributed (staged, deleted, skipped_foreign) paths
 - sealSprint(sprint_id,dry_run=False,ff_main=None,provider=None,remote=None,extra_paths=()): Seal sprint-attributed paths onto sprint/<id> via scratch index
-- getStatus(sprint_id=None): Return git branch, HEAD, provider config, and sprint seal status
+- getStatus(sprint_id=None): Return git branch, HEAD, nested worktrees, and sprint seal status
 - listSeals(limit=20): Return newest-first persisted sprint seal receipts
 - pushSprint(sprint_id,confirm=False,provider=None,remote=None,dry_run=False): Run OPSEC verification on sprint/<id> and push matching worktrees
 ### SprintLedgerSuperseder.py (370L) - Transitions superseded parent sprint ledgers and syncs active_sprint.json

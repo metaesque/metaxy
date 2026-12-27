@@ -96,38 +96,40 @@ Auto-generated Zero-CWD CLI and Make target index for core.
 
 ### core/bin/mxy_repos.py
 
-- **Summary:** Zero-CWD CLI for split repository manifests and two-tier public leak audits.
+- **Summary:** Zero-CWD CLI for split repository manifests, Git status, and OPSEC leak audits.
 - **Invoke:** python3 core/bin/mxy_repos.py
 - **Options:**
-  - --projects-root - Optional override for PROJECTS_ROOT.
-  - --visibility - Filter repositories by visibility.
-  - --present-only - Include only repositories currently present on disk.
-  - --json - Emit JSON output.
   - --id - Repo slug.
   - --dir - Current workspace dir.
   - --target-dir - Target Stage-6 dir.
   - --owner - GitHub account owner.
   - --repo - Remote repository name.
+  - --visibility - Repository visibility (routes private to config/local/repos.json).
   - --license - SPDX license string.
   - --ssh-host - SSH config host alias.
   - --remote-url - Explicit git URL.
   - --package - Python/JS package name.
   - --cli - Named CLI wrapper token.
   - --port - Reserved local TCP port.
-  - --lfs - Git LFS glob pattern.
-  - --required - Mark repository as required in every checkout.
-  - --local - Force persistence into gitignored config/local/repos.json.
+  - --lfs - Git LFS glob.
+  - --required - Mark repository as required.
+  - --local - Force config/local/repos.json.
   - identifier - Repo id, dir, or target_dir.
   - --local-only - Search only config/local/repos.json.
   - --public-only - Search only config/repos.json.
-  - --strict-registered - Fail when a formal sibling directory is absent from manifests.
+  - --projects-root - Optional override for PROJECTS_ROOT.
+  - --present-only - Include only present repos.
+  - --json - Emit JSON output.
   - repos - Optional repo ids or dirs.
-  - --strict - Fail on Tier B pre-Stage-7 scrub warnings in addition to Tier A.
-  - --all-registered - Audit registered public entries even if absent on disk.
+  - --dirty-only - Show only dirty or unsynced repos.
+  - --strict-registered - Fail on unregistered dirs.
+  - --strict - Fail on Tier B in addition to Tier A.
+  - --all-registered - Audit absent public entries too.
 - **Subcommands:**
-  - **list** - List merged repository entries.
   - **register** - Register or update a repository entry.
-  - **unregister** - Remove a repository from public or local manifest.
+  - **unregister** - Remove a repository from manifest.
+  - **list** - List merged repository entries.
+  - **status** - Inspect Git branch, HEAD, dirty state, and upstream sync.
   - **verify** - Verify OPSEC split and 1..N subset scale invariants.
   - **audit** - Run two-tier PublicLeakAuditor across public repos.
 
