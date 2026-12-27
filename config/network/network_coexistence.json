@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "egress_probes": {
+    "ipv4_url": "https://ipinfo.io/json",
+    "ipv6_url": "https://v6.ipinfo.io/json",
+    "timeout_sec": 2.5
+  },
+  "loopback": {
+    "host": "127.0.0.1",
+    "port": 8766,
+    "path": "/ping",
+    "max_latency_ms": 5.0,
+    "timeout_sec": 1.0
+  },
+  "tailscale": {
+    "nodes": [
+      "control",
+      "compute",
+      "spark1",
+      "spark2"
+    ],
+    "socks5_host": "127.0.0.1",
+    "socks5_port": 1055,
+    "cgnat_network": "100.64.0.0",
+    "cgnat_mask": "255.192.0.0",
+    "domain_suffix": ".ts.net",
+    "ssh_user": "wmh",
+    "ssh_port": 22,
+    "probe_timeout_sec": 1.5
+  },
+  "ipv4_forwarder": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 18080
+  },
+  "pac": {
+    "output_rel": "tasks/data/network/metaclaw_network.pac"
+  },
+  "chrome": {
+    "binary_candidates": [
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "/usr/bin/google-chrome",
+      "/usr/bin/chromium"
+    ],
+    "default_url": "https://gemini.google.com/app",
+    "extra_flags": [
+      "--silent-debugger-extension-api",
+      "--proxy-bypass-list=<-loopback>",
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding"
+    ]
+  }
+}

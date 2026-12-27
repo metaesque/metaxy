@@ -1,0 +1,75 @@
+# .Makefile.inherit — Shared MetaClaw Per-Project Make Targets
+# Included by <project>/Makefile via: include ../.Makefile.inherit
+
+PROJECT_DIR := $(abspath $(CURDIR))
+PROJECT_NAME ?= $(notdir $(PROJECT_DIR))
+PROJECTS_ROOT := $(abspath $(PROJECT_DIR)/..)
+
+PYTHON ?= python3
+NODE ?= node
+ARGS ?=
+
+PROJECT_DESC ?= MetaClaw $(PROJECT_NAME) project
+PROJECT_BUILD_TARGETS ?=
+PROJECT_CLEAN_TARGETS ?=
+
+.DEFAULT_GOAL := help
+
+.PHONY: help test index bundle bundle-dl bundle-tests scan build \
+	version-check release-preflight clean clean-temp
+
+help: ## Show available targets for $(PROJECT_NAME)
+	@printf "\n\033[1;36m[%s]\033[0m — %s\n\n" "$(PROJECT_NAME)" "$(PROJECT_DESC)"
+	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_.-]+:.*## / {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@printf "\n"
+
+test: ## Run Python (unittest) and JavaScript (node --test) unit tests
+	@set -e; \
+	if [ -f "$(PROJECTS_ROOT)/tasks/bin/run_tests.py" ]; then \
+		$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/run_tests.py" "$(PROJECT_NAME)" $(ARGS); \
+	elif [ -f "$(PROJECTS_ROOT)/tasks/bin/run_tests.py" ]; then \
+		$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/run_tests.py" "$(PROJECT_NAME)" $(ARGS); \
+	else \
+		if [ -d "$(PROJECT_DIR)/tests/python" ]; then \
+			PYTHONPATH="$(PROJECT_DIR)/lib/python:$(PROJECTS_ROOT)/core/lib/python:$(PROJECTS_ROOT)/core/lib/python$${PYTHONPATH:+:$$PYTHONPATH}" \
+				$(PYTHON) -c 'import importlib.util,pathlib,sys,unittest; root=pathlib.Path(sys.argv[1]).resolve(); sys.path.insert(0,str(root)); files=sorted(root.rglob("Test*.py")); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(m)) for i,p in enumerate(files) for n in [f"_t_{i}_{p.stem}"] for s in [importlib.util.spec_from_file_location(n,p)] if s and s.loader for m in [importlib.util.module_from_spec(s)] if not sys.modules.__setitem__(n,m) and not s.loader.exec_module(m)]; res=unittest.TextTestRunner(verbosity=1).run(suite) if files else None; sys.exit(0 if (not files or (suite.countTestCases()>0 and res.wasSuccessful())) else 1)' "$(PROJECT_DIR)/tests/python"; \
+		fi; \
+		if [ -d "$(PROJECT_DIR)/tests/javascript" ]; then \
+			js_files=$$(find "$(PROJECT_DIR)/tests/javascript" -type f \( -name "*.test.js" -o -name "*.test.mjs" -o -name "Test*.js" -o -name "Test*.mjs" \) | sort); \
+			if [ -n "$$js_files" ]; then $(NODE) --test $$js_files; fi; \
+		fi; \
+	fi
+
+index: ## Regenerate $(PROJECT_NAME)/docs/INTERFACE.md and WORKSPACE_INTERFACE.md
+	@if [ -f "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" ]; then \
+		$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" --interface-only "$(PROJECT_NAME)"; \
+	elif [ -f "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" ]; then \
+		$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" --interface-only "$(PROJECT_NAME)"; \
+	else \
+		printf "[SKIP] tasks/bin/bundle_project.py absent; skipping index for %s.\n" "$(PROJECT_NAME)"; \
+	fi
+
+bundle: ## Build $(PROJECT_NAME)/$(PROJECT_NAME)_bundle{,_all}.txt at project root
+	@$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" "$(PROJECT_NAME)" $(ARGS)
+
+bundle-dl: ## Build $(PROJECT_NAME)_bundle{,_all}.txt at project root and copy to ~/Downloads
+	@$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" -d "$(PROJECT_NAME)" $(ARGS)
+
+bundle-tests: bundle-dl ## Alias for bundle-dl (both slim and _all test bundles are always built)
+
+scan: ## Print token-concise AST and file inventory for $(PROJECT_NAME)
+	@$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/scan_workspace.py" -r "$(PROJECT_DIR)" $(ARGS)
+
+build: $(PROJECT_BUILD_TARGETS) index ## Run project build targets and refresh INTERFACE.md
+
+version-check: ## Verify $(PROJECT_NAME) version manifest and lockstep targets
+	@$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/mxy_release.py" check "$(PROJECT_NAME)"
+
+release-preflight: ## Print git tag delta and release preflight for $(PROJECT_NAME)
+	@$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/mxy_release.py" preflight "$(PROJECT_NAME)"
+
+clean-temp:
+	@find "$(PROJECT_DIR)" -path "*/_legacy_archive" -prune -o -path "*/node_modules" -prune -o -path "*/.git" -prune -o \( -type f \( -name "*.bak" -o -name "*.tmp" -o -name "*.pyc" -o -name "*~" \) -print -delete \)
+	@find "$(PROJECT_DIR)" -path "*/.git" -prune -o -type d -name "__pycache__" -exec rm -rf {} +
+
+clean: $(PROJECT_CLEAN_TARGETS) clean-temp ## Clean regenerable intermediates, *.bak, *.tmp, and __pycache__

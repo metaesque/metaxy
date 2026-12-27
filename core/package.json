@@ -1,0 +1,7 @@
+{
+  "name": "@mxy/core",
+  "version": "1.13.58",
+  "private": true,
+  "type": "module",
+  "description": "Shared MetaClaw domain-agnostic ES6 and Chrome MV3 subpackages."
+}

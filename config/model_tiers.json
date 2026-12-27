@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "provider": "gemini_web",
+  "default_tier": "standard",
+  "web_thinking_levels": [
+    "LOW",
+    "MED",
+    "HIGH"
+  ],
+  "api_only_gears": [
+    "XHIGH"
+  ],
+  "api_profiles": [
+    "openclaw_api",
+    "api"
+  ],
+  "ladder": [
+    "frontier",
+    "standard",
+    "mechanical",
+    "fast"
+  ],
+  "model_families": {
+    "carbon": {
+      "supports_thinking_levels": true
+    },
+    "neon": {
+      "supports_thinking_levels": true
+    },
+    "hydrogen": {
+      "supports_thinking_levels": true
+    },
+    "gemma": {
+      "supports_thinking_levels": true
+    },
+    "auto": {
+      "supports_thinking_levels": false
+    },
+    "llama-scout": {
+      "supports_thinking_levels": false
+    },
+    "helium": {
+      "supports_thinking_levels": true
+    }
+  },
+  "tier_defaults": {
+    "frontier": {
+      "model": "4 Carbon",
+      "slug": "4-carbon",
+      "gear": "HIGH",
+      "api_gear": "XHIGH",
+      "description": "Complex architecture, multi-layer debugging, concurrency, and formal proofs."
+    },
+    "standard": {
+      "model": "4 Neon",
+      "slug": "4-neon",
+      "gear": "HIGH",
+      "description": "Multi-file implementation, refactoring, and non-trivial code synthesis on fresh/wave chats."
+    },
+    "mechanical": {
+      "model": "4 Neon",
+      "slug": "4-neon",
+      "gear": "MED",
+      "description": "Routine feature batches, unit tests, schema updates, and documentation."
+    },
+    "fast": {
+      "model": "4 Hydrogen",
+      "slug": "4-hydrogen",
+      "gear": "LOW",
+      "description": "Lightweight triage, simple lookups, formatting, and quick checks."
+    }
+  },
+  "routine_defaults": {
+    "impl": {
+      "seed_tier": "mechanical",
+      "recon_tier": "mechanical",
+      "blueprint_tier": "standard",
+      "state_machine_tier": "standard",
+      "batch_tier": "mechanical"
+    },
+    "design": {
+      "seed_tier": "standard",
+      "batch_tier": "standard"
+    },
+    "audit": {
+      "seed_tier": "standard",
+      "batch_tier": "standard"
+    },
+    "corpus": {
+      "seed_tier": "mechanical",
+      "batch_tier": "mechanical"
+    }
+  },
+  "repair_escalation": {
+    "consecutive_strikes": 2,
+    "strike_sources": [
+      "test_repair",
+      "syntax_422_repair"
+    ],
+    "target_tier": "frontier",
+    "target_model": "4 Carbon",
+    "target_slug": "4-carbon",
+    "target_gear": "HIGH",
+    "allow_family_switch": true
+  },
+  "profile_overrides": {
+    "openclaw_api": {
+      "allowed_gears": [
+        "XHIGH",
+        "HIGH",
+        "MED",
+        "LOW",
+        "NONE"
+      ],
+      "tier_defaults": {
+        "frontier": {
+          "model": "4 Carbon",
+          "slug": "4-carbon",
+          "gear": "XHIGH"
+        }
+      }
+    }
+  },
+  "gear_to_tier": {
+    "XHIGH": "frontier",
+    "HIGH": "standard",
+    "MED": "mechanical",
+    "LOW": "fast",
+    "NONE": "fast"
+  },
+  "neon_quota_fallback": {
+    "source_slugs": [
+      "4-neon"
+    ],
+    "source_gears": [
+      "XHIGH",
+      "HIGH",
+      "MED"
+    ],
+    "target_tier": "frontier",
+    "target_model": "4 Carbon",
+    "target_slug": "4-carbon",
+    "target_gear": "HIGH"
+  },
+  "expected_catalog": {
+    "models": [
+      {
+        "slug": "auto",
+        "label": "Auto",
+        "disabled": false,
+        "supports_thinking_levels": false,
+        "thinking_levels": [],
+        "default_thinking": "NONE"
+      },
+      {
+        "slug": "4-hydrogen",
+        "label": "4 Hydrogen",
+        "disabled": false,
+        "supports_thinking_levels": true,
+        "thinking_levels": [
+          "LOW",
+          "MED",
+          "HIGH"
+        ],
+        "default_thinking": "LOW"
+      },
+      {
+        "slug": "4-neon",
+        "label": "4 Neon",
+        "disabled": false,
+        "supports_thinking_levels": true,
+        "thinking_levels": [
+          "LOW",
+          "MED",
+          "HIGH"
+        ],
+        "default_thinking": "HIGH"
+      },
+      {
+        "slug": "4-carbon",
+        "label": "4 Carbon",
+        "disabled": false,
+        "supports_thinking_levels": true,
+        "thinking_levels": [
+          "LOW",
+          "MED",
+          "HIGH"
+        ],
+        "default_thinking": "HIGH"
+      },
+      {
+        "slug": "4-helium",
+        "label": "4 Helium",
+        "disabled": false,
+        "supports_thinking_levels": true,
+        "thinking_levels": [
+          "LOW",
+          "MED",
+          "HIGH"
+        ],
+        "default_thinking": "LOW"
+      }
+    ]
+  },
+  "review_files": [
+    "config/model_tiers.json",
+    "AGENTS.md",
+    "config/prompts/profiles/gemini_web.md",
+    "config/prompts/sprint_plan.md"
+  ]
+}

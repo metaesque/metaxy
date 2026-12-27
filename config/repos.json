@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "public_owner": "metaesque",
+  "repos": [
+    {
+      "id": "metaxy",
+      "dir": ".",
+      "target_dir": ".",
+      "bundled_dirs": [
+        "core"
+      ],
+      "target_bundled_dirs": [
+        "core"
+      ],
+      "owner": "metaesque",
+      "repo": "metaxy",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/metaxy.git",
+      "package": "mxy.core",
+      "cli": [
+        "mxy"
+      ],
+      "ports": [],
+      "required": true,
+      "lfs_patterns": []
+    },
+    {
+      "id": "tasks",
+      "dir": "tasks",
+      "target_dir": "tasks",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "tasks",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/tasks.git",
+      "package": "mxy.tasks",
+      "cli": [
+        "mtasks"
+      ],
+      "ports": [
+        7707
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "chatx",
+      "dir": "chatx",
+      "target_dir": "chatx",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "chatx",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/chatx.git",
+      "package": "mxy.chatx",
+      "cli": [
+        "mchatx",
+        "chatx"
+      ],
+      "ports": [
+        8766
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "audio",
+      "dir": "audio",
+      "target_dir": "audio",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "audio",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/audio.git",
+      "package": "mxy.audio",
+      "cli": [
+        "maudio"
+      ],
+      "ports": [
+        7706,
+        8765
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "mail",
+      "dir": "mail",
+      "target_dir": "mail",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "mail",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/mail.git",
+      "package": "mxy.mail",
+      "cli": [
+        "mmail"
+      ],
+      "ports": [
+        7703
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "qs",
+      "dir": "qs",
+      "target_dir": "qs",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "qs",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/qs.git",
+      "package": "mxy.qs",
+      "cli": [
+        "mqs"
+      ],
+      "ports": [
+        7704
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "finance",
+      "dir": "finance",
+      "target_dir": "finance",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "finance",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/finance.git",
+      "package": "mxy.finance",
+      "cli": [
+        "mfinance",
+        "mfin"
+      ],
+      "ports": [
+        7708
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "learn",
+      "dir": "learn",
+      "target_dir": "learn",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "learn",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/learn.git",
+      "package": "mxy.learn",
+      "cli": [
+        "mlearn"
+      ],
+      "ports": [
+        7710
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "node",
+      "dir": "node",
+      "target_dir": "node",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "node",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/node.git",
+      "package": "mxy.node",
+      "cli": [
+        "mnode"
+      ],
+      "ports": [
+        7711
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "food",
+      "dir": "food",
+      "target_dir": "food",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "food",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/food.git",
+      "package": "mxy.food",
+      "cli": [
+        "mfood"
+      ],
+      "ports": [
+        7712
+      ],
+      "required": false,
+      "lfs_patterns": []
+    },
+    {
+      "id": "trawler",
+      "dir": "trawler",
+      "target_dir": "trawler",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "trawler",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/trawler.git",
+      "package": "mxy.trawler",
+      "cli": [
+        "mtrawler",
+        "trawler"
+      ],
+      "ports": [
+        7709
+      ],
+      "required": false,
+      "lfs_patterns": []
+    }
+  ]
+}

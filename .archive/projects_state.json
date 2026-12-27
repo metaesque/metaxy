@@ -1,0 +1,683 @@
+{
+  "schema_version": "1.0",
+  "projects_root": "/Users/wmh/src/wmh/src/thirdparty/metaclaw/workspace/src/projects",
+  "namespace_conventions": {
+    "python_lib": "<project>/lib/python/wmc/<project>/",
+    "python_tests": "<project>/tests/python/wmc/<project>/",
+    "javascript_lib": "<project>/lib/javascript/wmc/<project>/",
+    "javascript_tests": "<project>/tests/javascript/wmc/<project>/",
+    "cli_entrypoints": "<project>/bin/",
+    "project_docs": "<project>/docs/{DESIGN,AGENTS,IMPLEMENTATION,ROADMAP,CHANGELOG}.md"
+  },
+  "active_version": 10,
+  "last_refreshed": "2026-11-13T19:06:25",
+  "projects": {
+    "todo": {
+      "summary": "Workspace-anchored [FILE]/[JSON]/[TODO]/[REM]/[ADD] capture router, topological DAG/Gantt SVG generator, and Google Calendar sync engine.",
+      "files": {
+        "todo/bin/sync_todos.py": {
+          "role": "cli",
+          "description": "Primary CLI entrypoint (hodo): validates and routes 5-backtick capture blocks, updates projects_state.json telemetry, and renders DAG/Gantt/ICS.",
+          "resolved_path": "todo/bin/sync_todos.py",
+          "exists": true,
+          "bytes": 11759,
+          "mtime": "2026-11-13 18:33:47",
+          "lines": 263
+        },
+        "todo/lib/python/wmc/todo/__init__.py": {
+          "role": "lib",
+          "description": "Dynamic one-class-per-file loader for the wmc.todo package.",
+          "resolved_path": "todo/lib/python/wmc/todo/__init__.py",
+          "exists": true,
+          "bytes": 550,
+          "mtime": "2026-11-13 18:43:23",
+          "lines": 16
+        },
+        "todo/lib/python/wmc/todo/hcip_todo_svg.py": {
+          "role": "lib",
+          "description": "TaskItem model, offline inline SVG DAG & Gantt HTML dashboard renderer, and iCalendar (.ics) writer.",
+          "resolved_path": "todo/lib/python/wmc/todo/hcip_todo_svg.py",
+          "exists": false,
+          "bytes": 0,
+          "mtime": null,
+          "lines": 0
+        }
+      }
+    },
+    "rfq": {
+      "summary": "Fast UID-cached, zero-deletion Gmail IMAP/SMTP multi-package vendor RFQ & external organic thread automation engine.",
+      "files": {
+        "rfq/bin/dispatch_rfqs.py": {
+          "role": "cli",
+          "description": "CLI thread manager supporting status, sync, log-call, argon, preview, draft, and interactive-locked send modes.",
+          "resolved_path": "rfq/bin/dispatch_rfqs.py",
+          "exists": true,
+          "bytes": 12632,
+          "mtime": "2026-11-13 19:06:25",
+          "lines": 301
+        },
+        "rfq/lib/python/wmc/rfq/__init__.py": {
+          "role": "lib",
+          "description": "Dynamic one-class-per-file loader for the wmc.rfq package.",
+          "resolved_path": "rfq/lib/python/wmc/rfq/__init__.py",
+          "exists": true,
+          "bytes": 549,
+          "mtime": "2026-11-13 18:59:05",
+          "lines": 16
+        },
+        "rfq/docs/CHANGELOG.md": {
+          "role": "doc",
+          "description": "Shipped version history for the RFQ dispatch and thread-sync engine.",
+          "resolved_path": "rfq/docs/CHANGELOG.md",
+          "exists": true,
+          "bytes": 17668,
+          "mtime": "2026-11-08 20:49:49",
+          "lines": 190
+        }
+      }
+    },
+    "hcip": {
+      "summary": "The Hays Community Innovation Park master specifications, interactive 20-year financial/CAD simulator, CPA/Gantt/3D generators, and domain datasets for todo & rfq.",
+      "files": {
+        "hcip/data/meta_operations_manual.md": {
+          "role": "spec",
+          "description": "MOM: Cross-project operational directives, Two-Gear token packing rules, and 5-backtick capture protocol.",
+          "resolved_path": "hcip/data/meta_operations_manual.md",
+          "exists": true,
+          "bytes": 11620,
+          "mtime": "2026-11-13 17:54:35",
+          "lines": 101
+        },
+        "hcip/data/hcip_master_v{V}.md": {
+          "role": "spec",
+          "description": "Full authoritative HCIP master engineering, financial, legal, and tax specification.",
+          "resolved_path": "hcip/data/hcip_master_v10.md",
+          "exists": true,
+          "bytes": 879784,
+          "mtime": "2026-11-11 00:14:27",
+          "lines": 3602
+        },
+        "hcip/data/hcip_master_v{V}_addendum.md": {
+          "role": "spec",
+          "description": "Append-only [ADD] queue of sequential [D###] deltas awaiting next master compilation.",
+          "resolved_path": "hcip/data/hcip_master_v10_addendum.md",
+          "exists": true,
+          "bytes": 41465,
+          "mtime": "2026-11-13 07:44:49",
+          "lines": 234
+        },
+        "hcip/data/hcip_llm_v{V}.md": {
+          "role": "spec",
+          "description": "Coordinate-isomorphic machine specification synced 1:1 with hcip_master_v{V}.md.",
+          "resolved_path": "hcip/data/hcip_llm_v10.md",
+          "exists": true,
+          "bytes": 250949,
+          "mtime": "2026-11-11 08:19:29",
+          "lines": 1352
+        },
+        "hcip/data/compaction_prompts.json": {
+          "role": "config",
+          "description": "Declarative multi-stage (C1-C5) compilation prompts and Quick Seed presets synced with compactorx.",
+          "resolved_path": "hcip/data/compaction_prompts.json",
+          "exists": true,
+          "bytes": 86141,
+          "mtime": "2026-11-11 22:47:20",
+          "lines": 314
+        },
+        "hcip/data/todo/hcip_todo_v{V}.md": {
+          "role": "data",
+          "description": "Active HCIP master action-item & execution DAG ledger ([TODO] target).",
+          "resolved_path": "hcip/data/todo/hcip_todo_v10.md",
+          "exists": true,
+          "bytes": 66550,
+          "mtime": "2026-11-13 07:44:49",
+          "lines": 136
+        },
+        "hcip/data/todo/hcip_playbook_v{V}.md": {
+          "role": "data",
+          "description": "Append-only operational playbook of statutory, tax, and vendor procurement lessons ([REM] target).",
+          "resolved_path": "hcip/data/todo/hcip_playbook_v10.md",
+          "exists": true,
+          "bytes": 8688,
+          "mtime": "2026-11-13 07:44:49",
+          "lines": 45
+        },
+        "hcip/data/todo/hcip_todo_dashboard.html": {
+          "role": "generated",
+          "description": "Offline interactive SVG DAG and Gantt visual dashboard generated by sync_todos.py.",
+          "resolved_path": "hcip/data/todo/hcip_todo_dashboard.html",
+          "exists": true,
+          "bytes": 89962,
+          "mtime": "2026-11-13 19:06:25",
+          "lines": 797
+        },
+        "hcip/data/todo/hcip_todos.ics": {
+          "role": "generated",
+          "description": "RFC 5545 iCalendar feed generated from scheduled tasks in hcip_todo_v{V}.md.",
+          "resolved_path": "hcip/data/todo/hcip_todos.ics",
+          "exists": true,
+          "bytes": 19852,
+          "mtime": "2026-11-13 19:06:25",
+          "lines": 371
+        },
+        "hcip/data/rfq/rfq_vendors.json": {
+          "role": "data",
+          "description": "Canonical vendor contact, OPSEC blinding, BOM baseline, and scope configuration across Packages 01-09.",
+          "resolved_path": "hcip/data/rfq/rfq_vendors.json",
+          "exists": true,
+          "bytes": 77853,
+          "mtime": "2026-11-11 21:29:25",
+          "lines": 888
+        },
+        "hcip/data/rfq/rfq_template.txt": {
+          "role": "data",
+          "description": "Outbound budgetary quotation email Markdown template.",
+          "resolved_path": "hcip/data/rfq/rfq_template.txt",
+          "exists": false,
+          "bytes": 0,
+          "mtime": null,
+          "lines": 0
+        },
+        "hcip/data/rfq/argon_output.json": {
+          "role": "data",
+          "description": "Latest staged vendor reply drafts and extracted quote updates ([JSON] target).",
+          "resolved_path": "hcip/data/rfq/argon_output.json",
+          "exists": false,
+          "bytes": 0,
+          "mtime": null,
+          "lines": 0
+        },
+        "hcip/data/rfq/vendor_quotes_ledger.json": {
+          "role": "data",
+          "description": "Structured vendor quote ledger backing VENDOR_QUOTES_VS_BOM.md for MNP verification.",
+          "resolved_path": "hcip/data/rfq/vendor_quotes_ledger.json",
+          "exists": true,
+          "bytes": 4592,
+          "mtime": "2026-11-13 07:51:42",
+          "lines": 67
+        },
+        "hcip/data/rfq/vendor_threads/PENDING_ARGON_PROMPT.md": {
+          "role": "generated",
+          "description": "Consolidated inbound vendor/external RFI prompt bundle awaiting response.",
+          "resolved_path": "hcip/data/rfq/vendor_threads/PENDING_ARGON_PROMPT.md",
+          "exists": false,
+          "bytes": 0,
+          "mtime": null,
+          "lines": 0
+        },
+        "hcip/data/rfq/vendor_threads/VENDOR_QUOTES_VS_BOM.md": {
+          "role": "generated",
+          "description": "Master vendor quote-to-BOM comparison table for the MNP verification binder.",
+          "resolved_path": "hcip/data/rfq/vendor_threads/VENDOR_QUOTES_VS_BOM.md",
+          "exists": false,
+          "bytes": 0,
+          "mtime": null,
+          "lines": 0
+        },
+        "hcip/data/sim/sim_styles_v{V}.css": {
+          "role": "lib",
+          "description": "Modular simulator stylesheet.",
+          "resolved_path": "hcip/data/sim/sim_styles_v10.css",
+          "exists": true,
+          "bytes": 25868,
+          "mtime": "2026-11-11 11:08:04",
+          "lines": 1083
+        },
+        "hcip/data/sim/sim_data_v{V}.js": {
+          "role": "lib",
+          "description": "Simulator default state, 53-item MASTER_BOM constants, and site/configuration metadata.",
+          "resolved_path": "hcip/data/sim/sim_data_v10.js",
+          "exists": true,
+          "bytes": 89720,
+          "mtime": "2026-11-11 11:08:26",
+          "lines": 1107
+        },
+        "hcip/data/sim/sim_kernel_v{V}.js": {
+          "role": "lib",
+          "description": "20-year monthly/annual financial, CCA/ITC tax, debt-sculpting, and 15-invariant calculation kernel.",
+          "resolved_path": "hcip/data/sim/sim_kernel_v10.js",
+          "exists": true,
+          "bytes": 113217,
+          "mtime": "2026-11-11 11:27:07",
+          "lines": 2419
+        },
+        "hcip/data/sim/sim_cad_v{V}.js": {
+          "role": "lib",
+          "description": "2D CAD yard/pond/solar geometry overlay renderer.",
+          "resolved_path": "hcip/data/sim/sim_cad_v10.js",
+          "exists": true,
+          "bytes": 76442,
+          "mtime": "2026-11-11 11:35:27",
+          "lines": 1355
+        },
+        "hcip/data/sim/sim_viz_v{V}.js": {
+          "role": "lib",
+          "description": "Simulator trend charts and 3D sensitivity surface visualizations.",
+          "resolved_path": "hcip/data/sim/sim_viz_v10.js",
+          "exists": true,
+          "bytes": 58943,
+          "mtime": "2026-11-11 11:39:17",
+          "lines": 1205
+        },
+        "hcip/data/sim/sim_ui_v{V}.js": {
+          "role": "lib",
+          "description": "Simulator DOM bindings, KPI scorecards, privacy-mode guards, and tab controllers.",
+          "resolved_path": "hcip/data/sim/sim_ui_v10.js",
+          "exists": true,
+          "bytes": 73877,
+          "mtime": "2026-11-11 11:45:21",
+          "lines": 1294
+        },
+        "hcip/data/sim/sim_main_v{V}.html": {
+          "role": "lib",
+          "description": "Modular simulator HTML entry shell.",
+          "resolved_path": "hcip/data/sim/sim_main_v10.html",
+          "exists": true,
+          "bytes": 63483,
+          "mtime": "2026-11-11 11:51:57",
+          "lines": 857
+        },
+        "hcip/data/hcip_webapp_v{V}.html": {
+          "role": "generated",
+          "description": "Standalone single-file bundled HCIP interactive financial & CAD web application.",
+          "resolved_path": "hcip/data/hcip_webapp_v10.html",
+          "exists": true,
+          "bytes": 501415,
+          "mtime": "2026-11-11 22:47:22",
+          "lines": 9332
+        },
+        "hcip/data/hcip_cpa_v{V}.json": {
+          "role": "data",
+          "description": "Shared DRY financial/tax parameter constants consumed by hcip_cpa_v{V}.py.",
+          "resolved_path": "hcip/data/hcip_cpa_v10.json",
+          "exists": true,
+          "bytes": 10954,
+          "mtime": "2026-11-12 13:16:17",
+          "lines": 84
+        },
+        "hcip/data/hcip_cpa_v{V}.py": {
+          "role": "cli",
+          "description": "Python generator compiling the multi-sheet MNP CPA verification workbook (hcip_cpa_model_v{V}.xlsx).",
+          "resolved_path": "hcip/data/hcip_cpa_v10.py",
+          "exists": true,
+          "bytes": 38323,
+          "mtime": "2026-11-12 13:17:11",
+          "lines": 792
+        },
+        "hcip/data/hcip_site_v{V}.py": {
+          "role": "cli",
+          "description": "Python site-plan generator emitting Graphviz .dot and Three.js 3D HTML visualizations.",
+          "resolved_path": "hcip/data/hcip_site_v10.py",
+          "exists": true,
+          "bytes": 14607,
+          "mtime": "2026-11-11 12:12:53",
+          "lines": 504
+        },
+        "hcip/data/hcip_site_v{V}.dot": {
+          "role": "generated",
+          "description": "Graphviz architectural site layout diagram source.",
+          "resolved_path": "hcip/data/hcip_site_v10.dot",
+          "exists": true,
+          "bytes": 7373,
+          "mtime": "2026-11-11 12:13:54",
+          "lines": 115
+        },
+        "hcip/data/hcip_site_v{V}.html": {
+          "role": "generated",
+          "description": "Interactive Three.js 3D site layout visualizer.",
+          "resolved_path": "hcip/data/hcip_site_v10.html",
+          "exists": true,
+          "bytes": 19955,
+          "mtime": "2026-11-11 12:39:19",
+          "lines": 380
+        },
+        "hcip/data/hcip_gantt_v{V}.py": {
+          "role": "cli",
+          "description": "Python milestone schedule & critical-path Gantt chart generator.",
+          "resolved_path": "hcip/data/hcip_gantt_v10.py",
+          "exists": true,
+          "bytes": 11635,
+          "mtime": "2026-11-11 10:39:07",
+          "lines": 346
+        },
+        "hcip/data/hcip_corp_v{V}.dot": {
+          "role": "spec",
+          "description": "Executable Graphviz UML corporate & tax structure topology.",
+          "resolved_path": "hcip/data/hcip_corp_v10.dot",
+          "exists": true,
+          "bytes": 14799,
+          "mtime": "2026-11-12 15:32:28",
+          "lines": 171
+        },
+        "hcip/data/hcip_whitepaper_v{V}.md": {
+          "role": "doc",
+          "description": "Institutional executive whitepaper.",
+          "resolved_path": "hcip/data/hcip_whitepaper_v10.md",
+          "exists": true,
+          "bytes": 160890,
+          "mtime": "2026-11-11 02:38:39",
+          "lines": 604
+        },
+        "hcip/data/hcip_litepaper_v{V}.md": {
+          "role": "doc",
+          "description": "Concise stakeholder & partner litepaper.",
+          "resolved_path": "hcip/data/hcip_litepaper_v10.md",
+          "exists": true,
+          "bytes": 47760,
+          "mtime": "2026-11-11 02:46:25",
+          "lines": 161
+        },
+        "hcip/data/hcip_family_v{V}.md": {
+          "role": "doc",
+          "description": "Holst family governance, share structure, and risk-isolation guide.",
+          "resolved_path": "hcip/data/hcip_family_v10.md",
+          "exists": true,
+          "bytes": 40298,
+          "mtime": "2026-11-13 11:47:22",
+          "lines": 253
+        },
+        "hcip/data/hcip_deck_v{V}.md": {
+          "role": "doc",
+          "description": "Presentation slide deck Markdown source.",
+          "resolved_path": "hcip/data/hcip_deck_v10.md",
+          "exists": true,
+          "bytes": 86617,
+          "mtime": "2026-11-11 03:02:59",
+          "lines": 981
+        },
+        "hcip/data/hcip_deck_v{V}.html": {
+          "role": "generated",
+          "description": "Compiled HTML presentation slide deck.",
+          "resolved_path": "hcip/data/hcip_deck_v10.html",
+          "exists": true,
+          "bytes": 105698,
+          "mtime": "2026-11-11 03:02:59",
+          "lines": 1380
+        },
+        "hcip/data/deck_template.html": {
+          "role": "lib",
+          "description": "HTML presentation shell consumed by build_deck.py / deck_builder.js.",
+          "resolved_path": "hcip/data/deck_template.html",
+          "exists": true,
+          "bytes": 19098,
+          "mtime": "2026-11-11 03:02:59",
+          "lines": 399
+        },
+        "hcip/data/hcip_pr_v{V}.md": {
+          "role": "doc",
+          "description": "Rural community PR packet Markdown source (booklet, FAQ, pocket cards, easel boards, MD brief).",
+          "resolved_path": "hcip/data/hcip_pr_v10.md",
+          "exists": true,
+          "bytes": 79839,
+          "mtime": "2026-11-11 12:47:52",
+          "lines": 532
+        },
+        "hcip/data/hcip_pr_v{V}.html": {
+          "role": "generated",
+          "description": "Print-ready HTML rural community PR packet.",
+          "resolved_path": "hcip/data/hcip_pr_v10.html",
+          "exists": true,
+          "bytes": 87427,
+          "mtime": "2026-11-11 12:47:52",
+          "lines": 627
+        },
+        "hcip/bin/fetch_yt_markdown.py": {
+          "role": "cli",
+          "description": "YouTube subtitle ingestion & Markdown formatting utility.",
+          "resolved_path": "hcip/bin/fetch_yt_markdown.py",
+          "exists": true,
+          "bytes": 27111,
+          "mtime": "2026-11-08 21:43:39",
+          "lines": 748
+        },
+        "hcip/bin/scrape_atmb.py": {
+          "role": "cli",
+          "description": "Anytime Mailbox plan/location scraper.",
+          "resolved_path": "hcip/bin/scrape_atmb.py",
+          "exists": true,
+          "bytes": 20013,
+          "mtime": "2026-11-11 18:36:53",
+          "lines": 511
+        },
+        "hcip/data/audio/prep_interview_audio.py": {
+          "role": "cli",
+          "description": "Audio splitting and preparation script for stakeholder meeting recordings.",
+          "resolved_path": "hcip/data/audio/prep_interview_audio.py",
+          "exists": true,
+          "bytes": 23449,
+          "mtime": "2026-11-08 22:52:03",
+          "lines": 642
+        }
+      }
+    },
+    "compactorx": {
+      "summary": "Chrome Manifest V3 extension automating multi-stage (C1-C5) HCIP specification compilation and Quick Seed chat launching.",
+      "files": {
+        "compactorx/manifest.json": {
+          "role": "ext",
+          "description": "Chrome MV3 extension manifest.",
+          "resolved_path": "compactorx/manifest.json",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "compactorx/background.js": {
+          "role": "ext",
+          "description": "Extension service worker managing sidepanel lifecycle.",
+          "resolved_path": "compactorx/background.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "compactorx/content.js": {
+          "role": "ext",
+          "description": "Gemini DOM automation script (model selector, file attachment injection, prompt submission, response capture).",
+          "resolved_path": "compactorx/content.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "compactorx/sidepanel.html": {
+          "role": "ext",
+          "description": "Extension sidepanel UI markup.",
+          "resolved_path": "compactorx/sidepanel.html",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "compactorx/sidepanel.js": {
+          "role": "ext",
+          "description": "Pipeline state machine, Quick Seed launcher, and stage orchestration controller.",
+          "resolved_path": "compactorx/sidepanel.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "compactorx/compactor_io.js": {
+          "role": "ext",
+          "description": "File System Access API workspace reader/writer and fence parser.",
+          "resolved_path": "compactorx/compactor_io.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "compactorx/prompts_config.js": {
+          "role": "ext",
+          "description": "Embedded stage prompt definitions and Quick Seed file preset configurations.",
+          "resolved_path": "compactorx/prompts_config.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "compactorx/deck_builder.js": {
+          "role": "ext",
+          "description": "In-browser Markdown-to-HTML slide deck compiler.",
+          "resolved_path": "compactorx/deck_builder.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        }
+      }
+    },
+    "audiox": {
+      "summary": "Chrome Manifest V3 extension automating long-form meeting audio chunking, transcription, and executive synthesis.",
+      "files": {
+        "audiox/manifest.json": {
+          "role": "ext",
+          "description": "Chrome MV3 extension manifest.",
+          "resolved_path": "audiox/manifest.json",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "audiox/background.js": {
+          "role": "ext",
+          "description": "Extension service worker.",
+          "resolved_path": "audiox/background.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "audiox/content.js": {
+          "role": "ext",
+          "description": "Page content script bridge.",
+          "resolved_path": "audiox/content.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "audiox/sidepanel.html": {
+          "role": "ext",
+          "description": "Audio processing sidepanel UI markup.",
+          "resolved_path": "audiox/sidepanel.html",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        },
+        "audiox/sidepanel.js": {
+          "role": "ext",
+          "description": "Audio chunking, progress state, and Gemini transcription controller.",
+          "resolved_path": "audiox/sidepanel.js",
+          "exists": false,
+          "bytes": 0,
+          "lines": 0,
+          "mtime": null
+        }
+      }
+    }
+  },
+  "recent_unregistered_writes": [
+    {
+      "path": "todo/tests/python/wmc/todo/__init__.py",
+      "written_at": "2026-11-13T18:43:23"
+    },
+    {
+      "path": "todo/bin/run_tests.py",
+      "written_at": "2026-11-13T18:43:23"
+    },
+    {
+      "path": "todo/lib/python/wmc/todo/TodoDashboardRenderer.py",
+      "written_at": "2026-11-13T18:43:23"
+    },
+    {
+      "path": "todo/lib/python/wmc/todo/TodoIcsWriter.py",
+      "written_at": "2026-11-13T18:43:23"
+    },
+    {
+      "path": "todo/tests/python/wmc/todo/TestTodoDashboardRenderer.py",
+      "written_at": "2026-11-13T18:43:23"
+    },
+    {
+      "path": "todo/tests/python/wmc/todo/TestTodoIcsWriter.py",
+      "written_at": "2026-11-13T18:43:23"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/__init__.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/RfqWorkspacePaths.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/GmailHtmlRenderer.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/RfqPackageCatalog.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/AttachmentExtractor.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/BounceAndMailParser.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestRfqWorkspacePaths.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestGmailHtmlRenderer.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestRfqPackageCatalog.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestAttachmentExtractor.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestBounceAndMailParser.py",
+      "written_at": "2026-11-13T18:59:05"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/RfqStateStore.py",
+      "written_at": "2026-11-13T19:06:25"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/ImapHeaderIndexer.py",
+      "written_at": "2026-11-13T19:06:25"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/ThreadSyncEngine.py",
+      "written_at": "2026-11-13T19:06:25"
+    },
+    {
+      "path": "rfq/lib/python/wmc/rfq/DraftAndSmtpDispatcher.py",
+      "written_at": "2026-11-13T19:06:25"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestRfqStateStore.py",
+      "written_at": "2026-11-13T19:06:25"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestImapHeaderIndexer.py",
+      "written_at": "2026-11-13T19:06:25"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestThreadSyncEngine.py",
+      "written_at": "2026-11-13T19:06:25"
+    },
+    {
+      "path": "rfq/tests/python/wmc/rfq/TestDraftAndSmtpDispatcher.py",
+      "written_at": "2026-11-13T19:06:25"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "name": "AGENTS.md",
+      "mode_b_allowed": true,
+      "catalog_category": "doc",
+      "inventory_governance": true
+    },
+    {
+      "name": "DESIGN.md",
+      "mode_b_allowed": true,
+      "catalog_category": "doc",
+      "inventory_governance": true
+    },
+    {
+      "name": "DECISIONS.md",
+      "mode_b_allowed": true,
+      "catalog_category": "doc",
+      "inventory_governance": true
+    },
+    {
+      "name": "Makefile",
+      "mode_b_allowed": true,
+      "catalog_category": "manifest",
+      "inventory_governance": true
+    },
+    {
+      "name": ".Makefile.inherit",
+      "mode_b_allowed": true,
+      "catalog_category": "manifest",
+      "inventory_governance": true
+    },
+    {
+      "name": ".gitignore",
+      "mode_b_allowed": true,
+      "catalog_category": null,
+      "inventory_governance": true
+    },
+    {
+      "name": "Dockerfile",
+      "mode_b_allowed": true,
+      "catalog_category": "manifest",
+      "inventory_governance": true
+    },
+    {
+      "name": "project_state.json",
+      "mode_b_allowed": true,
+      "catalog_category": "manifest",
+      "inventory_governance": false
+    },
+    {
+      "name": "WORKSPACE_CLI.md",
+      "mode_b_allowed": true,
+      "catalog_category": "doc",
+      "inventory_governance": true
+    },
+    {
+      "name": "WORKSPACE_INTERFACE.md",
+      "mode_b_allowed": true,
+      "catalog_category": null,
+      "inventory_governance": false
+    },
+    {
+      "name": "WORKSPACE_INVENTORY.md",
+      "mode_b_allowed": true,
+      "catalog_category": null,
+      "inventory_governance": false
+    }
+  ]
+}

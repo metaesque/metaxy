@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "default_provider": "github",
+  "auto_seal_on_complete": false,
+  "auto_ff_main": false,
+  "branch_prefix": "sprint/",
+  "author_name": "MetaClaw Sprint Sealer",
+  "author_email": "metaclaw@localhost",
+  "opsec": {
+    "require_gitignore_hygiene": true,
+    "scan_secrets": true,
+    "scan_pii": true,
+    "max_staged_file_bytes": 2097152,
+    "blocked_path_fragments": [
+      ".env",
+      ".exec_auth_token",
+      ".gcloud_probe_ro",
+      "credentials",
+      "sa_key.json",
+      "id_rsa",
+      "id_ed25519",
+      ".pem",
+      ".p12",
+      ".key"
+    ],
+    "blocked_extensions": [
+      ".pem",
+      ".key",
+      ".p12",
+      ".pfx",
+      ".kdbx",
+      ".sqlite3"
+    ]
+  },
+  "providers": {
+    "github": {
+      "enabled": true,
+      "kind": "github",
+      "remote": "origin",
+      "base_branch": "main",
+      "push_requires_confirm": true,
+      "description": "Default GitHub remote tracking for per-sprint branches."
+    },
+    "local_metaclaw": {
+      "enabled": false,
+      "kind": "local_metaclaw",
+      "remote": "metaclaw-local",
+      "base_branch": "main",
+      "push_requires_confirm": true,
+      "description": "Future local MetaClaw VCS remote provider seam."
+    }
+  }
+}

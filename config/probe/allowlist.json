@@ -1,0 +1,225 @@
+{
+  "_doc": "Tier-0 AUTO_SAFE policy for hodo-serve [PROBE] execution (v2). Hot-reloaded on mtime change.",
+  "schema_version": 2,
+  "sandbox_jailed_local": true,
+  "gcloud_ro": {
+    "enabled": true,
+    "denied_root_groups": [
+      "auth",
+      "components",
+      "docker",
+      "emulators",
+      "feedback",
+      "init",
+      "interactive",
+      "survey"
+    ],
+    "denied_flags": [
+      "--account",
+      "--access-token-file",
+      "--configuration",
+      "--credential-file-override",
+      "--impersonate-service-account"
+    ]
+  },
+  "network_readonly_binaries": [
+    "dig",
+    "host",
+    "nslookup"
+  ],
+  "daemon_subcommand_binaries": {
+    "docker": [
+      "images",
+      "info",
+      "inspect",
+      "logs",
+      "network",
+      "port",
+      "ps",
+      "stats",
+      "top",
+      "version",
+      "volume"
+    ],
+    "orb": [
+      "config",
+      "info",
+      "list",
+      "logs",
+      "status",
+      "version"
+    ],
+    "tailscale": [
+      "ip",
+      "netcheck",
+      "ping",
+      "status",
+      "version"
+    ]
+  },
+  "simple_binaries": [
+    "ls",
+    "cat",
+    "stat",
+    "wc",
+    "head",
+    "tail",
+    "sort",
+    "uniq",
+    "cut",
+    "tr",
+    "shasum",
+    "file",
+    "du",
+    "df",
+    "uname",
+    "sw_vers",
+    "which",
+    "ps",
+    "lsof",
+    "pwd",
+    "jq",
+    "tree"
+  ],
+  "flag_guarded_binaries": {
+    "grep": {
+      "deny_flags": [],
+      "deny_prefixes": []
+    },
+    "rg": {
+      "deny_flags": [
+        "--pre",
+        "--pre-glob"
+      ],
+      "deny_prefixes": [
+        "--pre=",
+        "--pre-glob="
+      ]
+    },
+    "find": {
+      "deny_flags": [
+        "-delete",
+        "-exec",
+        "-execdir",
+        "-ok",
+        "-okdir",
+        "-fprint",
+        "-fls"
+      ],
+      "deny_prefixes": []
+    }
+  },
+  "subcommand_binaries": {
+    "git": {
+      "allowed_global_flags": [
+        "--no-pager",
+        "-p",
+        "--paginate"
+      ],
+      "global_path_flags": [
+        "-C"
+      ],
+      "allowed_subcommands": [
+        "status",
+        "diff",
+        "log",
+        "show",
+        "grep",
+        "blame",
+        "rev-parse",
+        "ls-files",
+        "branch"
+      ],
+      "deny_arg_prefixes": [
+        "--output",
+        "--ext-diff",
+        "--exec"
+      ],
+      "subcommand_allowed_flags": {
+        "branch": [
+          "--show-current",
+          "-a",
+          "--all",
+          "-r",
+          "--remotes",
+          "-v",
+          "-vv",
+          "--list"
+        ]
+      }
+    },
+    "tailscale": {
+      "allowed_global_flags": [],
+      "global_path_flags": [],
+      "allowed_subcommands": [
+        "status",
+        "version",
+        "ip",
+        "netcheck",
+        "ping"
+      ],
+      "deny_arg_prefixes": [],
+      "subcommand_allowed_flags": {}
+    }
+  },
+  "workspace_scripts": [
+    {
+      "runners": [
+        "python3",
+        "python"
+      ],
+      "script": "tasks/bin/run_tests.py",
+      "required_flags": [],
+      "denied_flags": []
+    },
+    {
+      "runners": [
+        "python3",
+        "python"
+      ],
+      "script": "tasks/bin/scan_workspace.py",
+      "required_flags": [],
+      "denied_flags": [
+        "-o",
+        "--output",
+        "--pack",
+        "-c",
+        "--copy"
+      ]
+    },
+    {
+      "runners": [
+        "node"
+      ],
+      "script": "chatx/bin/check_chatx.js",
+      "required_flags": [],
+      "denied_flags": []
+    },
+    {
+      "runners": [
+        "node"
+      ],
+      "script": "hcip/bin/audit_and_bundle_sim.js",
+      "required_flags": [
+        "--audit"
+      ],
+      "denied_flags": [
+        "--bundle",
+        "--pack",
+        "--migrate"
+      ]
+    }
+  ],
+  "sensitive_path_fragments": [
+    "/.ssh",
+    "/.aws",
+    "/.gnupg",
+    "/.netrc",
+    "/.config/hcip",
+    "/.config/gcloud",
+    "/.config/gh",
+    "/.gcloud_probe_ro",
+    "/library/keychains",
+    "/library/cookies"
+  ]
+}
