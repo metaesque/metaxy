@@ -1,9 +1,229 @@
 # METACLAW UNIFIED WORKSPACE INTERFACE INDEX (WORKSPACE_INTERFACE.md)
 
-Legend (generated 2026-12-27 12:17:05; full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
+Legend (generated 2026-12-28 16:29:49; full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - CLI headers: ### <proj>/bin/<script> (NL[, ver]) - summary, followed by public function contracts.
 - Single-class headers: ### <Class.ext> (NL[, !test]) - summary relative to section base (<proj>/lib/{python,javascript}/wmc/<proj>/).
 - Contracts & Synced Copies: - fn(a,b=None): summary; Read-Only Synced Copies map <proj>/lib/javascript/mxy/core/* -> core/.
+
+# agent Project Interface Index
+## 1. CLI (bin/)
+### agent/bin/browser.py (157L)
+- is_browser_running()
+- kill_browser_on_port(port): Forcefully kills any zombie process holding the CDP debugging port hostage
+- get_system_chrome()
+- main()
+### agent/bin/cluster_exec.py (87L) - Zero-CWD CLI to execute a Make target across all configured cluster nodes
+- buildParser(): Build zero-CWD argument parser for distributed Make target execution
+- main(argv=None): Run requested Make target locally and over SSH across profile.json nodes
+### agent/bin/cluster_setup.py (471L)
+- get_local_ip()
+- is_tailscale_active(): Checks if the Tailscale daemon is currently running on the host OS
+- get_local_tailscale_ip(): Queries the local Tailscale daemon directly for this machine's 100.x.y.z IP address,
+- get_required_ssh_key(): Return deployment SSH key path if present, else None for Tailscale SSH
+- run_remote(ip_address,ssh_user,key_filename,cmd,hide=False,prefix=''): Execute a remote command over native OpenSSH with optional TTY stream
+- scp_remote(ip_address,ssh_user,key_filename,src,dst): Transfer a file to a remote cluster node using native OpenSSH SCP
+- profile_remote_hardware(ip_address,ssh_user,key_filename): Executes Phase 2 Interrogation via native SSH, bootstrapping the remote
+- get_tailscale_ip(target_hostname): Executes 'tailscale status --json' and parses the output to dynamically
+- configure_env_secrets(profile,ssh_key=None): Persist cluster secrets in 0600 SecretStore and sync via env_instantiate
+- buildParser(): Build zero-CWD argument parser for interactive cluster setup
+- main(argv=None): Profile cluster topology, broadcast profile.json, and configure secrets
+### agent/bin/cluster_status.py (67L) - Zero-CWD cluster Git SHA parity and optional service status CLI
+- buildParser(): Build zero-CWD argument parser for cluster Git parity and status checks
+- main(argv=None): Execute quiet cluster Git parity table and optional service diagnostics
+### agent/bin/compile_md.py (70L) - Zero-CWD CLI compiling service taxonomy Markdown catalogs and HTML guides
+- buildParser(): Build zero-CWD CLI parser for Markdown AST and HTML compilation
+- main(argv=None): Compile taxonomy Markdown catalogs or render one file to HTML
+### agent/bin/create_modelfile.py (81L)
+- main()
+### agent/bin/customize.py (138L) - Zero-CWD interactive CLI to customize routing strategy and host paths
+- promptRoutingStrategy(profile,input_fn=input): Prompt operator for OpenClaw prompt routing strategy and granularity
+- promptHostPaths(agent_root,input_fn=input): Prompt operator for persistent workspace and METACLAW_CONFIG paths
+- buildParser(): Build zero-CWD CLI argument parser for customize.py
+- main(argv=None): Run interactive Control-plane routing and directory customization
+### agent/bin/destruct.py (68L) - Zero-CWD CLI splitting monolithic structure.json into taxonomy fragments
+- buildParser(): Build zero-CWD CLI argument parser for taxonomy destructuring
+- main(argv=None): Read structure.json and write modular service/plane/tier fragments
+### agent/bin/env_instantiate.py (157L) - Zero-CWD CLI to render .env files and migrate .env.json secrets
+- buildParser(): Build zero-CWD CLI argument parser for env_instantiate.py
+- main(argv=None): Execute .env rendering, teardown, key upserts, or secret migration
+### agent/bin/fetch_arena.py (90L) - Zero-CWD headless Playwright scraper for LMArena leaderboard Gradio state
+- buildParser(): Build zero-CWD argument parser for LMArena leaderboard state extraction
+- async fetchLeaderboard(url,async_playwright_fn): Launch headless Chromium, extract Gradio push payloads, and emit JSON
+- main(argv=None): Parse CLI arguments, verify Playwright availability, and run extraction
+### agent/bin/fetch_hardware_state.py (91L) - Zero-CWD CLI to pull per-node hardware JSON files back into METACLAW_CONFIG
+- get_ssh_key(home_dir=None): Return MetaClaw deployment SSH key path when available on disk
+- build_parser(): Build zero-CWD CLI argument parser for fetch_hardware_state.py
+- main(argv=None): Pull remote hardware/node/<host>.json records without touching PROJECTS_ROOT/config
+### agent/bin/gateway-logs.py (91L) - Zero-CWD OpenClaw Gateway container JSONL log formatter
+- buildParser(): Build zero-CWD argument parser for OpenClaw Gateway log inspection
+- main(argv=None): Tail and pretty-print OpenClaw Gateway logs from the active container
+### agent/bin/highlight.py (49L) - Zero-CWD ANSI terminal substring highlighter for plain-text log files
+- buildParser(): Build zero-CWD argument parser for ANSI log highlighting
+- main(argv=None): Read logfile, highlight requested target tokens, and write to stdout
+### agent/bin/litellm_test.py (180L) - Zero-CWD LiteLLM proxy routing tester backed by isolated SecretStore
+- loadDotenvFile(env_path,target_env): Populate missing keys in target_env from a simple KEY=VALUE dotenv file
+- loadProxyEnv(agent_root,target_env=None): Load LiteLLM proxy credentials from isolated SecretStore and .env files
+- buildParser(): Build zero-CWD argument parser for LiteLLM proxy routing verification
+- main(argv=None): Send a tier test prompt to LiteLLM proxy and report the routed response
+### agent/bin/magent.py (243L) - Zero-CWD Meta(Agent) CLI entrypoint for cluster sync, setup, and diagnostics
+- buildParser(): Build zero-CWD top-level argument parser for magent
+- collectDoctorReport(agent_root): Build zero-CWD HostPaths and local readiness dictionary for agent_root
+- runDoctor(agent_root,argv): Execute magent doctor diagnostics and emit human or JSON output
+- dispatchScript(agent_root,subcommand,forwarded): Load and execute target agent/bin script in-process without CWD drift
+- runCli(argv=None): Parse argv, dispatch requested magent subcommand, and return exit code
+- main(): CLI entrypoint returning POSIX exit status
+### agent/bin/newcode.py (329L) - Zero-CWD legacy manifest packager and delimited file block applier
+- diffFiles(old_path,new_content): Print side-by-side diff for old_path and return True when changed
+- processBlock(text,catalog,batch=False): Extract delimited file blocks from text and persist via ServiceCatalog
+- generateSetupOutput(agent_root,setup_file,output_file=None,lines_limit=0): Concatenate files listed in setup_file into delimited manifest chunks
+- verifyStructure(agent_root,input_file,batch=False): Compare on-disk files under agent_root against docs/MANIFEST.files
+- applyExecutablePermissions(agent_root): Apply +x mode bits to paths listed in agent_root/.executable.txt
+- buildParser(): Build zero-CWD CLI parser for newcode block packing and unpacking
+- main(argv=None): Execute manifest pack generation or delimited block unpacking
+### agent/bin/newpwd.py (24L)
+- generate_password(length=12): Generates a cryptographically secure password
+- main(): Prints a generated password to stdout for CLI usage
+### agent/bin/node_setup.py (60L) - Zero-CWD local node hardware profile matcher and ClawDisk mesh launcher
+- main(argv=None): Match current host in HardwareRegistry and run ClawDisk when applicable
+### agent/bin/openclaw_releases.py (241L)
+- clean_bullet_text(text): Strips verbose GitHub PR attribution links and commit hashes to minimize
+- is_relevant_change(item): Determines if a standard changelog bullet affects MetaClaw's core architecture
+- extract_sections_from_markdown(body_md,seen_bullets,breaking_only=False): Parses raw GitHub release Markdown body to extract Breaking and Changes bullets,
+- is_official_stable_release(rel): Returns True only if the release is an official stable release matching
+- main()
+### agent/bin/openclaw_test.py (131L) - Zero-CWD OpenClaw Gateway routing tester backed by HostPaths and SecretStore
+- loadLocalEnv(agent_root): Populate environment defaults from SecretStore and rendered .env files
+- resolveTestPrompt(agent_root,agent_arg,prompt_type): Resolve agent-specific YAML test prompt from METACLAW_WORKSPACE
+- buildParser(): Build zero-CWD CLI argument parser for openclaw_test.py
+- main(argv=None): Send one test completion request to OpenClaw Gateway and print route
+### agent/bin/orchestrate.py (58L) - Zero-CWD CLI entrypoint for Meta(Agent) node service orchestration
+- buildParser(): Build zero-CWD CLI argument parser for orchestrate.py
+- main(argv=None): Run NodeOrchestrator reconciliation against profile.json
+### agent/bin/parse_prompts_gem.py (132L) - Zero-CWD viewer for OpenClaw Gateway per-agent JSONL session transcripts
+- buildParser(): Build zero-CWD argument parser for OpenClaw session transcript viewing
+- formatTimestamp(ts_str): Convert ISO-8601 UTC timestamp strings into concise YYYY-MM-DD HH:MM:SS
+- main(argv=None): Locate OpenClaw session JSONL logs for agent_name and print transcripts
+### agent/bin/parse_prompts_oc.py (192L)
+- wrap_markdown(text,width=80)
+- main()
+### agent/bin/postgres_analysis.py (170L) - Zero-CWD LiteLLM PostgreSQL spend-log query and summary CLI
+- buildParser(): Build zero-CWD argument parser for LiteLLM PostgreSQL spend analysis
+- main(argv=None): Connect to LiteLLM PostgreSQL database and report requested spend window
+### agent/bin/profile_ssd_clusters.py (96L) - Zero-CWD directory size aggregator for multi-SSD find -ls inventory dumps
+- buildParser(): Build zero-CWD argument parser for SSD directory tree size profiling
+- buildTree(cluster_path,min_mb=250): Aggregate and print directory sizes >= min_mb across each SSD section
+- main(argv=None): Parse CLI arguments and print rolled-up SSD directory trees
+### agent/bin/pull_sync.py (73L) - Zero-CWD cluster Git fast-forward, config rsync, and SHA parity CLI
+- buildParser(): Build zero-CWD argument parser for distributed pull synchronization
+- main(argv=None): Execute distributed cluster Git pull, config rsync, and SHA parity gate
+### agent/bin/render_templates.py (44L)
+- main()
+### agent/bin/sync_cluster.py (77L)
+- main()
+### agent/bin/sysprofile.py (428L)
+- platform_details()
+- main(): Generate or update local node hardware and provider profile.json
+### agent/bin/todo.py (48L) - Zero-CWD roadmap viewer and service taxonomy metadata validator
+- main(argv=None): Print current roadmap document and validate service taxonomy fields
+### agent/bin/verify_shutdown.py (84L) - Zero-CWD verifier confirming managed containers and runners have stopped
+- buildParser(): Build zero-CWD argument parser for local shutdown and halt verification
+- main(argv=None): Check running containers and bare-metal processes against shutdown mode
+### agent/bin/wizard_cluster.py (117L) - Zero-CWD distributed cluster wizard-batch deployment runner
+- buildParser(): Build zero-CWD argument parser for distributed cluster wizard deployment
+- getRequiredSshKey(): Return deployment SSH private key path or raise FileNotFoundError
+- main(argv=None): Run make wizard-batch locally and over SSH across profile.json nodes
+## 2. Python (agent/lib/python/mxy/agent/)
+### core/ClusterSyncer.py (736L) - Synchronizes cluster Git worktrees and verifies cross-node SHA parity
+- __init__(agent_root=None,hostname=None,home_dir=None,environ=None,runner=None,stream=None): Bind agent root, host identity, output stream, and subprocess seam
+- resolveSshKey(): Return optional deployment SSH private key path when present on disk
+- loadProfile(profile_path=None): Read and validate cluster profile dictionary from profile.json
+- buildGitProbeCmd(label,dir_expr,mode='status',force_hard=False,dry_run=False,fetch_remote=False): Build POSIX sh subshell inspecting or fast-forwarding one Git worktree
+- parseProbeOutput(node_name,stdout_text): Parse MXY_SYNC structured telemetry lines from node shell stdout
+- probeNodeRepos(node,mode='status',ssh_key=None,local_cfg=None,force_hard=False,dry_run=False,fetch_remote=False,verbose=False): Execute Git status or fast-forward pull across one local or remote node
+- checkShaParity(node_results,mode='status'): Evaluate cross-cluster HEAD SHA parity, SSH health, and pull outcomes
+- renderSummaryTable(parity,title='Meta(Agent) Cluster Git Parity'): Render aligned 80-column TextTable summarizing cluster repository parity
+- syncCluster(profile_path=None,force_hard=False,dry_run=False,skip_config=False,verbose=False): Fast-forward cluster Git worktrees, rsync config, and enforce SHA parity
+- statusCluster(profile_path=None,fetch_remote=False,show_services=False,verbose=False): Verify cross-node Git SHA parity and optionally run service diagnostics
+### core/EnvInstantiator.py (250L) - Renders .env files from .env.template and isolated 0600 secrets
+- __init__(agent_root=None,secret_store=None,environ=None,input_fn=None,keep_legacy_json=True): Bind agent root, SecretStore, environment mapping, and prompt seam
+- generatePassword(length=24,prefix=''): Generate cryptographic alphanumeric token with optional prefix
+- instantiateDir(target_dir=None,teardown=False,verbose=False,interactive=None): Render or tear down target_dir/.env from its .env.template file
+- instantiateAll(teardown=False,verbose=False,interactive=None): Instantiate or tear down root and active service .env files
+### core/HostPaths.py (258L) - Resolves zero-CWD MetaClaw umbrella, workspace, config, and state paths
+- isNestedInProjects(agent_root): Return True when agent_root sits under workspace/src/projects/<slug>
+- inferAgentRoot(anchor_file=None,environ=None): Resolve the agent repository root from anchor_file, env, or module
+- resolveParentDir(agent_root=None,environ=None): Resolve METACLAW_PARENT directory across legacy and nested layouts
+- resolveProjectsDir(agent_root=None,environ=None): Resolve PROJECTS_ROOT containing metaxy core and sibling repositories
+- resolveWorkspace(agent_root=None,environ=None): Resolve METACLAW_WORKSPACE directory without symlink parent drift
+- resolveConfigDir(agent_root=None,environ=None): Resolve METACLAW_CONFIG directory preferring local overlays over config
+- resolveExternalDir(agent_root=None,environ=None): Resolve EXTERNAL_DRIVE_PATH storage directory under METACLAW_PARENT
+- resolveSecretsDir(home_dir=None,environ=None): Resolve isolated 0700 host secrets directory outside workspace mounts
+- resolveStateDir(agent_root=None,environ=None): Resolve mutable runtime state directory outside git worktrees
+- resolveAutoPwd(target_dir,explicit_default=None,agent_root=None,environ=None): Resolve AUTO_PWD template placeholders relative to parent or service dir
+### core/NodeOrchestrator.py (462L) - Reconciles node service symlinks, provider secrets, and cluster DNS
+- __init__(agent_root=None,secret_store=None,instantiator=None,hostname=None,environ=None,teardown_runner=None,cpuinfo_path='/proc/cpuinfo'): Bind agent root, SecretStore, EnvInstantiator, and OS seams
+- tierWeight(raw_tier): Translate numeric or string cluster tier into integer weight
+- isAmdApuLinux(hw_dict,cpuinfo_text=None,cpuinfo_path='/proc/cpuinfo'): Return True when Linux node hardware requires Ollama Vulkan iGPU
+- loadServicesMap(): Load service UID metadata from services/*/.service.json files
+- writeClusterDns(profile,my_node): Render .env.cluster ACTIVE_<SVC>_HOST routing map for local node
+- reconcile(profile_path=None): Reconcile symlinks, provider secrets, .env files, and cluster DNS
+### core/SecretStore.py (200L) - Manages 0600 per-service secret JSON files in ~/.config/mxy/agent
+- __init__(agent_root=None,secrets_dir=None,home_dir=None,environ=None): Bind agent root, isolated secrets directory, and environment seam
+- scopeKey(target_dir=None): Map target_dir inside agent_root to a safe flat secret stem
+- secretPath(target_dir=None): Return resolved 0600 JSON file path for target_dir scope
+- legacyPath(target_dir): Return legacy in-tree .env.json path inside target_dir
+- ensureDir(): Create isolated secrets store directory with 0700 permissions
+- loadScope(target_dir=None,migrate_legacy=False,delete_legacy=False): Load secrets for target_dir, optionally migrating legacy .env.json
+- saveScope(target_dir,values,remove_legacy=False): Persist secrets atomically with 0600 mode and optional legacy cleanup
+- deleteScope(target_dir=None,remove_legacy=True): Delete stored secrets for target_dir and optional legacy .env.json
+- migrateTree(delete_legacy=False): Migrate all in-tree .env.json files into isolated 0600 storage
+### hardware/ComputeNode.py (257L) - Host machine providing CPU, GPU, unified memory, and local storage
+- props: cpus
+- __init__(uid,data=None,runner=None,disk_usage_fn=None): Bind compute node record and optional subprocess/filesystem seams
+- hardwareSpecs(): Return processing, VRAM, and memory bandwidth specifications
+- updateData(hostname=None,os_name=None,arch=None,ram_bytes=None): Refresh live OS, memory, storage, Tailscale, GPU, mount, and USB data
+### hardware/Device.py (52L) - Represents a physical or logical infrastructure asset from hardware JSON
+- props: ip
+- __init__(uid,data=None): Bind device UID and normalize hardware metadata dictionary
+- info(): Return summary identity, type, and location metadata dictionary
+- macAddress(): Return normalized uppercase colon-delimited MAC address if present
+- plugs(): Return outlet index to device UID mapping for smart power strips
+- mounts(): Return configured filesystem mount descriptors for storage assets
+### hardware/HardwareRegistry.py (154L) - Loads and persists hardware JSON records under METACLAW_CONFIG
+- __init__(agent_root=None,config_dir=None,environ=None): Bind agent root, optional explicit config directory, and env seam
+- hardwareDir(): Resolve METACLAW_CONFIG hardware directory across nested/direct layouts
+- loadRaw(): Load all valid hardware JSON records keyed by filename stem UID
+- saveDevice(uid,data,create_missing=False): Persist updated device dictionary back to its hardware JSON file
+- buildDevice(uid,data): Instantiate ComputeNode or base Device from a hardware record
+- loadDevices(): Instantiate typed Device and ComputeNode objects for all records
+- findNode(host_or_uid): Match a device by UID, name, or short hostname case-insensitively
+- mapProfileNodes(profile_nodes): Cross-reference profile.json nodes against static hardware JSON records
+### services/ServiceProbe.py (179L) - Inspects operational status and logs for Docker or bare-metal services
+- __init__(service_uid,provider_uid,is_dockerized=True,agent_root=None,log_path=None,pid_path=None,container_name=None,environ=None,runner=None): Bind service UID, provider UID, runtime mode, paths, and runner seam
+- fromProviderSpec(service_uid,spec,agent_root=None,runner=None): Construct ServiceProbe from a profile.json provider mapping or UID
+- resolveLogPath(): Return bare-metal log file path for this service provider
+- status(): Return operational status string across Docker or bare-metal runners
+- isRunning(): Return True when the underlying container or process is running
+- logs(tail=50): Retrieve the trailing N log lines from Docker or bare-metal log file
+### taxonomy/ClusterPlanner.py (256L) - Reconciles cluster node planes and assigns matrix or fallback providers
+- __init__(catalog=None,agent_root=None,environ=None): Bind ServiceCatalog instance used for plane and matrix lookups
+- updateCluster(profile,current_hostname,tier,planes,hardware_info,require_wan,is_headless,order_prefs,service_routing=None): Reconcile cluster planes and assign service providers across all nodes
+### taxonomy/DocCompiler.py (432L) - Compiles service taxonomy Markdown registries and styled HTML guides
+- __init__(catalog=None,agent_root=None,environ=None,converter=None): Bind ServiceCatalog or agent_root for zero-CWD documentation builds
+- normalizeLists(raw_text): Indent 1-to-3-space Markdown list markers to 4 spaces for sane_lists
+- parseAst(raw_text): Validate Markdown text by converting it through the AST parser
+- toHtml(raw_text,title='Generated'): Render Markdown text into a standalone dark-themed HTML document
+- compileFile(input_path,write_html=False,backup=True,quiet=False): Parse a Markdown file and optionally write its sibling HTML file
+- compileCatalog(quiet=False): Generate PLANES.md, TIERS.md, SERVICES.md, and provider index files
+### taxonomy/ServiceCatalog.py (339L) - Loads, validates, and persists modular service and plane taxonomy JSON
+- __init__(agent_root=None,environ=None,stream=None): Bind agent root, environment mapping, output stream, and mtime cache
+- rootDir(): Return resolved agent repository root directory
+- loadStructure(force_reload=False): Reconstruct and cache tiers, planes, and services taxonomy fragments
+- subpath(service=None,provider=None,subdir=None,base=None): Resolve a service, provider, subdirectory, or file path in agent_root
+- validate(emit=True): Inspect loaded service taxonomy for missing required metadata fields
+- destructure(struct_data,quiet=False): Split a monolithic taxonomy mapping into modular JSON fragment files
+- backupFile(file_path,quiet=False): Move an existing file into .versions/ with an mtime timestamp suffix
+- saveFile(file_path,content,backup=True,quiet=False): Write UTF-8 text atomically to file_path with optional .versions backup
 
 # audio Project Interface Index
 ## 1. CLI (bin/)
@@ -7574,7 +7794,7 @@ Legend (generated 2026-12-27 12:17:05; full types in <proj>/docs/INTERFACE.md or
 - render_last_sprint_markdown(entry): Render single-sprint LAST_SPRINT_ACTIONS.md checklist from an entry
 - render_runbook_markdown(payload=None): Render accumulating OPERATOR_RUNBOOK.md newest-first across all sprints
 - execute_cli_actions(paths,action_op='list',sprint_id=None,pending_only=False,ack=None,ack_all=False,json_output=False,out=None,err=None): Execute 'chatx_sprint.py actions [list|done|--ack]' CLI subcommands
-### OrwStyleVerifier.py (729L) - Verifies wmc module-only imports, project isolation, and Option 1B names
+### OrwStyleVerifier.py (749L) - Verifies wmc module-only imports, project isolation, and Option 1B names
 - __init__(projects_root,max_class_chars=DEFAULT_MAX_CLASS_CHARS,max_method_chars=DEFAULT_MAX_METHOD_CHARS,option_1b_projects=None,allowed_cross_imports=None,strict_lengths=False): Bind workspace root, Option 1B rules, and opt-in length caps
 - is_class_identifier(token): Return True when token looks like a PascalCase class or module stem
 - is_pascal_case(name): Return True when name is strict PascalCase without underscores

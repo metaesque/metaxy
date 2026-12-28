@@ -32,6 +32,7 @@ class CliWrapperCatalog:
         "mfood",
         "mtrawler",
         "trawler",
+        "magent",
         "hcip",
         "mhays",
         "hays",
@@ -54,6 +55,7 @@ class CliWrapperCatalog:
         "mchatx": "chatx",
         "chatx": "chatx",
         "maudio": "audio",
+        "magent": "agent",
         "hcip": "hcip",
     }
 
@@ -81,6 +83,7 @@ class CliWrapperCatalog:
         "mfood": "food/bin/food.py",
         "mtrawler": "trawler/bin/trawler_cli.py",
         "trawler": "trawler/bin/trawler_cli.py",
+        "magent": "agent/bin/magent.py",
         "hcip": None,
         "mhays": "hays/bin/publish_portal.py",
         "hays": "hays/bin/publish_portal.py",
@@ -122,7 +125,15 @@ class CliWrapperCatalog:
         "deck": "hays/bin/check_meeting_deck.py",
         "check-deck": "hays/bin/check_meeting_deck.py",
     }
-
+    _AGENT_SUBCOMMANDS: Dict[str, str] = {
+        "status": "agent/bin/cluster_status.py",
+        "pull": "agent/bin/pull_sync.py",
+        "setup": "agent/bin/cluster_setup.py",
+        "orchestrate": "agent/bin/orchestrate.py",
+        "symlinks": "agent/bin/orchestrate.py",
+        "env": "agent/bin/env_instantiate.py",
+        "todo": "agent/bin/todo.py",
+    }
     SUBCOMMAND_TARGETS: Dict[str, Dict[str, str]] = {
         "mxy": {
             "env": "core/bin/install_workspace_env.py",
@@ -212,6 +223,7 @@ class CliWrapperCatalog:
         "mnode": {
             "usbc": "node/bin/node_usbc.py",
         },
+        "magent": _AGENT_SUBCOMMANDS,
         "hcip": {
             "spec": "hcip/bin/build_spec.py",
             "site": "hcip/bin/build_site.py",

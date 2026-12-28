@@ -20,6 +20,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **mfood:** default: food/bin/food.py
 - **mtrawler:** default: trawler/bin/trawler_cli.py
 - **trawler:** default: trawler/bin/trawler_cli.py
+- **magent:** default: agent/bin/magent.py | subcommands: env=agent/bin/env_instantiate.py, orchestrate=agent/bin/orchestrate.py, pull=agent/bin/pull_sync.py, setup=agent/bin/cluster_setup.py, status=agent/bin/cluster_status.py, symlinks=agent/bin/orchestrate.py, todo=agent/bin/todo.py
 - **hcip:** subcommands: atmb=hcip/bin/scrape_atmb.py, blueprint=hcip/bin/render_site_blueprint.py, bom=hcip/bin/compile_bom.py, corpus=hcip/bin/compile_corpus_indexes.py, cpa=hcip/bin/compile_cpa_workbook.py, deck=hcip/bin/build_deck.py, dot=hcip/bin/render_dot.py, era=hcip/bin/build_era_eoi.py, family=hcip/bin/build_family_guide.py, gantt=hcip/bin/render_gantt.py, migrate=hcip/bin/migrate_hcip_data.py, portal=hcip/bin/publish_hip_portal.py, site=hcip/bin/build_site.py, spec=hcip/bin/build_spec.py, split-md=hcip/bin/split_md_for_gemini.py, test=hcip/bin/run_hcip_tests.py, tests=hcip/bin/run_hcip_tests.py, web=hcip/bin/build_website.py, website=hcip/bin/build_website.py, yt=hcip/bin/fetch_yt_markdown.py
 - **mhays:** default: hays/bin/publish_portal.py | subcommands: check-deck=hays/bin/check_meeting_deck.py, deck=hays/bin/check_meeting_deck.py
 - **hays:** default: hays/bin/publish_portal.py | subcommands: check-deck=hays/bin/check_meeting_deck.py, deck=hays/bin/check_meeting_deck.py
@@ -60,6 +61,191 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **make audio-serve**
 - **make audio-clean**
 - **Per-Project Shared (.Makefile.inherit):** make -C PROJECT {help, test, index, bundle, bundle-dl, bundle-tests, scan, build, version-check, release-preflight, clean-temp, clean}
+
+## Project: agent (agent/docs/CLI.md)
+
+- **Project Make Targets:** no_default, mc-update, customize, install-docker, setup, setup-local, wizard-cluster, symlinks, sync-cluster, pushcfg-%*, pull, pullcfg, bootstrap, network, clean-network, __undock, __undock_halt, apply, status, status-local, models, sudo-nopasswd, gui, tui, logurl, logs, wizard, wizard-batch, docs, wizard-run, clean-state, clean-state-halt, factory-reset, halt, factory-reset-soft, factory-reset-hard, cluster-apply, cluster-models, cluster-sudo-nopasswd, cluster-halt, cluster-down, verify-shutdown, verify-halt, cluster-verify-shutdown, cluster-verify-halt, zip, txt, core, cw, wksp, wksplist, cfg, newcode, spend-%*, jspend-%*, todo, meta-push, meta-cmp, meta-pull, meta-down, FORCE, tst, manifest
+
+### agent/bin/browser.py
+
+- **Invoke:** python3 agent/bin/browser.py
+
+### agent/bin/cluster_exec.py
+
+- **Summary:** Zero-CWD CLI to execute a Make target across all configured cluster nodes.
+- **Invoke:** python3 agent/bin/cluster_exec.py
+- **Flags:** MAKE_TARGET, --profile PROFILE
+
+### agent/bin/cluster_setup.py
+
+- **Invoke:** python3 agent/bin/cluster_setup.py
+
+### agent/bin/cluster_status.py
+
+- **Summary:** Zero-CWD cluster Git SHA parity and optional service status CLI.
+- **Invoke:** python3 agent/bin/cluster_status.py
+- **Flags:** --profile, --fetch, --services, -v, --verbose
+
+### agent/bin/compile_md.py
+
+- **Summary:** Zero-CWD CLI compiling service taxonomy Markdown catalogs and HTML guides.
+- **Invoke:** python3 agent/bin/compile_md.py
+- **Flags:** -i, --input, --html, -s, --setup
+
+### agent/bin/create_modelfile.py
+
+- **Summary:** Create a custom Ollama Modelfile wrapper for MetaClaw models.
+- **Invoke:** python3 agent/bin/create_modelfile.py
+- **Flags:** -b, --base-model BASE_MODEL, -n, --new-model NEW_MODEL, -s, --system SYSTEM, -t, --temperature TEMPERATURE, -c, --num-ctx NUM_CTX, --stop STOP, --template TEMPLATE
+
+### agent/bin/customize.py
+
+- **Summary:** Zero-CWD interactive CLI to customize routing strategy and host paths.
+- **Invoke:** python3 agent/bin/customize.py
+- **Flags:** --profile
+
+### agent/bin/destruct.py
+
+- **Summary:** Zero-CWD CLI splitting monolithic structure.json into taxonomy fragments.
+- **Invoke:** python3 agent/bin/destruct.py
+- **Flags:** -i, --input
+
+### agent/bin/env_instantiate.py
+
+- **Summary:** Zero-CWD CLI to render .env files and migrate .env.json secrets.
+- **Invoke:** python3 agent/bin/env_instantiate.py
+- **Flags:** --dir, --set KEY=VAL, --all, --teardown, --migrate-secrets, --delete-legacy, --keep-legacy, -v, --verbose
+
+### agent/bin/fetch_arena.py
+
+- **Summary:** Zero-CWD headless Playwright scraper for LMArena leaderboard Gradio state.
+- **Invoke:** python3 agent/bin/fetch_arena.py
+- **Flags:** --url URL
+
+### agent/bin/fetch_hardware_state.py
+
+- **Summary:** Zero-CWD CLI to pull per-node hardware JSON files back into METACLAW_CONFIG.
+- **Invoke:** python3 agent/bin/fetch_hardware_state.py
+- **Flags:** --profile, --dry-run
+
+### agent/bin/gateway-logs.py
+
+- **Summary:** Zero-CWD OpenClaw Gateway container JSONL log formatter.
+- **Invoke:** python3 agent/bin/gateway-logs.py
+- **Flags:** -n, --lines LINES, --container CONTAINER, --date DATE
+
+### agent/bin/highlight.py
+
+- **Summary:** Zero-CWD ANSI terminal substring highlighter for plain-text log files.
+- **Invoke:** python3 agent/bin/highlight.py
+- **Flags:** LOGFILE, TOKEN
+
+### agent/bin/litellm_test.py
+
+- **Summary:** Zero-CWD LiteLLM proxy routing tester backed by isolated SecretStore.
+- **Invoke:** python3 agent/bin/litellm_test.py
+- **Flags:** -t, --type, -w, --timeout, --host
+
+### agent/bin/magent.py
+
+- **Summary:** Zero-CWD Meta(Agent) CLI entrypoint for cluster sync, setup, and diagnostics.
+- **Invoke:** python3 agent/bin/magent.py
+- **Flags:** --agent-root, subcommand, args, --json
+
+### agent/bin/newcode.py
+
+- **Summary:** Zero-CWD legacy manifest packager and delimited file block applier.
+- **Invoke:** python3 agent/bin/newcode.py
+- **Flags:** input_file, -s, --setup, -b, --batch, -o, --output, -l, --lines
+
+### agent/bin/newpwd.py
+
+- **Invoke:** python3 agent/bin/newpwd.py
+
+### agent/bin/node_setup.py
+
+- **Summary:** Zero-CWD local node hardware profile matcher and ClawDisk mesh launcher.
+- **Invoke:** python3 agent/bin/node_setup.py
+
+### agent/bin/openclaw_releases.py
+
+- **Summary:** Parse OpenClaw GitHub releases via the GitHub REST API.
+- **Invoke:** python3 agent/bin/openclaw_releases.py
+- **Flags:** -t, --term TERM, -u, --until UNTIL, --include-betas, -b, --breaking
+
+### agent/bin/openclaw_test.py
+
+- **Summary:** Zero-CWD OpenClaw Gateway routing tester backed by HostPaths and SecretStore.
+- **Invoke:** python3 agent/bin/openclaw_test.py
+- **Flags:** -t, --type, -a, --agent
+
+### agent/bin/orchestrate.py
+
+- **Summary:** Zero-CWD CLI entrypoint for Meta(Agent) node service orchestration.
+- **Invoke:** python3 agent/bin/orchestrate.py
+- **Flags:** --profile
+
+### agent/bin/parse_prompts_gem.py
+
+- **Summary:** Zero-CWD viewer for OpenClaw Gateway per-agent JSONL session transcripts.
+- **Invoke:** python3 agent/bin/parse_prompts_gem.py
+- **Flags:** AGENT_NAME
+
+### agent/bin/parse_prompts_oc.py
+
+- **Summary:** Parse OpenClaw prompts
+- **Invoke:** python3 agent/bin/parse_prompts_oc.py
+- **Flags:** agent_name, --raw
+
+### agent/bin/postgres_analysis.py
+
+- **Summary:** Zero-CWD LiteLLM PostgreSQL spend-log query and summary CLI.
+- **Invoke:** python3 agent/bin/postgres_analysis.py
+- **Flags:** --spend, --hours HOURS, -j, --json
+
+### agent/bin/profile_ssd_clusters.py
+
+- **Summary:** Zero-CWD directory size aggregator for multi-SSD find -ls inventory dumps.
+- **Invoke:** python3 agent/bin/profile_ssd_clusters.py
+- **Flags:** CLUSTER_FILE, threshold
+
+### agent/bin/pull_sync.py
+
+- **Summary:** Zero-CWD cluster Git fast-forward, config rsync, and SHA parity CLI.
+- **Invoke:** python3 agent/bin/pull_sync.py
+- **Flags:** --profile, --hard, --dry-run, --skip-config, -v, --verbose
+
+### agent/bin/render_templates.py
+
+- **Invoke:** python3 agent/bin/render_templates.py
+
+### agent/bin/sync_cluster.py
+
+- **Summary:** Synchronize profile.json across the MetaClaw cluster via rsync.
+- **Invoke:** python3 agent/bin/sync_cluster.py
+- **Flags:** --dry-run
+
+### agent/bin/sysprofile.py
+
+- **Invoke:** python3 agent/bin/sysprofile.py
+- **Flags:** -t, --tier, -p, --planes, -w, --wan, -hl, --headless, -o, --order
+
+### agent/bin/todo.py
+
+- **Summary:** Zero-CWD roadmap viewer and service taxonomy metadata validator.
+- **Invoke:** python3 agent/bin/todo.py
+
+### agent/bin/verify_shutdown.py
+
+- **Summary:** Zero-CWD verifier confirming managed containers and runners have stopped.
+- **Invoke:** python3 agent/bin/verify_shutdown.py
+- **Flags:** mode
+
+### agent/bin/wizard_cluster.py
+
+- **Summary:** Zero-CWD distributed cluster wizard-batch deployment runner.
+- **Invoke:** python3 agent/bin/wizard_cluster.py
+- **Flags:** --profile PROFILE
 
 ## Project: audio (audio/docs/CLI.md)
 
@@ -442,39 +628,5 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD CLI for VPN/Tailscale coexistence diagnostics, PAC, and TRAMP config.
 - **Invoke:** python3 tasks/bin/net_doctor.py
-- **Flags:** --projects-root, --config, --json, -q, --quiet, --write-pac, --direct, --ssh-config, --strict
 
-### tasks/bin/run_tests.py
-
-- **Summary:** Zero-CWD streaming unit test runner for MetaClaw Python and Node projects.
-- **Invoke:** python3 tasks/bin/run_tests.py
-- **Flags:** projects, --all, -k, --keyword REGEX, --affected REL_PATH, --slowest N, --projects-root, -q, --quiet, -v, --verbose, --sort-classes, --no-banner, --no-log
-
-### tasks/bin/scan_workspace.py
-
-- **Summary:** scan_workspace.py (v1.5) - Token-concise workspace scanner, packer, and verifier.
-- **Invoke:** python3 tasks/bin/scan_workspace.py
-- **Flags:** subdirs, -r, --root, -w, --workspace, -o, --output, -c, --copy, --expand-caches, --all, --pack OUT_FILE, --unpack PACK_FILE, --dry-run, --verify-only, -l, --listfile LIST_FILE
-
-### tasks/bin/setup_gcloud_probe_ro.py
-
-- **Summary:** Zero-CWD CLI bootstrapper for the isolated metaclaw-probe-ro GCP service account.
-- **Invoke:** python3 tasks/bin/setup_gcloud_probe_ro.py
-- **Flags:** --host-project, --org-id, --default-project, --admin-account, --rotate-key, --verify-only, --dry-run
-
-### tasks/bin/sync_todos.py
-
-- **Summary:** sync_todos.py (v4.12) - Thin OO CLI Orchestrator for the MetaClaw todo Project.
-- **Invoke:** python3 tasks/bin/sync_todos.py
-- **Flags:** --projects-root, --project, --data-dir, --downloads-dir, --file, --sprint, --issue, --clipboard, -Q, --quarantine, --quarantine-check, -t, --test, --no-ingest
-
-## Project: trawler (trawler/docs/CLI.md)
-
-- **Project Make Targets:** list, plan-hour, plan-window, run-once, pools, serve
-
-### trawler/bin/trawler_cli.py
-
-- **Summary:** Zero-CWD CLI entrypoint for the trawler scheduled URL execution engine.
-- **Invoke:** python3 trawler/bin/trawler_cli.py
-- **Subcommands:** register, list, plan-hour, plan-window, run-once, pools, serve
-- **Flags:** --projects-root, --json, --id, --url, --mode, --interval-sec, --jitter-sec, --start-at, --end-at, --politeness-key, --pool, --output
+- **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.

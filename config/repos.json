@@ -249,6 +249,28 @@
       ],
       "required": false,
       "lfs_patterns": []
+    },
+    {
+      "id": "agent",
+      "dir": "agent",
+      "target_dir": "agent",
+      "bundled_dirs": [],
+      "target_bundled_dirs": [],
+      "owner": "metaesque",
+      "repo": "agent",
+      "visibility": "public",
+      "license": "Apache-2.0",
+      "ssh_host": "metaesque.ssh",
+      "remote_url": "git@metaesque.ssh:metaesque/agent.git",
+      "package": "mxy.agent",
+      "cli": [
+        "magent"
+      ],
+      "ports": [
+        7713
+      ],
+      "required": false,
+      "lfs_patterns": []
     }
   ]
 }

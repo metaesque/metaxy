@@ -1,6 +1,6 @@
 # core Project Interface Index
 
-Auto-generated on 2026-12-27 16:38:26. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
+Auto-generated on 2026-12-28 16:16:31. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
 so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 1. CLI Entrypoints (bin/)
@@ -686,7 +686,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - formatRel(self, path: Path) -> str - Format path relative to projects_root when contained inside it.
   - resolveContainedPath(base_root: Path, rel_str: str) -> Optional[Path] - Resolve rel_str inside base_root; return None on empty or escape.
 
-### core/lib/python/mxy/core/workspace/CliWrapperCatalog.py (281 lines, 10,712 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestCliWrapperCatalog.py))
+### core/lib/python/mxy/core/workspace/CliWrapperCatalog.py (293 lines, 11,205 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestCliWrapperCatalog.py))
 
 - Summary: Declarative Stage-6 Metaxy PATH CLI wrapper roster and route catalog.
 - Class CliWrapperCatalog - Defines metaxy_workspace.pth constants, 19 CLI wrappers, and targets.

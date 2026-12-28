@@ -32,6 +32,7 @@ class TestCliWrapperCatalog(unittest.TestCase):
         self.assertEqual(
             cat.primaryTarget("trawler"), "trawler/bin/trawler_cli.py"
         )
+        self.assertEqual(cat.primaryTarget("magent"), "agent/bin/magent.py")
         self.assertEqual(
             cat.primaryTarget("hays"), "hays/bin/publish_portal.py"
         )
@@ -58,6 +59,13 @@ class TestCliWrapperCatalog(unittest.TestCase):
         self.assertEqual(
             cat.subcommandTargets("mmail")["hub"], "mail/bin/mail_hub.py"
         )
+        agent_subs = cat.subcommandTargets("magent")
+        self.assertEqual(agent_subs["status"], "agent/bin/cluster_status.py")
+        self.assertEqual(agent_subs["pull"], "agent/bin/pull_sync.py")
+        self.assertEqual(agent_subs["setup"], "agent/bin/cluster_setup.py")
+        self.assertEqual(agent_subs["orchestrate"], "agent/bin/orchestrate.py")
+        self.assertEqual(agent_subs["env"], "agent/bin/env_instantiate.py")
+        self.assertEqual(agent_subs["todo"], "agent/bin/todo.py")
 
     def test_prependArgs(self) -> None:
         """Prepend diagnose subcommand on status aliases only."""
@@ -74,6 +82,7 @@ class TestCliWrapperCatalog(unittest.TestCase):
         self.assertEqual(cat.projectDirForSuite("maudio"), "audio")
         self.assertEqual(cat.projectDirForSuite("mchatx"), "chatx")
         self.assertEqual(cat.projectDirForSuite("chatx"), "chatx")
+        self.assertEqual(cat.projectDirForSuite("magent"), "agent")
         self.assertEqual(cat.projectDirForSuite("hcip"), "hcip")
 
     def test_allPrunableNames(self) -> None:
@@ -110,7 +119,7 @@ class TestCliWrapperCatalog(unittest.TestCase):
             self.assertFalse(cat.isGeneratedWrapper(root / "missing"))
 
     def test_flow_manifestParity(self) -> None:
-        """Verify 19-binary roster covers public repos.json plus local CLIs."""
+        """Verify 20-binary roster covers public repos.json plus local CLIs."""
         repo_root = Path(__file__).resolve().parents[6]
         manifest = workspace.RepoManifest(projects_root=repo_root)
         pub_clis = [
@@ -119,6 +128,7 @@ class TestCliWrapperCatalog(unittest.TestCase):
             for cli_tok in entry.get("cli", ())
         ]
         named = workspace.CliWrapperCatalog.NAMED_BINARIES
+        self.assertIn("magent", pub_clis)
         self.assertEqual([c for c in named if c in set(pub_clis)], pub_clis)
         merged_clis = {
             cli_tok
@@ -127,7 +137,7 @@ class TestCliWrapperCatalog(unittest.TestCase):
         }
         known_private = {"mmedia", "mm", "hcip", "mhays", "hays"}
         self.assertEqual(set(named), merged_clis | known_private)
-        self.assertEqual(len(named), 19)
+        self.assertEqual(len(named), 20)
 
 
 if __name__ == "__main__":

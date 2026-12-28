@@ -122,6 +122,7 @@ tasks/data/sprints/
 /config/SPRINTS_COMPLETED.md
 
 # Stage-7B Standalone Public Sibling Repositories
+/agent/
 /audio/
 /chatx/
 /finance/

@@ -28,7 +28,7 @@ Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 - DECISIONS.md | 5.9K 107L 12-07
 - DESIGN.md | 6.6K 106L 12-26
 - IMPLEMENTATION.md | 2.6K 40L 12-26
-- INTERFACE.md | 180.3K 1484L 12-27
+- INTERFACE.md | 180.3K 1484L 12-28
 - ROADMAP.md | 1007B 21L 12-26
 
 ## core/lib/javascript/mxy/core/chromex (33 files, 787.5K)
@@ -150,11 +150,11 @@ Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 - PortalBundlePublisher.py | 11.8K 346L 12-26 | ✓test; cls:PortalBundlePublisher(5m:computeFileSha256,stageRoleBundles,buildRsyncCommand,publishStagedDir,publishArtifacts)
 - RolePolicyEngine.py | 13.7K 362L 12-07 | ✓test; cls:RolePolicyEngine(13m:fromDict,toDict,defineRole,bindUser,isUserAuthorized,resolveUserRoles,expandRoles,effectiveScopes,+5)
 
-## core/lib/python/mxy/core/workspace (18 files, 333.4K)
+## core/lib/python/mxy/core/workspace (18 files, 333.9K)
 - __init__.py | 385B 13L 12-26
 - AtomicFileWriter.py | 3.2K 105L 12-20 | ✓test; cls:AtomicFileWriter(2m:writeTextAtomic,writeJsonAtomic)
 - BaseWorkspacePaths.py | 16.1K 416L 12-27 | ✓test; cls:BaseWorkspacePaths(13m:inferProjectsRoot,resolveWorkspaceRoot,discoverFormalProjects,clearRootPolicyCache,loadRootPolicy,rootModeBFiles,rootGovernanceFiles,rootCatalogFiles,+5)
-- CliWrapperCatalog.py | 10.5K 281L 12-26 | ✓test; cls:CliWrapperCatalog(6m:primaryTarget,subcommandTargets,prependArgs,projectDirForSuite,allPrunableNames,isGeneratedWrapper)
+- CliWrapperCatalog.py | 10.9K 293L 12-28 | ✓test; cls:CliWrapperCatalog(6m:primaryTarget,subcommandTargets,prependArgs,projectDirForSuite,allPrunableNames,isGeneratedWrapper)
 - GeminiTokenCounter.py | 16.4K 458L 12-26 | ✓test; cls:GeminiTokenCounter(10m:getDefault,resetSingleton,discoverHfTokenizerJson,resolveTokenizerPath,ensureWorkspaceCache,estimateTokensFromBytes,countText,countTokens,+2)
 - NamespaceCodemod.py | 20.8K 504L 12-26 | ✓test; cls:NamespaceCodemod(8m:discoverNamespaceMoves,mapPostMovePath,shouldTransformFile,transformText,planWorkspace,validatePlan,applyPlan,rollbackReceipt)
 - PackageExports.py | 9.2K 240L 12-07 | ✓test; cls:_PackageExportModule(0m),PackageExports(8m:isExportableModule,discoverClassNames,unwrapSubmoduleAttr,installModuleClass,loadSymbol,makeGetattr,makeDir,bindPackage)
@@ -284,11 +284,11 @@ Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 - TestPortalBundlePublisher.py | 8.6K 216L 12-27 | cli; cls:TestPortalBundlePublisher(6m)
 - TestRolePolicyEngine.py | 7.0K 176L 12-27 | cli; cls:TestRolePolicyEngine(7m)
 
-## core/tests/python/mxy/core/workspace (19 files, 251.1K)
+## core/tests/python/mxy/core/workspace (19 files, 251.8K)
 - __init__.py | 1003B 27L 12-26
 - TestAtomicFileWriter.py | 4.1K 115L 12-26 | cli; cls:TestAtomicFileWriter(3m)
 - TestBaseWorkspacePaths.py | 20.3K 488L 12-27 | cli; cls:TestBaseWorkspacePaths(15m)
-- TestCliWrapperCatalog.py | 6.0K 134L 12-27 | cli; cls:TestCliWrapperCatalog(7m)
+- TestCliWrapperCatalog.py | 6.7K 144L 12-28 | cli; cls:TestCliWrapperCatalog(7m)
 - TestCodemodStyle.py | 11.2K 277L 12-26 | cli; cls:TestCodemodStyle(7m)
 - TestGeminiTokenCounter.py | 13.3K 339L 12-26 | cli; cls:_FakeEncoded(0m),_FakeRustTokenizer(3m),+1
 - TestNamespaceCodemod.py | 12.5K 277L 12-26 | cli; cls:TestNamespaceCodemod(7m)
