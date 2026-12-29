@@ -151,7 +151,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Summary:** Zero-CWD Meta(Agent) CLI entrypoint for cluster sync, setup, and diagnostics.
 - **Invoke:** python3 agent/bin/magent.py
 - **Subcommands:** backup, restore
-- **Flags:** --agent-root, subcommand, args, --json, -r, --recipient, -R, --recipients-file, -o, --archive, -i, --identity, -a, --archive, --no-overwrite
+- **Flags:** --agent-root, subcommand, args, --json, -r, --recipient, -R, --recipients-file, -o, --archive, -i, --identity, -a, --archive, --no-overwrite, --runners, --routing-strategy
 
 ### agent/bin/newcode.py
 
@@ -623,7 +623,5 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Summary:** Zero-CWD CLI for MetaClaw macOS launchd bridge daemons and log inspection.
 - **Invoke:** python3 tasks/bin/mxy_services.py
 - **Subcommands:** diagnose, logs, supervise-audio
-- **Flags:** services, --json, -n, --lines, --no-checks, -n, --lines, --limit, -g, --grep REGEX, -i, --ignore-case, --full, --project, --host, --port, --audio-root
-
 
 - **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.
