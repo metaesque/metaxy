@@ -64,7 +64,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ## Project: agent (agent/docs/CLI.md)
 
-- **Project Make Targets:** no_default, mc-update, customize, install-docker, setup, setup-local, wizard-cluster, symlinks, sync-cluster, pushcfg-%*, pull, pullcfg, bootstrap, network, clean-network, __undock, __undock_halt, apply, status, status-local, models, sudo-nopasswd, gui, tui, logurl, logs, wizard, wizard-batch, docs, wizard-run, clean-state, clean-state-halt, factory-reset, halt, factory-reset-soft, factory-reset-hard, cluster-apply, cluster-models, cluster-sudo-nopasswd, cluster-halt, cluster-down, verify-shutdown, verify-halt, cluster-verify-shutdown, cluster-verify-halt, zip, txt, core, cw, wksp, wksplist, cfg, newcode, spend-%*, jspend-%*, todo, meta-push, meta-cmp, meta-pull, meta-down, FORCE, tst, manifest
+- **Project Make Targets:** no_default, mc-update, customize, install-docker, setup, setup-local, wizard-cluster, symlinks, sync-cluster, pushcfg-%*, pull, pullcfg, bootstrap, network, clean-network, __undock, __undock_halt, apply, status, status-local, models, sudo-nopasswd, gui, tui, logurl, logs, wizard, wizard-batch, docs, wizard-run, clean-state, clean-state-halt, factory-reset, halt, factory-reset-soft, factory-reset-hard, cluster-apply, cluster-models, cluster-sudo-nopasswd, cluster-halt, cluster-down, verify-shutdown, verify-halt, cluster-verify-shutdown, cluster-verify-halt, manifest, zip, txt, core, cw, wksp, wksplist, cfg, newcode, spend-%*, jspend-%*, todo, meta-push, meta-cmp, meta-pull, meta-down, FORCE, tst
 
 ### agent/bin/browser.py
 
@@ -74,7 +74,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD CLI to execute a Make target across all configured cluster nodes.
 - **Invoke:** python3 agent/bin/cluster_exec.py
-- **Flags:** MAKE_TARGET, --profile PROFILE
+- **Flags:** target, --profile
 
 ### agent/bin/cluster_setup.py
 
@@ -90,7 +90,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD CLI compiling service taxonomy Markdown catalogs and HTML guides.
 - **Invoke:** python3 agent/bin/compile_md.py
-- **Flags:** -i, --input, --html, -s, --setup
+- **Flags:** -i, --input, -o, --output, --html, -s, --setup
 
 ### agent/bin/create_modelfile.py
 
@@ -144,13 +144,14 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD LiteLLM proxy routing tester backed by isolated SecretStore.
 - **Invoke:** python3 agent/bin/litellm_test.py
-- **Flags:** -t, --type, -w, --timeout, --host
+- **Flags:** -t, --type, -w, --timeout, --host, --tool-test
 
 ### agent/bin/magent.py
 
 - **Summary:** Zero-CWD Meta(Agent) CLI entrypoint for cluster sync, setup, and diagnostics.
 - **Invoke:** python3 agent/bin/magent.py
-- **Flags:** --agent-root, subcommand, args, --json
+- **Subcommands:** backup, restore
+- **Flags:** --agent-root, subcommand, args, --json, -r, --recipient, -R, --recipients-file, -o, --archive, -i, --identity, -a, --archive, --no-overwrite
 
 ### agent/bin/newcode.py
 
@@ -177,7 +178,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD OpenClaw Gateway routing tester backed by HostPaths and SecretStore.
 - **Invoke:** python3 agent/bin/openclaw_test.py
-- **Flags:** -t, --type, -a, --agent
+- **Flags:** -t, --type, -a, --agent, --host
 
 ### agent/bin/orchestrate.py
 
@@ -201,7 +202,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD LiteLLM PostgreSQL spend-log query and summary CLI.
 - **Invoke:** python3 agent/bin/postgres_analysis.py
-- **Flags:** --spend, --hours HOURS, -j, --json
+- **Flags:** --spend, --hours, -j, --json
 
 ### agent/bin/profile_ssd_clusters.py
 
@@ -221,9 +222,9 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### agent/bin/sync_cluster.py
 
-- **Summary:** Synchronize profile.json across the MetaClaw cluster via rsync.
+- **Summary:** Zero-CWD CLI synchronizing state/agent/profile.json across cluster nodes.
 - **Invoke:** python3 agent/bin/sync_cluster.py
-- **Flags:** --dry-run
+- **Flags:** --profile, --dry-run
 
 ### agent/bin/sysprofile.py
 
@@ -245,7 +246,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD distributed cluster wizard-batch deployment runner.
 - **Invoke:** python3 agent/bin/wizard_cluster.py
-- **Flags:** --profile PROFILE
+- **Flags:** --profile
 
 ## Project: audio (audio/docs/CLI.md)
 
@@ -624,9 +625,5 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Subcommands:** diagnose, logs, supervise-audio
 - **Flags:** services, --json, -n, --lines, --no-checks, -n, --lines, --limit, -g, --grep REGEX, -i, --ignore-case, --full, --project, --host, --port, --audio-root
 
-### tasks/bin/net_doctor.py
-
-- **Summary:** Zero-CWD CLI for VPN/Tailscale coexistence diagnostics, PAC, and TRAMP config.
-- **Invoke:** python3 tasks/bin/net_doctor.py
 
 - **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.

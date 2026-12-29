@@ -1,14 +1,14 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Listed Files: 2456 (48.61M) | Collapsed Cache Dirs: 24 (63729 files)
+Scope: ALL | Listed Files: 2456 (48.72M) | Collapsed Cache Dirs: 24 (63730 files)
 
 ## / (7 files, 1.10M)
 - .gitignore | 2.7K 135L 12-28
 - .Makefile.inherit | 4.3K 75L 12-26
 - AGENTS.md | 24.8K 379L 12-26
 - Makefile | 8.4K 161L 12-27
-- project_state.json | 40.9K 1129L 12-28 | json:dict(schema_version,projects_root,namespace_conventions,+4)
-- WORKSPACE_CLI.md | 34.2K 632L 12-28
-- WORKSPACE_INTERFACE.md | 1006.7K 8584L 12-28
+- project_state.json | 41.2K 1129L 12-29 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- WORKSPACE_CLI.md | 34.2K 629L 12-29
+- WORKSPACE_INTERFACE.md | 1006.7K 8584L 12-29
 
 ## config (6 files, 26.0K)
 - .gitignore | 10B 1L 12-15
@@ -2899,16 +2899,16 @@ Scope: ALL | Listed Files: 2456 (48.61M) | Collapsed Cache Dirs: 24 (63729 files
 - setup_gcloud_probe_ro.py | 3.4K 95L 12-27 | cli; fn:build_parser,main
 - sync_todos.py | 24.7K 592L 12-26 | cli; fn:build_parser,read_clipboard_capture,main
 
-## tasks/data (7 files, 13.32M)
+## tasks/data (7 files, 13.43M)
 - .gitignore | 152B 11L 12-26
-- file_attributions.json | 1.15M 27557L 12-28
-- index_mtime_cache.json | 1.77M 227L 12-28
+- file_attributions.json | 1.17M 28007L 12-29
+- index_mtime_cache.json | 1.77M 227L 12-29
 - operator_runbook.json | 274.8K 6479L 12-26 | json:dict(schema_version,updated_at,sprints)
 - OPERATOR_RUNBOOK.md | 186.0K 3252L 12-26
 - RECENT_FEATURES.md | 120.7K 2298L 12-24
-- symbol_index.json | 9.84M large 12-28
-- [cache/archive] handoffs/ | 2 files, 24.4K (collapsed)
-- [cache/archive] logs/ | 9 files, 17.02M (collapsed)
+- symbol_index.json | 9.93M large 12-29
+- [cache/archive] handoffs/ | 3 files, 33.3K (collapsed)
+- [cache/archive] logs/ | 9 files, 17.48M (collapsed)
 - [cache/archive] sprints/ | 344 files, 10.16M (collapsed)
 - [cache/archive] ui_snapshots/ | 3 files, 44.0K (collapsed)
 
@@ -2925,7 +2925,7 @@ Scope: ALL | Listed Files: 2456 (48.61M) | Collapsed Cache Dirs: 24 (63729 files
 - DECISIONS.md | 10.5K 167L 12-25
 - DESIGN.md | 7.8K 129L 12-26
 - IMPLEMENTATION.md | 1.8K 34L 12-26
-- INTERFACE.md | 345.7K 2296L 12-28
+- INTERFACE.md | 345.7K 2296L 12-29
 - ROADMAP.md | 1.2K 23L 12-26
 
 ## tasks/lib/python/mxy/tasks (149 files, 3.02M)
