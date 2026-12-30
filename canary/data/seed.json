@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "project": "canary",
+  "status": "ready",
+  "checks": [
+    "zero_cwd",
+    "option_1b",
+    "seatbelt_tests"
+  ]
+}

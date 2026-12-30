@@ -1,0 +1,62 @@
+# Transient Python, Node, and OS caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+.DS_Store
+
+# Editor backups, atomic write staging, and quarantine shards
+*.bak
+*.tmp
+*.orig
+*.swp
+*.swo
+*~
+.#*
+#*#
+*.done
+*.partial
+*.part
+*.part.json
+*.quarantined
+.partial_files/
+.quarantine/
+.quarantine.prev/
+.test_runs/
+.packs/
+data/.trash/
+data/.partial_files/
+data/.quarantine/
+data/.quarantine.prev/
+
+# Secrets, keys, and local runtime credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.exec_auth_token
+client_secret*.json
+*credentials*.json
+*service_account*.json
+sa_key*.json
+secrets/
+.secrets/
+data/secrets/
+data/.secrets/
+
+# Regenerable project upload bundles
+/canary_bundle.txt
+/canary_bundle_all.txt
+/canary_data.txt
+data/canary_bundle*.txt
+
+# Local runtime scratch
+data/local
+data/local/

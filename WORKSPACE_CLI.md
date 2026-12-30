@@ -335,6 +335,16 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Invoke:** python3 audio/bin/run_meetings_pipeline.py
 - **Flags:** --projects-root PATH, -p, --project SLUG, --collections, --target-version VER, --tier, --model MODEL, --gear, --status, --transcribe-only, --transcribe, --dry-run, --plan-only, --stage-only
 
+## Project: canary (canary/docs/CLI.md)
+
+- **Project Make Targets:** probe, reset
+
+### canary/bin/canary_cli.py
+
+- **Summary:** Zero-CWD CLI entrypoint for the canary proving-ground project.
+- **Invoke:** python3 canary/bin/canary_cli.py
+- **Flags:** --project-root, --label, --check, --json
+
 ## Project: chatx (chatx/docs/CLI.md)
 
 - **Project Make Targets:** check-gemx, sync-common, serve, dom-audit, ctl-status, ctl-doctor, status
@@ -618,13 +628,6 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Flags:** --projects-root, --history-file, projects, --canary-mode, --domain, --no-canaries, --no-record, -q, --quiet, --json, --days, --interval, --max-cycles
 
 ### tasks/bin/mxy_release.py
-
-- **Summary:** Zero-CWD project version manifest, preflight delta, and release tag CLI.
-- **Invoke:** python3 tasks/bin/mxy_release.py
-- **Subcommands:** check, preflight, init, bump, tag
-- **Flags:** --projects-root, project, --version, --stage, --strict, --overwrite, version, --create-manifest, -m, --message, --confirm, --allow-dirty
-
-### tasks/bin/mxy_services.py
 
 
 - **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.

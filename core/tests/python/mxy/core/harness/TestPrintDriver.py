@@ -1,5 +1,22 @@
 """Unit tests for mxy.core.harness.PrintDriver."""
 
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from typing import Any, List, Sequence
+
+_CORE_LIB = Path(__file__).resolve().parents[5] / "lib" / "python"
+if _CORE_LIB.is_dir() and str(_CORE_LIB) not in sys.path:
+    sys.path.insert(0, str(_CORE_LIB))
+
+from mxy.core import harness  # PrintDriver  # noqa: E402
+
+"""Unit tests for mxy.core.harness.PrintDriver."""
+
 """Unit tests for mxy.core.harness.PrintDriver."""
 
 import io

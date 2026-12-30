@@ -7,10 +7,12 @@
       "dir": ".",
       "target_dir": ".",
       "bundled_dirs": [
-        "core"
+        "core",
+        "canary"
       ],
       "target_bundled_dirs": [
-        "core"
+        "core",
+        "canary"
       ],
       "owner": "metaesque",
       "repo": "metaxy",
