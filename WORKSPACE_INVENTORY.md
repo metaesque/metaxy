@@ -24,7 +24,7 @@ Scope: ALL | Projects: 12 | Listed Files: 2391
 - Makefile | 8.4K
 - .Makefile.inherit | 4.3K
 - .gitignore | 2.7K
-- project_state.json | 41.1K
+- project_state.json | 41.2K
 - WORKSPACE_INTERFACE.md | 1.6M
 - WORKSPACE_CLI.md | 34.0K
 
@@ -160,12 +160,12 @@ Source: agent/docs/INVENTORY.md
 - IMPLEMENTATION.md | 2.5K 57L 08-08
 - ROADMAP.md | 1.9K 47L 08-05
 
-## agent/lib/python/mxy/agent/core (6 files, 95.7K)
+## agent/lib/python/mxy/agent/core (6 files, 94.7K)
 - __init__.py | 230B 7L 12-28
 - ClusterSyncer.py | 27.7K 734L 12-29 | ✓test; cls:ClusterSyncer(9m:resolveSshKey,loadProfile,buildGitProbeCmd,parseProbeOutput,probeNodeRepos,checkShaParity,renderSummaryTable,syncCluster,+1)
 - EnvInstantiator.py | 10.9K 297L 12-29 | ✓test; cls:EnvInstantiator(4m:generatePassword,resolveEnvPath,instantiateDir,instantiateAll)
 - HostPaths.py | 12.2K 318L 12-29 | ✓test; cls:HostPaths(13m:isNestedInProjects,inferAgentRoot,resolveParentDir,resolveProjectsDir,resolveWorkspace,resolveConfigDir,resolveExternalDir,resolveSecretsDir,+5)
-- NodeOrchestrator.py | 30.6K 749L 12-29 | ✓test; cls:NodeOrchestrator(8m:tierWeight,isAmdApuLinux,loadServicesMap,resolveComputeUrls,resolveTierUrls,resolveMeshBindIp,writeClusterDns,reconcile)
+- NodeOrchestrator.py | 29.6K 717L 12-29 | ✓test; cls:NodeOrchestrator(8m:tierWeight,isAmdApuLinux,loadServicesMap,resolveComputeUrls,resolveTierUrls,resolveMeshBindIp,writeClusterDns,reconcile)
 - SecretStore.py | 14.1K 393L 12-29 | ✓test; cls:SecretStore(11m:scopeKey,secretPath,legacyPath,defaultArchivePath,ensureDir,loadScope,saveScope,deleteScope,+3)
 
 ## agent/lib/python/mxy/agent/hardware (4 files, 17.8K)
@@ -389,14 +389,14 @@ Source: agent/docs/INVENTORY.md
 ## agent/services/gateways/nullclaw (1 files, 1.1K)
 - index.md | 1.1K 21L 08-02
 
-## agent/services/gateways/openclaw (7 files, 39.5K)
+## agent/services/gateways/openclaw (7 files, 40.2K)
 - .gitignore | 8B 1L 06-25
 - auto_approve.py | 5.2K 169L 12-29 | cli; fn:buildParser,isHeadless,getPendingUuids,+1
 - docker-compose.yml | 1.2K 33L 12-29
 - index.md.fixme | 4.9K bin 06-25
 - index.template.md | 344B 12L 06-25
 - Makefile | 8.6K 161L 12-29
-- patch_routing.py | 19.3K 567L 12-29 | cli; fn:resolveAgentTools,buildParser,setdefaultPath,+7
+- patch_routing.py | 20.0K 588L 12-29 | cli; fn:resolveAgentTools,buildParser,setdefaultPath,+7
 
 ## agent/services/gateways/openclaw/bin (1 files, 8B)
 - .gitignore | 8B 1L 06-25
@@ -485,12 +485,12 @@ Source: agent/docs/INVENTORY.md
 ## agent/services/proxies/helicone (1 files, 1.4K)
 - index.md | 1.4K 26L 08-02
 
-## agent/services/proxies/litellm (8 files, 46.2K)
+## agent/services/proxies/litellm (8 files, 46.6K)
 - .gitignore | 13B 1L 06-25
-- config.yaml | 5.1K 163L 12-29
+- config.yaml | 5.3K 165L 12-29
 - docker-compose.yml | 1.5K 36L 12-29
 - index.md | 1.7K 31L 08-02
-- Makefile | 2.2K 46L 12-29
+- Makefile | 2.4K 47L 12-29
 - utterances-agents.yaml | 9.7K 219L 07-28
 - utterances-interests.yaml | 12.8K 175L 10-14
 - utterances-tiers.yaml | 13.2K 184L 07-17
@@ -728,11 +728,11 @@ Source: agent/docs/INVENTORY.md
 ## agent/tests/javascript (1 files, 5.6K)
 - TestOpenclawRouting.test.mjs | 5.6K 169L 12-29
 
-## agent/tests/python/mxy/agent/core (5 files, 77.0K)
+## agent/tests/python/mxy/agent/core (5 files, 76.3K)
 - TestClusterSyncer.py | 14.6K 382L 12-29 | cli; cls:TestClusterSyncer(12m)
 - TestEnvInstantiator.py | 10.6K 250L 12-29 | cli; cls:TestEnvInstantiator(8m)
 - TestHostPaths.py | 10.8K 264L 12-29 | cli; cls:TestHostPaths(15m)
-- TestNodeOrchestrator.py | 29.3K 700L 12-29 | cli; cls:TestNodeOrchestrator(14m)
+- TestNodeOrchestrator.py | 28.6K 688L 12-29 | cli; cls:TestNodeOrchestrator(14m)
 - TestSecretStore.py | 11.7K 273L 12-29 | cli; cls:TestSecretStore(11m)
 
 ## agent/tests/python/mxy/agent/hardware (3 files, 16.2K)
