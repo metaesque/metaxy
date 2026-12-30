@@ -68,9 +68,9 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### agent/bin/audit_conduits.py
 
-- **Summary:** Zero-CWD cable, switch, router, WAN, USB hub, and SSD speed auditor.
+- **Summary:** Zero-CWD 3-segment cable, switch, router, WAN, USB hub, and SSD auditor.
 - **Invoke:** python3 agent/bin/audit_conduits.py
-- **Flags:** --sample-mb, --wan-mbps, --skip-disk, --skip-net, --skip-wan, --local-only, --json, --json-local
+- **Flags:** --sample-mb, --wan-mbps, --details, --no-progress, --skip-disk, --skip-net, --skip-wan, --local-only, --json, --json-local
 
 ### agent/bin/browser.py
 

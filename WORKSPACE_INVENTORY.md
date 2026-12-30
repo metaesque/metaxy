@@ -4,7 +4,7 @@ Scope: ALL | Projects: 12 | Listed Files: 2419
 ## Table of Contents
 
 - root: Root governance files (7 files)
-- agent: agent/docs/INVENTORY.md (375 files, 25.3K)
+- agent: agent/docs/INVENTORY.md (375 files, 25.2K)
 - audio: audio/docs/INVENTORY.md (206 files, 25.9K)
 - chatx: chatx/docs/INVENTORY.md (332 files, 41.7K)
 - core: core/docs/INVENTORY.md (251 files, 30.5K)
@@ -24,9 +24,9 @@ Scope: ALL | Projects: 12 | Listed Files: 2419
 - Makefile | 8.4K
 - .Makefile.inherit | 4.3K
 - .gitignore | 2.7K
-- project_state.json | 41.4K
+- project_state.json | 41.3K
 - WORKSPACE_INTERFACE.md | 1.6M
-- WORKSPACE_CLI.md | 34.1K
+- WORKSPACE_CLI.md | 34.2K
 
 ---
 
@@ -41,9 +41,9 @@ Source: agent/docs/INVENTORY.md
 - project.json | 260B 13L 12-29 | json:dict(schema_version,name,version,+5)
 - README.md | 4.2K 89L 12-28
 
-## agent/bin (40 files, 212.0K)
+## agent/bin (40 files, 228.3K)
 - .gitignore | 13B 1L 06-25
-- audit_conduits.py | 26.0K 688L 12-29 | cli; fn:formatNegotiated,resolveTheoreticalMbs,classifyConduit,+12
+- audit_conduits.py | 42.3K 1133L 12-29 | cli; fn:emitProgress,formatNegotiated,formatUsbTier,+15
 - browser.py | 5.6K 157L 06-25 | cli; fn:is_browser_running,kill_browser_on_port,get_system_chrome,+1
 - check_config.sh | 1.0K 22L 06-25
 - cluster_exec.py | 3.6K 106L 12-29 | cli; fn:isDumbTerminal,buildParser,main
@@ -89,11 +89,11 @@ Source: agent/docs/INVENTORY.md
 ## agent/bin/legacy (1 files, 8.6K)
 - meta_sync.py | 8.6K 212L 06-25 | cli; fn:get_manifest_files,do_push,do_pull,+1
 
-## agent/docs (11 files, 105.6K)
+## agent/docs (11 files, 105.8K)
 - AGENTS.md | 3.7K 57L 12-29
 - AUDIT_ARGON_P0.md | 5.6K 86L 12-29
 - CHANGELOG.md | 7.4K 165L 12-29
-- CLI.md | 17.2K 373L 12-29
+- CLI.md | 17.3K 375L 12-29
 - CORE.files | 1.2K bin 12-29
 - DECISIONS.md | 14.3K 254L 12-29
 - DESIGN.md | 8.4K 135L 12-29
@@ -741,10 +741,10 @@ Source: agent/docs/INVENTORY.md
 - TestNodeOrchestrator.py | 31.3K 750L 12-29 | cli; cls:TestNodeOrchestrator(15m)
 - TestSecretStore.py | 11.7K 273L 12-29 | cli; cls:TestSecretStore(11m)
 
-## agent/tests/python/mxy/agent/hardware (3 files, 22.0K)
+## agent/tests/python/mxy/agent/hardware (3 files, 19.5K)
 - TestComputeNode.py | 6.7K 183L 12-28 | cli; cls:TestComputeNode(6m)
 - TestDevice.py | 2.7K 82L 12-28 | cli; cls:TestDevice(5m)
-- TestHardwareRegistry.py | 12.5K 290L 12-29 | cli; cls:TestHardwareRegistry(9m)
+- TestHardwareRegistry.py | 10.0K 208L 12-29 | cli; cls:TestHardwareRegistry(8m)
 
 ## agent/tests/python/mxy/agent/services (2 files, 14.0K)
 - TestHarnessService.py | 6.5K 171L 12-29 | cli; cls:_FakeRunner(3m),TestHarnessService(4m)
@@ -1403,8 +1403,8 @@ Source: core/docs/INVENTORY.md
 ## core (4 files, 2.0K)
 - .gitignore | 904B 65L 12-26
 - Makefile | 712B 15L 12-26
-- package.json | 173B 7L 12-26 | json:dict(name,version,private,+2)
-- project.json | 265B 13L 12-26 | json:dict(schema_version,name,version,+5)
+- package.json | 173B 7L 12-29 | json:dict(name,version,private,+2)
+- project.json | 265B 13L 12-29 | json:dict(schema_version,name,version,+5)
 
 ## core/bin (8 files, 75.8K)
 - codemod_style.py | 24.4K 716L 12-26 | cli; fn:isClassToken,rewriteDirectImports,loadRenameMap,+6
@@ -1481,14 +1481,14 @@ Source: core/docs/INVENTORY.md
 - __init__.py | 4.7K 141L 12-26 | cls:_CommonPackageModule(0m)
 - [cache/archive] archive/ | 4 files, 39.0K (collapsed)
 
-## core/lib/python/mxy/core/harness (7 files, 50.6K)
+## core/lib/python/mxy/core/harness (7 files, 51.9K)
 - __init__.py | 382B 13L 12-29
 - AcpDriver.py | 10.2K 277L 12-29 | ✓test; cls:AcpDriver(4m:buildCommand,encodeRpc,parseRpcLine,run)
 - HarnessRunner.py | 3.5K 85L 12-29 | ✓test; cls:HarnessRunner(3m:listProviders,doctor,runTask)
 - HarnessSpec.py | 9.9K 262L 12-29 | ✓test; cls:HarnessSpec(6m:listProviders,getProvider,resolveBinary,detectProviders,normalizeRequest,buildResult)
 - LocalFarmDriver.py | 9.2K 233L 12-29 | ✓test; cls:LocalFarmDriver(5m:isSdkAvailable,describe,buildChatUrl,buildChatPayload,run)
 - PostRunVerifier.py | 9.8K 249L 12-29 | ✓test; cls:PostRunVerifier(5m:checkPythonSyntax,checkJsSyntax,checkWorkspaceVerifiers,runAffectedTests,verifyAll)
-- PrintDriver.py | 7.7K 200L 12-29 | ✓test; cls:PrintDriver(3m:buildCommand,parseJsonOutput,run)
+- PrintDriver.py | 8.9K 227L 12-29 | ✓test; cls:PrintDriver(3m:buildCommand,parseJsonOutput,run)
 
 ## core/lib/python/mxy/core/ledger (6 files, 55.1K)
 - __init__.py | 359B 13L 12-26
@@ -1630,13 +1630,13 @@ Source: core/docs/INVENTORY.md
 - __init__.py | 510B 15L 12-26
 - [cache/archive] archive/ | 4 files, 20.2K (collapsed)
 
-## core/tests/python/mxy/core/harness (6 files, 35.8K)
+## core/tests/python/mxy/core/harness (6 files, 36.7K)
 - TestAcpDriver.py | 6.5K 177L 12-29 | cli; cls:_FakeAcpProc(4m),TestAcpDriver(6m)
 - TestHarnessRunner.py | 5.1K 137L 12-29 | cli; cls:_StubDriver(1m),_StubVerifier(1m),+1
-- TestHarnessSpec.py | 5.6K 133L 12-29 | cli; cls:TestHarnessSpec(8m)
+- TestHarnessSpec.py | 5.7K 136L 12-29 | cli; cls:TestHarnessSpec(8m)
 - TestLocalFarmDriver.py | 5.7K 157L 12-29 | cli; cls:_FakeHttpResponse(1m),TestLocalFarmDriver(5m)
 - TestPostRunVerifier.py | 7.3K 163L 12-29 | cli; cls:TestPostRunVerifier(8m)
-- TestPrintDriver.py | 5.6K 155L 12-29 | cli; cls:TestPrintDriver(6m)
+- TestPrintDriver.py | 6.4K 173L 12-29 | cli; cls:TestPrintDriver(7m)
 
 ## core/tests/python/mxy/core/ledger (5 files, 26.1K)
 - TestByteWatermark.py | 4.6K 118L 12-26 | cli; cls:TestByteWatermark(5m)

@@ -4431,7 +4431,7 @@ Source: core/docs/INTERFACE.md
   - doctor(self) -> Dict[str, Any] - Return aggregate provider readiness and local-farm diagnostic report.
   - runTask(self, request: Mapping[str, Any]) -> Dict[str, Any] - Normalize request, execute driver, and optionally run PostRunVerifier.
 
-### core/lib/python/mxy/core/harness/HarnessSpec.py (262 lines, 10,122 bytes | Test: OK (core/tests/python/mxy/core/harness/TestHarnessSpec.py))
+### core/lib/python/mxy/core/harness/HarnessSpec.py (262 lines, 10,111 bytes | Test: OK (core/tests/python/mxy/core/harness/TestHarnessSpec.py))
 
 - Summary: Vendor-neutral provider catalog, request normalization, and result schema.
 - Class HarnessSpec - Defines provider specs, transport rules, and normalized harness I/O.
@@ -4464,7 +4464,7 @@ Source: core/docs/INTERFACE.md
   - runAffectedTests(self, rel_paths: Sequence[str], projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run scoped tasks/bin/run_tests.py --affected --no-log via cmd_runner.
   - verifyAll(self, rel_paths: Sequence[str], run_tests: bool = True, projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run syntax, optional workspace verifiers, and optional scoped tests.
 
-### core/lib/python/mxy/core/harness/PrintDriver.py (200 lines, 7,869 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
+### core/lib/python/mxy/core/harness/PrintDriver.py (227 lines, 9,151 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
 
 - Summary: Headless single-turn JSON print driver for unmodified CLI coding agents.
 - Class PrintDriver - Invokes agy, gemini, claude, and codex exec --json in single-turn mode.
