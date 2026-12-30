@@ -572,11 +572,11 @@ Source: agent/docs/INVENTORY.md
 ## agent/services/runners/textgenwebui (1 files, 980B)
 - index.md | 980B 19L 08-02
 
-## agent/services/runners/vllm (4 files, 31.4K)
+## agent/services/runners/vllm (4 files, 31.7K)
 - docker-compose.yml | 6.4K 163L 12-29
 - index.md | 1.1K 22L 08-02
-- Makefile | 5.0K 114L 12-29
-- pull_models.py | 18.9K 535L 12-29 | cli; cls:UnixDockerConnection(1m:connect),_CrossHostAuthRedirect(1m); fn:formatBytes,formatEta,parseImageRef,+9
+- Makefile | 4.6K 103L 12-29
+- pull_models.py | 19.5K 561L 12-29 | cli; cls:UnixDockerConnection(1m:connect),_CrossHostAuthRedirect(1m); fn:formatBytes,formatEta,parseImageRef,+10
 
 ## agent/services/sandboxes (1 files, 672B)
 - index.md | 672B 24L 08-02
@@ -734,11 +734,11 @@ Source: agent/docs/INVENTORY.md
 ## agent/tests/python (1 files, 5.5K)
 - TestMagentHarness.py | 5.5K 154L 12-29 | cli; cls:_MockHarnessService(5m),TestMagentHarness(3m)
 
-## agent/tests/python/mxy/agent/core (5 files, 78.9K)
+## agent/tests/python/mxy/agent/core (5 files, 78.2K)
 - TestClusterSyncer.py | 14.6K 382L 12-29 | cli; cls:TestClusterSyncer(12m)
 - TestEnvInstantiator.py | 10.6K 250L 12-29 | cli; cls:TestEnvInstantiator(8m)
 - TestHostPaths.py | 10.8K 264L 12-29 | cli; cls:TestHostPaths(15m)
-- TestNodeOrchestrator.py | 31.3K 750L 12-29 | cli; cls:TestNodeOrchestrator(15m)
+- TestNodeOrchestrator.py | 30.6K 734L 12-29 | cli; cls:TestNodeOrchestrator(15m)
 - TestSecretStore.py | 11.7K 273L 12-29 | cli; cls:TestSecretStore(11m)
 
 ## agent/tests/python/mxy/agent/hardware (3 files, 19.5K)
