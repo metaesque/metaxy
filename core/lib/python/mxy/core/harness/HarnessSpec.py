@@ -23,7 +23,7 @@ class HarnessSpec:
             "transports": ["acp", "print"],
             "default_transport": "acp",
             "acp_args": ["acp", "--stdio", "--process-per-session"],
-            "print_args": ["--print", "--output-format", "json"],
+            "print_args": ["--output-format", "json"],
             "tos_mode": "unmodified_cli",
         },
         "gemini": {

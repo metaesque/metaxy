@@ -19,7 +19,7 @@ class TestPrintDriver(unittest.TestCase):
     """Verify headless print CLI flag mapping, JSON/JSONL parsing, and errors."""
 
     def test_buildCommand_agy(self) -> None:
-        """Emit verified agy --print flags including schema, effort, and sandbox."""
+        """Emit verified agy --print=<prompt> argv after options."""
         drv = harness.PrintDriver()
         cmd = drv.buildCommand(
             {
@@ -37,7 +37,6 @@ class TestPrintDriver(unittest.TestCase):
             cmd,
             [
                 "/opt/homebrew/bin/agy",
-                "--print",
                 "--output-format",
                 "json",
                 "--effort",
@@ -51,7 +50,7 @@ class TestPrintDriver(unittest.TestCase):
                 "--json-schema",
                 '{"type":"object"}',
                 "--sandbox",
-                "Summarize diff",
+                "--print=Summarize diff",
             ],
         )
 
@@ -149,6 +148,25 @@ class TestPrintDriver(unittest.TestCase):
         self.assertFalse(res_err["ok"])
         self.assertEqual(res_err["exit_code"], 2)
         self.assertEqual(res_err["error"], "auth failed")
+
+    def test_run_softDenial(self) -> None:
+        """Fail closed when agy exits 0 with denied_actions and empty response."""
+        payload = {
+            "status": "SUCCESS",
+            "response": "",
+            "denied_actions": [{"action": "command", "display_name": "Bash"}],
+        }
+        drv = harness.PrintDriver(
+            cmd_runner=lambda c, _d, _t: subprocess.CompletedProcess(
+                list(c), 0, json.dumps(payload), "tool auto-denied"
+            ),
+            which_fn=lambda _n: "/opt/homebrew/bin/agy",
+        )
+        res = drv.run({"provider": "agy", "prompt": "List files"})
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["exit_code"], 1)
+        self.assertEqual(res["output"], "")
+        self.assertTrue("Bash" in res["error"])
 
 
 if __name__ == "__main__":

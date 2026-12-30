@@ -31,7 +31,7 @@
 
 ## 2. Active Post-Split Work Cards & Benchmarks
 
-- **HARNESS-BOOT** (feature | P0 ready | core, agent, chatx | modality:
+- **HARNESS-BOOT** (feature | P0 active/staged | core, agent, chatx | modality:
   impl_sprint | card: config/work/active/core/HARNESS-BOOT.md): Phase 1
   vendor-neutral harness bootstrap building mxy.core.harness (specs, verifier
   hooks, ACP v1 stdio driver, headless JSON print driver, and LocalFarmDriver
@@ -44,20 +44,26 @@
   implementing TicklerLoader + <= 45L GcalSyncer idempotent upsert,
   mxyPayloadHash diffing, stale hcipManaged=true pruning, --gcal-dry-run, and
   tasks/Makefile gcal-dry across DAG tasks and hcip/data/tasks/ ticklers.
-- **WORK-PORTFOLIO-1** (refactor/feature | P1 ready | core, tasks, config |
-  modality: transactional_script + direct_patch): Build deterministic
-  --dry-run/--stage/--commit splitter migrating config/SPRINTS_BACKLOG.md into
-  config/work/active/{general,PROJECT}/{ID}.md, add config/* +
-  WORKSPACE_PROMPTS.md indexing, and ship 4-slot conflict-free MWIS solver.
-- **QS-MODALITY-ROI** (feature | P2 ready | qs, core, tasks, config | modality:
-  direct_patch_2turn): Implement ModalityScorer and WorkModalityLinter in
-  standalone qs (make -C qs modality-audit) plus post-split Turn-0 Modality &
-  Half-Life Gate patches across AGENTS.md and prompt templates.
-- **OPENCLAW-1HOP** (refactor | P2 ready | agent, qs | modality:
+- **FARM-CONDUITS** (ops/feature | P1 held after HARNESS-BOOT | agent |
+  modality: hybrid_harness_and_script | card:
+  config/work/active/agent/FARM-CONDUITS.md): Remediate 200GbE ConnectX-7 DAC
+  MTU 9000 / RoCEv2 active_mtu 4096, provision perftest/iperf3/fio, tune
+  10.99.0.x NFSv4 nconnect=8, add lsusb -t / --usb-reset and multi-queue fio /
+  parallel WAN probes in audit_conduits.py, and normalize METACLAW_CONFIG
+  hardware throughput units to MB/s.
+- **WORK-PORTFOLIO-1** (refactor/feature | P1 ready after HARNESS-BOOT unlocks
+  core | core, tasks, config | modality: transactional_script + direct_patch):
+  Build deterministic --dry-run/--stage/--commit splitter migrating
+  config/SPRINTS_BACKLOG.md into config/work/active/{general,PROJECT}/{ID}.md,
+  add config/* + WORKSPACE_PROMPTS.md indexing, and ship 4-slot MWIS solver.
+- **QS-MODALITY-ROI** (feature | P2 ready on qs portion | qs, core, tasks,
+  config | modality: direct_patch_2turn): Implement ModalityScorer and
+  WorkModalityLinter in standalone qs (make -C qs modality-audit) plus
+  post-split Turn-0 Modality & Half-Life Gate patches.
+- **OPENCLAW-1HOP** (refactor | P2 after HARNESS-BOOT | agent, qs | modality:
   transactional_script + direct_patch): Flatten 4-hop OpenClaw orchestrator_*
   relays into 1-hop domain leads, cut over software persona loop to ACP coding
-  subagents (retaining software/auditor heartbeats), and project dynamic
-  HardwareRegistry and qs Story Weaver context.
+  subagents, and project dynamic HardwareRegistry and qs Story Weaver context.
 
 ## 3. Recently Completed Post-Split Work Cards
 

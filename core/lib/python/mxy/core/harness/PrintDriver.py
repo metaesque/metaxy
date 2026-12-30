@@ -89,8 +89,8 @@ class PrintDriver:
     def _buildAgyCommand(
         cls, exe: str, request: Mapping[str, Any], prompt: str
     ) -> List[str]:
-        """Build agy --print argv with verified effort, mode, schema, and sandbox."""
-        cmd: List[str] = [exe, "--print", "--output-format", "json"]
+        """Build agy --print=<prompt> argv keeping flags ahead of prompt."""
+        cmd: List[str] = [exe, "--output-format", "json"]
         if request.get("effort"):
             cmd.extend(["--effort", str(request["effort"])])
         if request.get("mode"):
@@ -104,7 +104,7 @@ class PrintDriver:
             cmd.extend(["--json-schema", schema_txt])
         if request.get("sandbox"):
             cmd.append("--sandbox")
-        cmd.append(prompt)
+        cmd.append(f"--print={prompt}")
         return cmd
 
     @classmethod
@@ -140,6 +140,29 @@ class PrintDriver:
                 if txt:
                     return txt
         return ""
+
+    @classmethod
+    def _detectSoftDenial(cls, parsed: Any, stderr_text: str) -> str:
+        """Return actionable error text when headless CLI soft-denies tools."""
+        if not isinstance(parsed, Mapping):
+            return ""
+        denied = parsed.get("denied_actions")
+        if not isinstance(denied, list) or not denied:
+            return ""
+        resp_txt = str(parsed.get("response") or "").strip()
+        if resp_txt:
+            return ""
+        names: List[str] = []
+        for item in denied:
+            if isinstance(item, Mapping):
+                lbl = str(item.get("display_name") or item.get("action") or "").strip()
+                if lbl and lbl not in names:
+                    names.append(lbl)
+        joined = ", ".join(names) or "tool"
+        hint = (stderr_text or "").strip()
+        if hint:
+            return f"Headless tool permission denied ({joined}): {hint}"
+        return f"Headless tool permission denied ({joined}); try --mode auto."
 
     @classmethod
     def parseJsonOutput(cls, stdout_text: str) -> Tuple[Optional[Any], str]:
@@ -184,14 +207,18 @@ class PrintDriver:
         proc = self._cmd_runner(cmd, cwd_path, float(norm["timeout_sec"]))
         elapsed_ms = int((self._clock_fn() - t0) * 1000)
         parsed, text_out = self.parseJsonOutput(proc.stdout or "")
-        ok = proc.returncode == 0
-        err_msg = "" if ok else ((proc.stderr or "").strip() or f"exit {proc.returncode}")
+        denial_err = self._detectSoftDenial(parsed, proc.stderr or "")
+        ok = (proc.returncode == 0) and not denial_err
+        if denial_err and isinstance(parsed, Mapping) and not str(parsed.get("response") or "").strip():
+            text_out = ""
+        exit_code = proc.returncode if ok else (proc.returncode or 1)
+        err_msg = "" if ok else (denial_err or (proc.stderr or "").strip() or f"exit {proc.returncode}")
         return HarnessSpec.buildResult(
             provider=provider,
             transport="print",
             ok=ok,
             output=text_out,
-            exit_code=proc.returncode,
+            exit_code=exit_code,
             duration_ms=elapsed_ms,
             parsed_json=parsed,
             stderr=proc.stderr or "",

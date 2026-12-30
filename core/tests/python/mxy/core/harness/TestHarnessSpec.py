@@ -19,10 +19,13 @@ class TestHarnessSpec(unittest.TestCase):
         """Return all five vendor-neutral providers with isolated copies."""
         specs = harness.HarnessSpec.listProviders()
         ids = [item["id"] for item in specs]
-        self.assertEqual(ids, ["agy", "claude", "codex", "gemini", "local_farm"])
+        self.assertEqual(
+            ids, ["agy", "claude", "codex", "gemini", "local_farm"]
+        )
         specs[0]["transports"].append("mutated")
         fresh = harness.HarnessSpec.getProvider("agy")
         self.assertEqual(fresh["transports"], ["acp", "print"])
+        self.assertEqual(fresh["print_args"], ["--output-format", "json"])
         codex = harness.HarnessSpec.getProvider("codex")
         self.assertEqual(codex["print_args"], ["exec", "--json"])
 
