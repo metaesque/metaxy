@@ -66,6 +66,12 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Project Make Targets:** no_default, mc-update, customize, install-docker, setup, setup-local, wizard-cluster, symlinks, sync-cluster, pushcfg-%*, pull, pullcfg, bootstrap, network, clean-network, __undock, __undock_halt, apply, status, status-local, models, sudo-nopasswd, gui, tui, logurl, logs, wizard, wizard-batch, docs, wizard-run, clean-state, clean-state-halt, factory-reset, halt, factory-reset-soft, factory-reset-hard, cluster-apply, cluster-models, cluster-sudo-nopasswd, cluster-halt, cluster-down, verify-shutdown, verify-halt, cluster-verify-shutdown, cluster-verify-halt, manifest, zip, txt, core, cw, wksp, wksplist, cfg, newcode, spend-%*, jspend-%*, todo, meta-push, meta-cmp, meta-pull, meta-down, FORCE, tst
 
+### agent/bin/audit_conduits.py
+
+- **Summary:** Zero-CWD cable, NIC, DAC, NVMe, and USB SSD transfer speed auditor.
+- **Invoke:** python3 agent/bin/audit_conduits.py
+- **Flags:** --sample-mb, --skip-disk, --skip-net, --local-only, --json, --json-local
+
 ### agent/bin/browser.py
 
 - **Invoke:** python3 agent/bin/browser.py
@@ -620,8 +626,5 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### tasks/bin/mxy_services.py
 
-- **Summary:** Zero-CWD CLI for MetaClaw macOS launchd bridge daemons and log inspection.
-- **Invoke:** python3 tasks/bin/mxy_services.py
-- **Subcommands:** diagnose, logs, supervise-audio
 
 - **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.

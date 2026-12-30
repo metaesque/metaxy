@@ -29,7 +29,7 @@ Source: agent/docs/INTERFACE.md
 ## 1. CLI Entrypoints (bin/)
 
 - See agent/docs/CLI.md and WORKSPACE_CLI.md for CLI flags, subcommands, and Make targets.
-- Entrypoints (32): browser.py, cluster_exec.py, cluster_setup.py, cluster_status.py, compile_md.py, create_modelfile.py, customize.py, destruct.py, env_instantiate.py, fetch_arena.py, fetch_hardware_state.py, gateway-logs.py, highlight.py, litellm_test.py, magent.py, newcode.py, newpwd.py, node_setup.py, openclaw_releases.py, openclaw_test.py, orchestrate.py, parse_prompts_gem.py, parse_prompts_oc.py, postgres_analysis.py, profile_ssd_clusters.py, pull_sync.py, render_templates.py, sync_cluster.py, sysprofile.py, todo.py, verify_shutdown.py, wizard_cluster.py
+- Entrypoints (33): audit_conduits.py, browser.py, cluster_exec.py, cluster_setup.py, cluster_status.py, compile_md.py, create_modelfile.py, customize.py, destruct.py, env_instantiate.py, fetch_arena.py, fetch_hardware_state.py, gateway-logs.py, highlight.py, litellm_test.py, magent.py, newcode.py, newpwd.py, node_setup.py, openclaw_releases.py, openclaw_test.py, orchestrate.py, parse_prompts_gem.py, parse_prompts_oc.py, postgres_analysis.py, profile_ssd_clusters.py, pull_sync.py, render_templates.py, sync_cluster.py, sysprofile.py, todo.py, verify_shutdown.py, wizard_cluster.py
 
 ## 2. Python Library Classes (lib/python/mxy/)
 
