@@ -1,10 +1,10 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Projects: 12 | Listed Files: 2391
+Scope: ALL | Projects: 12 | Listed Files: 2392
 
 ## Table of Contents
 
 - root: Root governance files (7 files)
-- agent: agent/docs/INVENTORY.md (370 files, 24.6K)
+- agent: agent/docs/INVENTORY.md (371 files, 24.7K)
 - audio: audio/docs/INVENTORY.md (206 files, 25.9K)
 - chatx: chatx/docs/INVENTORY.md (326 files, 40.9K)
 - core: core/docs/INVENTORY.md (238 files, 29.1K)
@@ -570,10 +570,11 @@ Source: agent/docs/INVENTORY.md
 ## agent/services/runners/textgenwebui (1 files, 980B)
 - index.md | 980B 19L 08-02
 
-## agent/services/runners/vllm (3 files, 9.2K)
-- docker-compose.yml | 3.7K 93L 12-29
+## agent/services/runners/vllm (4 files, 28.4K)
+- docker-compose.yml | 3.9K 98L 12-29
 - index.md | 1.1K 22L 08-02
-- Makefile | 4.3K 98L 12-29
+- Makefile | 4.6K 105L 12-29
+- pull_models.py | 18.8K 534L 12-29 | cli; cls:UnixDockerConnection(1m:connect),_CrossHostAuthRedirect(1m); fn:formatBytes,formatEta,parseImageRef,+9
 
 ## agent/services/sandboxes (1 files, 672B)
 - index.md | 672B 24L 08-02
@@ -728,11 +729,11 @@ Source: agent/docs/INVENTORY.md
 ## agent/tests/javascript (1 files, 5.6K)
 - TestOpenclawRouting.test.mjs | 5.6K 169L 12-29
 
-## agent/tests/python/mxy/agent/core (5 files, 76.8K)
+## agent/tests/python/mxy/agent/core (5 files, 78.5K)
 - TestClusterSyncer.py | 14.6K 382L 12-29 | cli; cls:TestClusterSyncer(12m)
 - TestEnvInstantiator.py | 10.6K 250L 12-29 | cli; cls:TestEnvInstantiator(8m)
 - TestHostPaths.py | 10.8K 264L 12-29 | cli; cls:TestHostPaths(15m)
-- TestNodeOrchestrator.py | 29.1K 699L 12-29 | cli; cls:TestNodeOrchestrator(14m)
+- TestNodeOrchestrator.py | 30.8K 739L 12-29 | cli; cls:TestNodeOrchestrator(15m)
 - TestSecretStore.py | 11.7K 273L 12-29 | cli; cls:TestSecretStore(11m)
 
 ## agent/tests/python/mxy/agent/hardware (3 files, 16.2K)
