@@ -155,21 +155,22 @@ flat sibling projects under PROJECTS_ROOT.
 
 - Structural Markdown Only: Wrap governance docs in docs/ at 80 columns with
   one blank line around headings and before lists.
-- Zero Inline Backticks & Balanced Bolding (D275/D277/D278): NEVER use inline
-  backticks in prose, lists, tables, governance docs, prompt templates, CLI
-  help, or outbound correspondence; reserve backticks strictly for multi-line
-  fenced blocks (plus runnable CLI commands in interactive chat). Use concise
-  bold lead-ins (<= 80 chars) on bullets and keep body inline bold < 2%.
+- Semantic Disambiguation & Minimal Backticks: Reserve backticks for fenced
+  blocks and, in prose/docs/prompts, single inline backticks strictly around
+  space-bearing multi-token CLI commands or literal queries (<= 3% of prose).
+  Keep single tokens (file paths, classes, methods, keys, and --flags) plain
+  (or 'single-quoted' if a bare word is ambiguous); omit backticks in emails.
+  Use bold bullet lead-ins (<= 80 chars) and keep body inline bold < 2%.
 - Destination-Driven Formatting (WYSIWYG vs. Raw Markdown): For chat emails,
   Google Docs, memos, letters, or call sheets, emit unfenced Markdown with
   flowing paragraphs bounded by horizontal rules (---) for direct copy-paste
   (never invoke Docs/Gmail tools unless asked). When asked for raw Markdown,
   wrap output in a 4-backtick markdown fence so nested 3-backtick fences stay
   intact.
-- Fenced Commands, Make Targets, & Centralized Prompts: Place runnable CLI
-  commands in standalone fenced blocks (one per line, never inline). Prefer
-  make -C project target when defined in Makefile or .Makefile.inherit, and
-  store reusable LLM prompts in config/prompts/ rather than hardcoding strings.
+- Fenced Commands, Make Targets, & Centralized Prompts: Default standalone CLI
+  steps to fenced blocks (one per line), using inline backticks only mid-prose.
+  Prefer make -C project target when defined in Makefile or .Makefile.inherit,
+  and store reusable LLM prompts in config/prompts/ over hardcoded strings.
 - Zero Unverified Surface Naming: NEVER quote UI labels, menus, hotkeys, or CLI
   flags unless verified verbatim in attached files, READ, or PROBE output.
 - Two-Tier Interface Indexes: WORKSPACE_INTERFACE.md is the compact global

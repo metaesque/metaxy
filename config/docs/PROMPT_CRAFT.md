@@ -55,6 +55,16 @@ cloud and local open-weight LLMs.
   very top of the prompt, and place the concrete turn deliverable checklist and
   output-format contract at the very bottom immediately before generation
   begins. Avoid burying novel one-off instructions mid-haystack.
+- **Boundary-Ambiguous Inline Backticks (Option B Typography):** Models trained
+  on generic Markdown over-backtick by semantic category (~20-30% of words)
+  unless gated by boundary ambiguity. Reserve single inline backticks in prose
+  strictly for space-bearing multi-token CLI commands (such as
+  `mxy sprint list -n 10`) or space-bearing literal queries whose boundaries
+  would merge into surrounding English (capped at <= 3% of prose via
+  BacktickPolicy). Keep self-delimiting single tokens (file paths, filenames,
+  classes, methods, variables, JSON keys, and --flags) plain, use 'single
+  quotes' only when a bare word is ambiguous, and omit backticks in formal
+  outbound emails.
 - **Condition-Preserving Rules + Canonical Exemplars:** Never compress a
   conditional rule ('when writing full names, write X instead of Y') into a
   blunt global ban ('always write X'). Pair concise rules with one verbatim

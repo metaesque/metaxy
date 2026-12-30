@@ -729,6 +729,15 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - writeTextAtomic(cls, target_path: Path, content: str, create_backup: bool = False, backup_suffix: str = '.bak', normalize_newlines: bool = False) -> bool - Write UTF-8 LF text atomically; return False when bytes match.
   - writeJsonAtomic(cls, target_path: Path, payload: Any, indent: int = 2, sort_keys: bool = False, create_backup: bool = False) -> bool - Serialize canonical UTF-8 JSON with LF newline and write safely.
 
+### core/lib/python/mxy/core/workspace/BacktickPolicy.py (133 lines, 5,081 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestBacktickPolicy.py))
+
+- Summary: Option B boundary-ambiguous inline backtick validator for Markdown docs.
+- Class BacktickPolicy - Permits space-bearing multi-token literals; blocks single-token clutter.
+  - isAllowedSpan(cls, inner: str) -> bool - Return True when an inline backtick span is a multi-token literal.
+  - inspectLine(cls, rel_path: str, line_no: int, line: str) -> List[Dict[str, Any]] - Validate inline backtick spans on a single non-fence Markdown line.
+  - inspectMarkdown(cls, rel_path: str, content: str) -> List[Dict[str, Any]] - Validate Option B inline backtick rules and <=3% density on Markdown.
+  - formatErrors(cls, rel_path: str, content: str) -> List[str] - Format Mode B ingest error strings for disallowed inline backticks.
+
 ### core/lib/python/mxy/core/workspace/BaseWorkspacePaths.py (416 lines, 16,457 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestBaseWorkspacePaths.py))
 
 - Summary: Zero-CWD workspace root anchor, project discovery, and root policy helpers.
@@ -803,7 +812,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - makeDir(cls, pkg_globals: MutableMapping[str, Any]) -> Callable[[], List[str]] - Build a PEP 562 module __dir__ hook merging globals and __all__.
   - bindPackage(cls, pkg_name: str, pkg_path: Iterable[str], pkg_globals: MutableMapping[str, Any], eager: bool = False) -> Tuple[List[str], Callable[[str], Any], Callable[[], List[str]]] - Install PEP 549 module class, populate __all__, and bind hooks.
 
-### core/lib/python/mxy/core/workspace/ProjectPromptRegistry.py (749 lines, 30,837 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestProjectPromptRegistry.py))
+### core/lib/python/mxy/core/workspace/ProjectPromptRegistry.py (735 lines, 30,419 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestProjectPromptRegistry.py))
 
 - Summary: Zero-CWD registry and hygiene verifier for root/project AGENTS.md and runtime profiles.
 - Class ProjectPromptRegistry - Loads model-agnostic AGENTS.md briefings, runtime profiles, and hygiene checks.
@@ -836,7 +845,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - stagePreflightReport(self, project: str, out_dir: Optional[Path] = None) -> Dict[str, Any] - Write zero-backtick preflight Markdown into tasks/data/.packs/.
   - createReleaseTag(self, project: str, version: Optional[str] = None, message: str = '', confirm: bool = False, allow_dirty: bool = False) -> Dict[str, Any] - Cut a human-gated annotated '{project}-v{version}' git tag.
 
-### core/lib/python/mxy/core/workspace/PromptDryVerifier.py (749 lines, 32,100 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestPromptDryVerifier.py))
+### core/lib/python/mxy/core/workspace/PromptDryVerifier.py (741 lines, 31,795 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestPromptDryVerifier.py))
 
 - Summary: Zero-CWD static verifier for prompt DRY hygiene, shingles, and conflicts.
 - WMC Imports: mxy.core (workspace)
@@ -845,7 +854,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - discoverProjects(self) -> List[str] - Return sorted formal sibling project names under projects_root.
   - scanCodePrompts(self, project_names: Optional[Sequence[str]] = None) -> List[Dict[str, Any]] - Scan Python and JS source files across formal projects for prompts.
   - checkSnippetBounds(self) -> List[Dict[str, Any]] - Enforce 150-600 B snippet bounds (<=100 B root/macro wrapper exempt).
-  - checkPromptTypography(self) -> List[Dict[str, Any]] - Enforce 0 inline backticks, 0 em-dashes, and 0 MOM refs in prompts.
+  - checkPromptTypography(self) -> List[Dict[str, Any]] - Enforce Option B inline backticks, 0 em-dashes, and 0 MOM refs.
   - checkShingleDedup(self) -> List[Dict[str, Any]] - Detect >=3-line duplicated prose shingles across config/prompts.
   - checkTier1Restatements(self) -> List[Dict[str, Any]] - Flag Tier-1 root AGENTS.md restatements inside config/prompts.
   - checkCoattachmentConflicts(self) -> List[Dict[str, Any]] - Detect numeric cap and Layer-A/B epoch conflicts across co-attachments.

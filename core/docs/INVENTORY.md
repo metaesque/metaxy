@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: core | Listed Files: 251 (3.36M) | Collapsed Cache Dirs: 2 (8 files)
+Scope: core | Listed Files: 253 (3.37M) | Collapsed Cache Dirs: 2 (8 files)
 
 ## core (4 files, 2.0K)
 - .gitignore | 904B 65L
@@ -21,14 +21,14 @@ Scope: core | Listed Files: 251 (3.36M) | Collapsed Cache Dirs: 2 (8 files)
 - vendor_targets.json | 3.5K 99L | json:dict(schemaVersion,sourceDir,targets)
 - workspace_root_policy.json | 1.9K 83L | json:dict(schemaVersion,files)
 
-## core/docs (8 files, 242.3K)
+## core/docs (8 files, 243.1K)
 - AGENTS.md | 3.2K 50L
 - CHANGELOG.md | 27.0K 493L
 - CLI.md | 8.4K 160L
 - DECISIONS.md | 5.9K 107L
 - DESIGN.md | 6.6K 106L
 - IMPLEMENTATION.md | 2.6K 40L
-- INTERFACE.md | 187.7K 1546L
+- INTERFACE.md | 188.6K 1555L
 - ROADMAP.md | 1007B 21L
 
 ## core/lib/javascript/mxy/core/chromex (33 files, 787.5K)
@@ -159,17 +159,18 @@ Scope: core | Listed Files: 251 (3.36M) | Collapsed Cache Dirs: 2 (8 files)
 - PortalBundlePublisher.py | 11.8K 346L | ✓test; cls:PortalBundlePublisher(5m:computeFileSha256,stageRoleBundles,buildRsyncCommand,publishStagedDir,publishArtifacts)
 - RolePolicyEngine.py | 13.7K 362L | ✓test; cls:RolePolicyEngine(13m:fromDict,toDict,defineRole,bindUser,isUserAuthorized,resolveUserRoles,expandRoles,effectiveScopes,+5)
 
-## core/lib/python/mxy/core/workspace (18 files, 333.9K)
+## core/lib/python/mxy/core/workspace (19 files, 338.1K)
 - __init__.py | 385B 13L
 - AtomicFileWriter.py | 3.2K 105L | ✓test; cls:AtomicFileWriter(2m:writeTextAtomic,writeJsonAtomic)
+- BacktickPolicy.py | 5.0K 133L | ✓test; cls:BacktickPolicy(4m:isAllowedSpan,inspectLine,inspectMarkdown,formatErrors)
 - BaseWorkspacePaths.py | 16.1K 416L | ✓test; cls:BaseWorkspacePaths(13m:inferProjectsRoot,resolveWorkspaceRoot,discoverFormalProjects,clearRootPolicyCache,loadRootPolicy,rootModeBFiles,rootGovernanceFiles,rootCatalogFiles,+5)
 - CliWrapperCatalog.py | 10.9K 293L | ✓test; cls:CliWrapperCatalog(6m:primaryTarget,subcommandTargets,prependArgs,projectDirForSuite,allPrunableNames,isGeneratedWrapper)
 - GeminiTokenCounter.py | 16.4K 458L | ✓test; cls:GeminiTokenCounter(10m:getDefault,resetSingleton,discoverHfTokenizerJson,resolveTokenizerPath,ensureWorkspaceCache,estimateTokensFromBytes,countText,countTokens,+2)
 - NamespaceCodemod.py | 20.8K 504L | ✓test; cls:NamespaceCodemod(8m:discoverNamespaceMoves,mapPostMovePath,shouldTransformFile,transformText,planWorkspace,validatePlan,applyPlan,rollbackReceipt)
 - PackageExports.py | 9.2K 240L | ✓test; cls:_PackageExportModule(0m),PackageExports(8m:isExportableModule,discoverClassNames,unwrapSubmoduleAttr,installModuleClass,loadSymbol,makeGetattr,makeDir,bindPackage)
-- ProjectPromptRegistry.py | 30.1K 749L | ✓test; cls:ProjectPromptRegistry(9m:discoverProjects,getRuntimeProfile,getProjectAgentsBriefing,renderCompileProjectAgentsPrompt,composeAgentBriefing,validateSprintLifecycleSync,validateSprintPromptTemplates,validateAgentsHygiene,+1)
+- ProjectPromptRegistry.py | 29.7K 735L | ✓test; cls:ProjectPromptRegistry(9m:discoverProjects,getRuntimeProfile,getProjectAgentsBriefing,renderCompileProjectAgentsPrompt,composeAgentBriefing,validateSprintLifecycleSync,validateSprintPromptTemplates,validateAgentsHygiene,+1)
 - ProjectVersionManager.py | 26.2K 649L | ✓test; cls:ProjectVersionManager(12m:parseSemver,manifestPath,loadManifest,initManifest,readTargetVersions,checkProjectVersion,bumpVersion,latestGitTag,+4)
-- PromptDryVerifier.py | 31.3K 749L | ✓test; cli; cls:PromptDryVerifier(12m:discoverProjects,scanCodePrompts,checkSnippetBounds,checkPromptTypography,checkShingleDedup,checkTier1Restatements,checkCoattachmentConflicts,verifyWorkspace,+4); fn:buildParser,main
+- PromptDryVerifier.py | 31.0K 741L | ✓test; cli; cls:PromptDryVerifier(12m:discoverProjects,scanCodePrompts,checkSnippetBounds,checkPromptTypography,checkShingleDedup,checkTier1Restatements,checkCoattachmentConflicts,verifyWorkspace,+4); fn:buildParser,main
 - PromptLoader.py | 10.9K 301L | ✓test; cls:PromptLoader(9m:computeSha12Text,isIgnoredPromptFile,normalizeStem,loadSnippets,expandSnippets,hydrateTemplate,readPromptTemplate,renderPrompt,+1)
 - PromptSyncEngine.py | 18.9K 491L | ✓test; cls:PromptSyncEngine(11m:normalizeLf,computeSha12,computeSha256,extractSection,compileCatalog,serializeCatalog,resolveTargetPaths,pruneStaleFiles,+3)
 - PublicLeakAuditor.py | 25.1K 576L | ✓test; cls:PublicLeakAuditor(3m:auditRepo,auditRepos,formatReport)
@@ -301,9 +302,10 @@ Scope: core | Listed Files: 251 (3.36M) | Collapsed Cache Dirs: 2 (8 files)
 - TestPortalBundlePublisher.py | 8.6K 216L | cli; cls:TestPortalBundlePublisher(6m)
 - TestRolePolicyEngine.py | 7.0K 176L | cli; cls:TestRolePolicyEngine(7m)
 
-## core/tests/python/mxy/core/workspace (19 files, 251.8K)
+## core/tests/python/mxy/core/workspace (20 files, 257.7K)
 - __init__.py | 1003B 27L
 - TestAtomicFileWriter.py | 4.1K 115L | cli; cls:TestAtomicFileWriter(3m)
+- TestBacktickPolicy.py | 5.9K 152L | cli; cls:TestBacktickPolicy(7m)
 - TestBaseWorkspacePaths.py | 20.3K 488L | cli; cls:TestBaseWorkspacePaths(15m)
 - TestCliWrapperCatalog.py | 6.7K 144L | cli; cls:TestCliWrapperCatalog(7m)
 - TestCodemodStyle.py | 11.2K 277L | cli; cls:TestCodemodStyle(7m)

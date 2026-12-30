@@ -416,19 +416,11 @@ class PromptDryVerifier:
         return violations
 
     def checkPromptTypography(self) -> List[Dict[str, Any]]:
-        """Enforce 0 inline backticks, 0 em-dashes, and 0 MOM refs in prompts."""
+        """Enforce Option B inline backticks, 0 em-dashes, and 0 MOM refs."""
         violations: List[Dict[str, Any]] = []
         for rel, _, txt in self._iterPromptMarkdownFiles(include_retired=False):
+            violations.extend(workspace.BacktickPolicy.inspectMarkdown(rel, txt))
             for idx, line in enumerate(txt.splitlines(), 1):
-                if "\x60" in line:
-                    violations.append(
-                        {
-                            "code": "INLINE_BACKTICK_FORBIDDEN",
-                            "rel_path": rel,
-                            "line": idx,
-                            "message": f"{rel}:{idx} contains forbidden backtick.",
-                        }
-                    )
                 if "\u2014" in line:
                     violations.append(
                         {

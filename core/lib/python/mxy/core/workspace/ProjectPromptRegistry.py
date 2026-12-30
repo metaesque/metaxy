@@ -7,6 +7,7 @@ import re
 import sys
 from typing import Any, Dict, List, Optional, Sequence
 
+from .BacktickPolicy import BacktickPolicy
 from .BaseWorkspacePaths import BaseWorkspacePaths
 from .PromptLoader import PromptLoader
 
@@ -244,7 +245,7 @@ class ProjectPromptRegistry:
         max_bytes: Optional[int] = None,
         check_line_width: bool = True,
     ) -> List[Dict[str, Any]]:
-        """Check byte cap, <= 80-col width, zero backticks, and zero HTML tags."""
+        """Check byte cap, <= 80-col width, Option B backticks, and HTML tags."""
         violations: List[Dict[str, Any]] = []
         byte_len = len(content.encode("utf-8"))
         if max_bytes is not None and byte_len > max_bytes:
@@ -253,24 +254,11 @@ class ProjectPromptRegistry:
                     "code": "AGENTS_BYTE_CAP_EXCEEDED",
                     "rel_path": rel_path,
                     "line": 1,
-                    "message": (
-                        f"{rel_path} is {byte_len} bytes (max {max_bytes})."
-                    ),
+                    "message": f"{rel_path} is {byte_len} bytes (max {max_bytes}).",
                 }
             )
+        violations.extend(BacktickPolicy.inspectMarkdown(rel_path, content))
         for idx, line in enumerate(content.splitlines(), 1):
-            if "`" in line:
-                violations.append(
-                    {
-                        "code": "INLINE_BACKTICK_FORBIDDEN",
-                        "rel_path": rel_path,
-                        "line": idx,
-                        "message": (
-                            f"{rel_path}:{idx} contains forbidden backtick "
-                            "delimiter."
-                        ),
-                    }
-                )
             if self.RAW_HTML_TAG_RE.search(line):
                 violations.append(
                     {
@@ -284,9 +272,7 @@ class ProjectPromptRegistry:
                     }
                 )
             if check_line_width and len(line) > self.MAX_LINE_CHARS:
-                stripped = re.sub(
-                    r"^(?:[-*+]\s+|\d+[.)]\s+)", "", line.strip()
-                )
+                stripped = re.sub(r"^(?:[-*+]\s+|\d+[.)]\s+)", "", line.strip())
                 if " " in stripped:
                     violations.append(
                         {

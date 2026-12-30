@@ -29,11 +29,11 @@ LiteLLM, Ollama, or headless farm runners:
   wiring and test batches to MED gear, treating unprefixed [GEAR] tags as
   level-only, and reverting temporary Carbon escalations to baselineModel when
   repairs succeed).
-- Exact Column-0 Envelope & Zero Backticks: Emit all mutations or discovery
-  directives inside one column-0 5-backtick text fence per turn with zero
-  inline backticks in prose, docs, or prompt templates, grouping Python files
-  together and JavaScript files together without mixing READ or PROBE with
-  FILE, PATCH, RFQ, ATTACH, or SPRINT.
+- Exact Column-0 Envelope & Minimal Backticks: Emit all mutations or discovery
+  directives inside one column-0 5-backtick text fence per turn (reserving
+  inline backticks in prose strictly for space-bearing CLI commands or queries
+  and never single-token paths/symbols), grouping Python and JS files cleanly
+  without mixing READ or PROBE with FILE, PATCH, RFQ, ATTACH, or SPRINT.
 - Concise Reasoning: Keep chain-of-thought outlines under 100 short bullet
   lines with zero pre-drafted code bodies so generation tokens remain reserved
   for complete, un-truncated Mode B payloads.

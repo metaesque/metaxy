@@ -5,6 +5,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - Single-class headers: ### <Class.ext> (NL[, !test]) - summary relative to section base (<proj>/lib/{python,javascript}/wmc/<proj>/).
 - Contracts & Synced Copies: - fn(a,b=None): summary; Read-Only Synced Copies map <proj>/lib/javascript/mxy/core/* -> core/.
 
+---
 # agent Project Interface Index
 ## 1. CLI (bin/)
 ### agent/bin/audit_conduits.py (1133L) - Zero-CWD 3-segment cable, switch, router, WAN, USB hub, and SSD auditor
@@ -174,7 +175,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - renderSummaryTable(parity,title='Meta(Agent) Cluster Git Parity'): Render aligned 80-column TextTable summarizing cluster repository parity
 - syncCluster(profile_path=None,force_hard=False,dry_run=False,skip_config=False,verbose=False): Fast-forward cluster Git worktrees, rsync config, and enforce SHA parity
 - statusCluster(profile_path=None,fetch_remote=False,show_services=False,verbose=False): Verify cross-node Git SHA parity and optionally run service diagnostics
-### core/EnvInstantiator.py (297L) - Renders .env files from .env.template and isolated 0600 secrets
+### core/EnvInstantiator.py (303L) - Renders .env files from .env.template and isolated 0600 secrets
 - __init__(agent_root=None,secret_store=None,environ=None,input_fn=None,keep_legacy_json=False): Bind agent root, SecretStore, environment mapping, and prompt seam
 - generatePassword(length=24,prefix=''): Generate cryptographic alphanumeric token with optional prefix
 - resolveEnvPath(target_dir=None): Return evacuated state/agent dotenv path for target_dir
@@ -194,13 +195,13 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resolveTargetStateDir(target_dir=None,agent_root=None,environ=None): Map agent root or provider directory to its state/agent mirror path
 - resolveProfilePath(agent_root=None,profile_path=None,environ=None): Resolve cluster profile.json in state/agent with legacy fallback
 - resolveAutoPwd(target_dir,explicit_default=None,agent_root=None,environ=None): Resolve AUTO_PWD template placeholders relative to parent or service dir
-### core/NodeOrchestrator.py (722L) - Reconciles node service symlinks, provider secrets, and cluster DNS
+### core/NodeOrchestrator.py (712L) - Reconciles node service symlinks, provider secrets, and cluster DNS
 - __init__(agent_root=None,secret_store=None,instantiator=None,hostname=None,environ=None,teardown_runner=None,cpuinfo_path='/proc/cpuinfo'): Bind agent root, SecretStore, EnvInstantiator, and OS seams
 - tierWeight(raw_tier): Translate numeric or string cluster tier into integer weight
 - isAmdApuLinux(hw_dict,cpuinfo_text=None,cpuinfo_path='/proc/cpuinfo'): Return True when Linux node hardware requires Ollama Vulkan iGPU
 - loadServicesMap(): Load service UID metadata from services/*/.service.json files
 - resolveComputeUrls(cluster_nodes,port=11434): Collect deduplicated Ollama base URLs across active compute nodes
-- resolveTierUrls(cluster_nodes,ollama_port=11434,vllm_port=8000): Resolve Dual-Spark vLLM primary URLs and Ollama specialty URLs
+- resolveTierUrls(cluster_nodes,ollama_port=11434,vllm_port=8000): Resolve Dual-Spark vLLM primary URLs and Ollama compute URLs
 - resolveMeshBindIp(my_node,cluster_nodes): Resolve host bind IP preferring Tailscale CGNAT/mesh IP over loopback
 - writeClusterDns(profile,my_node): Render state/agent/.env.cluster ACTIVE_<SVC>_HOST and MESH_BIND_IP
 - reconcile(profile_path=None): Reconcile symlinks, provider secrets, state .env files, and DNS
@@ -277,7 +278,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - destructure(struct_data,quiet=False): Split a monolithic taxonomy mapping into modular JSON fragment files
 - backupFile(file_path,quiet=False): Move an existing file into .versions/ with an mtime timestamp suffix
 - saveFile(file_path,content,backup=True,quiet=False): Write UTF-8 text atomically to file_path with optional .versions backup
-
+---
 # audio Project Interface Index
 ## 1. CLI (bin/)
 ### audio/bin/audio_live.py (278L) - Zero-CWD CLI for Metaudio Live Opus ingest, triggers, and co-pilot
@@ -1065,7 +1066,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static resolveParseOptionsForMode(batchMode): Maps a 4-mode batch enum to summary/actions parser requirement flags
 - static async persistParsedBatchItem(colHandle,done,ver,batchMode,transcriptMd="",contextMd=null,opts={}): Persists one parsed 5-file or legacy item block from a batch/harvest turn
 - async harvestLastTurn(ctx): Extracts the latest completed response from the locked tab and saves it
-
+---
 # canary Project Interface Index
 ## 1. CLI (bin/)
 ### canary/bin/canary_cli.py (74L) - Zero-CWD CLI entrypoint for the canary proving-ground project
@@ -1079,7 +1080,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - seedPath(): Return resolved path to canary/data/seed.json
 - loadSeed(): Load and validate canary seed dictionary from seedPath
 - evaluatePing(label='ok'): Return readiness verdict combining seed metadata with label
-
+---
 # chatx Project Interface Index
 ## 1. CLI (bin/)
 ### chatx/bin/chatx_ctl.py (135L) - Zero-CWD cross-OS lifecycle CLI for ChelaX Server
@@ -1133,7 +1134,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - emitCommitLogs(*,request_id,receipts,quarantine_id=None,emit_fn=None): Emit one INGEST_OP per artifact and a closing INGEST_COMMIT summary
 - emitQuarantineLog(*,request_id,quarantine_id=None,staged_count=0,error_count=1,chat_scope=None,chat_id=None,turn=None,emit_fn=None): Emit single-line INGEST_QUARANTINE audit log on ingest failure
 - finalizeIngestResponse(paths,payload,*,request_id,pre_state,written_rels,channel_by_rel=None,todo_res=None,quarantine_id=None,emit_fn=None): Merge optional todo receipts, attach 4-bucket fields, and emit audit logs
-### server/PortableStager.py (268L) - Stages workspace files atomically with explicit UTF-8 and LF endings
+### server/PortableStager.py (276L) - Stages workspace files atomically with explicit UTF-8 and LF endings
 - __init__(paths,backup=True): Bind WorkspacePaths and optional .bak backup creation
 - normalizeText(raw_text): Strip UTF-8 BOM and normalize CRLF and CR line endings to LF
 - computeSha12(text): Return 12-char lowercase hex SHA-256 of LF-normalized UTF-8 text
@@ -1983,7 +1984,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - async fetchTemplateBody(slug): Resolves full Markdown body for slug from cache or GET /prompts-catalog?slug=...
 - async insertPromptBySlug(slug,opts={}): Inserts the named prompt template unsent into Gemini's composer without auto-sending
 - renderDrawer(drawerTitleEl,drawerBodyEl,opts={}): Renders the searchable Insert Named Prompt picklist inside the GemX inspector drawer
-### QuarantineRepairController.js (741L) - Evaluates monotonic 422 repair progress and dispatches Mode B fix prompts
+### QuarantineRepairController.js (723L) - Evaluates monotonic 422 repair progress and dispatches Mode B fix prompts
 - static extractTargetPaths(blockState={},block=null): Extracts workspace-relative target paths from quarantine state and block
 - static computeErrorSignature(diagInput={},block=null): Computes a canonical quarantine error signature without run paths
 - static resolveRepairGear(attempt=1,baseGear="MED"): Escalates MED or LOW repair gear to HIGH on repair attempt 2+
@@ -1995,11 +1996,12 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static extractStagedQuarantineFiles(diagInput={},qInfo=null,qErrors=[]): Extract validated staged_quarantine_files excluding broken targets
 - static extractQuarantineId(diagInput=null,qInfo=null): Extracts turn-scoped quarantine_id from 422 payloads, state, or prompt text
 - static extractQuarantineBinding(diagInput={},qInfo=null,qErrors=[]): Extracts normalized quarantine_id, stagedFiles, and paths from 422 data
-- static buildModeBRepairPrompt({blockState={},block=null,preflightData=null,workspaceFiles=[],gear="MED"}={}): Builds a zero-backtick Mode B 422 repair prompt via PromptCatalog
+- static buildModeBRepairPrompt({blockState={},block=null,preflightData=null,workspaceFiles=[],gear="MED",enableOverlay=QuarantineRepairController.ENABLE_QUARANTINE_OVERLAY}={}): Builds a zero-backtick Mode B 422 repair prompt via PromptCatalog
 - static resetControllerQuarantineState(ctrl): Resets per-batch quarantine repair counters and signature history
 - static async handleSprintIngestFailure(ctrl,ingRes,actionableBlocks=[],primaryBlock=null): Handles SprintController ingest 409, 422 3-round YOLO, and 400 gates
 - static async dispatchSendErrorToFix(hud,block,opts={}): Hydrates headroom via /batch-preflight and dispatches the Mode B fix prompt
-### QuarantineView.js (616L) - Renders Mode B quarantine panels, error copy controls, and Emacs/promote actions
+### QuarantineView.js (636L) - Renders Mode B quarantine panels, error copy controls, and Emacs/promote actions
+- static isOverlayUiEnabled(hud=null): Returns true when cross-turn quarantine overlay HUD controls are enabled
 - static formatErrorCopyText(blockState={},fallbackBadge=""): Formats badge and per-file quarantine errors into clipboard-ready plaintext
 - static appendCopyErrorButton(doc,containerEl,errorText,opts={}): Appends a 1-click 'Copy Error' button to containerEl when errorText is non-empty
 - static async sendErrorToFix(hud,block,opts={}): Formats 422 diagnostics + OO-HEADROOM contract and dispatches a fix turn
@@ -2740,7 +2742,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static serializeElement(el): Serializes a DOM element into its normalized structural HTML skeleton
 - static normalizeHtml(rawHtml=""): Normalizes a raw HTML snippet into a deterministic structural skeleton
 - static captureAncestorHtml(node,opts={}): Walks up N ancestors from node and captures bounded parent HTML
-
+---
 # core Project Interface Index
 ## 1. CLI (bin/)
 ### core/bin/codemod_style.py (716L) - Zero-CWD AST codemod for wmc module-only imports and Option 1B renames
@@ -3273,6 +3275,11 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 ### workspace/AtomicFileWriter.py (105L) - Writes UTF-8 LF text and JSON payloads atomically via sibling .tmp
 - writeTextAtomic(target_path,content,create_backup=False,backup_suffix='.bak',normalize_newlines=False): Write UTF-8 LF text atomically; return False when bytes match
 - writeJsonAtomic(target_path,payload,indent=2,sort_keys=False,create_backup=False): Serialize canonical UTF-8 JSON with LF newline and write safely
+### workspace/BacktickPolicy.py (133L) - Permits space-bearing multi-token literals; blocks single-token clutter
+- isAllowedSpan(inner): Return True when an inline backtick span is a multi-token literal
+- inspectLine(rel_path,line_no,line): Validate inline backtick spans on a single non-fence Markdown line
+- inspectMarkdown(rel_path,content): Validate Option B inline backtick rules and <=3% density on Markdown
+- formatErrors(rel_path,content): Format Mode B ingest error strings for disallowed inline backticks
 ### workspace/BaseWorkspacePaths.py (416L) - Shared zero-CWD workspace path utilities across MetaClaw projects
 - __init__(anchor_file=None,projects_root=None,project_name=None,environ=None): Resolve PROJECTS_ROOT and project_root via anchor, env, or explicit root
 - inferProjectsRoot(anchor_file): Walk upward from anchor_file inside <proj>/{bin,lib,tests} to root
@@ -3326,7 +3333,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - makeGetattr(pkg_name,pkg_globals): Build a PEP 562 module __getattr__ hook backed by loadSymbol
 - makeDir(pkg_globals): Build a PEP 562 module __dir__ hook merging globals and __all__
 - bindPackage(pkg_name,pkg_path,pkg_globals,eager=False): Install PEP 549 module class, populate __all__, and bind hooks
-### workspace/ProjectPromptRegistry.py (749L) - Loads model-agnostic AGENTS.md briefings, runtime profiles, and hygiene checks
+### workspace/ProjectPromptRegistry.py (735L) - Loads model-agnostic AGENTS.md briefings, runtime profiles, and hygiene checks
 - __init__(projects_root=None): Anchor registry to PROJECTS_ROOT via BaseWorkspacePaths without Path.cwd()
 - discoverProjects(): Return sorted formal MetaClaw project names under projects_root
 - getRuntimeProfile(profile_id,strict=False): Load config/prompts/profiles/<profile_id>.md with snippet expansion
@@ -3351,12 +3358,12 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - buildPreflightReport(project): Assemble structured release preflight and zero-backtick Markdown
 - stagePreflightReport(project,out_dir=None): Write zero-backtick preflight Markdown into tasks/data/.packs/
 - createReleaseTag(project,version=None,message='',confirm=False,allow_dirty=False): Cut a human-gated annotated '{project}-v{version}' git tag
-### workspace/PromptDryVerifier.py (749L) - Audits hardcoded prompts, snippet bounds, shingles, and cap conflicts
+### workspace/PromptDryVerifier.py (741L) - Audits hardcoded prompts, snippet bounds, shingles, and cap conflicts
 - __init__(projects_root=None): Anchor verifier to PROJECTS_ROOT without Path.cwd()
 - discoverProjects(): Return sorted formal sibling project names under projects_root
 - scanCodePrompts(project_names=None): Scan Python and JS source files across formal projects for prompts
 - checkSnippetBounds(): Enforce 150-600 B snippet bounds (<=100 B root/macro wrapper exempt)
-- checkPromptTypography(): Enforce 0 inline backticks, 0 em-dashes, and 0 MOM refs in prompts
+- checkPromptTypography(): Enforce Option B inline backticks, 0 em-dashes, and 0 MOM refs
 - checkShingleDedup(): Detect >=3-line duplicated prose shingles across config/prompts
 - checkTier1Restatements(): Flag Tier-1 root AGENTS.md restatements inside config/prompts
 - checkCoattachmentConflicts(): Detect numeric cap and Layer-A/B epoch conflicts across co-attachments
@@ -3882,7 +3889,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static rootModeBFiles(): Returns ordered root filenames permitted in Mode B operations
 - static rootGovernanceFiles(): Returns ordered root governance and build filenames for inventories
 - static isRootAllowedFile(relPath): Returns true when relPath is an allowed workspace-root filename
-
+---
 # finance Project Interface Index
 ## 1. CLI (bin/)
 ### finance/bin/finance_cli.py (474L) - Zero-CWD CLI for Metafin ingestion, reconciliation, CPA exports, and publishing
@@ -3996,7 +4003,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - isHumanLocked(entry,overrides=None): Return True when a human override locks entry to a non-transfer category
 - matchTransfers(entries=None,window_days=None,overrides=None): Match opposite-sign, same-currency, equal-cent legs across accounts
 - reconcileLedger(window_days=None,dry_run=False): Match cross-account transfers and reclassify paired contra legs atomically
-
+---
 # food Project Interface Index
 ## 1. CLI (bin/)
 ### food/bin/food.py (25L) - Zero-CWD CLI entrypoint for MetaFood nutrition DSL, DRI charts, and server
@@ -4074,7 +4081,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - chartsDir(): Return gitignored SVG and HTML band-chart output directory
 - webDir(): Return static zero-CDN web dashboard directory
 - portalBundleDir(): Return gitignored staged BorgWebServer bundle directory
-
+---
 # learn Project Interface Index
 ## 1. CLI (bin/)
 ### learn/bin/learn_server.py (137L) - Zero-CWD CLI entrypoint for the MetaLearn :7710 / Cloud Run Web Workbench
@@ -4262,7 +4269,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - isOwned(doc=this.doc): Return true when this guard currently owns the tab without conflicts
 - release(doc=this.doc): Release ownership attribute only when currently held by this guard
 - getStatus(doc=this.doc): Return a structured snapshot of current claim and conflict status
-
+---
 # mail Project Interface Index
 ## 1. CLI (bin/)
 ### mail/bin/dispatch_rfqs.py (54L) - Zero-CWD CLI entrypoint for the project-isolated RFQ and outreach engine
@@ -4918,7 +4925,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - syncCliFlags(base_subcommands,value_flags): Register export-corpus subcommand and value flags onto CliParser
 - registerCli(subparsers,shared_factory,fmt_cls,sub_epilog=None): Attach export-corpus subparser onto the main RFQ CLI parser
 - dispatchCli(args,paths,cfg,store,records,state): Execute export-corpus or --stitch-only CLI flow and print receipt
-
+---
 # node Project Interface Index
 ## 1. CLI (bin/)
 ### node/bin/node_cli.py (31L) - Zero-CWD CLI entrypoint for hostmon host telemetry and QS episode bridge
@@ -5134,7 +5141,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - formatRow(sample): Format one timestamped <=80-column watch sample line
 - summarize(samples,interrupted=False): Aggregate voltage range, max sag, peak watts, and PDO changes
 - watch(interval_sec=DEFAULT_INTERVAL_SEC,count=0,device_match='',drop_v_threshold=DEFAULT_DROP_V,outlet=0,tare_w=0.0,out_stream=None,quiet=False,json_mode=False): Stream live USB-C samples every interval_sec until count or Ctrl-C
-
+---
 # qs Project Interface Index
 ## 1. CLI (bin/)
 ### qs/bin/qs.py (35L) - Zero-CWD primary CLI entrypoint for MetaClaw Quantified Self (qs)
@@ -6955,7 +6962,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - createHttpServer(host='127.0.0.1',port=None,bind_and_activate=True): Create a ThreadingHTTPServer bound to WebServer.dispatch
 - buildParser(): Build zero-CWD CLI parser for qs_web.py subcommands
 - runCli(argv=None): Execute zero-CWD qs_web CLI subcommand via WebCli
-
+---
 # tasks Project Interface Index
 ## 1. CLI (bin/)
 ### tasks/bin/bump_version.py (238L) - Zero-CWD per-project SemVer parity verifier and bumper
@@ -7068,7 +7075,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - pendingSavingTurns(paths,chat_id,archive_cls=None): Return sorted positive turn numbers queued in GeminiChatArchiveService
 - lookupStatus(paths,chat_id=None,chat_scope=None,account='',expected_total=None,qs_loader=None,archive_cls=None): Return O(1) archived_turns and saving_turns status for chat_id or chat_scope
 - enrichResponse(svc,resp,chat_id,account='',pending_turn=None): Attach O(1) archived_turns and saving_turns onto an archive route response
-### AtomicFileStager.py (693L) - Writes validated files atomically with .bak backups, part staging, and receipts
+### AtomicFileStager.py (699L) - Writes validated files atomically with .bak backups, part staging, and receipts
 - __init__(paths,validator=None,scope_id=None,sprint_id=None,batch_id=None): Bind workspace paths, syntax validator, and optional (scope, sprint, batch) key
 - format_shard_name(scope_id=None,sprint_id=None,batch_id=None): Build deterministic .partial_files shard folder name for (scope, sprint, batch)
 - for_ingest_context(paths,validator=None,scope_id=None,session_id=None,tab_id=None,chat_scope=None,sprint_id=None,batch_id=None,prune_on_batch=False): Resolve active (scope_id, sprint_id, batch_id) context and optionally prune old parts
@@ -7346,11 +7353,11 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resolveIsolatedTestPaths(paths,chat_scope,session_id,tab_id): Resolve sharded WorkspacePaths for isolated callers without global fallback
 - readLastTestStatus(paths,include_output=False,session_id=None,tab_id=None,chat_scope=None,bridge_cls=None): Load sharded per-chat/session test status without unscoped fallback
 - executeAckTestRun(paths,mtime=None,session_id=None,tab_id=None,chat_scope=None,bridge_cls=None,test_run_id=None): Mark target sharded (or explicit CLI) last_test_run.json acknowledged
-### BridgeVendorAndIndexSyncer.py (408L) - Syncs @mxy/core JS vendors, prompt catalogs, and post-write workspace indexes
+### BridgeVendorAndIndexSyncer.py (420L) - Syncs @mxy/core JS vendors, prompt catalogs, and post-write workspace indexes
 - resolveVendorEngineCls(bridge_cls=None): Resolve VendorSyncEngine via bridge_cls module globals when patched in tests
 - collectProjectsToSync(paths,src_dir,cfg,written_rels,sync_common_targets): Select downstream projects needing @mxy/core JS vendor sync
 - autoSyncCommonVendors(paths,written_rels,sync_common_targets=None,bridge_cls=None): Sync @mxy/core JS vendor copies, stamp attributions, and bump MV3 SemVer
-- autoSyncPromptCatalogs(paths,written_rels): Compile MV3 prompts_catalog.json files when config/prompts/ changes
+- autoSyncPromptCatalogs(paths,written_rels): Compile MV3 prompts_catalog.json files and prune config/prompts backups
 - shouldDeferWorkspaceInterface(paths,origin_session_id=None,origin_tab_id=None,origin_chat_scope=None,sprint_id=None,batch_id=None,pending_parts=None): Return True during intermediate active-sprint batches; False at Stage-4 or non-sprint
 - refreshIndexesAfterWrite(paths,indexer,active_ver,touched_projects,eff_written,route_label,origin_session_id,origin_tab_id,bridge_cls=None,origin_chat_scope=None,sprint_id=None,batch_id=None,defer_workspace_interface=None): Refresh project and workspace interface, CLI, and inventory docs
 ### BridgeWorkspaceCatalog.py (727L) - Manages workspace file enumeration, bundle freshness, SHA-12 caches, and prompt registries
@@ -7486,7 +7493,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - inferAffectedProjects(projects_root,changed_paths,explicit_projects=None,all_projects=False): Infer formal target projects from changed_paths when projects are omitted
 - planAffectedSpecs(projects_root,raw_affected,explicit_projects=None,all_projects=False): Resolve --affected paths into run_tests project_specs and escalation notices
 - formatSlowestReport(limit,class_timings,method_timings=()): Format a deterministic <= 80-col top-N slowest classes and tests report
-### CodeValidator.py (744L) - Validates and optionally formats Python, JSON, JS, and Markdown payloads
+### CodeValidator.py (743L) - Validates and optionally formats Python, JSON, JS, and Markdown payloads
 - __init__(which_fn=None,run_cmd=None,auto_format=False): Bind optional binary lookup, subprocess runner, and ingest auto_format flag
 - clear_js_syntax_cache(): Clear the in-memory JavaScript syntax validation cache
 - clean_zero_width(text): Strip BOM and zero-width spaces and normalize non-breaking spaces
@@ -8651,7 +8658,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - executeAction(action_id,payload=None): Execute run_health_sweep or stage_repair_prompt portal actions
 - dispatchRequest(method,raw_target,headers=None,body=b''): Dispatch HTTP requests across dashboard, API, and Borg routes
 - createHttpServer(host=DEFAULT_HOST,port=None,bind_and_activate=True): Create a ThreadingHTTPServer bound to this HealthPortalServer
-
+---
 # trawler Project Interface Index
 ## 1. CLI (bin/)
 ### trawler/bin/trawler_cli.py (592L) - Zero-CWD CLI entrypoint for the trawler scheduled URL execution engine
