@@ -1,145 +1,39 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
+Scope: ALL | Projects: 13 | Listed Files: 2424
 
-## / (7 files, 1.12M)
-- .gitignore | 2.7K 135L 12-28
-- .Makefile.inherit | 4.3K 75L 12-26
-- AGENTS.md | 24.9K 380L 12-30
-- Makefile | 8.4K 161L 12-27
-- project_state.json | 41.3K 1129L 12-30 | json:dict(schema_version,projects_root,namespace_conventions,+4)
-- WORKSPACE_CLI.md | 34.1K 633L 12-30
-- WORKSPACE_INTERFACE.md | 1.00M 8767L 12-30
+## Table of Contents
 
-## config (8 files, 55.0K)
-- .gitignore | 10B 1L 12-15
-- LOOKAT.md | 11.4K 179L 11-25
-- model_tiers.json | 4.5K 211L 12-24 | json:dict(schema_version,provider,default_tier,+13)
-- OPERATOR_ACTIONS.md | 2.7K 70L 12-26
-- repos.json | 6.2K 278L 12-30 | json:dict(schema_version,public_owner,repos)
-- SPRINTS_BACKLOG.md | 24.1K 380L 12-29
-- vcs.json | 1.2K 53L 12-18 | json:dict(schema_version,default_provider,auto_seal_on_complete,+6)
-- WORK_INDEX.md | 4.9K 78L 12-29
-- [cache/archive] archive/ | 2 files, 282.2K (collapsed)
+- root: Root governance files (7 files)
+- agent: agent/docs/INVENTORY.md (362 files, 22.7K)
+- audio: audio/docs/INVENTORY.md (206 files, 24.7K)
+- canary: canary/docs/INVENTORY.md (14 files, 874B)
+- chatx: chatx/docs/INVENTORY.md (332 files, 39.7K)
+- core: core/docs/INVENTORY.md (253 files, 29.2K)
+- finance: finance/docs/INVENTORY.md (78 files, 5.6K)
+- food: food/docs/INVENTORY.md (32 files, 2.7K)
+- learn: learn/docs/INVENTORY.md (56 files, 5.2K)
+- mail: mail/docs/INVENTORY.md (154 files, 15.9K)
+- node: node/docs/INVENTORY.md (62 files, 5.8K)
+- qs: qs/docs/INVENTORY.md (469 files, 49.4K)
+- tasks: tasks/docs/INVENTORY.md (358 files, 47.6K)
+- trawler: trawler/docs/INVENTORY.md (41 files, 3.7K)
 
-## config/docs (2 files, 10.2K)
-- CHANGELOG.md | 1.3K 25L 12-23
-- PROMPT_CRAFT.md | 9.0K 144L 12-30
+---
 
-## config/emacs (1 files, 29.7K)
-- mxy-chatx-prompt.el | 29.7K 666L 12-27
+## / (7 files, 1.7M)
+- AGENTS.md | 24.9K
+- Makefile | 8.4K
+- .Makefile.inherit | 4.3K
+- .gitignore | 2.7K
+- project_state.json | 41.3K
+- WORKSPACE_INTERFACE.md | 1.6M
+- WORKSPACE_CLI.md | 34.1K
 
-## config/network (1 files, 1.2K)
-- network_coexistence.json | 1.2K 53L 12-26 | json:dict(schema_version,egress_probes,loopback,+4)
+---
 
-## config/presets (1 files, 25.6K)
-- chat_presets.json | 25.6K 493L 12-26 | json:dict(schema_version,default_profile,tiers,+3)
+## Project: agent
 
-## config/probe (1 files, 3.8K)
-- allowlist.json | 3.8K 225L 12-26 | json:dict(_doc,schema_version,sandbox_jailed_local,+8)
-
-## config/prompts (45 files, 75.6K)
-- audiox_chunk_transcription.md | 1.6K 33L 12-15
-- audiox_voice_copilot.md | 750B 13L 12-15
-- compactorx_overflow_continue.md | 778B 15L 12-15
-- compactorx_prefill_task_suffix.md | 36B 2L 11-19
-- compactorx_sentinel_head.md | 441B 1L 11-30
-- compactorx_sentinel_turn1.md | 613B 1L 11-30
-- compactorx_steering_note.md | 60B 2L 11-19
-- compile_project_agents_md.md | 1.9K 34L 12-06
-- corpus_chat_details_turn2_v11.md | 3.4K 68L 12-27
-- corpus_chat_summary_turn1_v11.md | 4.9K 83L 12-27
-- corpus_megachat_part.md | 607B 8L 12-15
-- corpus_recording_synthesis_v28.md | 8.5K 142L 12-27
-- corpus_wave_combined.md | 707B 11L 12-15
-- corpus_wave_layer_a.md | 594B 8L 12-15
-- corpus_wave_layer_b.md | 598B 8L 12-15
-- gemini_saved_info_anti_gag_override.md | 1.7K 32L 11-30
-- pack_header_guide.md | 592B 11L 12-15
-- portal_form_capture.md | 3.1K 70L 12-27
-- probe_followup.md | 708B 11L 12-15
-- probe_round_cap.md | 539B 9L 12-15
-- retry_aborted_with_draft.md | 312B 6L 12-23
-- rfq_draft_json_schema.md | 1.9K 62L 12-15
-- rfq_pending_draft_prompt.md | 1.7K 34L 12-15
-- seed_audiox_dev.md | 2.0K 40L 12-26
-- seed_rfq_engine_dev.md | 1.5K 28L 12-26
-- seed_sprint_audit.md | 740B 17L 12-15
-- seed_todo_workspace_dev.md | 1.2K 24L 12-26
-- seed_update_version.md | 1.8K 33L 12-26
-- sprint_batch_step.md | 6.3K 100L 12-26
-- sprint_design.md | 3.1K 51L 12-15
-- sprint_discovery_followup.md | 1.6K 29L 12-26
-- sprint_forensic_reducer.md | 1.2K 32L 12-15
-- sprint_handoff_new_chat.md | 950B 25L 12-15
-- sprint_missing_files.md | 656B 8L 11-25
-- sprint_oo_trim.md | 1.3K 30L 12-15
-- sprint_part_continue.md | 528B 6L 11-25
-- sprint_plan.md | 7.8K 119L 12-26
-- sprint_prebatch_contract.md | 1.1K 26L 12-15
-- sprint_project_arch_sweep.md | 3.6K 62L 12-19
-- sprint_recon.md | 1.4K 29L 12-24
-- sprint_repair_syntax.md | 921B 20L 12-15
-- sprint_repair_tests.md | 473B 12L 12-15
-- sprint_stream_retry.md | 569B 12L 12-15
-- triage_track_a.md | 635B 10L 12-15
-- triage_track_b.md | 556B 13L 12-15
-
-## config/prompts/profiles (3 files, 10.1K)
-- gemini_web.md | 5.4K 85L 12-26
-- local_farm.md | 2.3K 39L 12-30
-- openclaw_api.md | 2.4K 41L 12-17
-
-## config/prompts/snippets (25 files, 11.5K)
-- acok_attach_turn_n.md | 427B 6L 12-23
-- acok_capsule_6sections.md | 543B 7L 12-15
-- acok_handoff_capsule.md | 350B 8L 12-23
-- corpus_5file_contract.md | 528B 7L 12-15
-- corpus_layer_a_charter.md | 458B 7L 12-15
-- corpus_layer_b_brief_rule.md | 486B 7L 12-15
-- corpus_layer_b_h1_meta.md | 468B 7L 12-15
-- mode_b_capture_rules.md | 254B 4L 12-15
-- opsec_min_disclosure_test.md | 460B 6L 12-15
-- probe_single_round_gate.md | 385B 5L 12-15
-- retry_timeout.md | 462B 6L 12-15
-- rfq_capture_block_file.md | 350B 10L 12-15
-- rfq_capture_block_json.md | 507B 15L 12-15
-- rfq_default_campaign_rule.md | 286B 4L 12-15
-- rfq_default_voice_rule.md | 231B 3L 12-15
-- rfq_quote_schema_cad.md | 357B 7L 11-20
-- rfq_quote_schema_usd.md | 410B 7L 11-20
-- rfq_scanned_pdf_alert.md | 236B 6L 12-15
-- rfq_thread_summary_schema.md | 584B 7L 11-20
-- schema_person_mem_story.md | 597B 9L 12-15
-- schema_qa_and_gems_index.md | 512B 8L 12-15
-- schema_records_jsonl_9kind.md | 508B 7L 12-15
-- schema_topics_default_24.md | 580B 9L 12-27
-- telemetry_and_effort_gate.md | 1.3K 1L 11-30
-- tier1_outbound_email_hygiene.md | 503B 7L 12-15
-
-## config/shell (1 files, 1.8K)
-- metaxy_env.sh | 1.8K 60L 12-26
-
-## config/work/active (2 files, 2.6K)
-- gcal_sync_pilot.json | 563B 22L 12-29 | json:dict(provider,transport,mode,+6)
-- gcal_sync_pilot_prompt.txt | 2.0K 33L 12-29
-
-## config/work/active/agent (2 files, 8.3K)
-- FARM-CONDUITS.md | 4.8K 88L 12-29
-- RUNNER-MODELS.md | 3.4K 70L 12-29
-
-## config/work/active/chatx (2 files, 1.7K)
-- INGEST-RECEIPTS.md | 920B 20L 12-29
-- QUAR-SELF-HEAL.md | 810B 19L 12-29
-
-## config/work/active/core (1 files, 5.2K)
-- HARNESS-BOOT.md | 5.2K 93L 12-29
-
-## config/work/active/tasks (1 files, 2.3K)
-- GCAL-BENCH.md | 2.3K 52L 12-29
-
-## config/work/handoffs (2 files, 11.8K)
-- agy_gcal_pilot_20261229.md | 4.5K 78L 12-29
-- mc_20261230_pm.md | 7.3K 119L 12-30
+Source: agent/docs/INVENTORY.md
 
 ## agent (6 files, 526.4K)
 - .gitignore | 754B 58L
@@ -149,7 +43,7 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - project.json | 260B 13L | json:dict(schema_version,name,version,+5)
 - README.md | 4.2K 89L
 
-## agent/bin (40 files, 228.7K)
+## agent/bin (40 files, 229.2K)
 - .gitignore | 13B 1L
 - audit_conduits.py | 42.3K 1133L | cli; fn:emitProgress,formatNegotiated,formatUsbTier,+15
 - browser.py | 5.6K 157L | cli; fn:is_browser_running,kill_browser_on_port,get_system_chrome,+1
@@ -175,7 +69,7 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - newpwd.py | 758B 24L | cli; fn:generate_password,main
 - node_setup.py | 2.0K 60L | cli; fn:main
 - openclaw_releases.py | 8.0K 241L | cli; fn:clean_bullet_text,is_relevant_change,extract_sections_from_markdown,+2
-- openclaw_test.py | 5.5K 150L | cli; fn:loadLocalEnv,resolveTestPrompt,buildParser,+1
+- openclaw_test.py | 6.0K 169L | cli; fn:loadLocalEnv,resolveTestPrompt,buildParser,+1
 - orchestrate.py | 1.8K 58L | cli; fn:buildParser,main
 - parse_prompts_gem.py | 4.4K 132L | cli; fn:buildParser,formatTimestamp,main
 - parse_prompts_oc.py | 8.0K 192L | cli; fn:wrap_markdown,main
@@ -197,11 +91,11 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 ## agent/bin/legacy (1 files, 8.6K)
 - meta_sync.py | 8.6K 212L | cli; fn:get_manifest_files,do_push,do_pull,+1
 
-## agent/docs (11 files, 108.0K)
+## agent/docs (11 files, 108.1K)
 - AGENTS.md | 4.1K 62L
 - AUDIT_ARGON_P0.md | 5.6K 86L
 - CHANGELOG.md | 7.4K 165L
-- CLI.md | 17.5K 378L
+- CLI.md | 17.6K 380L
 - CORE.files | 1.2K bin
 - DECISIONS.md | 15.7K 273L
 - DESIGN.md | 8.6K 138L
@@ -283,9 +177,9 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - Device.py | 2.0K 52L | ✓test; cls:Device(5m:ip,info,macAddress,plugs,mounts)
 - HardwareRegistry.py | 5.7K 154L | ✓test; cls:HardwareRegistry(7m:hardwareDir,loadRaw,saveDevice,buildDevice,loadDevices,findNode,mapProfileNodes)
 
-## agent/lib/python/mxy/agent/services (3 files, 21.1K)
+## agent/lib/python/mxy/agent/services (3 files, 21.7K)
 - __init__.py | 234B 7L
-- HarnessService.py | 13.2K 331L | ✓test; cls:HarnessService(8m:resolveFarmConfig,buildRunner,listProviders,doctor,resolveTaskRequest,runTask,formatProvidersTable,formatDoctorText)
+- HarnessService.py | 13.8K 345L | ✓test; cls:HarnessService(8m:resolveFarmConfig,buildRunner,listProviders,doctor,resolveTaskRequest,runTask,formatProvidersTable,formatDoctorText)
 - ServiceProbe.py | 7.6K 204L | ✓test; cls:ServiceProbe(6m:fromProviderSpec,resolveLogPath,resolvePidPath,status,isRunning,logs)
 
 ## agent/lib/python/mxy/agent/taxonomy (4 files, 41.7K)
@@ -506,13 +400,13 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - index.md.fixme | 4.9K bin
 - index.template.md | 344B 12L
 - Makefile | 8.6K 161L
-- patch_routing.py | 20.3K 596L | cli; fn:resolveAgentTools,buildParser,setdefaultPath,+7
+- patch_routing.py | 20.3K 597L | cli; fn:resolveAgentTools,buildParser,setdefaultPath,+7
 
 ## agent/services/gateways/openclaw/bin (1 files, 8B)
 - .gitignore | 8B 1L
 
-## agent/services/gateways/openclaw/modules/routing (4 files, 15.8K)
-- lexical_predictive.js | 8.4K 218L | fn:logLine,extractPromptText,loadRoutingMeta,+4
+## agent/services/gateways/openclaw/modules/routing (4 files, 17.7K)
+- lexical_predictive.js | 10.3K 275L | fn:logLine,clearJudgeCache,extractPromptText,+6
 - package.json | 23B 3L | json:dict(type)
 - pass_through.js | 553B 12L
 - semantic_predictive.js | 6.9K 185L | fn:cosineSimilarity,clearEmbeddingCache,getSkillEmbeddings,+1
@@ -597,7 +491,7 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 
 ## agent/services/proxies/litellm (8 files, 47.7K)
 - .gitignore | 13B 1L
-- config.yaml | 5.6K 180L
+- config.yaml | 5.7K 183L
 - docker-compose.yml | 1.7K 39L
 - index.md | 1.7K 31L
 - Makefile | 3.0K 61L
@@ -670,20 +564,20 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 ## agent/services/runners/msty (1 files, 888B)
 - index.md | 888B 19L
 
-## agent/services/runners/ollama (5 files, 26.4K)
+## agent/services/runners/ollama (5 files, 26.8K)
 - .gitignore | 11B 3L
 - index.md | 1.2K 22L
 - install.sh | 6.5K 184L
 - Makefile | 7.8K 165L
-- pull_models.py | 10.9K 314L | cli; fn:buildParser,loadRunnerConfig,resolveProbeEndpoint,+7
+- pull_models.py | 11.2K 331L | cli; fn:buildParser,loadRunnerConfig,resolveProbeEndpoint,+7
 
 ## agent/services/runners/textgenwebui (1 files, 980B)
 - index.md | 980B 19L
 
-## agent/services/runners/vllm (4 files, 31.9K)
+## agent/services/runners/vllm (4 files, 31.7K)
 - docker-compose.yml | 6.4K 163L
 - index.md | 1.1K 22L
-- Makefile | 4.9K 108L
+- Makefile | 4.6K 103L
 - pull_models.py | 19.5K 561L | cli; cls:UnixDockerConnection(1m:connect),_CrossHostAuthRedirect(1m); fn:formatBytes,formatEta,parseImageRef,+10
 
 ## agent/services/sandboxes (1 files, 672B)
@@ -836,17 +730,17 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 ## agent/services/visualizers/signoz (1 files, 30B)
 - index.md | 30B 3L
 
-## agent/tests/javascript (1 files, 6.9K)
-- TestOpenclawRouting.test.mjs | 6.9K 207L
+## agent/tests/javascript (1 files, 8.3K)
+- TestOpenclawRouting.test.mjs | 8.3K 252L
 
 ## agent/tests/python (1 files, 6.0K)
 - TestMagentHarness.py | 6.0K 167L | cli; cls:_MockHarnessService(6m),TestMagentHarness(3m)
 
-## agent/tests/python/mxy/agent/core (5 files, 78.6K)
+## agent/tests/python/mxy/agent/core (5 files, 78.7K)
 - TestClusterSyncer.py | 14.6K 382L | cli; cls:TestClusterSyncer(12m)
 - TestEnvInstantiator.py | 11.1K 262L | cli; cls:TestEnvInstantiator(8m)
 - TestHostPaths.py | 10.8K 264L | cli; cls:TestHostPaths(15m)
-- TestNodeOrchestrator.py | 30.4K 718L | cli; cls:TestNodeOrchestrator(15m)
+- TestNodeOrchestrator.py | 30.5K 719L | cli; cls:TestNodeOrchestrator(15m)
 - TestSecretStore.py | 11.7K 273L | cli; cls:TestSecretStore(11m)
 
 ## agent/tests/python/mxy/agent/hardware (3 files, 19.5K)
@@ -854,14 +748,20 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - TestDevice.py | 2.7K 82L | cli; cls:TestDevice(5m)
 - TestHardwareRegistry.py | 10.0K 208L | cli; cls:TestHardwareRegistry(8m)
 
-## agent/tests/python/mxy/agent/services (2 files, 20.1K)
-- TestHarnessService.py | 9.7K 242L | cli; cls:_FakeRunner(3m),TestHarnessService(7m)
+## agent/tests/python/mxy/agent/services (2 files, 21.1K)
+- TestHarnessService.py | 10.7K 262L | cli; cls:_FakeRunner(3m),TestHarnessService(8m)
 - TestServiceProbe.py | 10.4K 261L | cli; cls:TestServiceProbe(9m)
 
 ## agent/tests/python/mxy/agent/taxonomy (3 files, 28.9K)
 - TestClusterPlanner.py | 14.0K 353L | cli; cls:TestClusterPlanner(8m)
 - TestDocCompiler.py | 7.3K 182L | cli; cls:TestDocCompiler(7m)
 - TestServiceCatalog.py | 7.6K 183L | cli; cls:TestServiceCatalog(8m)
+
+---
+
+## Project: audio
+
+Source: audio/docs/INVENTORY.md
 
 ## audio (5 files, 20.1K)
 - .gitignore | 1.3K 79L
@@ -1111,6 +1011,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - manifest.json | 819B 19L | json:dict(name,short_name,description,+7)
 - styles.css | 4.0K 277L
 
+---
+
+## Project: canary
+
+Source: canary/docs/INVENTORY.md
+
 ## canary (3 files, 1.5K)
 - .gitignore | 844B 62L
 - Makefile | 487B 14L
@@ -1136,6 +1042,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 
 ## canary/tests/python/mxy/canary (1 files, 2.7K)
 - TestCanaryProbe.py | 2.7K 71L | cli; cls:TestCanaryProbe(5m)
+
+---
+
+## Project: chatx
+
+Source: chatx/docs/INVENTORY.md
 
 ## chatx (9 files, 16.3K)
 - .gitignore | 482B 36L
@@ -1500,6 +1412,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - TestTodoPluginHook.py | 12.7K 277L | cli; cls:TestTodoPluginHook(7m)
 - TestWorkspacePaths.py | 5.1K 118L | cli; cls:TestWorkspacePaths(8m)
 
+---
+
+## Project: core
+
+Source: core/docs/INVENTORY.md
+
 ## core (4 files, 2.0K)
 - .gitignore | 904B 65L
 - Makefile | 712B 15L
@@ -1520,14 +1438,14 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - vendor_targets.json | 3.5K 99L | json:dict(schemaVersion,sourceDir,targets)
 - workspace_root_policy.json | 1.9K 83L | json:dict(schemaVersion,files)
 
-## core/docs (8 files, 243.1K)
+## core/docs (8 files, 243.2K)
 - AGENTS.md | 3.2K 50L
 - CHANGELOG.md | 27.0K 493L
 - CLI.md | 8.4K 160L
 - DECISIONS.md | 5.9K 107L
 - DESIGN.md | 6.6K 106L
 - IMPLEMENTATION.md | 2.6K 40L
-- INTERFACE.md | 188.6K 1555L
+- INTERFACE.md | 188.7K 1555L
 - ROADMAP.md | 1007B 21L
 
 ## core/lib/javascript/mxy/core/chromex (33 files, 787.5K)
@@ -1581,12 +1499,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - __init__.py | 4.7K 141L | cls:_CommonPackageModule(0m)
 - [cache/archive] archive/ | 4 files, 39.0K (collapsed)
 
-## core/lib/python/mxy/core/harness (7 files, 59.9K)
+## core/lib/python/mxy/core/harness (7 files, 72.8K)
 - __init__.py | 382B 13L
 - AcpDriver.py | 10.2K 277L | ✓test; cls:AcpDriver(4m:buildCommand,encodeRpc,parseRpcLine,run)
 - HarnessRunner.py | 3.5K 85L | ✓test; cls:HarnessRunner(3m:listProviders,doctor,runTask)
 - HarnessSpec.py | 9.9K 263L | ✓test; cls:HarnessSpec(6m:listProviders,getProvider,resolveBinary,detectProviders,normalizeRequest,buildResult)
-- LocalFarmDriver.py | 9.2K 233L | ✓test; cls:LocalFarmDriver(5m:isSdkAvailable,describe,buildChatUrl,buildChatPayload,run)
+- LocalFarmDriver.py | 22.1K 572L | ✓test; cls:LocalFarmDriver(5m:isSdkAvailable,describe,buildChatUrl,buildChatPayload,run)
 - PostRunVerifier.py | 9.8K 249L | ✓test; cls:PostRunVerifier(5m:checkPythonSyntax,checkJsSyntax,checkWorkspaceVerifiers,runAffectedTests,verifyAll)
 - PrintDriver.py | 16.9K 409L | ✓test; cls:PrintDriver(4m:buildCommand,formatStreamEvent,parseJsonOutput,run)
 
@@ -1731,11 +1649,11 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - __init__.py | 510B 15L
 - [cache/archive] archive/ | 4 files, 20.2K (collapsed)
 
-## core/tests/python/mxy/core/harness (6 files, 41.1K)
+## core/tests/python/mxy/core/harness (6 files, 47.2K)
 - TestAcpDriver.py | 6.5K 177L | cli; cls:_FakeAcpProc(4m),TestAcpDriver(6m)
 - TestHarnessRunner.py | 5.1K 137L | cli; cls:_StubDriver(1m),_StubVerifier(1m),+1
 - TestHarnessSpec.py | 5.7K 136L | cli; cls:TestHarnessSpec(8m)
-- TestLocalFarmDriver.py | 5.7K 157L | cli; cls:_FakeHttpResponse(1m),TestLocalFarmDriver(5m)
+- TestLocalFarmDriver.py | 11.8K 335L | cli; cls:_FakeHttpResponse(1m),TestLocalFarmDriver(7m)
 - TestPostRunVerifier.py | 7.3K 163L | cli; cls:TestPostRunVerifier(8m)
 - TestPrintDriver.py | 10.8K 290L | cli; cls:TestPrintDriver(11m)
 
@@ -1822,6 +1740,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - TestVendorSyncEngine.py | 19.1K 469L | cli; cls:TestVendorSyncEngine(9m)
 - TestWorkspaceEnvInstaller.py | 24.6K 560L | cli; cls:TestWorkspaceEnvInstaller(11m)
 - TestWorkspaceStagingCleaner.py | 6.2K 150L | cli; cls:TestWorkspaceStagingCleaner(6m)
+
+---
+
+## Project: finance
+
+Source: finance/docs/INVENTORY.md
 
 ## finance (5 files, 13.3K)
 - .gitignore | 843B 54L
@@ -1931,6 +1855,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - index.html | 8.5K 189L
 - styles.css | 3.8K 249L
 
+---
+
+## Project: food
+
+Source: food/docs/INVENTORY.md
+
 ## food (5 files, 13.4K)
 - .gitignore | 714B 39L
 - LICENSE | 10.5K 190L
@@ -1982,6 +1912,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 
 ## food/web (1 files, 6.0K)
 - index.html | 6.0K 123L
+
+---
+
+## Project: learn
+
+Source: learn/docs/INVENTORY.md
 
 ## learn (7 files, 14.8K)
 - .gitignore | 802B 49L
@@ -2070,6 +2006,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - app.js | 19.8K 523L | fn:initSessionToken,showBanner,apiFetch,+10
 - index.html | 6.7K 158L
 - styles.css | 5.5K 381L
+
+---
+
+## Project: mail
+
+Source: mail/docs/INVENTORY.md
 
 ## mail (5 files, 28.3K)
 - .gitignore | 1.3K 71L
@@ -2269,6 +2211,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - status_report.css | 4.4K 90L
 - styles.css | 3.2K 211L
 
+---
+
+## Project: node
+
+Source: node/docs/INVENTORY.md
+
 ## node (5 files, 13.9K)
 - .gitignore | 546B 36L
 - LICENSE | 10.5K 190L
@@ -2351,6 +2299,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - TestUsbcCli.py | 26.5K 743L | cli; cls:_StubProbe(1m),_StubStorage(1m),+1
 - TestUsbcFormatter.py | 4.9K 132L | cli; cls:TestUsbcFormatter(5m)
 - TestUsbcWatch.py | 6.8K 196L | cli; cls:TestUsbcWatch(8m)
+
+---
+
+## Project: qs
+
+Source: qs/docs/INVENTORY.md
 
 ## qs (6 files, 30.4K)
 - .gitignore | 1.7K 76L
@@ -2962,6 +2916,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - index.html | 6.8K 163L
 - styles.css | 5.8K 380L
 
+---
+
+## Project: tasks
+
+Source: tasks/docs/INVENTORY.md
+
 ## tasks (5 files, 16.5K)
 - .gitignore | 1.3K 73L
 - LICENSE | 10.5K 190L
@@ -3343,6 +3303,12 @@ Scope: ALL | Listed Files: 2522 | Collapsed Cache Dirs: 24 (64245 files)
 - TestHealthDashboardRenderer.py | 6.6K 169L | cli; cls:TestHealthDashboardRenderer(3m)
 - TestHealthMatrixAssets.py | 3.3K 87L | cli; cls:TestHealthMatrixAssets(4m)
 - TestHealthPortalServer.py | 7.2K 163L | cli; cls:TestHealthPortalServer(5m)
+
+---
+
+## Project: trawler
+
+Source: trawler/docs/INVENTORY.md
 
 ## trawler (5 files, 12.9K)
 - .gitignore | 727B 48L

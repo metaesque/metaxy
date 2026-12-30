@@ -184,7 +184,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD OpenClaw Gateway routing tester backed by HostPaths and SecretStore.
 - **Invoke:** python3 agent/bin/openclaw_test.py
-- **Flags:** -t, --type, -a, --agent, --host
+- **Flags:** -t, --type, -p, --prompt, -a, --agent, --host, --timeout
 
 ### agent/bin/orchestrate.py
 
