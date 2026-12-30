@@ -7,17 +7,17 @@ Legend: Read-only synced common copies remain owned by common/; zero hashes.
 
 ## Table of Contents
 
-- agent: agent/docs/INTERFACE.md (172 lines, 21.2K)
+- agent: agent/docs/INTERFACE.md (186 lines, 23.0K)
 - audio: audio/docs/INTERFACE.md (1448 lines, 179.5K)
-- chatx: chatx/docs/INTERFACE.md (2646 lines, 309.0K)
-- core: core/docs/INTERFACE.md (1484 lines, 180.3K)
+- chatx: chatx/docs/INTERFACE.md (2693 lines, 315.4K)
+- core: core/docs/INTERFACE.md (1545 lines, 187.5K)
 - finance: finance/docs/INTERFACE.md (167 lines, 23.6K)
 - food: food/docs/INTERFACE.md (120 lines, 12.0K)
 - learn: learn/docs/INTERFACE.md (280 lines, 32.9K)
 - mail: mail/docs/INTERFACE.md (972 lines, 128.1K)
 - node: node/docs/INTERFACE.md (316 lines, 38.6K)
 - qs: qs/docs/INTERFACE.md (2765 lines, 349.5K)
-- tasks: tasks/docs/INTERFACE.md (2296 lines, 345.7K)
+- tasks: tasks/docs/INTERFACE.md (2328 lines, 352.7K)
 - trawler: trawler/docs/INTERFACE.md (167 lines, 19.9K)
 
 ---
@@ -144,6 +144,20 @@ Source: agent/docs/INTERFACE.md
   - loadDevices(self) -> Dict[str, Device] - Instantiate typed Device and ComputeNode objects for all records.
   - findNode(self, host_or_uid: str) -> Optional[Device] - Match a device by UID, name, or short hostname case-insensitively.
   - mapProfileNodes(self, profile_nodes: Sequence[Mapping[str, Any]]) -> Dict[str, Dict[str, Any]] - Cross-reference profile.json nodes against static hardware JSON records.
+
+### agent/lib/python/mxy/agent/services/HarnessService.py (247 lines, 10,225 bytes | Test: OK (agent/tests/python/mxy/agent/services/TestHarnessService.py))
+
+- Summary: Agent-level execution harness service resolving farm endpoints and secrets.
+- WMC Imports: mxy.agent (core), mxy.core (harness), mxy.core (log)
+- Class HarnessService - Wires mxy.core.harness to HostPaths state dotenvs and 0600 SecretStore.
+  - __init__(self, agent_root: Optional[str | Path] = None, secrets_dir: Optional[str | Path] = None, home_dir: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None, endpoint: Optional[str] = None, api_key: Optional[str] = None, which_fn: Optional[Any] = None, runner: Optional[Any] = None, sdk_loader: Optional[Any] = None, http_opener: Optional[Any] = None) -> None - Bind agent root, isolated secret store, and injectable harness seams.
+  - resolveFarmConfig(self) -> Dict[str, Any] - Return secret-free LiteLLM farm endpoint and credential readiness.
+  - buildRunner(self) -> Any - Return cached or freshly constructed mxy.core.harness.HarnessRunner.
+  - listProviders(self) -> List[Dict[str, Any]] - Return readiness rows across CLI and local-farm harness providers.
+  - doctor(self) -> Dict[str, Any] - Return full provider readiness and secret-free farm diagnostics.
+  - runTask(self, request: Mapping[str, Any]) -> Dict[str, Any] - Execute one vendor-neutral harness request through HarnessRunner.
+  - formatProvidersTable(cls, rows: Sequence[Mapping[str, Any]], max_width: int = DEFAULT_TABLE_WIDTH) -> str - Render provider readiness rows as a <= 80-column TextTable string.
+  - formatDoctorText(cls, report: Mapping[str, Any], max_width: int = DEFAULT_TABLE_WIDTH) -> str - Format doctor verdict, farm summary, and provider table at <= 80 cols.
 
 ### agent/lib/python/mxy/agent/services/ServiceProbe.py (204 lines, 7,799 bytes | Test: OK (agent/tests/python/mxy/agent/services/TestServiceProbe.py))
 
@@ -1657,7 +1671,7 @@ Source: chatx/docs/INTERFACE.md
 
 ## 2. Python Library Classes (lib/python/mxy/)
 
-### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (733 lines, 30,255 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
+### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (747 lines, 33,386 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
 
 - Summary: Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency.
 - Class BridgeHandler(BaseHTTPRequestHandler) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows.
@@ -1674,8 +1688,32 @@ Source: chatx/docs/INTERFACE.md
   - serveForever(cls, paths: WorkspacePaths, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, verbose: bool = False) -> None - Run the ChelaX localhost HTTP bridge daemon until interrupted.
   - log_message(self, fmt: str, *args: Any) -> None - Suppress noisy default BaseHTTPRequestHandler stderr logging.
   - do_OPTIONS(self) -> None - Handle CORS preflight OPTIONS requests.
-  - do_GET(self) -> None - Dispatch GET /ping, /status, /capabilities, /workspace-files, /raw-file, and hooks.
-  - do_POST(self) -> None - Dispatch authenticated Mode B POST routes and optional todo hooks.
+  - do_GET(self) -> None - Dispatch GET /ping, /status, /capabilities, /harness, /raw-file, and hooks.
+  - do_POST(self) -> None - Dispatch host-only /harness and authenticated Mode B POST routes.
+
+### chatx/lib/python/mxy/chatx/server/HarnessRoute.py (117 lines, 4,493 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestHarnessRoute.py))
+
+- Summary: Host-only HTTP route collaborator for GET and POST /harness on :8766.
+- WMC Imports: mxy.core (harness)
+- Class HarnessRoute - Serves GET /harness discovery and host-only POST /harness task dispatch.
+  - checkHostOnly(cls, headers: Any) -> Tuple[bool, int, str] - Fail closed with HTTP 403 whenever browser fetch/origin headers exist.
+  - buildDefaultRunner(cls, paths: WorkspacePaths, environ: Optional[Mapping[str, str]] = None, which_fn: Optional[Any] = None) -> Any - Construct a vendor-neutral HarnessRunner anchored at paths.projects_root.
+  - handleGet(cls, paths: WorkspacePaths, qs: Optional[Mapping[str, Any]] = None, runner: Optional[Any] = None) -> Tuple[int, Dict[str, Any]] - Handle GET /harness returning provider readiness and transport discovery.
+  - handlePost(cls, paths: WorkspacePaths, headers: Any, body: Mapping[str, Any], runner: Optional[Any] = None) -> Tuple[int, Dict[str, Any]] - Handle host-only POST /harness task dispatch after header validation.
+
+### chatx/lib/python/mxy/chatx/server/IngestReceiptBuilder.py (347 lines, 14,012 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestIngestReceiptBuilder.py))
+
+- Summary: Standalone 4-bucket ingest receipts and audit logger with zero tasks imports.
+- Class IngestReceiptBuilder - Computes 4-bucket ingest receipts and emits single-line INGEST_* logs.
+  - nextRequestId(cls) -> int - Return next process-local monotonic ingest request ID.
+  - extractChatId(cls, raw_scope_or_id: Any = None) -> str - Extract lowercase Gemini chat_id from URL, /app/ scope, or bare ID.
+  - parseMergeOptions(cls, body: Mapping[str, Any]) -> Tuple[Optional[bool], Optional[str], Optional[int]] - Parse tri-state merge_quarantine, quarantine_id, and turn_number.
+  - snapshotPreState(cls, paths: WorkspacePaths, rel_paths: Sequence[str]) -> Dict[str, Dict[str, Any]] - Capture pre-write SHA-256 and line counts for workspace rel_paths.
+  - buildReceipts(cls, paths: WorkspacePaths, *, pre_state: Mapping[str, Mapping[str, Any]], written_rels: Sequence[str], channel_by_rel: Optional[Mapping[str, str]] = None, todo_payload: Optional[Mapping[str, Any]] = None, quarantine_id: Optional[str] = None) -> Dict[str, Any] - Build disjoint 4-bucket ingest receipts and per-artifact op_receipts.
+  - emitStartLog(cls, *, request_id: Any, chat_scope: Optional[str] = None, chat_id: Optional[str] = None, turn: Optional[Any] = None, merge_quarantine: Optional[bool] = None, quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> str - Emit single-line INGEST_START bridge audit log.
+  - emitCommitLogs(cls, *, request_id: Any, receipts: Mapping[str, Any], quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> List[str] - Emit one INGEST_OP per artifact and a closing INGEST_COMMIT summary.
+  - emitQuarantineLog(cls, *, request_id: Any, quarantine_id: Optional[str] = None, staged_count: int = 0, error_count: int = 1, chat_scope: Optional[str] = None, chat_id: Optional[str] = None, turn: Optional[Any] = None, emit_fn: Optional[Callable[[str], None]] = None) -> str - Emit single-line INGEST_QUARANTINE audit log on ingest failure.
+  - finalizeIngestResponse(cls, paths: WorkspacePaths, payload: Dict[str, Any], *, request_id: Any, pre_state: Mapping[str, Mapping[str, Any]], written_rels: Sequence[str], channel_by_rel: Optional[Mapping[str, str]] = None, todo_res: Optional[Mapping[str, Any]] = None, quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> Dict[str, Any] - Merge optional todo receipts, attach 4-bucket fields, and emit audit logs.
 
 ### chatx/lib/python/mxy/chatx/server/PortableStager.py (268 lines, 10,703 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestPortableStager.py))
 
@@ -1720,7 +1758,7 @@ Source: chatx/docs/INTERFACE.md
   - installService(self, activate: bool = True) -> Dict[str, Any] - Install user-scope OS auto-start service artifact and optionally activate.
   - uninstallService(self, deactivate: bool = True) -> Dict[str, Any] - Deactivate and remove user-scope OS auto-start service artifact.
 
-### chatx/lib/python/mxy/chatx/server/TodoPluginHook.py (330 lines, 13,505 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestTodoPluginHook.py))
+### chatx/lib/python/mxy/chatx/server/TodoPluginHook.py (385 lines, 15,946 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestTodoPluginHook.py))
 
 - Summary: Optional runtime plugin hook dispatching to mxy.tasks only when installed.
 - Class TodoPluginHook - Lazily detects optional mxy.tasks and dispatches [TODO] blocks and routes.
@@ -1731,7 +1769,8 @@ Source: chatx/docs/INTERFACE.md
   - hasTodoChannels(cls, raw_text: str) -> bool - Return True when raw_text contains [TODO], [REM], [ADD], or [RFQ] tags.
   - supportsExtendedRoute(cls, method: str, route: str) -> bool - Return True when (method, route) belongs to optional todo routes.
   - describe(self) -> Dict[str, Any] - Return JSON-serializable optional todo plugin availability metadata.
-  - dispatchCaptureBlocks(self, raw_text: str, source_label: str = 'chelax-server', extra_opts: Optional[Mapping[str, Any]] = None) -> Dict[str, Any] - Dispatch [TODO]/[REM]/[ADD]/[RFQ] capture text to mxy.tasks if installed.
+  - extractIngestOpts(cls, body: Mapping[str, Any]) -> Dict[str, Any] - Extract tri-state quarantine and provenance options for mxy.tasks.
+  - dispatchCaptureBlocks(self, raw_text: str, source_label: str = 'chelax-server', extra_opts: Optional[Mapping[str, Any]] = None, force_dispatch: bool = False) -> Dict[str, Any] - Dispatch todo/MEM/quarantine capture text to mxy.tasks if installed.
   - dispatchExtendedGet(self, route: str, query_params: Optional[Mapping[str, Any]] = None) -> Optional[Tuple[int, Dict[str, Any]]] - Delegate supported extended GET routes to mxy.tasks when installed.
   - dispatchExtendedPost(self, route: str, body: Mapping[str, Any]) -> Optional[Tuple[int, Dict[str, Any]]] - Delegate supported extended POST routes to mxy.tasks when installed.
 
@@ -2276,7 +2315,7 @@ Source: chatx/docs/INTERFACE.md
   - static hasUnclosedCodeFence(rawMarkdownText = "") - Returns true if rawMarkdownText leaves an outer 3-to-6 backtick code fence unclosed.
   - static fnv1aHex(str = "") - Computes a deterministic 8-hex-character 32-bit FNV-1a hash of str.
 
-### chatx/lib/javascript/mxy/chatx/GemxHudView.js (2937 lines, 167,046 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxHudView.js) | Frozen Monolith: 0 net growth (ratchet <= 3115L))
+### chatx/lib/javascript/mxy/chatx/GemxHudView.js (2924 lines, 168,632 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxHudView.js) | Frozen Monolith: 0 net growth (ratchet <= 3115L))
 
 - Summary: Isolated Shadow-DOM HUD controller for gemx (v1.12.2) inside gemini.google.com:
 - Class GemxHudView - Coordinates Shadow-DOM HUD rail, drawers, override toasts, and in-page Mode B cards.
@@ -2351,7 +2390,7 @@ Source: chatx/docs/INTERFACE.md
   - static async collectVisibleTurns(harvester, collectedMap, settledKeys, walkOpts = {}) - Collects visible mounted turns in one top-to-bottom pass with 1.2s pacing and thought-skip.
   - static async run(harvester, opts = {}) - Runs unified 1-pass top-to-bottom Harvest and persists via 90s-timeout /archive-chat.
 
-### chatx/lib/javascript/mxy/chatx/HodoBridgeClient.js (750 lines, 41,128 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestHodoBridgeClient.js))
+### chatx/lib/javascript/mxy/chatx/HodoBridgeClient.js (745 lines, 41,430 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestHodoBridgeClient.js))
 
 - Summary: Localhost HTTP companion client (127.0.0.1:8766) for sync_todos.py --serve.
 - Class HodoBridgeClient - Client for all hodo-serve HTTP routes including /sprint-ledger, /report-issue, /ingest, and /probe.
@@ -2387,8 +2426,8 @@ Source: chatx/docs/INTERFACE.md
   - async archiveChat(payload = {}, opts = {}) - Archives a multi-turn Gemini conversation and thinking traces into mxy.qs via POST /archive-chat.
   - async archiveTurn(payload = {}, opts = {}) - Archives a single settled or pre-wipe aborted Gemini turn into mxy.qs via POST /archive-turn.
   - async countTokens(payloadOrText = "", opts = {}) - Counts Gemini tokens via POST /count-tokens using pure-Rust GeminiTokenCounter.
-  - async ingestCapture(rawText, opts = {}) - Validates, security-gates, and applies a Mode B capture payload via POST /ingest.
-  - async applyQuarantine(opts = {}) - Validates and promotes repaired files in tasks/data/.quarantine/ via POST /apply-quarantine.
+  - async ingestCapture(rawText, opts = {}) - Applies Mode B capture via POST /ingest with quarantine/turn options.
+  - async applyQuarantine(opts = {}) - Promotes repaired quarantine shard files via POST /apply-quarantine.
   - async openInEmacs(opts = {}) - Opens a workspace-contained file or quarantine ERRORS.txt via POST /open-in-emacs.
   - async runTests(opts = {}) - Execute jailed unit tests and static verifiers via POST /run-tests.
   - async runProbe(rawText, opts = {}) - Executes or validates a [PROBE] diagnostic block via POST /probe.
@@ -2482,6 +2521,24 @@ Source: chatx/docs/INTERFACE.md
   - installListeners() - Subscribes to window focus/blur and document visibilitychange for instant resume.
   - dispose() - Removes attached focus, blur, and visibilitychange listeners cleanly.
   - static installBootstrapPolls(ctx = {}) - Installs guarded bootstrap MutationObserver, scroll sync, title pin, and poll interval.
+
+### chatx/lib/javascript/mxy/chatx/IngestReceiptDrawer.js (437 lines, 18,633 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestIngestReceiptDrawer.js))
+
+- Summary: Tracks per-chat pending quarantine state and renders 4-bucket HUD receipts.
+- Class IngestReceiptDrawer - Manages chat-scoped pending quarantine state and inline Mode B receipt drawers.
+  - constructor(opts = {}) - Initializes per-scope pending quarantine and cleared-ID maps.
+  - static getOrCreate(hud) - Lazily returns or attaches an IngestReceiptDrawer singleton onto hud.
+  - static normalizePendingQuarantine(raw = null, fallbackScope = "") - Normalizes a raw pending quarantine object into canonical HUD state or null.
+  - static extractPendingFromTurns(turns = [], scopeKey = "") - Extracts pending quarantine metadata from recent self-heal prompt markers.
+  - syncFromStatus(statusData = null, scopeKey = "") - Synchronizes active pending quarantine state from a GET /status payload.
+  - recordQuarantineFailure(respData = null, scopeKey = "", meta = {}) - Records an active pending quarantine batch from a 400/422 bridge response.
+  - recordIngestOutcome(respData = null, scopeKey = "") - Updates or clears pending quarantine state after a 200 POST /ingest response.
+  - getPendingQuarantine(scopeKey = "", turns = null) - Returns active pending quarantine metadata for scopeKey or prompt markers.
+  - clearPendingQuarantine(scopeKey = "", quarantineId = "") - Clears active pending quarantine state and tombstones promoted quarantineId.
+  - static normalizeReceiptPayload(data = null) - Normalizes a bridge ingest payload into the 4 disjoint receipt buckets.
+  - static formatReceiptSummary(data = null, actionPrefix = "Applied") - Formats 4-bucket receipt summary, reserving (0 changes) strictly for no-ops.
+  - static buildSuccessBadge(data = null, actionPrefix = "Applied", timingsSummary = "") - Builds the complete Mode B success badge string with 4-bucket summary.
+  - static renderReceiptDrawer(hud, block, bottomBar, barScope) - Renders or updates the expandable inline 4-bucket receipt drawer under bottomBar.
 
 ### chatx/lib/javascript/mxy/chatx/InteractivePickerFailOpenPolicy.js (186 lines, 10,098 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestInteractivePickerFailOpenPolicy.js))
 
@@ -2764,7 +2821,7 @@ Source: chatx/docs/INTERFACE.md
   - async insertPromptBySlug(slug, opts = {}) - Inserts the named prompt template unsent into Gemini's composer without auto-sending.
   - renderDrawer(drawerTitleEl, drawerBodyEl, opts = {}) - Renders the searchable Insert Named Prompt picklist inside the GemX inspector drawer.
 
-### chatx/lib/javascript/mxy/chatx/QuarantineRepairController.js (683 lines, 35,152 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineRepairController.js))
+### chatx/lib/javascript/mxy/chatx/QuarantineRepairController.js (741 lines, 38,013 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineRepairController.js))
 
 - Summary: Computes 422 quarantine metrics, monotonic YOLO gates, & repair prompts.
 - Class QuarantineRepairController - Evaluates monotonic 422 repair progress and dispatches Mode B fix prompts.
@@ -2777,12 +2834,14 @@ Source: chatx/docs/INTERFACE.md
   - static evaluateYoloRepairDecision({ attempt = 1, baselineMetrics = null, currentMetrics = null, previousSignatures = [], baseMaxAttempts = 1, maxAttempts = null, monotonicMaxAttempts = QuarantineRepairController.MAX_YOLO_AUTO_REPAIR_ATTEMPTS, autonomyMode = "yolo", baseGear = "MED", batchId = "batch", } = {}) - Evaluates 3-round YOLO 422 auto-repair, dedup halt, and gear step.
   - static formatHeadroomContractLines(targetPaths = [], preflightData = null, workspaceFiles = []) - Formats zero-backtick per-file [OO-HEADROOM] contract lines for targets.
   - static extractStagedQuarantineFiles(diagInput = {}, qInfo = null, qErrors = []) - Extract validated staged_quarantine_files excluding broken targets.
+  - static extractQuarantineId(diagInput = null, qInfo = null) - Extracts turn-scoped quarantine_id from 422 payloads, state, or prompt text.
+  - static extractQuarantineBinding(diagInput = {}, qInfo = null, qErrors = []) - Extracts normalized quarantine_id, stagedFiles, and paths from 422 data.
   - static buildModeBRepairPrompt({ blockState = {}, block = null, preflightData = null, workspaceFiles = [], gear = "MED", } = {}) - Builds a zero-backtick Mode B 422 repair prompt via PromptCatalog.
   - static resetControllerQuarantineState(ctrl) - Resets per-batch quarantine repair counters and signature history.
   - static async handleSprintIngestFailure(ctrl, ingRes, actionableBlocks = [], primaryBlock = null) - Handles SprintController ingest 409, 422 3-round YOLO, and 400 gates.
   - static async dispatchSendErrorToFix(hud, block, opts = {}) - Hydrates headroom via /batch-preflight and dispatches the Mode B fix prompt.
 
-### chatx/lib/javascript/mxy/chatx/QuarantineView.js (458 lines, 21,811 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineView.js))
+### chatx/lib/javascript/mxy/chatx/QuarantineView.js (616 lines, 29,603 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineView.js))
 
 - Summary: Collaborator for Mode B quarantine panels, 1-click Copy Error buttons,
 - Class QuarantineView - Renders Mode B quarantine panels, error copy controls, and Emacs/promote actions.
@@ -2791,8 +2850,10 @@ Source: chatx/docs/INTERFACE.md
   - static async sendErrorToFix(hud, block, opts = {}) - Formats 422 diagnostics + OO-HEADROOM contract and dispatches a fix turn.
   - static async openInEmacs(hud, relPath = null, line = 1, opts = {}) - Opens a workspace or quarantine error file in Emacs via POST /open-in-emacs.
   - static async promoteQuarantine(hud, block, opts = {}) - Validates and promotes repaired quarantine shard files via POST /apply-quarantine.
+  - static resolvePendingQuarantine(hud, block = null, st = null) - Resolves active pending quarantine batch metadata for the current chat/tab.
+  - static renderPendingQuarantineBanner(hud, block, bottomBar, barScope) - Renders or removes the amber warning banner when staged files remain unpromoted.
   - static renderQuarantinePanel(hud, block, bottomBar, barScope) - Renders or updates the red Mode B quarantine jump panel beneath bottomBar.
-  - static appendCaptureGateButtons(hud, block, st, rightEl, mkBtn) - Appends Apply, Emacs, Promote, Force Overwrite, and 422 gate buttons to rightEl.
+  - static appendCaptureGateButtons(hud, block, st, rightEl, mkBtn) - Appends Apply, Merge/Delta-Only, Emacs, Promote, and 422 gate buttons.
   - static syncTallBlockTopStrip(hud, block, host, barScope, bottomBar, chanSummary, folded, minLines, mkBtn, onToggleFold) - Renders or removes the top jump/fold strip on tall Mode B capture blocks.
 
 ### chatx/lib/javascript/mxy/chatx/QuotaHudPillController.js (370 lines, 14,964 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuotaHudPillController.js))
@@ -4351,6 +4412,67 @@ Source: core/docs/INTERFACE.md
   - fromDict(cls, raw: Mapping[str, Any]) -> 'CasProvenanceEntry' - Hydrate CasProvenanceEntry from a parsed JSON dictionary.
   - fromJsonlLine(cls, line: str) -> 'CasProvenanceEntry' - Parse a single JSONL line into a CasProvenanceEntry.
 
+### core/lib/python/mxy/core/harness/AcpDriver.py (277 lines, 10,424 bytes | Test: OK (core/tests/python/mxy/core/harness/TestAcpDriver.py))
+
+- Summary: ACP v1 stdio JSON-RPC 2.0 execution driver for unmodified CLI agents.
+- Class AcpDriver - Drives ACP v1 JSON-RPC 2.0 stdio sessions with bounded timeouts.
+  - __init__(self, popen_fn: Optional[PopenFn] = None, which_fn: Optional[WhichFn] = None, clock_fn: Optional[ClockFn] = None) -> None - Bind injectable subprocess, binary lookup, and monotonic clock seams.
+  - buildCommand(self, request: Mapping[str, Any], binary_path: Optional[str] = None) -> List[str] - Build unmodified ACP v1 stdio command argv for the target provider.
+  - encodeRpc(cls, method: str, params: Optional[Mapping[str, Any]] = None, req_id: Optional[int] = None) -> str - Serialize one newline-delimited JSON-RPC 2.0 message.
+  - parseRpcLine(cls, raw_line: str) -> Optional[Dict[str, Any]] - Parse one stdout line as a JSON-RPC object, returning None if noise.
+  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Run one bounded ACP v1 stdio task and return a canonical result.
+
+### core/lib/python/mxy/core/harness/HarnessRunner.py (85 lines, 3,593 bytes | Test: OK (core/tests/python/mxy/core/harness/TestHarnessRunner.py))
+
+- Summary: Vendor-neutral execution harness orchestrating drivers and verifiers.
+- Class HarnessRunner - Coordinates provider readiness, transport dispatch, and post-run checks.
+  - __init__(self, projects_root: Optional[str | Path] = None, which_fn: Optional[WhichFn] = None, acp_driver: Optional[AcpDriver] = None, print_driver: Optional[PrintDriver] = None, farm_driver: Optional[LocalFarmDriver] = None, verifier: Optional[PostRunVerifier] = None) -> None - Bind workspace root, transport drivers, and post-run verifier seams.
+  - listProviders(self) -> List[Dict[str, Any]] - Return readiness rows for all CLI and local-farm providers.
+  - doctor(self) -> Dict[str, Any] - Return aggregate provider readiness and local-farm diagnostic report.
+  - runTask(self, request: Mapping[str, Any]) -> Dict[str, Any] - Normalize request, execute driver, and optionally run PostRunVerifier.
+
+### core/lib/python/mxy/core/harness/HarnessSpec.py (262 lines, 10,122 bytes | Test: OK (core/tests/python/mxy/core/harness/TestHarnessSpec.py))
+
+- Summary: Vendor-neutral provider catalog, request normalization, and result schema.
+- Class HarnessSpec - Defines provider specs, transport rules, and normalized harness I/O.
+  - listProviders(cls) -> List[Dict[str, Any]] - Return sorted deep copies of all registered provider specs.
+  - getProvider(cls, provider_id: str) -> Dict[str, Any] - Return a deep copy of the named provider spec or raise ValueError.
+  - resolveBinary(cls, provider_id: str, transport: Optional[str] = None, which_fn: Optional[WhichFn] = None) -> Optional[str] - Resolve executable path for provider and transport via which_fn.
+  - detectProviders(cls, which_fn: Optional[WhichFn] = None, farm_config: Optional[Mapping[str, Any]] = None) -> List[Dict[str, Any]] - Probe host binaries and farm config offline and return readiness rows.
+  - normalizeRequest(cls, payload: Mapping[str, Any]) -> Dict[str, Any] - Validate and normalize a vendor-neutral harness task request dict.
+  - buildResult(cls, provider: str, transport: str, ok: bool, output: str = '', exit_code: int = 0, duration_ms: int = 0, parsed_json: Optional[Any] = None, stderr: str = '', error: str = '', verification: Optional[Dict[str, Any]] = None, meta: Optional[Mapping[str, Any]] = None) -> Dict[str, Any] - Construct canonical JSON-serializable execution result payload.
+
+### core/lib/python/mxy/core/harness/LocalFarmDriver.py (233 lines, 9,434 bytes | Test: OK (core/tests/python/mxy/core/harness/TestLocalFarmDriver.py))
+
+- Summary: Local-farm LiteLLM driver with optional SDK and stdlib urllib fallback.
+- Class LocalFarmDriver - Executes prompts against local litellm-proxy via SDK or OpenAI HTTP.
+  - __init__(self, endpoint: Optional[str] = None, api_key: Optional[str] = None, default_model: str = DEFAULT_MODEL, sdk_loader: Optional[SdkLoader] = None, http_opener: Optional[HttpOpener] = None, clock_fn: Optional[ClockFn] = None) -> None - Bind endpoint, secret key, and injectable SDK, HTTP, and clock seams.
+  - isSdkAvailable(self) -> bool - Return True when google.antigravity LocalOpenAIAgentConfig loads.
+  - describe(self) -> Dict[str, Any] - Return secret-free readiness metadata for HarnessSpec detection.
+  - buildChatUrl(self) -> str - Return full OpenAI-compatible /chat/completions endpoint URL.
+  - buildChatPayload(self, request: Mapping[str, Any]) -> Dict[str, Any] - Build OpenAI /v1/chat/completions JSON body from normalized request.
+  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Run one local_farm prompt via SDK when available, else urllib HTTP.
+
+### core/lib/python/mxy/core/harness/PostRunVerifier.py (249 lines, 10,024 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPostRunVerifier.py))
+
+- Summary: Post-run syntax, style/OO verifier hooks, and scoped test execution.
+- Class PostRunVerifier - Runs syntax checks, optional workspace verifiers, and scoped tests.
+  - __init__(self, projects_root: Optional[str | Path] = None, cmd_runner: Optional[CmdRunner] = None, which_fn: Optional[WhichFn] = None, python_exe: Optional[str] = None, timeout_sec: float = DEFAULT_TIMEOUT_SEC) -> None - Bind workspace root and injectable subprocess and binary seams.
+  - checkPythonSyntax(self, rel_paths: Sequence[str]) -> Dict[str, Any] - Parse modified Python files via ast.parse and collect syntax errors.
+  - checkJsSyntax(self, rel_paths: Sequence[str]) -> Dict[str, Any] - Validate modified JS files via node --check when node is on PATH.
+  - checkWorkspaceVerifiers(self, rel_paths: Sequence[str]) -> Dict[str, Any] - Run discovered OrwStyle and OoGranularity verifiers on changed files.
+  - runAffectedTests(self, rel_paths: Sequence[str], projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run scoped tasks/bin/run_tests.py --affected --no-log via cmd_runner.
+  - verifyAll(self, rel_paths: Sequence[str], run_tests: bool = True, projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run syntax, optional workspace verifiers, and optional scoped tests.
+
+### core/lib/python/mxy/core/harness/PrintDriver.py (200 lines, 7,869 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
+
+- Summary: Headless single-turn JSON print driver for unmodified CLI coding agents.
+- Class PrintDriver - Invokes agy, gemini, claude, and codex exec --json in single-turn mode.
+  - __init__(self, cmd_runner: Optional[CmdRunner] = None, which_fn: Optional[WhichFn] = None, clock_fn: Optional[ClockFn] = None) -> None - Bind injectable subprocess, binary lookup, and clock seams.
+  - buildCommand(self, request: Mapping[str, Any], binary_path: Optional[str] = None) -> List[str] - Construct provider-accurate headless print argv without vendor drift.
+  - parseJsonOutput(cls, stdout_text: str) -> Tuple[Optional[Any], str] - Parse single JSON or JSONL stdout into (parsed_obj, extracted_text).
+  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Execute one headless JSON print task and return a canonical result.
+
 ### core/lib/python/mxy/core/ledger/ByteWatermark.py (222 lines, 8,267 bytes | Test: OK (core/tests/python/mxy/core/ledger/TestByteWatermark.py))
 
 - Summary: Atomic byte-offset watermark tracker with rotation and UTF-8 tailing.
@@ -4466,13 +4588,13 @@ Source: core/docs/INTERFACE.md
   - step(self, **values: Any) -> bool - Advance item counter by 1 and emit an aligned row when cadence hits.
   - note(self, msg: str) -> bool - Emit an interleaved sanitized warning or note and flag header reprint.
 
-### core/lib/python/mxy/core/log/TextTable.py (188 lines, 7,173 bytes | Test: OK (core/tests/python/mxy/core/log/TestTextTable.py))
+### core/lib/python/mxy/core/log/TextTable.py (233 lines, 9,140 bytes | Test: OK (core/tests/python/mxy/core/log/TestTextTable.py))
 
 - Summary: General-purpose static and streaming ASCII/UTF-8 columnar CLI table renderer.
 - Class TextTable - Renders aligned static or streaming CLI tables with '$' cell truncation.
-  - __init__(self, columns: Sequence[ColumnSpec], title: Optional[str] = None, sep: str = DEFAULT_SEP, max_width: Optional[int] = None, show_header: bool = True, show_divider: bool = True, truncate_marker: str = DEFAULT_TRUNCATE_MARKER, stream: Optional[TextIO] = None, json_mode: bool = False) -> None - Bind columns, separator, optional max_width clamp, and output stream.
+  - __init__(self, columns: Sequence[ColumnSpec], title: Optional[str] = None, sep: str = DEFAULT_SEP, max_width: Optional[int] = None, show_header: bool = True, show_divider: bool = True, truncate_marker: str = DEFAULT_TRUNCATE_MARKER, stream: Optional[TextIO] = None, json_mode: bool = False, groups: Optional[Sequence[tuple[str, str, str]]] = None) -> None - Bind columns, separator, optional spanning groups, and output stream.
   - totalWidth(self) -> int - Return rendered single-line character width across columns and separators.
-  - formatHeaderLines(self) -> List[str] - Render optional title, 1-line aligned header, and matching hyphen divider.
+  - formatHeaderLines(self) -> List[str] - Render optional title, spanning group line, header, and divider.
   - formatRow(self, values: RowInput) -> str - Render one aligned data row from a key mapping or positional sequence.
   - renderLines(self, rows: Iterable[RowInput]) -> List[str] - Render header lines followed by all formatted data rows as a line list.
   - render(self, rows: Iterable[RowInput]) -> str - Render the complete table into a single newline-joined string.
@@ -10616,14 +10738,14 @@ Source: tasks/docs/INTERFACE.md
   - handle_get_route(cls, handler: Any, route: str, query_params: Optional[Mapping[str, Sequence[str]]] = None, origin: str = '') -> bool - Dispatch GET /email-accounts on HodoBridgeHandler.
   - handle_post_route(cls, handler: Any, route: str, body: Mapping[str, Any], origin: str = '', req_session_id: Any = None, req_tab_id: Any = None, req_chat_scope: Any = None) -> bool - Dispatch POST /email-read and POST /email-draft on HodoBridgeHandler.
 
-### tasks/lib/python/mxy/tasks/BridgeIngestAndQuarantineRoutes.py (728 lines, 49,390 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestBridgeIngestAndQuarantineRoutes.py))
+### tasks/lib/python/mxy/tasks/BridgeIngestAndQuarantineRoutes.py (741 lines, 52,594 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestBridgeIngestAndQuarantineRoutes.py))
 
 - Summary: HTTP route collaborator for Mode B /ingest, /apply-quarantine, & quarantine overlays.
 - WMC Imports: mxy.tasks.AddendumNumberer (AddendumNumberer), mxy.tasks.AtomicFileStager (AtomicFileStager), mxy.tasks.BridgePostApplyFinalizer (BridgePostApplyFinalizer), mxy.tasks.BridgeSecurityGateInspector (BridgeSecurityGateInspector), mxy.tasks.CaptureParser (CaptureParser), mxy.tasks.CodeValidator (CodeValidator), mxy.tasks.FileAttributionLedger (FileAttributionLedger), mxy.tasks.InterfaceGenerator (InterfaceGenerator), mxy.tasks.LedgerApplier (LedgerApplier), mxy.tasks.QuarantineManager (QuarantineManager), mxy.tasks.SprintStateLedger (SprintStateLedger), mxy.tasks.TodoDagScheduler (TodoDagScheduler), mxy.tasks.WorkspacePaths (WorkspacePaths), mxy.tasks.BridgeConcurrencyCoordinator (BridgeConcurrencyCoordinator), mxy.tasks.EmacsClientLauncher (EmacsClientLauncher), mxy.tasks.DaemonLogRotator (DaemonLogRotator)
 - Class BridgeIngestAndQuarantineRoutes - Serves /ingest and /apply-quarantine with FIFO serialization and write gates.
   - evaluate_ingest_write_gates(cls, paths: WorkspacePaths, blocks: Dict[str, Any], resolved_patch_files: Sequence[Tuple[str, Path, str]], eff_sess: Optional[str], base_hashes: Optional[Dict[str, str]], symbol_base_hashes: Optional[Dict[str, str]], force_overwrite: bool, allow_high_risk: bool, authorized_control_plane_files: Optional[Iterable[str]], is_verbose: bool, bridge_cls: Any = None, sprint_id: Optional[str] = None, chat_scope: Optional[str] = None) -> Optional[Tuple[int, Dict[str, Any]]] - Delegate pre-write compaction, hash-conflict, and high-risk gates.
-  - execute_ingest(cls, paths: WorkspacePaths, raw_text: str, source_label: str = 'chatx-bridge', base_hashes: Optional[Dict[str, str]] = None, force_overwrite: bool = False, allow_high_risk: bool = False, authorized_control_plane_files: Optional[Iterable[str]] = None, merge_quarantine: bool = False, sync_common_targets: Optional[Sequence[str]] = None, run_tests: bool = False, stage_drafts: bool = False, verbose: Optional[bool] = None, origin_session_id: Optional[str] = None, origin_tab_id: Optional[Any] = None, origin_chat_scope: Optional[str] = None, symbol_base_hashes: Optional[Dict[str, str]] = None, sprint_id: Optional[str] = None, batch_id: Optional[str] = None, auto_format: bool = False, bridge_cls: Any = None, turn_number: Optional[Any] = None) -> Tuple[int, Dict[str, Any]] - Coordinate per-project WRITE locks, enforce gates, and apply Mode B.
-  - execute_apply_quarantine(cls, paths: WorkspacePaths, source_label: str = 'gemx-quarantine', base_hashes: Optional[Dict[str, str]] = None, force_overwrite: bool = False, allow_high_risk: bool = False, authorized_control_plane_files: Optional[Iterable[str]] = None, sync_common_targets: Optional[Sequence[str]] = None, run_tests: bool = False, stage_drafts: bool = False, verbose: Optional[bool] = None, origin_session_id: Optional[str] = None, origin_tab_id: Optional[Any] = None, origin_chat_scope: Optional[str] = None, sprint_id: Optional[str] = None, batch_id: Optional[str] = None, bridge_cls: Any = None, turn_number: Optional[Any] = None) -> Tuple[int, Dict[str, Any]] - Coordinate per-project WRITE locks, validate quarantine shard, and promote.
+  - execute_ingest(cls, paths: WorkspacePaths, raw_text: str, source_label: str = 'chatx-bridge', base_hashes: Optional[Dict[str, str]] = None, force_overwrite: bool = False, allow_high_risk: bool = False, authorized_control_plane_files: Optional[Iterable[str]] = None, merge_quarantine: Optional[bool] = None, sync_common_targets: Optional[Sequence[str]] = None, run_tests: bool = False, stage_drafts: bool = False, verbose: Optional[bool] = None, origin_session_id: Optional[str] = None, origin_tab_id: Optional[Any] = None, origin_chat_scope: Optional[str] = None, symbol_base_hashes: Optional[Dict[str, str]] = None, sprint_id: Optional[str] = None, batch_id: Optional[str] = None, auto_format: bool = False, bridge_cls: Any = None, turn_number: Optional[Any] = None, quarantine_id: Optional[str] = None) -> Tuple[int, Dict[str, Any]] - Coordinate per-project WRITE locks, enforce gates, and apply Mode B.
+  - execute_apply_quarantine(cls, paths: WorkspacePaths, source_label: str = 'gemx-quarantine', base_hashes: Optional[Dict[str, str]] = None, force_overwrite: bool = False, allow_high_risk: bool = False, authorized_control_plane_files: Optional[Iterable[str]] = None, sync_common_targets: Optional[Sequence[str]] = None, run_tests: bool = False, stage_drafts: bool = False, verbose: Optional[bool] = None, origin_session_id: Optional[str] = None, origin_tab_id: Optional[Any] = None, origin_chat_scope: Optional[str] = None, sprint_id: Optional[str] = None, batch_id: Optional[str] = None, bridge_cls: Any = None, turn_number: Optional[Any] = None, quarantine_id: Optional[str] = None) -> Tuple[int, Dict[str, Any]] - Coordinate per-project WRITE locks, validate quarantine shard, and promote.
   - execute_open_in_emacs(cls, paths: WorkspacePaths, body: Dict[str, Any], popen_fn: Optional[Callable[..., Any]] = None, which_fn: Optional[Callable[[str], Optional[str]]] = None) -> Tuple[int, Dict[str, Any]] - Validate target containment inside PROJECTS_ROOT and spawn non-blocking emacsclient.
   - handle_post_route(cls, handler: Any, route: str, body: Dict[str, Any], origin: str, req_session_id: Any = None, req_tab_id: Any = None, req_chat_scope: Any = None) -> bool - Dispatch POST /ingest, /apply-quarantine, and /open-in-emacs HTTP routes.
 
@@ -10811,7 +10933,7 @@ Source: tasks/docs/INTERFACE.md
   - execute_release_leases_request(cls, paths: WorkspacePaths, body: Dict[str, Any], bridge_cls: Any = None) -> Tuple[int, Dict[str, Any]] - Delegate /release-leases execution to BridgeSessionAndLeaseRoutes.
   - handle_post_route(cls, handler: Any, route: str, body: Dict[str, Any], origin: str, req_session_id: Any = None, req_tab_id: Any = None, req_chat_scope: Any = None) -> bool - Dispatch POST sprint-ledger, reconcile, launch-claim, complete, corpus-hook, & leases.
 
-### tasks/lib/python/mxy/tasks/BridgeStatusSnapshotBuilder.py (502 lines, 21,087 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestBridgeStatusSnapshotBuilder.py))
+### tasks/lib/python/mxy/tasks/BridgeStatusSnapshotBuilder.py (507 lines, 21,409 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestBridgeStatusSnapshotBuilder.py))
 
 - Summary: Uncached GET /status snapshot, live overlay, steer, & quota status builder.
 - Class BridgeStatusSnapshotBuilder - Assembles GET /status snapshots, live overlays, steer summaries, & quota state.
@@ -11427,6 +11549,21 @@ Source: tasks/docs/INTERFACE.md
   - stage_env_filter(self, changed_files: Optional[Sequence[str | Path]], target_projects: Sequence[str], tmp_dir: Path, env: Dict[str, str]) -> str - Resolve test impact and write tmp_dir/wmc_only_tests.json into env when incremental.
   - get_project_tests(self, proj: str) -> List[Dict[str, Any]] - Return cached Test*.py and Test*.js descriptors for proj.
 
+### tasks/lib/python/mxy/tasks/IngestReceiptAuditor.py (640 lines, 25,547 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestIngestReceiptAuditor.py))
+
+- Summary: Four-bucket ingest receipt accounting, audit logs, and pending guard.
+- Class IngestReceiptAuditor - Computes 4-bucket ingest receipts, audit logs, and pending-quarantine guards.
+  - parseMergeOptions(cls, body: Mapping[str, Any]) -> Tuple[Optional[bool], Optional[str]] - Parse tri-state merge_quarantine (True/False/None) and quarantine_id.
+  - snapshotPreState(cls, paths: WorkspacePaths, blocks: Optional[Mapping[str, Any]] = None, targets: Optional[Mapping[str, Path]] = None, quarantine_dir: Optional[Path] = None, raw_text: Optional[str] = None) -> Dict[str, Dict[str, Any]] - Capture pre-write SHA-256 and line counts for candidate target paths.
+  - buildPendingStatus(cls, paths: WorkspacePaths, *, scope_id: Optional[str] = None, chat_scope: Optional[str] = None, session_id: Optional[str] = None, tab_id: Optional[Any] = None) -> Optional[Dict[str, Any]] - Return compact active pending_quarantine metadata for status or guards.
+  - evaluatePendingGuard(cls, paths: WorkspacePaths, *, merge_quarantine: Optional[bool] = None, quarantine_id: Optional[str] = None, scope_id: Optional[str] = None, chat_scope: Optional[str] = None, session_id: Optional[str] = None, tab_id: Optional[Any] = None) -> Dict[str, Any] - Evaluate tri-state merge_quarantine guard against active pending shards.
+  - buildReceipts(cls, paths: WorkspacePaths, *, pre_state: Mapping[str, Mapping[str, Any]], counts: Mapping[str, Any], written_rels: Sequence[str], direct_blocks: Optional[Mapping[str, Any]] = None, raw_text: Optional[str] = None, promoted_from_quarantine: bool = False, quarantine_id: Optional[str] = None, targets: Optional[Mapping[str, Path]] = None, sprint_updates: Optional[Sequence[Any]] = None) -> Dict[str, Any] - Compute disjoint 4-bucket ingest receipts and per-artifact op_receipts.
+  - emitStartLog(cls, *, request_id: Any, chat_scope: Optional[str] = None, chat_id: Optional[str] = None, turn: Optional[Any] = None, merge_quarantine: Optional[bool] = None, quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> str - Emit single-line INGEST_START bridge audit log.
+  - emitCommitLogs(cls, *, request_id: Any, receipts: Mapping[str, Any], quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> List[str] - Emit one INGEST_OP per artifact and a closing INGEST_COMMIT summary.
+  - emitQuarantineLog(cls, *, request_id: Any, quarantine_info: Mapping[str, Any], chat_scope: Optional[str] = None, chat_id: Optional[str] = None, turn: Optional[Any] = None, emit_fn: Optional[Callable[[str], None]] = None) -> str - Emit single-line INGEST_QUARANTINE summary log on validation failure.
+  - attachReceiptsAndAudit(cls, paths: WorkspacePaths, payload: Dict[str, Any], *, request_id: Any, pre_state: Mapping[str, Mapping[str, Any]], counts: Mapping[str, Any], written_rels: Sequence[str], direct_blocks: Optional[Mapping[str, Any]] = None, raw_text: Optional[str] = None, promoted_from_quarantine: bool = False, quarantine_id: Optional[str] = None, targets: Optional[Mapping[str, Path]] = None, sprint_updates: Optional[Sequence[Any]] = None, pending_guard: Optional[Mapping[str, Any]] = None, emit_fn: Optional[Callable[[str], None]] = None) -> Dict[str, Any] - Attach 4-bucket receipts, pending warnings, and emit INGEST_OP/COMMIT logs.
+  - enrichQuarantineResponse(cls, resp: Dict[str, Any], quarantine_info: Mapping[str, Any], *, request_id: Any, chat_scope: Optional[str] = None, turn: Optional[Any] = None, emit_fn: Optional[Callable[[str], None]] = None) -> Dict[str, Any] - Stamp quarantine_id + staged_files onto failure response and log.
+
 ### tasks/lib/python/mxy/tasks/IngestRepairMerger.py (744 lines, 38,322 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestIngestRepairMerger.py))
 
 - Summary: Quarantine PATCH hunk merger, >12 KB new-file repair converter, & claim sync.
@@ -11965,7 +12102,24 @@ Source: tasks/docs/INTERFACE.md
   - run_js_suite(cls, proj: str, proj_root: Path, log_parts: List[str], emit_live: bool = True, max_concurrency: Optional[int] = None, base_env: Optional[Mapping[str, str]] = None, only_test_files: Optional[Sequence[Union[str, Path]]] = None, verbose: Optional[bool] = None, keyword: Optional[str] = None, sort_classes: bool = False) -> bool - Run project Node.js test suite across parallel LPT shards with cached timings.
   - run_py_shard_worker_cli(cls, argv: Optional[Sequence[str]] = None) -> int - Execute a Python shard worker subprocess via StreamTestResult.
 
-### tasks/lib/python/mxy/tasks/QuarantineManager.py (1162 lines, 49,554 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestQuarantineManager.py) | Frozen Monolith: 0 net growth (ratchet <= 1225L))
+### tasks/lib/python/mxy/tasks/QuarantineBatchLedger.py (493 lines, 20,151 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestQuarantineBatchLedger.py))
+
+- Summary: Turn-scoped quarantine batch IDs, manifest lifecycle, and pending lookups.
+- Class QuarantineBatchLedger - Manages turn-scoped quarantine_id minting, lifecycle state, and lookups.
+  - utcNowIso(cls) -> str - Return current UTC timestamp formatted as YYYY-MM-DDTHH:MM:SSZ.
+  - computeCaptureHash(cls, raw_text: str) -> str - Return 64-hex SHA-256 digest of LF-normalized UTF-8 capture text.
+  - extractChatId(cls, raw_scope_or_id: Any = None) -> str - Extract lowercase Gemini chat_id from URL, /app/ scope, or bare ID.
+  - normalizeTurnIndex(cls, raw_turn: Any = None) -> int - Normalize an optional turn index into a non-negative integer.
+  - mintBatchId(cls, scope_id: Optional[str] = None, tab_id: Optional[Any] = None, turn_index: Optional[Any] = None, raw_text: str = '', capture_hash: Optional[str] = None) -> str - Mint deterministic turn-scoped ID like gemx_{tab}_t{turn}_{sha6}.
+  - buildManifestMeta(cls, *, raw_text: str = '', staged_summary: Sequence[Tuple[str, bool]] = (), scope_id: Optional[str] = None, chat_id: Optional[str] = None, chat_scope: Optional[str] = None, session_id: Optional[str] = None, tab_id: Optional[Any] = None, turn_index: Optional[Any] = None, quarantine_id: Optional[str] = None, status: str = STATUS_PENDING, prior_manifest: Optional[Mapping[str, Any]] = None) -> Dict[str, Any] - Build turn-scoped lifecycle metadata fields for manifest.json.
+  - recordBatchHistory(cls, paths: WorkspacePaths, manifest: Mapping[str, Any]) -> Optional[Path] - Persist batch lifecycle snapshot under .quarantine.prev/.batches/.
+  - supersedeActiveManifest(cls, paths: WorkspacePaths, q_dir: Path, superseded_by: str) -> Optional[Dict[str, Any]] - Mark an existing pending manifest in q_dir superseded before rotation.
+  - markManifestPromoted(cls, paths: WorkspacePaths, q_dir: Path, promoted_files: Sequence[str] = ()) -> Optional[Dict[str, Any]] - Atomically mark active manifest status=promoted and archive record.
+  - loadBatchRecord(cls, paths: WorkspacePaths, quarantine_id: str) -> Optional[Dict[str, Any]] - Load lifecycle metadata for quarantine_id from active shards or history.
+  - findPendingBatch(cls, paths: WorkspacePaths, *, scope_id: Optional[str] = None, quarantine_id: Optional[str] = None, chat_id: Optional[str] = None, chat_scope: Optional[str] = None, session_id: Optional[str] = None, tab_id: Optional[Any] = None) -> Optional[Dict[str, Any]] - Locate an active status=pending quarantine batch matching caller scope.
+  - validateMergeTarget(cls, paths: WorkspacePaths, *, quarantine_id: Optional[str] = None, scope_id: Optional[str] = None, chat_id: Optional[str] = None, chat_scope: Optional[str] = None, session_id: Optional[str] = None, tab_id: Optional[Any] = None) -> Tuple[Optional[Dict[str, Any]], Optional[str]] - Validate explicit or inferred merge target, rejecting stale batch IDs.
+
+### tasks/lib/python/mxy/tasks/QuarantineManager.py (1091 lines, 49,562 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestQuarantineManager.py) | Frozen Monolith: 0 net growth (ratchet <= 1225L))
 
 - Summary: Unpacks failed Mode B captures into tasks/data/.quarantine/ for repair, overlay, & promotion.
 - WMC Imports: mxy.tasks.CaptureParser (CaptureParser), mxy.tasks.CodeValidator (CodeValidator), mxy.tasks.LedgerApplier (LedgerApplier), mxy.tasks.WorkspacePaths (WorkspacePaths), mxy.tasks.QuarantineShardInspector (QuarantineShardInspector)
@@ -11973,19 +12127,19 @@ Source: tasks/docs/INTERFACE.md
   - __init__(self, paths: WorkspacePaths, validator: Optional[CodeValidator] = None, applier: Optional[LedgerApplier] = None, scope_id: Optional[str] = None) -> None - Bind workspace paths, validator, ledger applier, and optional shard scope_id.
   - paths(self) -> WorkspacePaths - Resolve active WorkspacePaths shard using explicit scope_id or LATEST fallback.
   - is_editor_temp_file(filename: str) -> bool - Return True if filename is an Emacs/Vim/macOS backup, swap, or lock artifact.
-  - save_quarantine(self, raw_text: str, parse_result: Dict[str, Any], source_label: str = 'capture', extra_error: Optional[str] = None) -> Dict[str, Any] - Materialize a failed capture block into tasks/data/.quarantine/.
+  - save_quarantine(self, raw_text: str, parse_result: Dict[str, Any], source_label: str = 'capture', extra_error: Optional[str] = None, *, chat_id: Optional[str] = None, chat_scope: Optional[str] = None, session_id: Optional[str] = None, tab_id: Optional[Any] = None, turn_index: Optional[Any] = None, quarantine_id: Optional[str] = None) -> Dict[str, Any] - Materialize a failed capture block into tasks/data/.quarantine/.
   - overlay_quarantine_files(self, raw_text: str, parse_result: Optional[Dict[str, Any]] = None, source_label: str = 'sprint-repair') -> Dict[str, Any] - Overlay partial syntax-repair [FILE] or [PATCH] blocks onto .quarantine/ and re-validate.
   - inspect_and_validate_quarantine(self) -> Dict[str, Any] - Re-validate every file, patch block, and channel in tasks/data/.quarantine/.
   - apply_quarantine(self, targets: Dict[str, Path], state: Dict[str, Any], source_label: Optional[str] = None) -> Tuple[bool, Dict[str, Any]] - Validate all quarantined files/patches/channels and promote them if 100% clean.
 
-### tasks/lib/python/mxy/tasks/QuarantineShardInspector.py (713 lines, 31,842 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestQuarantineShardInspector.py))
+### tasks/lib/python/mxy/tasks/QuarantineShardInspector.py (744 lines, 34,603 bytes | Test: OK (tasks/tests/python/mxy/tasks/TestQuarantineShardInspector.py))
 
 - Summary: Validator, raw-capture syncer, manifest writer, & ERRORS.txt renderer for quarantine shards.
-- WMC Imports: mxy.tasks.CaptureParser (CaptureParser), mxy.tasks.PatchFormatRegistry (PatchFormatRegistry), mxy.tasks.WorkspacePaths (WorkspacePaths)
+- WMC Imports: mxy.tasks.CaptureParser (CaptureParser), mxy.tasks.PatchFormatRegistry (PatchFormatRegistry), mxy.tasks.WorkspacePaths (WorkspacePaths), mxy.tasks.MemDirectiveApplier (MemDirectiveApplier)
 - Class QuarantineShardInspector - Inspects, syncs, and validates unpacked Mode B quarantine shards on disk.
   - resolve_jump_path(cls, paths: WorkspacePaths, err: Dict[str, Any]) -> str - Return PROJECTS_ROOT-relative jump path into tasks/data/.quarantine/ for ERRORS.txt.
   - render_errors_report(cls, paths: WorkspacePaths, source_label: str, errors: Sequence[Dict[str, Any]], staged_files: Sequence[Tuple[str, bool]]) -> str - Render Emacs compilation-mode friendly ERRORS.txt report.
-  - write_manifest_file(cls, mgr: Any, q_dir: Path, source_label: str, staged_summary: Sequence[Tuple[str, bool]], block_counts: Mapping[str, int], errors: Sequence[Dict[str, Any]], patch_origins: Optional[Sequence[str]] = None, prior_manifest: Optional[Dict[str, Any]] = None, rotated_prev_rel: Optional[str] = None, min_mtime: Optional[float] = None) -> None - Write manifest.json atomically and update LATEST quarantine shard pointer.
+  - write_manifest_file(cls, mgr: Any, q_dir: Path, source_label: str, staged_summary: Sequence[Tuple[str, bool]], block_counts: Mapping[str, int], errors: Sequence[Dict[str, Any]], patch_origins: Optional[Sequence[str]] = None, prior_manifest: Optional[Dict[str, Any]] = None, rotated_prev_rel: Optional[str] = None, min_mtime: Optional[float] = None, batch_meta: Optional[Mapping[str, Any]] = None) -> None - Write manifest.json atomically and update LATEST quarantine shard pointer.
   - should_reparse_raw_capture(cls, mgr: Any, q_dir: Path, manifest_p: Path) -> bool - Return True if raw_capture.txt was edited after manifest.json or unpacked files.
   - sync_unpacked_from_raw_capture(cls, mgr: Any, parser: CaptureParser) -> Tuple[List[Dict[str, Any]], float, List[str]] - Re-parse raw_capture.txt in place without rotating .quarantine to .quarantine.prev.
   - inspect_and_validate(cls, mgr: Any) -> Dict[str, Any] - Re-validate every file, patch block, and channel in active quarantine shard.

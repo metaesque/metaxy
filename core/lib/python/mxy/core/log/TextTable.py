@@ -26,8 +26,9 @@ class TextTable:
         truncate_marker: str = DEFAULT_TRUNCATE_MARKER,
         stream: Optional[TextIO] = None,
         json_mode: bool = False,
+        groups: Optional[Sequence[tuple[str, str, str]]] = None,
     ) -> None:
-        """Bind columns, separator, optional max_width clamp, and output stream."""
+        """Bind columns, separator, optional spanning groups, and output stream."""
         if not columns:
             raise ValueError("TextTable requires at least one column.")
         if not isinstance(sep, str):
@@ -48,6 +49,7 @@ class TextTable:
         self.max_width: Optional[int] = int(max_width) if max_width is not None else None
         self._stream: Optional[TextIO] = stream
         self.json_mode: bool = bool(json_mode)
+        self.groups: List[tuple[str, str, str]] = list(groups or [])
         coerced = [
             ProgressColumn.coerce(spec, default_truncate_marker=self.truncate_marker)
             for spec in columns
@@ -113,12 +115,55 @@ class TextTable:
         sep_total = len(self.sep) * (len(self.columns) - 1)
         return sum(col.width for col in self.columns) + sep_total
 
+    def _formatGroupHeader(self) -> Optional[str]:
+        """Render optional multi-column group banner aligned above column labels."""
+        if not self.groups or not self.columns:
+            return None
+        key_idx = {col.key: idx for idx, col in enumerate(self.columns)}
+        spans: List[tuple[int, int, str]] = []
+        for raw_lbl, start_k, end_k in self.groups:
+            if start_k not in key_idx or end_k not in key_idx:
+                continue
+            s_idx, e_idx = sorted((key_idx[start_k], key_idx[end_k]))
+            lbl = ProgressColumn.sanitizeText(raw_lbl).strip()
+            if not lbl or any(not (e_idx < ps or s_idx > pe) for ps, pe, _ in spans):
+                continue
+            spans.append((s_idx, e_idx, lbl))
+        if not spans:
+            return None
+        by_start = {s_idx: (e_idx, lbl) for s_idx, e_idx, lbl in spans}
+        parts: List[str] = []
+        idx = 0
+        while idx < len(self.columns):
+            hit = by_start.get(idx)
+            if hit is None:
+                parts.append(" " * self.columns[idx].width)
+                idx += 1
+                continue
+            end_idx, lbl = hit
+            span_w = sum(
+                self.columns[i].width for i in range(idx, end_idx + 1)
+            ) + len(self.sep) * (end_idx - idx)
+            if len(lbl) > span_w:
+                parts.append(lbl[:span_w])
+            elif span_w >= len(lbl) + 4:
+                rem = span_w - len(lbl) - 2
+                left_d = rem // 2
+                parts.append(f"{'-' * left_d} {lbl} {'-' * (rem - left_d)}")
+            else:
+                parts.append(lbl.center(span_w))
+            idx = end_idx + 1
+        return self.sep.join(parts)
+
     def formatHeaderLines(self) -> List[str]:
-        """Render optional title, 1-line aligned header, and matching hyphen divider."""
+        """Render optional title, spanning group line, header, and divider."""
         lines: List[str] = []
         if self.title:
             lines.append(self.title)
         if self.show_header:
+            grp_line = self._formatGroupHeader()
+            if grp_line is not None:
+                lines.append(grp_line)
             lines.append(self.sep.join(col.formatHeader() for col in self.columns))
         if self.show_divider:
             lines.append(self.sep.join(col.formatDivider() for col in self.columns))

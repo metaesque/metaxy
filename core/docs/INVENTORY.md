@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
+Scope: core | Listed Files: 251 (3.34M) | Collapsed Cache Dirs: 2 (8 files)
 
 ## core (4 files, 2.0K)
 - .gitignore | 904B 65L 12-26
@@ -21,14 +21,14 @@ Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 - vendor_targets.json | 3.5K 99L 12-26 | json:dict(schemaVersion,sourceDir,targets)
 - workspace_root_policy.json | 1.9K 83L 12-27 | json:dict(schemaVersion,files)
 
-## core/docs (8 files, 234.9K)
+## core/docs (8 files, 242.0K)
 - AGENTS.md | 3.2K 50L 12-26
 - CHANGELOG.md | 27.0K 493L 12-24
 - CLI.md | 8.4K 160L 12-27
 - DECISIONS.md | 5.9K 107L 12-07
 - DESIGN.md | 6.6K 106L 12-26
 - IMPLEMENTATION.md | 2.6K 40L 12-26
-- INTERFACE.md | 180.3K 1484L 12-28
+- INTERFACE.md | 187.5K 1545L 12-29
 - ROADMAP.md | 1007B 21L 12-26
 
 ## core/lib/javascript/mxy/core/chromex (33 files, 787.5K)
@@ -82,6 +82,15 @@ Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 - __init__.py | 4.7K 141L 12-26 | cls:_CommonPackageModule(0m)
 - [cache/archive] archive/ | 4 files, 39.0K (collapsed)
 
+## core/lib/python/mxy/core/harness (7 files, 50.6K)
+- __init__.py | 382B 13L 12-29
+- AcpDriver.py | 10.2K 277L 12-29 | ✓test; cls:AcpDriver(4m:buildCommand,encodeRpc,parseRpcLine,run)
+- HarnessRunner.py | 3.5K 85L 12-29 | ✓test; cls:HarnessRunner(3m:listProviders,doctor,runTask)
+- HarnessSpec.py | 9.9K 262L 12-29 | ✓test; cls:HarnessSpec(6m:listProviders,getProvider,resolveBinary,detectProviders,normalizeRequest,buildResult)
+- LocalFarmDriver.py | 9.2K 233L 12-29 | ✓test; cls:LocalFarmDriver(5m:isSdkAvailable,describe,buildChatUrl,buildChatPayload,run)
+- PostRunVerifier.py | 9.8K 249L 12-29 | ✓test; cls:PostRunVerifier(5m:checkPythonSyntax,checkJsSyntax,checkWorkspaceVerifiers,runAffectedTests,verifyAll)
+- PrintDriver.py | 7.7K 200L 12-29 | ✓test; cls:PrintDriver(3m:buildCommand,parseJsonOutput,run)
+
 ## core/lib/python/mxy/core/ledger (6 files, 55.1K)
 - __init__.py | 359B 13L 12-26
 - ByteWatermark.py | 8.1K 222L 12-26 | ✓test; cls:ByteWatermark(7m:loadAll,getEntry,fingerprintFile,isRotated,commitOffset,reset,readNewLines)
@@ -90,12 +99,12 @@ Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 - EventLedger.py | 8.3K 230L 12-26 | ✓test; cls:EventLedger(8m:dayPath,listDays,append,appendBatch,iterRecords,readDay,compressDay,countRecords)
 - LedgerRecord.py | 6.6K 180L 12-19 | ✓test; cls:LedgerRecord(7m:msToDateYmd,computeEventId,validate,toDict,toJsonLine,fromDict,fromJsonLine)
 
-## core/lib/python/mxy/core/log (5 files, 28.3K)
+## core/lib/python/mxy/core/log (5 files, 30.2K)
 - __init__.py | 349B 13L 12-26
 - Logger.py | 5.1K 150L 12-26 | ✓test; cls:_FlushingStreamHandler(1m),Logger(5m:resolveLevel,buildFormatter,configureHandler,getLogger,detachHandlers)
 - ProgressColumn.py | 7.4K 204L 12-17 | ✓test; cls:ProgressColumn(11m:sanitizeText,withWidth,formatHeader,formatDivider,formatValue,formatCell,indexColumn,uidColumn,+3)
 - ProgressTable.py | 8.5K 227L 12-17 | ✓test; cls:ProgressTable(8m:autoStepEvery,start,elapsedSec,formatTitle,formatHeaderLines,formatRow,step,note)
-- TextTable.py | 7.0K 188L 12-17 | ✓test; cls:TextTable(8m:totalWidth,formatHeaderLines,formatRow,renderLines,render,writeHeader,writeRow,writeRows)
+- TextTable.py | 8.9K 233L 12-29 | ✓test; cls:TextTable(8m:totalWidth,formatHeaderLines,formatRow,renderLines,render,writeHeader,writeRow,writeRows)
 
 ## core/lib/python/mxy/core/mail (8 files, 112.3K)
 - __init__.py | 349B 13L 12-26
@@ -222,6 +231,14 @@ Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 - __init__.py | 510B 15L 12-26
 - [cache/archive] archive/ | 4 files, 20.2K (collapsed)
 
+## core/tests/python/mxy/core/harness (6 files, 35.8K)
+- TestAcpDriver.py | 6.5K 177L 12-29 | cli; cls:_FakeAcpProc(4m),TestAcpDriver(6m)
+- TestHarnessRunner.py | 5.1K 137L 12-29 | cli; cls:_StubDriver(1m),_StubVerifier(1m),+1
+- TestHarnessSpec.py | 5.6K 133L 12-29 | cli; cls:TestHarnessSpec(8m)
+- TestLocalFarmDriver.py | 5.7K 157L 12-29 | cli; cls:_FakeHttpResponse(1m),TestLocalFarmDriver(5m)
+- TestPostRunVerifier.py | 7.3K 163L 12-29 | cli; cls:TestPostRunVerifier(8m)
+- TestPrintDriver.py | 5.6K 155L 12-29 | cli; cls:TestPrintDriver(6m)
+
 ## core/tests/python/mxy/core/ledger (5 files, 26.1K)
 - TestByteWatermark.py | 4.6K 118L 12-26 | cli; cls:TestByteWatermark(5m)
 - TestCasBlobStore.py | 4.1K 104L 12-26 | cli; cls:TestCasBlobStore(5m)
@@ -229,11 +246,11 @@ Scope: core | Listed Files: 238 (3.25M) | Collapsed Cache Dirs: 2 (8 files)
 - TestEventLedger.py | 5.0K 126L 12-26 | cli; cls:TestEventLedger(5m)
 - TestLedgerRecord.py | 3.3K 96L 12-26 | cli; cls:TestLedgerRecord(5m)
 
-## core/tests/python/mxy/core/log (4 files, 28.9K)
+## core/tests/python/mxy/core/log (4 files, 29.8K)
 - TestLogger.py | 4.8K 132L 12-26 | cli; cls:_FlushCountingIO(1m),TestLogger(7m)
 - TestProgressColumn.py | 7.2K 163L 12-26 | cli; cls:TestProgressColumn(15m)
 - TestProgressTable.py | 10.9K 282L 12-26 | cli; cls:_FlushTrackingStream(1m),TestProgressTable(16m)
-- TestTextTable.py | 6.0K 156L 12-26 | cli; cls:_FlushTrackingStream(1m),TestTextTable(9m)
+- TestTextTable.py | 6.9K 171L 12-29 | cli; cls:_FlushTrackingStream(1m),TestTextTable(10m)
 
 ## core/tests/python/mxy/core/mail (7 files, 53.9K)
 - TestAccountConfig.py | 8.2K 223L 12-26 | cli; cls:TestAccountConfig(7m)

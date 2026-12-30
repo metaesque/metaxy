@@ -44,6 +44,21 @@ class TestTextTable(unittest.TestCase):
         )
         self.assertEqual(tbl.totalWidth(), 11)
 
+    def test_formatHeaderLines_groups(self) -> None:
+        """Render spanning group banner aligned over grouped numeric columns."""
+        cols = [
+            log.ProgressColumn("name", label="ASSET", width=10, align="left"),
+            log.ProgressColumn("theo", label="THEO", width=5, align="right", fmt="d"),
+            log.ProgressColumn("act", label="ACT", width=5, align="right", fmt="d"),
+            log.ProgressColumn("state", label="STATE", width=8, align="left"),
+        ]
+        tbl = log.TextTable(cols, sep="  ", groups=[("MB/s", "theo", "act")])
+        hdr = tbl.formatHeaderLines()
+        self.assertEqual(len(hdr), 3)
+        self.assertEqual(hdr[0], "            --- MB/s ---          ")
+        self.assertEqual(hdr[1], "ASSET        THEO    ACT  STATE   ")
+        self.assertEqual(len(hdr[0]), tbl.totalWidth())
+
     def test_formatRow_mapping(self) -> None:
         """Format mapping rows with left/right alignment and '$' truncation."""
         cols = [

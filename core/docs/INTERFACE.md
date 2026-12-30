@@ -1,6 +1,6 @@
 # core Project Interface Index
 
-Auto-generated on 2026-12-28 16:16:31. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
+Auto-generated on 2026-12-29 21:12:50. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
 so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 1. CLI Entrypoints (bin/)
@@ -55,6 +55,67 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - toJsonlLine(self) -> str - Serialize entry as a compact single-line JSON string.
   - fromDict(cls, raw: Mapping[str, Any]) -> 'CasProvenanceEntry' - Hydrate CasProvenanceEntry from a parsed JSON dictionary.
   - fromJsonlLine(cls, line: str) -> 'CasProvenanceEntry' - Parse a single JSONL line into a CasProvenanceEntry.
+
+### core/lib/python/mxy/core/harness/AcpDriver.py (277 lines, 10,424 bytes | Test: OK (core/tests/python/mxy/core/harness/TestAcpDriver.py))
+
+- Summary: ACP v1 stdio JSON-RPC 2.0 execution driver for unmodified CLI agents.
+- Class AcpDriver - Drives ACP v1 JSON-RPC 2.0 stdio sessions with bounded timeouts.
+  - __init__(self, popen_fn: Optional[PopenFn] = None, which_fn: Optional[WhichFn] = None, clock_fn: Optional[ClockFn] = None) -> None - Bind injectable subprocess, binary lookup, and monotonic clock seams.
+  - buildCommand(self, request: Mapping[str, Any], binary_path: Optional[str] = None) -> List[str] - Build unmodified ACP v1 stdio command argv for the target provider.
+  - encodeRpc(cls, method: str, params: Optional[Mapping[str, Any]] = None, req_id: Optional[int] = None) -> str - Serialize one newline-delimited JSON-RPC 2.0 message.
+  - parseRpcLine(cls, raw_line: str) -> Optional[Dict[str, Any]] - Parse one stdout line as a JSON-RPC object, returning None if noise.
+  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Run one bounded ACP v1 stdio task and return a canonical result.
+
+### core/lib/python/mxy/core/harness/HarnessRunner.py (85 lines, 3,593 bytes | Test: OK (core/tests/python/mxy/core/harness/TestHarnessRunner.py))
+
+- Summary: Vendor-neutral execution harness orchestrating drivers and verifiers.
+- Class HarnessRunner - Coordinates provider readiness, transport dispatch, and post-run checks.
+  - __init__(self, projects_root: Optional[str | Path] = None, which_fn: Optional[WhichFn] = None, acp_driver: Optional[AcpDriver] = None, print_driver: Optional[PrintDriver] = None, farm_driver: Optional[LocalFarmDriver] = None, verifier: Optional[PostRunVerifier] = None) -> None - Bind workspace root, transport drivers, and post-run verifier seams.
+  - listProviders(self) -> List[Dict[str, Any]] - Return readiness rows for all CLI and local-farm providers.
+  - doctor(self) -> Dict[str, Any] - Return aggregate provider readiness and local-farm diagnostic report.
+  - runTask(self, request: Mapping[str, Any]) -> Dict[str, Any] - Normalize request, execute driver, and optionally run PostRunVerifier.
+
+### core/lib/python/mxy/core/harness/HarnessSpec.py (262 lines, 10,122 bytes | Test: OK (core/tests/python/mxy/core/harness/TestHarnessSpec.py))
+
+- Summary: Vendor-neutral provider catalog, request normalization, and result schema.
+- Class HarnessSpec - Defines provider specs, transport rules, and normalized harness I/O.
+  - listProviders(cls) -> List[Dict[str, Any]] - Return sorted deep copies of all registered provider specs.
+  - getProvider(cls, provider_id: str) -> Dict[str, Any] - Return a deep copy of the named provider spec or raise ValueError.
+  - resolveBinary(cls, provider_id: str, transport: Optional[str] = None, which_fn: Optional[WhichFn] = None) -> Optional[str] - Resolve executable path for provider and transport via which_fn.
+  - detectProviders(cls, which_fn: Optional[WhichFn] = None, farm_config: Optional[Mapping[str, Any]] = None) -> List[Dict[str, Any]] - Probe host binaries and farm config offline and return readiness rows.
+  - normalizeRequest(cls, payload: Mapping[str, Any]) -> Dict[str, Any] - Validate and normalize a vendor-neutral harness task request dict.
+  - buildResult(cls, provider: str, transport: str, ok: bool, output: str = '', exit_code: int = 0, duration_ms: int = 0, parsed_json: Optional[Any] = None, stderr: str = '', error: str = '', verification: Optional[Dict[str, Any]] = None, meta: Optional[Mapping[str, Any]] = None) -> Dict[str, Any] - Construct canonical JSON-serializable execution result payload.
+
+### core/lib/python/mxy/core/harness/LocalFarmDriver.py (233 lines, 9,434 bytes | Test: OK (core/tests/python/mxy/core/harness/TestLocalFarmDriver.py))
+
+- Summary: Local-farm LiteLLM driver with optional SDK and stdlib urllib fallback.
+- Class LocalFarmDriver - Executes prompts against local litellm-proxy via SDK or OpenAI HTTP.
+  - __init__(self, endpoint: Optional[str] = None, api_key: Optional[str] = None, default_model: str = DEFAULT_MODEL, sdk_loader: Optional[SdkLoader] = None, http_opener: Optional[HttpOpener] = None, clock_fn: Optional[ClockFn] = None) -> None - Bind endpoint, secret key, and injectable SDK, HTTP, and clock seams.
+  - isSdkAvailable(self) -> bool - Return True when google.antigravity LocalOpenAIAgentConfig loads.
+  - describe(self) -> Dict[str, Any] - Return secret-free readiness metadata for HarnessSpec detection.
+  - buildChatUrl(self) -> str - Return full OpenAI-compatible /chat/completions endpoint URL.
+  - buildChatPayload(self, request: Mapping[str, Any]) -> Dict[str, Any] - Build OpenAI /v1/chat/completions JSON body from normalized request.
+  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Run one local_farm prompt via SDK when available, else urllib HTTP.
+
+### core/lib/python/mxy/core/harness/PostRunVerifier.py (249 lines, 10,024 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPostRunVerifier.py))
+
+- Summary: Post-run syntax, style/OO verifier hooks, and scoped test execution.
+- Class PostRunVerifier - Runs syntax checks, optional workspace verifiers, and scoped tests.
+  - __init__(self, projects_root: Optional[str | Path] = None, cmd_runner: Optional[CmdRunner] = None, which_fn: Optional[WhichFn] = None, python_exe: Optional[str] = None, timeout_sec: float = DEFAULT_TIMEOUT_SEC) -> None - Bind workspace root and injectable subprocess and binary seams.
+  - checkPythonSyntax(self, rel_paths: Sequence[str]) -> Dict[str, Any] - Parse modified Python files via ast.parse and collect syntax errors.
+  - checkJsSyntax(self, rel_paths: Sequence[str]) -> Dict[str, Any] - Validate modified JS files via node --check when node is on PATH.
+  - checkWorkspaceVerifiers(self, rel_paths: Sequence[str]) -> Dict[str, Any] - Run discovered OrwStyle and OoGranularity verifiers on changed files.
+  - runAffectedTests(self, rel_paths: Sequence[str], projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run scoped tasks/bin/run_tests.py --affected --no-log via cmd_runner.
+  - verifyAll(self, rel_paths: Sequence[str], run_tests: bool = True, projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run syntax, optional workspace verifiers, and optional scoped tests.
+
+### core/lib/python/mxy/core/harness/PrintDriver.py (200 lines, 7,869 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
+
+- Summary: Headless single-turn JSON print driver for unmodified CLI coding agents.
+- Class PrintDriver - Invokes agy, gemini, claude, and codex exec --json in single-turn mode.
+  - __init__(self, cmd_runner: Optional[CmdRunner] = None, which_fn: Optional[WhichFn] = None, clock_fn: Optional[ClockFn] = None) -> None - Bind injectable subprocess, binary lookup, and clock seams.
+  - buildCommand(self, request: Mapping[str, Any], binary_path: Optional[str] = None) -> List[str] - Construct provider-accurate headless print argv without vendor drift.
+  - parseJsonOutput(cls, stdout_text: str) -> Tuple[Optional[Any], str] - Parse single JSON or JSONL stdout into (parsed_obj, extracted_text).
+  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Execute one headless JSON print task and return a canonical result.
 
 ### core/lib/python/mxy/core/ledger/ByteWatermark.py (222 lines, 8,267 bytes | Test: OK (core/tests/python/mxy/core/ledger/TestByteWatermark.py))
 
@@ -171,13 +232,13 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - step(self, **values: Any) -> bool - Advance item counter by 1 and emit an aligned row when cadence hits.
   - note(self, msg: str) -> bool - Emit an interleaved sanitized warning or note and flag header reprint.
 
-### core/lib/python/mxy/core/log/TextTable.py (188 lines, 7,173 bytes | Test: OK (core/tests/python/mxy/core/log/TestTextTable.py))
+### core/lib/python/mxy/core/log/TextTable.py (233 lines, 9,140 bytes | Test: OK (core/tests/python/mxy/core/log/TestTextTable.py))
 
 - Summary: General-purpose static and streaming ASCII/UTF-8 columnar CLI table renderer.
 - Class TextTable - Renders aligned static or streaming CLI tables with '$' cell truncation.
-  - __init__(self, columns: Sequence[ColumnSpec], title: Optional[str] = None, sep: str = DEFAULT_SEP, max_width: Optional[int] = None, show_header: bool = True, show_divider: bool = True, truncate_marker: str = DEFAULT_TRUNCATE_MARKER, stream: Optional[TextIO] = None, json_mode: bool = False) -> None - Bind columns, separator, optional max_width clamp, and output stream.
+  - __init__(self, columns: Sequence[ColumnSpec], title: Optional[str] = None, sep: str = DEFAULT_SEP, max_width: Optional[int] = None, show_header: bool = True, show_divider: bool = True, truncate_marker: str = DEFAULT_TRUNCATE_MARKER, stream: Optional[TextIO] = None, json_mode: bool = False, groups: Optional[Sequence[tuple[str, str, str]]] = None) -> None - Bind columns, separator, optional spanning groups, and output stream.
   - totalWidth(self) -> int - Return rendered single-line character width across columns and separators.
-  - formatHeaderLines(self) -> List[str] - Render optional title, 1-line aligned header, and matching hyphen divider.
+  - formatHeaderLines(self) -> List[str] - Render optional title, spanning group line, header, and divider.
   - formatRow(self, values: RowInput) -> str - Render one aligned data row from a key mapping or positional sequence.
   - renderLines(self, rows: Iterable[RowInput]) -> List[str] - Render header lines followed by all formatted data rows as a line list.
   - render(self, rows: Iterable[RowInput]) -> str - Render the complete table into a single newline-joined string.

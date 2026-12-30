@@ -68,9 +68,9 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### agent/bin/audit_conduits.py
 
-- **Summary:** Zero-CWD cable, NIC, DAC, NVMe, and USB SSD transfer speed auditor.
+- **Summary:** Zero-CWD cable, switch, router, WAN, USB hub, and SSD speed auditor.
 - **Invoke:** python3 agent/bin/audit_conduits.py
-- **Flags:** --sample-mb, --skip-disk, --skip-net, --local-only, --json, --json-local
+- **Flags:** --sample-mb, --wan-mbps, --skip-disk, --skip-net, --skip-wan, --local-only, --json, --json-local
 
 ### agent/bin/browser.py
 
@@ -156,7 +156,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD Meta(Agent) CLI entrypoint for cluster sync, setup, and diagnostics.
 - **Invoke:** python3 agent/bin/magent.py
-- **Subcommands:** backup, restore
+- **Subcommands:** backup, restore, doctor, list, run
 - **Flags:** --agent-root, subcommand, args, --json, -r, --recipient, -R, --recipients-file, -o, --archive, -i, --identity, -a, --archive, --no-overwrite, --runners, --routing-strategy
 
 ### agent/bin/newcode.py

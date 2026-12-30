@@ -1,20 +1,20 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Projects: 12 | Listed Files: 2393
+Scope: ALL | Projects: 12 | Listed Files: 2419
 
 ## Table of Contents
 
 - root: Root governance files (7 files)
-- agent: agent/docs/INVENTORY.md (372 files, 24.9K)
+- agent: agent/docs/INVENTORY.md (375 files, 25.3K)
 - audio: audio/docs/INVENTORY.md (206 files, 25.9K)
-- chatx: chatx/docs/INVENTORY.md (326 files, 40.9K)
-- core: core/docs/INVENTORY.md (238 files, 29.1K)
+- chatx: chatx/docs/INVENTORY.md (332 files, 41.7K)
+- core: core/docs/INVENTORY.md (251 files, 30.5K)
 - finance: finance/docs/INVENTORY.md (78 files, 6.0K)
 - food: food/docs/INVENTORY.md (32 files, 2.9K)
 - learn: learn/docs/INVENTORY.md (56 files, 5.5K)
 - mail: mail/docs/INVENTORY.md (154 files, 16.8K)
 - node: node/docs/INVENTORY.md (62 files, 6.2K)
 - qs: qs/docs/INVENTORY.md (469 files, 52.2K)
-- tasks: tasks/docs/INVENTORY.md (352 files, 48.8K)
+- tasks: tasks/docs/INVENTORY.md (356 files, 49.4K)
 - trawler: trawler/docs/INVENTORY.md (41 files, 3.9K)
 
 ---
@@ -24,7 +24,7 @@ Scope: ALL | Projects: 12 | Listed Files: 2393
 - Makefile | 8.4K
 - .Makefile.inherit | 4.3K
 - .gitignore | 2.7K
-- project_state.json | 41.1K
+- project_state.json | 41.4K
 - WORKSPACE_INTERFACE.md | 1.6M
 - WORKSPACE_CLI.md | 34.1K
 
@@ -41,9 +41,9 @@ Source: agent/docs/INVENTORY.md
 - project.json | 260B 13L 12-29 | json:dict(schema_version,name,version,+5)
 - README.md | 4.2K 89L 12-28
 
-## agent/bin (40 files, 200.6K)
+## agent/bin (40 files, 212.0K)
 - .gitignore | 13B 1L 06-25
-- audit_conduits.py | 18.5K 514L 12-29 | cli; fn:resolveTheoreticalMbs,classifyConduit,findUsbSpeedMbps,+8
+- audit_conduits.py | 26.0K 688L 12-29 | cli; fn:formatNegotiated,resolveTheoreticalMbs,classifyConduit,+12
 - browser.py | 5.6K 157L 06-25 | cli; fn:is_browser_running,kill_browser_on_port,get_system_chrome,+1
 - check_config.sh | 1.0K 22L 06-25
 - cluster_exec.py | 3.6K 106L 12-29 | cli; fn:isDumbTerminal,buildParser,main
@@ -61,7 +61,7 @@ Source: agent/docs/INVENTORY.md
 - highlight.py | 1.4K 49L 12-28 | cli; fn:buildParser,main
 - install_docker.sh | 3.5K 84L 06-27
 - litellm_test.py | 9.2K 301L 12-29 | cli; fn:loadDotenvFile,loadProxyEnv,buildParser,+2
-- magent.py | 15.7K 468L 12-29 | cli; fn:buildParser,collectDoctorReport,runDoctor,+7
+- magent.py | 19.5K 555L 12-29 | cli; fn:buildParser,collectDoctorReport,runDoctor,+9
 - Makefile | 1.5K 33L 12-29
 - newcode.py | 11.1K 329L 12-28 | cli; fn:diffFiles,processBlock,generateSetupOutput,+4
 - newpwd.py | 758B 24L 06-25 | cli; fn:generate_password,main
@@ -89,16 +89,16 @@ Source: agent/docs/INVENTORY.md
 ## agent/bin/legacy (1 files, 8.6K)
 - meta_sync.py | 8.6K 212L 06-25 | cli; fn:get_manifest_files,do_push,do_pull,+1
 
-## agent/docs (11 files, 103.2K)
+## agent/docs (11 files, 105.6K)
 - AGENTS.md | 3.7K 57L 12-29
 - AUDIT_ARGON_P0.md | 5.6K 86L 12-29
 - CHANGELOG.md | 7.4K 165L 12-29
-- CLI.md | 16.5K 356L 12-29
+- CLI.md | 17.2K 373L 12-29
 - CORE.files | 1.2K bin 12-29
 - DECISIONS.md | 14.3K 254L 12-29
 - DESIGN.md | 8.4K 135L 12-29
 - IMPLEMENTATION.md | 8.8K 154L 12-29
-- INTERFACE.md | 21.2K 172L 12-29
+- INTERFACE.md | 23.0K 186L 12-29
 - Makefile | 260B 12L 12-29
 - MANIFEST.files | 15.7K bin 12-29
 
@@ -175,8 +175,9 @@ Source: agent/docs/INVENTORY.md
 - Device.py | 2.0K 52L 12-28 | ✓test; cls:Device(5m:ip,info,macAddress,plugs,mounts)
 - HardwareRegistry.py | 5.7K 154L 12-28 | ✓test; cls:HardwareRegistry(7m:hardwareDir,loadRaw,saveDevice,buildDevice,loadDevices,findNode,mapProfileNodes)
 
-## agent/lib/python/mxy/agent/services (2 files, 7.8K)
+## agent/lib/python/mxy/agent/services (3 files, 17.8K)
 - __init__.py | 234B 7L 12-28
+- HarnessService.py | 10.0K 247L 12-29 | ✓test; cls:HarnessService(7m:resolveFarmConfig,buildRunner,listProviders,doctor,runTask,formatProvidersTable,formatDoctorText)
 - ServiceProbe.py | 7.6K 204L 12-29 | ✓test; cls:ServiceProbe(6m:fromProviderSpec,resolveLogPath,resolvePidPath,status,isRunning,logs)
 
 ## agent/lib/python/mxy/agent/taxonomy (4 files, 41.7K)
@@ -571,11 +572,11 @@ Source: agent/docs/INVENTORY.md
 ## agent/services/runners/textgenwebui (1 files, 980B)
 - index.md | 980B 19L 08-02
 
-## agent/services/runners/vllm (4 files, 28.4K)
-- docker-compose.yml | 3.9K 98L 12-29
+## agent/services/runners/vllm (4 files, 31.4K)
+- docker-compose.yml | 6.4K 163L 12-29
 - index.md | 1.1K 22L 08-02
-- Makefile | 4.6K 105L 12-29
-- pull_models.py | 18.8K 534L 12-29 | cli; cls:UnixDockerConnection(1m:connect),_CrossHostAuthRedirect(1m); fn:formatBytes,formatEta,parseImageRef,+9
+- Makefile | 5.0K 114L 12-29
+- pull_models.py | 18.9K 535L 12-29 | cli; cls:UnixDockerConnection(1m:connect),_CrossHostAuthRedirect(1m); fn:formatBytes,formatEta,parseImageRef,+9
 
 ## agent/services/sandboxes (1 files, 672B)
 - index.md | 672B 24L 08-02
@@ -730,19 +731,23 @@ Source: agent/docs/INVENTORY.md
 ## agent/tests/javascript (1 files, 5.6K)
 - TestOpenclawRouting.test.mjs | 5.6K 169L 12-29
 
-## agent/tests/python/mxy/agent/core (5 files, 78.5K)
+## agent/tests/python (1 files, 5.5K)
+- TestMagentHarness.py | 5.5K 154L 12-29 | cli; cls:_MockHarnessService(5m),TestMagentHarness(3m)
+
+## agent/tests/python/mxy/agent/core (5 files, 78.9K)
 - TestClusterSyncer.py | 14.6K 382L 12-29 | cli; cls:TestClusterSyncer(12m)
 - TestEnvInstantiator.py | 10.6K 250L 12-29 | cli; cls:TestEnvInstantiator(8m)
 - TestHostPaths.py | 10.8K 264L 12-29 | cli; cls:TestHostPaths(15m)
-- TestNodeOrchestrator.py | 30.8K 739L 12-29 | cli; cls:TestNodeOrchestrator(15m)
+- TestNodeOrchestrator.py | 31.3K 750L 12-29 | cli; cls:TestNodeOrchestrator(15m)
 - TestSecretStore.py | 11.7K 273L 12-29 | cli; cls:TestSecretStore(11m)
 
-## agent/tests/python/mxy/agent/hardware (3 files, 18.9K)
+## agent/tests/python/mxy/agent/hardware (3 files, 22.0K)
 - TestComputeNode.py | 6.7K 183L 12-28 | cli; cls:TestComputeNode(6m)
 - TestDevice.py | 2.7K 82L 12-28 | cli; cls:TestDevice(5m)
-- TestHardwareRegistry.py | 9.5K 212L 12-29 | cli; cls:TestHardwareRegistry(8m)
+- TestHardwareRegistry.py | 12.5K 290L 12-29 | cli; cls:TestHardwareRegistry(9m)
 
-## agent/tests/python/mxy/agent/services (1 files, 7.6K)
+## agent/tests/python/mxy/agent/services (2 files, 14.0K)
+- TestHarnessService.py | 6.5K 171L 12-29 | cli; cls:_FakeRunner(3m),TestHarnessService(4m)
 - TestServiceProbe.py | 7.6K 201L 12-29 | cli; cls:TestServiceProbe(8m)
 
 ## agent/tests/python/mxy/agent/taxonomy (3 files, 28.9K)
@@ -1030,9 +1035,9 @@ Source: chatx/docs/INVENTORY.md
 - .gitignore | 482B 36L 12-27
 - LICENSE | 10.5K 190L 12-27
 - Makefile | 1.2K 27L 12-26
-- manifest.json | 1.2K 55L 12-27 | json:dict(manifest_version,name,version,+8)
-- package.json | 307B 7L 12-27 | json:dict(name,version,private,+2)
-- project.json | 732B 34L 12-27 | json:dict(schema_version,name,version,+5)
+- manifest.json | 1.2K 55L 12-29 | json:dict(manifest_version,name,version,+8)
+- package.json | 307B 7L 12-29 | json:dict(name,version,private,+2)
+- project.json | 732B 34L 12-29 | json:dict(schema_version,name,version,+5)
 - README.md | 547B 21L 12-27
 - Start-ChelaX.bat | 591B bin 12-26
 - Start-ChelaX.command | 775B bin 12-19
@@ -1045,11 +1050,11 @@ Source: chatx/docs/INVENTORY.md
 
 ## chatx/data (3 files, 136.5K)
 - dom_canary_goldens.json | 5.9K 79L 12-22 | json:dict(schema_version,updated_at,surfaces)
-- gemx_defaults.json | 799B 28L 12-27 | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
+- gemx_defaults.json | 799B 28L 12-29 | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
 - prompts_catalog.json | 129.8K 448L 12-27 | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
-## chatx/docs (9 files, 426.7K)
+## chatx/docs (9 files, 433.1K)
 - AGENTS.md | 4.3K 67L 12-26
 - CHANGELOG.md | 92.9K 1542L 12-24
 - CLI.md | 3.6K 79L 12-26
@@ -1057,7 +1062,7 @@ Source: chatx/docs/INVENTORY.md
 - DESIGN.md | 3.4K 54L 12-26
 - IMPLEMENTATION.md | 2.2K 34L 12-26
 - INSTALL_FRIENDS.md | 3.2K 87L 12-26
-- INTERFACE.md | 309.0K 2646L 12-27
+- INTERFACE.md | 315.4K 2693L 12-29
 - ROADMAP.md | 1.4K 26L 12-26
 
 ## chatx/ext (5 files, 119.1K)
@@ -1067,7 +1072,7 @@ Source: chatx/docs/INVENTORY.md
 - portal_grant.html | 1.4K 18L 12-22
 - portal_grant.js | 3.2K 79L 12-22 | fn:initPortalGrantPage
 
-## chatx/lib/javascript/mxy/chatx (112 files, 2.63M)
+## chatx/lib/javascript/mxy/chatx (113 files, 2.66M)
 - ArchiveHudController.js | 17.9K 419L 12-26 | ✓test; cls:ArchiveHudController(15m:getStyles,formatToggleLabel,formatHarvestLabel,mountRailControls,syncRailState,loadPersistentSetting,setArchiveEnabled,toggleArchiveEnabled,+7)
 - AttachCardController.js | 43.8K 735L 12-26 | ✓test; cls:AttachCardController(19m:syncPathScope,hasAutoEvaluated,markEvaluated,setChainCount,resetChainCount,formatCompanionSummary,parseBlockAttachInfo,formatPrimaryButtonLabel,+11)
 - AttachmentMimeNormalizer.js | 5.7K 160L 12-19 | ✓test; cls:AttachmentMimeNormalizer(7m:binaryMimeForPath,isBinaryPath,isTextPath,isBinarySpec,normalizeMimeType,normalizeSpec,normalizeFileSpecs)
@@ -1093,18 +1098,19 @@ Source: chatx/docs/INVENTORY.md
 - FormCaptureController.js | 17.4K 379L 12-26 | ✓test; cls:FormCaptureController(8m:parseFormDirectiveJson,extractFormPayloads,loadCapturePromptText,listPortalTabs,capturePortalTab,pushFormToPortal,openCaptureModal,renderFormCard)
 - GeminiChatHarvester.js | 40.9K 623L 12-26 | ✓test; cls:GeminiChatHarvester(12m:setArchiveEnabled,cancelHarvest,extractChatId,extractCustomChatTitle,resolveAccountIdentity,findConversationScroller,serializePromptMarkdown,serializeResponseMarkdown,+4)
 - GeminiHarvestTurnCache.js | 36.6K 723L 12-26 | ✓test; cls:GeminiHarvestTurnCache(16m:normalizeChatId,buildContentTurnKey,disambiguateContentKeys,resolveViewportTurnKeys,cloneTurnRecord,hasTopLevelPrependSpinner,measureTopTurnState,dispatchScrollEvent,+8)
-- GemxConfig.js | 44.1K 718L 12-27 | ✓test; cls:GemxConfig(20m:VERSION,isCodeLikeFilename,isTestableWorkspacePath,utf8ByteLength,estimateTokensForBytes,estimateTokensForText,syncVersion1132,classifyContextBand,+12)
-- GemxHudView.js | 163.1K 2937L 12-26 | ✓test; cls:GemxHudView(32m:computeScrollTargetTurnIndex,computeReplyTargetTurnIndex,loadPersistentSettings,setAutoAttachMode,setAutoOpenQuarantineInEmacs,mount,showQuotaOverrideToast,showStreamQueueToast,+24)
+- GemxConfig.js | 44.1K 718L 12-29 | ✓test; cls:GemxConfig(20m:VERSION,isCodeLikeFilename,isTestableWorkspacePath,utf8ByteLength,estimateTokensForBytes,estimateTokensForText,syncVersion1132,classifyContextBand,+12)
+- GemxHudView.js | 164.7K 2924L 12-29 | ✓test; cls:GemxHudView(32m:computeScrollTargetTurnIndex,computeReplyTargetTurnIndex,loadPersistentSettings,setAutoAttachMode,setAutoOpenQuarantineInEmacs,mount,showQuotaOverrideToast,showStreamQueueToast,+24)
 - GemxRouteGate.js | 5.5K 127L 12-26 | ✓test; cls:GemxRouteGate(6m:extractPathname,isChatRoute,isUsageRoute,parseUsageDocument,runPassiveUsageSnapshot,handleNonChatRoute)
 - HarvestSettlementThinkingHelper.js | 21.4K 432L 12-19 | ✓test; cls:HarvestSettlementThinkingHelper(10m:filterTopLevel,parseThoughtDurationSec,findInlineThoughtToggle,extractThoughtTextAndHeadings,findThinkingSidePanel,extractSidePanelThoughts,closeThinkingSidePanel,shouldCaptureOnSettlement,+2)
 - HarvestSinglePass.js | 18.0K 358L 12-26 | ✓test; cls:HarvestSinglePass(7m:resolveTurnPaceMs,isThinkingAlreadyCapturedOrExpanded,resolveTitleSync,recordSyncedTitle,syncSidebarRename,collectVisibleTurns,run)
-- HodoBridgeClient.js | 40.2K 750L 12-26 | ✓test; cls:HodoBridgeClient(39m:setSessionContext,parseBundleManifestEntries,parseBundleManifestHashes,formatRuntimeError,performHttpRequest,ping,getCapabilities,getStatus,+31)
+- HodoBridgeClient.js | 40.5K 745L 12-29 | ✓test; cls:HodoBridgeClient(39m:setSessionContext,parseBundleManifestEntries,parseBundleManifestHashes,formatRuntimeError,performHttpRequest,ping,getCapabilities,getStatus,+31)
 - HudActionsMenuController.js | 24.3K 560L 12-22 | ✓test; cls:HudActionsMenuController(10m:getStyles,isOpen,open,close,toggle,mount,adoptItem,installOnHud,+2)
 - HudDragController.js | 9.3K 172L 12-17 | ✓test; cls:HudDragController(8m:getStyles,clampPosition,computeDrawerShiftX,attach,applyPosition,resetToDefault,loadSavedPosition,destroy)
 - HudShortcutModal.js | 16.8K 364L 12-05 | ✓test; cls:HudShortcutModal(12m:getStyles,isEditableTarget,setHandlers,isOpen,filterShortcuts,mount,open,close,+4)
 - HudToastSurfaceHelper.js | 10.7K 238L 12-23 | ✓test; cls:HudToastSurfaceHelper(11m:setToastVisible,shouldKeepTestFailureToast,syncQuotaDumpDomButton,normalizeChatScope,resolveTestLogProvenance,buildAbortDismissKey,loadDismissedAborts,saveDismissedAborts,+3)
 - HudTopRailCompactHelper.js | 3.2K 74L 12-17 | ✓test; cls:HudTopRailCompactHelper(3m:getCompactRailStyles,formatCompactSprintLabel,applyCompactSprintButton)
 - IdleTabDomPollGuard.js | 14.6K 368L 12-23 | ✓test; cls:IdleTabDomPollGuard(11m:isActiveSprintState,isStreamingRuntime,shouldSkipHarvesterPoll,markActivity,isTabUnfocusedOrHidden,isIdle,shouldPausePoll,notifySprintActive,+3)
+- IngestReceiptDrawer.js | 18.2K 437L 12-29 | ✓test; cls:IngestReceiptDrawer(12m:getOrCreate,normalizePendingQuarantine,extractPendingFromTurns,syncFromStatus,recordQuarantineFailure,recordIngestOutcome,getPendingQuarantine,clearPendingQuarantine,+4)
 - InteractivePickerFailOpenPolicy.js | 9.9K 186L 12-22 | ✓test; cls:InteractivePickerFailOpenPolicy(10m:hasExplicitModelSwitch,isInteractiveNonYolo,hasMountedModelPill,shouldFailOpen,formatDiagnosticsSuffix,formatUnverifiedWarning,evaluateStageResult,evaluateBootstrapGuardFailure,+2)
 - KvCacheLedger.js | 32.2K 623L 12-26 | ✓test; cls:KvCacheLedger(5m:estimateAttachmentTokens,parseSliceSpec,indexWorkspaceFiles,matchChipToFileMeta,computeLedger)
 - KvGuardAutoArm.js | 7.1K 163L 12-22 | ✓test; cls:KvGuardAutoArm(6m:normalizeScope,shouldAutoArm,pruneExpired,consumeFromMap,armPendingTab,consumePendingTab)
@@ -1123,8 +1129,8 @@ Source: chatx/docs/INVENTORY.md
 - ProbeCardController.js | 62.4K 1101L 12-26 | ✓test; cls:ProbeCardController(26m:syncPathScope,hasAutoEvaluated,markEvaluated,hasUnescapedTrailingBackslash,collapseCommandContinuations,joinProbeBlockLines,extractSiblingReadPaths,stripProbeTags,+18)
 - PromptAttachmentInjector.js | 52.0K 1023L 12-26 | ✓test; cls:PromptAttachmentInjector(25m:FALLBACK_PROMPT_TEMPLATES,isNewChatRootScope,expandTemplateVars,renderPromptTemplate,renderPrompt,formatSprintFailureLogName,syncSessionScopeIfChanged,setWorkspaceFiles,+17)
 - PromptPicklistController.js | 13.6K 344L 12-18 | ✓test; cls:PromptPicklistController(7m:getStyles,filterTemplates,mountStyles,fetchCatalog,fetchTemplateBody,insertPromptBySlug,renderDrawer)
-- QuarantineRepairController.js | 34.3K 683L 12-26 | ✓test; cls:QuarantineRepairController(13m:extractTargetPaths,computeErrorSignature,resolveRepairGear,shouldSuppressEmacsPause,extractDiagnosticMetrics,hasStrictMonotonicReduction,evaluateYoloRepairDecision,formatHeadroomContractLines,+5)
-- QuarantineView.js | 21.3K 458L 12-26 | ✓test; cls:QuarantineView(8m:formatErrorCopyText,appendCopyErrorButton,sendErrorToFix,openInEmacs,promoteQuarantine,renderQuarantinePanel,appendCaptureGateButtons,syncTallBlockTopStrip)
+- QuarantineRepairController.js | 37.1K 741L 12-29 | ✓test; cls:QuarantineRepairController(15m:extractTargetPaths,computeErrorSignature,resolveRepairGear,shouldSuppressEmacsPause,extractDiagnosticMetrics,hasStrictMonotonicReduction,evaluateYoloRepairDecision,formatHeadroomContractLines,+7)
+- QuarantineView.js | 28.9K 616L 12-29 | ✓test; cls:QuarantineView(10m:formatErrorCopyText,appendCopyErrorButton,sendErrorToFix,openInEmacs,promoteQuarantine,resolvePendingQuarantine,renderPendingQuarantineBanner,renderQuarantinePanel,+2)
 - QuotaHudPillController.js | 14.6K 370L 12-26 | ✓test; cls:QuotaHudPillController(11m:getStyles,classifyTone,formatCountdown,formatBadgeText,formatTooltip,resolveSnapshotForScope,mount,updateSnapshot,+3)
 - QuotaMonitorService.js | 29.8K 735L 12-26 | ✓test; cls:QuotaMonitorService(16m:formatRolloverAlarmName,parseRolloverAlarmName,bindChromeApi,initialize,recordTabSlot,getSnapshot,getStatusPayload,loadCachedSnapshots,+8)
 - ReadCardController.js | 32.3K 707L 12-26 | ✓test; cls:ReadCardController(16m:buildStagedPackKey,setActiveSprintScope,getStagedTurnSpecs,markStagedTurnSpecsCommitted,syncPathScope,hasAutoEvaluated,markEvaluated,parseBlockReadInfo,+8)
@@ -1231,16 +1237,18 @@ Source: chatx/docs/INVENTORY.md
 - SprintUpdateNormalizer.js | 23.1K 544L 12-26 | ✓vendored-test; cls:SprintUpdateNormalizer
 - WorkspaceRootPolicy.js | 3.1K 121L 12-27 | ✓vendored-test; cls:WorkspaceRootPolicy
 
-## chatx/lib/python/mxy/chatx/server (7 files, 86.8K)
-- __init__.py | 1.3K 46L 12-19
-- BridgeHandler.py | 29.5K 733L 12-26 | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
+## chatx/lib/python/mxy/chatx/server (9 files, 110.3K)
+- __init__.py | 1.3K 47L 12-29
+- BridgeHandler.py | 32.6K 747L 12-29 | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
+- HarnessRoute.py | 4.4K 117L 12-29 | ✓test; cls:HarnessRoute(4m:checkHostOnly,buildDefaultRunner,handleGet,handlePost)
+- IngestReceiptBuilder.py | 13.7K 347L 12-29 | ✓test; cls:IngestReceiptBuilder(9m:nextRequestId,extractChatId,parseMergeOptions,snapshotPreState,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+1)
 - PortableStager.py | 10.5K 268L 12-19 | ✓test; cls:PortableStager(9m:normalizeText,computeSha12,computeFileSha12,writeTextAtomic,stageFiles,applySearchReplacePatch,stagePart,inspectPendingParts,+1)
 - ProcessRunner.py | 11.1K 290L 12-26 | ✓test; cls:ProcessRunner(6m:normalizeOs,loadCommonSandbox,popenGroupKwargs,terminateTree,run,describeCapabilities)
 - ServiceLifecycle.py | 15.3K 398L 12-26 | ✓test; cls:ServiceLifecycle(10m:serverScriptPath,serviceArtifactPath,setup,start,stop,status,doctor,renderServiceArtifact,+2)
-- TodoPluginHook.py | 13.2K 330L 12-26 | ✓test; cls:TodoPluginHook(9m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,dispatchCaptureBlocks,dispatchExtendedGet,+1)
+- TodoPluginHook.py | 15.6K 385L 12-29 | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
 - WorkspacePaths.py | 5.9K 143L 12-26 | ✓test; cls:WorkspacePaths(11m:sanitizeScopeId,withScope,normalizeRelPath,resolveSafePath,formatRel,serverDataDir,partialFilesDir,packsDir,+3)
 
-## chatx/tests/javascript/mxy/chatx (129 files, 2.26M)
+## chatx/tests/javascript/mxy/chatx (130 files, 2.27M)
 - GemxHudViewTestHarness.js | 4.3K 160L 12-06 | fn:makeDomNode,collectNodes
 - SprintControllerTestHarness.js | 9.0K 261L 12-26 | cls:MemSessionStorage; fn:unwrapCaptureFenceForMockBridge,makeTurnFromRawBlock,buildSampleManifest,+2
 - TestArchiveHudController.js | 18.8K 549L 12-27 | cls:MiniRailEl
@@ -1273,7 +1281,7 @@ Source: chatx/docs/INVENTORY.md
 - TestGemxBootstrap.js | 27.8K 740L 12-26 | cls:FakeCustomEvent,TrackingObs
 - TestGemxConfig.js | 34.1K 747L 12-27
 - TestGemxConfigRfq.js | 3.4K 98L 12-26
-- TestGemxHudView.js | 80.0K 1616L 12-26
+- TestGemxHudView.js | 81.9K 1617L 12-29
 - TestGemxHudViewAttachAndSync.js | 26.1K 760L 12-26
 - TestGemxHudViewGuardAndCards.js | 24.6K 642L 12-26
 - TestGemxHudViewNavAndQuarantine.js | 24.0K 747L 12-27
@@ -1281,13 +1289,14 @@ Source: chatx/docs/INVENTORY.md
 - TestGemxRouteGate.js | 5.5K 144L 12-26
 - TestHarvestSettlementThinkingHelper.js | 19.6K 512L 12-26
 - TestHarvestSinglePass.js | 8.6K 199L 12-26
-- TestHodoBridgeClient.js | 28.2K 738L 12-26
+- TestHodoBridgeClient.js | 30.1K 786L 12-29
 - TestHudActionsMenuController.js | 19.3K 571L 12-27
 - TestHudDragController.js | 6.8K 193L 12-26
 - TestHudShortcutModal.js | 7.9K 260L 12-26
 - TestHudToastSurfaceHelper.js | 8.2K 207L 12-26 | cls:MemSessionStore
 - TestHudTopRailCompactHelper.js | 2.6K 60L 12-26
 - TestIdleTabDomPollGuard.js | 12.5K 400L 12-26 | cls:FakeMutationObserver,TrackingObserver,+1
+- TestIngestReceiptDrawer.js | 8.2K 223L 12-29
 - TestInteractivePickerFailOpenPolicy.js | 8.5K 203L 12-26
 - TestKvCacheLedger.js | 21.9K 666L 12-26
 - TestKvGuardAutoArm.js | 3.3K 109L 12-26
@@ -1306,8 +1315,8 @@ Source: chatx/docs/INVENTORY.md
 - TestProbeCardController.js | 42.4K 978L 12-26 | cls:MemSessionStorage
 - TestPromptAttachmentInjector.js | 29.3K 741L 12-26 | cls:MemSessionStorage
 - TestPromptPicklistController.js | 6.8K 212L 12-26
-- TestQuarantineRepairController.js | 16.4K 425L 12-26 | cls:FakeCtrl
-- TestQuarantineView.js | 15.0K 467L 12-26
+- TestQuarantineRepairController.js | 17.7K 456L 12-29 | cls:FakeCtrl
+- TestQuarantineView.js | 17.1K 526L 12-29
 - TestQuotaHudPillController.js | 8.8K 279L 12-26
 - TestQuotaMonitorService.js | 24.8K 731L 12-26
 - TestReadCardController.js | 28.2K 743L 12-26 | cls:MemSessionStore
@@ -1375,12 +1384,14 @@ Source: chatx/docs/INVENTORY.md
 - TestDomCanary.js | 3.5K 85L 12-26
 - TestDomSkeletonNormalizer.js | 2.8K 60L 12-26
 
-## chatx/tests/python/mxy/chatx/server (6 files, 46.8K)
-- TestBridgeHandler.py | 14.2K 308L 12-26 | cli; cls:TestBridgeHandler(8m)
+## chatx/tests/python/mxy/chatx/server (8 files, 67.1K)
+- TestBridgeHandler.py | 19.2K 421L 12-29 | cli; cls:TestBridgeHandler(11m)
+- TestHarnessRoute.py | 6.1K 149L 12-29 | cli; cls:_FakeHarnessRunner(2m),TestHarnessRoute(7m)
+- TestIngestReceiptBuilder.py | 6.5K 150L 12-29 | cli; cls:TestIngestReceiptBuilder(4m)
 - TestPortableStager.py | 5.7K 128L 12-26 | cli; cls:TestPortableStager(7m)
 - TestProcessRunner.py | 6.0K 157L 12-26 | cli; cls:_FakeProc(3m),TestProcessRunner(7m)
 - TestServiceLifecycle.py | 5.8K 142L 12-26 | cli; cls:TestServiceLifecycle(4m)
-- TestTodoPluginHook.py | 9.9K 219L 12-26 | cli; cls:TestTodoPluginHook(6m)
+- TestTodoPluginHook.py | 12.7K 277L 12-29 | cli; cls:TestTodoPluginHook(7m)
 - TestWorkspacePaths.py | 5.1K 118L 12-26 | cli; cls:TestWorkspacePaths(8m)
 
 ---
@@ -1409,14 +1420,14 @@ Source: core/docs/INVENTORY.md
 - vendor_targets.json | 3.5K 99L 12-26 | json:dict(schemaVersion,sourceDir,targets)
 - workspace_root_policy.json | 1.9K 83L 12-27 | json:dict(schemaVersion,files)
 
-## core/docs (8 files, 234.9K)
+## core/docs (8 files, 242.0K)
 - AGENTS.md | 3.2K 50L 12-26
 - CHANGELOG.md | 27.0K 493L 12-24
 - CLI.md | 8.4K 160L 12-27
 - DECISIONS.md | 5.9K 107L 12-07
 - DESIGN.md | 6.6K 106L 12-26
 - IMPLEMENTATION.md | 2.6K 40L 12-26
-- INTERFACE.md | 180.3K 1484L 12-28
+- INTERFACE.md | 187.5K 1545L 12-29
 - ROADMAP.md | 1007B 21L 12-26
 
 ## core/lib/javascript/mxy/core/chromex (33 files, 787.5K)
@@ -1470,6 +1481,15 @@ Source: core/docs/INVENTORY.md
 - __init__.py | 4.7K 141L 12-26 | cls:_CommonPackageModule(0m)
 - [cache/archive] archive/ | 4 files, 39.0K (collapsed)
 
+## core/lib/python/mxy/core/harness (7 files, 50.6K)
+- __init__.py | 382B 13L 12-29
+- AcpDriver.py | 10.2K 277L 12-29 | ✓test; cls:AcpDriver(4m:buildCommand,encodeRpc,parseRpcLine,run)
+- HarnessRunner.py | 3.5K 85L 12-29 | ✓test; cls:HarnessRunner(3m:listProviders,doctor,runTask)
+- HarnessSpec.py | 9.9K 262L 12-29 | ✓test; cls:HarnessSpec(6m:listProviders,getProvider,resolveBinary,detectProviders,normalizeRequest,buildResult)
+- LocalFarmDriver.py | 9.2K 233L 12-29 | ✓test; cls:LocalFarmDriver(5m:isSdkAvailable,describe,buildChatUrl,buildChatPayload,run)
+- PostRunVerifier.py | 9.8K 249L 12-29 | ✓test; cls:PostRunVerifier(5m:checkPythonSyntax,checkJsSyntax,checkWorkspaceVerifiers,runAffectedTests,verifyAll)
+- PrintDriver.py | 7.7K 200L 12-29 | ✓test; cls:PrintDriver(3m:buildCommand,parseJsonOutput,run)
+
 ## core/lib/python/mxy/core/ledger (6 files, 55.1K)
 - __init__.py | 359B 13L 12-26
 - ByteWatermark.py | 8.1K 222L 12-26 | ✓test; cls:ByteWatermark(7m:loadAll,getEntry,fingerprintFile,isRotated,commitOffset,reset,readNewLines)
@@ -1478,12 +1498,12 @@ Source: core/docs/INVENTORY.md
 - EventLedger.py | 8.3K 230L 12-26 | ✓test; cls:EventLedger(8m:dayPath,listDays,append,appendBatch,iterRecords,readDay,compressDay,countRecords)
 - LedgerRecord.py | 6.6K 180L 12-19 | ✓test; cls:LedgerRecord(7m:msToDateYmd,computeEventId,validate,toDict,toJsonLine,fromDict,fromJsonLine)
 
-## core/lib/python/mxy/core/log (5 files, 28.3K)
+## core/lib/python/mxy/core/log (5 files, 30.2K)
 - __init__.py | 349B 13L 12-26
 - Logger.py | 5.1K 150L 12-26 | ✓test; cls:_FlushingStreamHandler(1m),Logger(5m:resolveLevel,buildFormatter,configureHandler,getLogger,detachHandlers)
 - ProgressColumn.py | 7.4K 204L 12-17 | ✓test; cls:ProgressColumn(11m:sanitizeText,withWidth,formatHeader,formatDivider,formatValue,formatCell,indexColumn,uidColumn,+3)
 - ProgressTable.py | 8.5K 227L 12-17 | ✓test; cls:ProgressTable(8m:autoStepEvery,start,elapsedSec,formatTitle,formatHeaderLines,formatRow,step,note)
-- TextTable.py | 7.0K 188L 12-17 | ✓test; cls:TextTable(8m:totalWidth,formatHeaderLines,formatRow,renderLines,render,writeHeader,writeRow,writeRows)
+- TextTable.py | 8.9K 233L 12-29 | ✓test; cls:TextTable(8m:totalWidth,formatHeaderLines,formatRow,renderLines,render,writeHeader,writeRow,writeRows)
 
 ## core/lib/python/mxy/core/mail (8 files, 112.3K)
 - __init__.py | 349B 13L 12-26
@@ -1610,6 +1630,14 @@ Source: core/docs/INVENTORY.md
 - __init__.py | 510B 15L 12-26
 - [cache/archive] archive/ | 4 files, 20.2K (collapsed)
 
+## core/tests/python/mxy/core/harness (6 files, 35.8K)
+- TestAcpDriver.py | 6.5K 177L 12-29 | cli; cls:_FakeAcpProc(4m),TestAcpDriver(6m)
+- TestHarnessRunner.py | 5.1K 137L 12-29 | cli; cls:_StubDriver(1m),_StubVerifier(1m),+1
+- TestHarnessSpec.py | 5.6K 133L 12-29 | cli; cls:TestHarnessSpec(8m)
+- TestLocalFarmDriver.py | 5.7K 157L 12-29 | cli; cls:_FakeHttpResponse(1m),TestLocalFarmDriver(5m)
+- TestPostRunVerifier.py | 7.3K 163L 12-29 | cli; cls:TestPostRunVerifier(8m)
+- TestPrintDriver.py | 5.6K 155L 12-29 | cli; cls:TestPrintDriver(6m)
+
 ## core/tests/python/mxy/core/ledger (5 files, 26.1K)
 - TestByteWatermark.py | 4.6K 118L 12-26 | cli; cls:TestByteWatermark(5m)
 - TestCasBlobStore.py | 4.1K 104L 12-26 | cli; cls:TestCasBlobStore(5m)
@@ -1617,11 +1645,11 @@ Source: core/docs/INVENTORY.md
 - TestEventLedger.py | 5.0K 126L 12-26 | cli; cls:TestEventLedger(5m)
 - TestLedgerRecord.py | 3.3K 96L 12-26 | cli; cls:TestLedgerRecord(5m)
 
-## core/tests/python/mxy/core/log (4 files, 28.9K)
+## core/tests/python/mxy/core/log (4 files, 29.8K)
 - TestLogger.py | 4.8K 132L 12-26 | cli; cls:_FlushCountingIO(1m),TestLogger(7m)
 - TestProgressColumn.py | 7.2K 163L 12-26 | cli; cls:TestProgressColumn(15m)
 - TestProgressTable.py | 10.9K 282L 12-26 | cli; cls:_FlushTrackingStream(1m),TestProgressTable(16m)
-- TestTextTable.py | 6.0K 156L 12-26 | cli; cls:_FlushTrackingStream(1m),TestTextTable(9m)
+- TestTextTable.py | 6.9K 171L 12-29 | cli; cls:_FlushTrackingStream(1m),TestTextTable(10m)
 
 ## core/tests/python/mxy/core/mail (7 files, 53.9K)
 - TestAccountConfig.py | 8.2K 223L 12-26 | cli; cls:TestAccountConfig(7m)
@@ -2903,17 +2931,17 @@ Source: tasks/docs/INVENTORY.md
 - setup_gcloud_probe_ro.py | 3.4K 95L 12-27 | cli; fn:build_parser,main
 - sync_todos.py | 24.7K 592L 12-26 | cli; fn:build_parser,read_clipboard_capture,main
 
-## tasks/data (7 files, 13.43M)
+## tasks/data (7 files, 13.48M)
 - .gitignore | 152B 11L 12-26
-- file_attributions.json | 1.17M 28027L 12-29
+- file_attributions.json | 1.18M 28287L 12-29
 - index_mtime_cache.json | 1.77M 227L 12-29
 - operator_runbook.json | 274.8K 6479L 12-26 | json:dict(schema_version,updated_at,sprints)
 - OPERATOR_RUNBOOK.md | 186.0K 3252L 12-26
 - RECENT_FEATURES.md | 120.7K 2298L 12-24
-- symbol_index.json | 9.93M large 12-29
+- symbol_index.json | 9.96M large 12-29
 - [cache/archive] handoffs/ | 4 files, 44.2K (collapsed)
-- [cache/archive] logs/ | 9 files, 17.54M (collapsed)
-- [cache/archive] sprints/ | 344 files, 10.16M (collapsed)
+- [cache/archive] logs/ | 9 files, 18.38M (collapsed)
+- [cache/archive] sprints/ | 345 files, 10.18M (collapsed)
 - [cache/archive] ui_snapshots/ | 3 files, 44.0K (collapsed)
 
 ## tasks/data/health (1 files, 3.9K)
@@ -2922,17 +2950,17 @@ Source: tasks/docs/INVENTORY.md
 ## tasks/data/network (1 files, 505B)
 - metaclaw_network.pac | 505B bin 12-17
 
-## tasks/docs (8 files, 433.5K)
+## tasks/docs (8 files, 440.5K)
 - AGENTS.md | 2.4K 37L 12-26
 - CHANGELOG.md | 38.4K 658L 12-24
 - CLI.md | 25.6K 442L 12-27
 - DECISIONS.md | 10.5K 167L 12-25
 - DESIGN.md | 7.8K 129L 12-26
 - IMPLEMENTATION.md | 1.8K 34L 12-26
-- INTERFACE.md | 345.7K 2296L 12-29
+- INTERFACE.md | 352.7K 2328L 12-29
 - ROADMAP.md | 1.2K 23L 12-26
 
-## tasks/lib/python/mxy/tasks (149 files, 3.02M)
+## tasks/lib/python/mxy/tasks (151 files, 3.07M)
 - __init__.py | 2.9K 92L 12-26 | cls:_TodoPackageModule(0m)
 - AddendumNumberer.py | 4.4K 106L 11-17 | ✓test; cls:AddendumNumberer(3m:get_counters,assign_ids,normalize_file_in_place)
 - AppendDirectiveApplier.py | 20.8K 465L 12-26 | ✓test; cls:AppendDirectiveApplier(8m:supports_path,parse_append_tag_arg,validate_append_directive,normalize_for_dedup,compute_append_hash,is_already_in_tail,apply_append_entries,reconcile_parse_result)
@@ -2948,7 +2976,7 @@ Source: tasks/docs/INVENTORY.md
 - BridgeConcurrencyCoordinator.py | 27.1K 689L 12-26 | ✓test; cls:BridgeConcurrencyCoordinator(14m:reset_state,index_lock,expand_write_scopes,infer_quarantine_write_scopes,infer_ingest_write_scopes,acquire_locks,release_locks,set_operation,+6)
 - BridgeDiagnosticsAndProbeRoutes.py | 30.5K 566L 12-26 | ✓test; cls:BridgeDiagnosticsAndProbeRoutes(10m:normalize_file_pad_id,read_last_test_status,run_tests_for_projects,execute_run_tests_request,execute_ack_test_run,execute_ui_snapshot_request,execute_report_issue_request,execute_probe_request,+2)
 - BridgeEmailService.py | 21.8K 558L 12-26 | ✓test; cls:BridgeEmailService(7m:email_drafts_dir,check_ingest_noop,execute_email_accounts,execute_email_read,execute_email_draft,handle_get_route,handle_post_route)
-- BridgeIngestAndQuarantineRoutes.py | 48.2K 728L 12-26 | ✓test; cls:BridgeIngestAndQuarantineRoutes(5m:evaluate_ingest_write_gates,execute_ingest,execute_apply_quarantine,execute_open_in_emacs,handle_post_route)
+- BridgeIngestAndQuarantineRoutes.py | 51.4K 741L 12-29 | ✓test; cls:BridgeIngestAndQuarantineRoutes(5m:evaluate_ingest_write_gates,execute_ingest,execute_apply_quarantine,execute_open_in_emacs,handle_post_route)
 - BridgeInteractiveRepl.py | 12.7K 304L 12-26 | ✓test; cls:BridgeInteractiveRepl(4m:format_help_lines,handle_line,start,stop)
 - BridgePackAndWorkspaceRoutes.py | 22.9K 514L 12-26 | ✓test; cls:BridgePackAndWorkspaceRoutes(8m:to_safe_upload_name,is_packable_text_file,disambiguate_upload_name,execute_pack_request,execute_read_files_request,execute_count_tokens_request,handle_get_route,handle_post_route)
 - BridgePackSpecBuilder.py | 11.6K 243L 12-19 | ✓test; cls:BridgePackSpecBuilder(7m:toSafeUploadName,isPackableTextFile,disambiguateUploadName,validatePackInputs,buildSingleBinarySpec,buildIndividualSpecs,assemblePackSpecs)
@@ -2962,7 +2990,7 @@ Source: tasks/docs/INVENTORY.md
 - BridgeSecurityGateInspector.py | 30.4K 714L 12-26 | ✓test; cls:BridgeSecurityGateInspector(15m:strip_mixed_generated_doc_blocks,guard_generated_doc_writes,format_high_risk_hint,is_protected_control_plane_path,is_exec_auth_token_path,extract_client_header,validate_client_header,evaluate_exec_queue_http_gate,+7)
 - BridgeSessionAndLeaseRoutes.py | 8.0K 177L 12-26 | ✓test; cls:BridgeSessionAndLeaseRoutes(5m:get_session_broker,get_lease_registry,execute_session_sync_request,execute_release_leases_request,handle_post_route)
 - BridgeSprintAndSessionRoutes.py | 34.9K 681L 12-26 | ✓test; cls:BridgeSprintAndSessionRoutes(11m:register_corpus_hook,clear_corpus_hooks,execute_corpus_hook,peek_pending_sprint_launch,execute_claim_sprint_launch,execute_complete_sprint,execute_sprint_ledger_request,execute_reconcile_sprint,+3)
-- BridgeStatusSnapshotBuilder.py | 20.6K 502L 12-24 | ✓test; cls:BridgeStatusSnapshotBuilder(13m:normalizeAccountSlot,coerceOptionalPct,coerceOptionalEpochMs,updateQuotaStatus,getQuotaStatus,collectDaemonTelemetry,collectSprintSteerStatus,buildUncached,+5)
+- BridgeStatusSnapshotBuilder.py | 20.9K 507L 12-29 | ✓test; cls:BridgeStatusSnapshotBuilder(13m:normalizeAccountSlot,coerceOptionalPct,coerceOptionalEpochMs,updateQuotaStatus,getQuotaStatus,collectDaemonTelemetry,collectSprintSteerStatus,buildUncached,+5)
 - BridgeTabRegistry.py | 31.6K 750L 12-24 | ✓test; cls:BridgeTabRegistry(10m:classify_request,extract_heartbeat_from_query,begin_timing,record_request,update_heartbeat,sync_open_tabs,build_tabs_payload,build_status_telemetry,+2)
 - BridgeTabsReporter.py | 15.8K 410L 12-26 | ✓test; cls:BridgeTabsReporter(6m:buildUrl,fetchTabs,sortTabs,formatTable,buildParser,runCli)
 - BridgeTestStatusStore.py | 13.7K 293L 12-26 | ✓test; cls:BridgeTestStatusStore(6m:ensureTestSeqStamps,extractTracebackSlices,findMatchingTestShard,resolveIsolatedTestPaths,readLastTestStatus,executeAckTestRun)
@@ -3001,6 +3029,7 @@ Source: tasks/docs/INVENTORY.md
 - HodoBridgeHandler.py | 38.9K 632L 12-26 | ✓test; cls:HodoBridgeHandler(35m:execute_count_tokens_request,execute_batch_preflight_request,compute_sha12_text,parse_bundle_manifest_entries,inspect_high_risk_operations,load_canonical_prompts,load_prompt_registry_response,ensure_fresh_project_bundles,+27)
 - IncrementalIndexCache.py | 24.3K 555L 12-27 | ✓test; cls:IncrementalIndexCache(10m:load,save,computeProjectSignature,computeRootSignature,isProjectFresh,syncProject,stitchWorkspaceInterface,stitchWorkspaceCli,+2)
 - IncrementalTestImpactResolver.py | 20.5K 426L 12-26 | ✓test; cls:IncrementalTestImpactResolver(5m:is_foundation_file,resolve_mirror_test,resolve,stage_env_filter,get_project_tests)
+- IngestReceiptAuditor.py | 24.9K 640L 12-29 | ✓test; cls:IngestReceiptAuditor(10m:parseMergeOptions,snapshotPreState,buildPendingStatus,evaluatePendingGuard,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+2)
 - IngestRepairMerger.py | 37.4K 744L 12-17 | ✓test; cls:IngestRepairMerger(11m:snapshotMissingTargets,isIntraBatchCreated,trySynthesizePatch,commuteBatchBaseHashes,prepareIngest,prepareOverlay,syncDoneClaims,finalizeCommit,+3)
 - InterfaceGenerator.py | 38.6K 749L 12-26 | ✓test; cls:InterfaceGenerator(13m:discover_formal_projects,generate_project_interface,render_workspace_interface,generate_workspace_interface,generateProjectCli,generate_project_cli,generateWorkspaceCli,generate_workspace_cli,+5)
 - InterfaceParseCache.py | 10.6K 252L 12-26 | ✓test; cls:InterfaceParseCache(10m:clear,get_file_summary,put_file_summary,get_py_ast,get_js_spans,render_js_regex_fallback,format_js_contract_lines,compute_project_fingerprint,+2)
@@ -3036,8 +3065,9 @@ Source: tasks/docs/INVENTORY.md
 - ProjectSemverBumper.py | 20.0K 476L 12-26 | ✓test; cls:ProjectSemverBumper(11m:incrementSemver,resolveProjectTargets,selectHighestSemver,readProjectVersions,checkProjectParity,checkWorkspaceParity,bumpProject,isSubstantivePath,+3)
 - ProjectSubpackageCapScanner.py | 14.0K 329L 12-26 | ✓test; cls:ProjectSubpackageCapScanner(3m:clearCache,resolveProjectCaps,inspectSubpackageCounts)
 - ProjectTestShardRunner.py | 28.3K 590L 12-26 | ✓test; cli; cls:ProjectTestShardRunner(12m:compute_worker_budget,configure_suite_env,discover_python_test_files,expand_python_test_targets,partition_python_shards,build_pythonpath_env,multiplex_commands,stream_and_capture,+4)
-- QuarantineManager.py | 48.4K 1162L 12-26 | ✓test; cls:QuarantineManager(6m:paths,is_editor_temp_file,save_quarantine,overlay_quarantine_files,inspect_and_validate_quarantine,apply_quarantine)
-- QuarantineShardInspector.py | 31.1K 713L 12-26 | ✓test; cls:QuarantineShardInspector(6m:resolve_jump_path,render_errors_report,write_manifest_file,should_reparse_raw_capture,sync_unpacked_from_raw_capture,inspect_and_validate)
+- QuarantineBatchLedger.py | 19.7K 493L 12-29 | ✓test; cls:QuarantineBatchLedger(12m:utcNowIso,computeCaptureHash,extractChatId,normalizeTurnIndex,mintBatchId,buildManifestMeta,recordBatchHistory,supersedeActiveManifest,+4)
+- QuarantineManager.py | 48.4K 1091L 12-29 | ✓test; cls:QuarantineManager(6m:paths,is_editor_temp_file,save_quarantine,overlay_quarantine_files,inspect_and_validate_quarantine,apply_quarantine)
+- QuarantineShardInspector.py | 33.8K 744L 12-29 | ✓test; cls:QuarantineShardInspector(6m:resolve_jump_path,render_errors_report,write_manifest_file,should_reparse_raw_capture,sync_unpacked_from_raw_capture,inspect_and_validate)
 - ReadCollaboratorTrailer.py | 15.8K 394L 12-26 | ✓test; cls:ReadCollaboratorTrailer(8m:clear_cache,count_file_lines,derive_test_mirror_rel,extract_local_imports,extract_top_level_py_imports,resolve_auto_test_includes,render_trailer,augment_read_results)
 - ReadShorthandResolver.py | 14.7K 366L 12-26 | ✓test; cls:ReadShorthandResolver(7m:is_shorthand,parse_shorthand,resolve_alias,resolve_transcript,resolve_sprint,expand_shorthand,expand_raw_text)
 - ReadSliceExtractor.py | 18.5K 332L 12-18 | ✓test; cls:ReadSliceExtractor(10m:parseLineRangeSpec,splitReadSpec,supportsReadSlice,fenceForContent,buildMissingFileEntry,buildFullFileEntry,extractSymbolEntry,extractRegistrySliceEntry,+2)
@@ -3089,7 +3119,7 @@ Source: tasks/docs/INVENTORY.md
 - HealthMatrixAssets.py | 12.0K 259L 12-17 | ✓test; cls:HealthMatrixAssets(8m:escape,openTag,closeTag,wrapTag,renderSparklineSvg,renderCss,renderJs,renderDocument)
 - HealthPortalServer.py | 15.0K 372L 12-26 | ✓test; cls:HealthPortalServer(7m:resolvePort,discoverCanaryDomains,buildSummary,listActions,executeAction,dispatchRequest,createHttpServer)
 
-## tasks/tests/python/mxy/tasks (154 files, 2.23M)
+## tasks/tests/python/mxy/tasks (156 files, 2.25M)
 - __init__.py | 1.0K 29L 12-26
 - TestAddendumNumberer.py | 1.6K 46L 12-26 | cli; cls:TestAddendumNumberer(2m)
 - TestAppendDirectiveApplier.py | 7.1K 167L 12-26 | cli; cls:TestAppendDirectiveApplier(8m)
@@ -3105,7 +3135,7 @@ Source: tasks/docs/INVENTORY.md
 - TestBridgeConcurrencyCoordinator.py | 18.6K 447L 12-26 | cli; cls:TestBridgeConcurrencyCoordinator(10m)
 - TestBridgeDiagnosticsAndProbeRoutes.py | 32.8K 740L 12-26 | cli; cls:_FakeSeatbeltRunner(0m),_FailingSeatbeltRunner(0m),+6
 - TestBridgeEmailService.py | 11.8K 309L 12-26 | cli; cls:_FakeImap(4m),_FakeHandler(0m),+1
-- TestBridgeIngestAndQuarantineRoutes.py | 36.2K 743L 12-26 | cli; cls:_FakeIngestHandler(0m),TestBridgeIngestAndQuarantineRoutes(15m)
+- TestBridgeIngestAndQuarantineRoutes.py | 38.1K 697L 12-29 | cli; cls:_FakeIngestHandler(0m),TestBridgeIngestAndQuarantineRoutes(15m)
 - TestBridgeInteractiveRepl.py | 6.8K 178L 12-26 | cli; cls:TestBridgeInteractiveRepl(6m)
 - TestBridgePackAndWorkspaceRoutes.py | 21.2K 494L 12-26 | cli; cls:_FakeBridgeHandler(0m),TestBridgePackAndWorkspaceRoutes(10m)
 - TestBridgePackSpecBuilder.py | 7.5K 163L 12-26 | cli; cls:TestBridgePackSpecBuilder(11m)
@@ -3160,6 +3190,7 @@ Source: tasks/docs/INVENTORY.md
 - TestHodoBridgeHandler.py | 140.2K 3161L 12-27 | cli; cls:TestHodoBridgeHandler(33m),TestHodoBridgeHandlerLazyBundleIngest(2m),+3
 - TestIncrementalIndexCache.py | 9.6K 200L 12-27 | cli; cls:TestIncrementalIndexCache(7m)
 - TestIncrementalTestImpactResolver.py | 21.7K 419L 12-26 | cli; cls:TestIncrementalTestImpactResolver(6m)
+- TestIngestReceiptAuditor.py | 10.1K 240L 12-29 | cls:TestIngestReceiptAuditor(9m)
 - TestIngestRepairMerger.py | 17.6K 411L 12-26 | cli; cls:TestIngestRepairMerger(9m)
 - TestInterfaceGenerator.py | 35.6K 728L 12-26 | cli; cls:TestInterfaceGeneratorWarmCache(8m),TestInterfaceGenerator(9m)
 - TestInterfaceParseCache.py | 7.4K 170L 12-26 | cli; cls:TestInterfaceParseCache(8m)
@@ -3197,7 +3228,8 @@ Source: tasks/docs/INVENTORY.md
 - TestProjectSemverBumper.py | 12.2K 251L 12-26 | cli; cls:TestProjectSemverBumper(8m)
 - TestProjectSubpackageCapScanner.py | 6.8K 151L 12-26 | cli; cls:TestProjectSubpackageCapScanner(9m)
 - TestProjectTestShardRunner.py | 39.6K 750L 12-26 | cli; cls:TestProjectTestShardRunner(18m)
-- TestQuarantineManager.py | 34.6K 876L 12-26 | cli; cls:TestQuarantineManager(10m),TestQuarantineManagerRfqPromotion(1m)
+- TestQuarantineBatchLedger.py | 10.3K 262L 12-29 | cls:TestQuarantineBatchLedger(14m)
+- TestQuarantineManager.py | 39.2K 956L 12-29 | cli; cls:TestQuarantineManager(12m),TestQuarantineManagerRfqPromotion(1m)
 - TestQuarantineShardInspector.py | 6.7K 155L 12-26 | cli; cls:TestQuarantineShardInspector(6m)
 - TestReadCollaboratorTrailer.py | 11.9K 267L 12-26 | cli; cls:TestReadCollaboratorTrailer(7m)
 - TestReadShorthandResolver.py | 9.0K 213L 12-26 | cli; cls:_FakeArchiveSvc(1m),TestReadShorthandResolver(9m)
