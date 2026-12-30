@@ -41,7 +41,7 @@ Source: agent/docs/INVENTORY.md
 - project.json | 260B 13L 12-29 | json:dict(schema_version,name,version,+5)
 - README.md | 4.2K 89L 12-28
 
-## agent/bin (39 files, 181.5K)
+## agent/bin (39 files, 181.7K)
 - .gitignore | 13B 1L 06-25
 - browser.py | 5.6K 157L 06-25 | cli; fn:is_browser_running,kill_browser_on_port,get_system_chrome,+1
 - check_config.sh | 1.0K 22L 06-25
@@ -60,7 +60,7 @@ Source: agent/docs/INVENTORY.md
 - highlight.py | 1.4K 49L 12-28 | cli; fn:buildParser,main
 - install_docker.sh | 3.5K 84L 06-27
 - litellm_test.py | 9.2K 301L 12-29 | cli; fn:loadDotenvFile,loadProxyEnv,buildParser,+2
-- magent.py | 15.5K 461L 12-29 | cli; fn:buildParser,collectDoctorReport,runDoctor,+7
+- magent.py | 15.7K 468L 12-29 | cli; fn:buildParser,collectDoctorReport,runDoctor,+7
 - Makefile | 1.5K 33L 12-29
 - newcode.py | 11.1K 329L 12-28 | cli; fn:diffFiles,processBlock,generateSetupOutput,+4
 - newpwd.py | 758B 24L 06-25 | cli; fn:generate_password,main
