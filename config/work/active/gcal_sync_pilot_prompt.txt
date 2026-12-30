@@ -1,0 +1,33 @@
+Implement the Phase 2 Direct Google Calendar v3 upgrade in tasks after reading
+@tasks/docs/AGENTS.md, @tasks/lib/python/mxy/tasks/GcalSyncer.py,
+@tasks/tests/python/mxy/tasks/TestGcalSyncer.py, @tasks/bin/sync_todos.py,
+@tasks/Makefile, @hcip/data/tasks/curated_ticklers.json, and
+@hcip/data/tasks/FUTURE_TICKLERS.md.
+
+Requirements:
+1. Create tasks/lib/python/mxy/tasks/TicklerLoader.py (methods <= 45 lines,
+   1-line docstrings, zero Path.cwd) parsing curated_ticklers.json and
+   FUTURE_TICKLERS.md and deduplicating overlapping tickler_id entries
+   (preferring structured JSON fields while merging Markdown provenance) into
+   normalized all-day event dicts.
+2. Refactor tasks/lib/python/mxy/tasks/GcalSyncer.py so every method is <= 45
+   lines while keeping sync_tasks(self, tasks, ticklers=None, dry_run=False,
+   prune_stale=True, service=None) backward-compatible; look up
+   gcal_credentials.json and gcal_token.json in mode 0600 ~/.config/mxy/ first
+   with ~/.config/hcip/ and workspace data dir fallback; compute deterministic
+   SHA-256 extendedProperties.private.mxyPayloadHash so unchanged events skip
+   patch calls; prune stale hcipManaged=true events absent from active open
+   tasks and ticklers when prune_stale is True; and return a summary dict
+   {created, updated, skipped, pruned, dry_run} without mutating remote APIs
+   when dry_run is True.
+3. Create tasks/tests/python/mxy/tasks/TestTicklerLoader.py and expand
+   tasks/tests/python/mxy/tasks/TestGcalSyncer.py using
+   tempfile.TemporaryDirectory and mocked Google Calendar service objects
+   covering deduplication, insert, hash-skip, patch, stale-prune, and dry-run.
+4. Update tasks/bin/sync_todos.py (strictly zero literal backslashes,
+   backticks, or dollar signs anywhere in sync_todos.py; use chr(92) or
+   chr(10) if needed) to add --gcal-dry-run and load domain ticklers via
+   TicklerLoader when syncing GCal.
+5. Add a zero-variable gcal-dry target in tasks/Makefile calling
+   sync_todos.py --no-ingest --gcal --gcal-dry-run.
+6. Run python3 tasks/bin/run_tests.py tasks to confirm all tests pass.

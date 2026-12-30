@@ -540,7 +540,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ## Project: tasks (tasks/docs/CLI.md)
 
-- **Project Make Targets:** ingest, ingest-clip, ingest-file, ingest-draft, chatx-serve, serve, status, services-install, services-uninstall, services-status, services-restart, services-logs, health-run, health-serve, net-doctor, chrome, sprint-digest, dashboard, open, gcal, normalize-addendum
+- **Project Make Targets:** ingest, ingest-clip, ingest-file, ingest-draft, chatx-serve, serve, status, services-install, services-uninstall, services-status, services-restart, services-logs, health-run, health-serve, net-doctor, chrome, sprint-digest, dashboard, open, gcal, gcal-dry, normalize-addendum
 
 ### tasks/bin/bump_version.py
 

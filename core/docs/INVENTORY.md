@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: core | Listed Files: 251 (3.35M) | Collapsed Cache Dirs: 2 (8 files)
+Scope: core | Listed Files: 251 (3.36M) | Collapsed Cache Dirs: 2 (8 files)
 
 ## core (4 files, 2.0K)
 - .gitignore | 904B 65L 12-26
@@ -21,14 +21,14 @@ Scope: core | Listed Files: 251 (3.35M) | Collapsed Cache Dirs: 2 (8 files)
 - vendor_targets.json | 3.5K 99L 12-26 | json:dict(schemaVersion,sourceDir,targets)
 - workspace_root_policy.json | 1.9K 83L 12-27 | json:dict(schemaVersion,files)
 
-## core/docs (8 files, 242.0K)
+## core/docs (8 files, 242.3K)
 - AGENTS.md | 3.2K 50L 12-26
 - CHANGELOG.md | 27.0K 493L 12-24
 - CLI.md | 8.4K 160L 12-27
 - DECISIONS.md | 5.9K 107L 12-07
 - DESIGN.md | 6.6K 106L 12-26
 - IMPLEMENTATION.md | 2.6K 40L 12-26
-- INTERFACE.md | 187.5K 1545L 12-29
+- INTERFACE.md | 187.7K 1546L 12-30
 - ROADMAP.md | 1007B 21L 12-26
 
 ## core/lib/javascript/mxy/core/chromex (33 files, 787.5K)
@@ -82,14 +82,14 @@ Scope: core | Listed Files: 251 (3.35M) | Collapsed Cache Dirs: 2 (8 files)
 - __init__.py | 4.7K 141L 12-26 | cls:_CommonPackageModule(0m)
 - [cache/archive] archive/ | 4 files, 39.0K (collapsed)
 
-## core/lib/python/mxy/core/harness (7 files, 51.9K)
+## core/lib/python/mxy/core/harness (7 files, 59.9K)
 - __init__.py | 382B 13L 12-29
 - AcpDriver.py | 10.2K 277L 12-29 | ✓test; cls:AcpDriver(4m:buildCommand,encodeRpc,parseRpcLine,run)
 - HarnessRunner.py | 3.5K 85L 12-29 | ✓test; cls:HarnessRunner(3m:listProviders,doctor,runTask)
-- HarnessSpec.py | 9.9K 262L 12-29 | ✓test; cls:HarnessSpec(6m:listProviders,getProvider,resolveBinary,detectProviders,normalizeRequest,buildResult)
+- HarnessSpec.py | 9.9K 263L 12-30 | ✓test; cls:HarnessSpec(6m:listProviders,getProvider,resolveBinary,detectProviders,normalizeRequest,buildResult)
 - LocalFarmDriver.py | 9.2K 233L 12-29 | ✓test; cls:LocalFarmDriver(5m:isSdkAvailable,describe,buildChatUrl,buildChatPayload,run)
 - PostRunVerifier.py | 9.8K 249L 12-29 | ✓test; cls:PostRunVerifier(5m:checkPythonSyntax,checkJsSyntax,checkWorkspaceVerifiers,runAffectedTests,verifyAll)
-- PrintDriver.py | 8.9K 227L 12-29 | ✓test; cls:PrintDriver(3m:buildCommand,parseJsonOutput,run)
+- PrintDriver.py | 16.9K 409L 12-30 | ✓test; cls:PrintDriver(4m:buildCommand,formatStreamEvent,parseJsonOutput,run)
 
 ## core/lib/python/mxy/core/ledger (6 files, 55.1K)
 - __init__.py | 359B 13L 12-26
@@ -231,13 +231,13 @@ Scope: core | Listed Files: 251 (3.35M) | Collapsed Cache Dirs: 2 (8 files)
 - __init__.py | 510B 15L 12-26
 - [cache/archive] archive/ | 4 files, 20.2K (collapsed)
 
-## core/tests/python/mxy/core/harness (6 files, 36.7K)
+## core/tests/python/mxy/core/harness (6 files, 40.7K)
 - TestAcpDriver.py | 6.5K 177L 12-29 | cli; cls:_FakeAcpProc(4m),TestAcpDriver(6m)
 - TestHarnessRunner.py | 5.1K 137L 12-29 | cli; cls:_StubDriver(1m),_StubVerifier(1m),+1
 - TestHarnessSpec.py | 5.7K 136L 12-29 | cli; cls:TestHarnessSpec(8m)
 - TestLocalFarmDriver.py | 5.7K 157L 12-29 | cli; cls:_FakeHttpResponse(1m),TestLocalFarmDriver(5m)
 - TestPostRunVerifier.py | 7.3K 163L 12-29 | cli; cls:TestPostRunVerifier(8m)
-- TestPrintDriver.py | 6.4K 173L 12-29 | cli; cls:TestPrintDriver(7m)
+- TestPrintDriver.py | 10.4K 273L 12-30 | cli; cls:TestPrintDriver(11m)
 
 ## core/tests/python/mxy/core/ledger (5 files, 26.1K)
 - TestByteWatermark.py | 4.6K 118L 12-26 | cli; cls:TestByteWatermark(5m)

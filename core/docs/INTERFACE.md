@@ -1,6 +1,6 @@
 # core Project Interface Index
 
-Auto-generated on 2026-12-29 22:55:37. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
+Auto-generated on 2026-12-30 08:29:41. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
 so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 1. CLI Entrypoints (bin/)
@@ -75,7 +75,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - doctor(self) -> Dict[str, Any] - Return aggregate provider readiness and local-farm diagnostic report.
   - runTask(self, request: Mapping[str, Any]) -> Dict[str, Any] - Normalize request, execute driver, and optionally run PostRunVerifier.
 
-### core/lib/python/mxy/core/harness/HarnessSpec.py (262 lines, 10,111 bytes | Test: OK (core/tests/python/mxy/core/harness/TestHarnessSpec.py))
+### core/lib/python/mxy/core/harness/HarnessSpec.py (263 lines, 10,169 bytes | Test: OK (core/tests/python/mxy/core/harness/TestHarnessSpec.py))
 
 - Summary: Vendor-neutral provider catalog, request normalization, and result schema.
 - Class HarnessSpec - Defines provider specs, transport rules, and normalized harness I/O.
@@ -108,14 +108,15 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - runAffectedTests(self, rel_paths: Sequence[str], projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run scoped tasks/bin/run_tests.py --affected --no-log via cmd_runner.
   - verifyAll(self, rel_paths: Sequence[str], run_tests: bool = True, projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run syntax, optional workspace verifiers, and optional scoped tests.
 
-### core/lib/python/mxy/core/harness/PrintDriver.py (227 lines, 9,151 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
+### core/lib/python/mxy/core/harness/PrintDriver.py (409 lines, 17,333 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
 
 - Summary: Headless single-turn JSON print driver for unmodified CLI coding agents.
 - Class PrintDriver - Invokes agy, gemini, claude, and codex exec --json in single-turn mode.
-  - __init__(self, cmd_runner: Optional[CmdRunner] = None, which_fn: Optional[WhichFn] = None, clock_fn: Optional[ClockFn] = None) -> None - Bind injectable subprocess, binary lookup, and clock seams.
+  - __init__(self, cmd_runner: Optional[CmdRunner] = None, which_fn: Optional[WhichFn] = None, clock_fn: Optional[ClockFn] = None, popen_fn: Optional[Callable[..., Any]] = None, progress_fn: Optional[Callable[[str], None]] = None, heartbeat_sec: float = 15.0) -> None - Bind injectable subprocess, streaming, lookup, and clock seams.
   - buildCommand(self, request: Mapping[str, Any], binary_path: Optional[str] = None) -> List[str] - Construct provider-accurate headless print argv without vendor drift.
-  - parseJsonOutput(cls, stdout_text: str) -> Tuple[Optional[Any], str] - Parse single JSON or JSONL stdout into (parsed_obj, extracted_text).
-  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Execute one headless JSON print task and return a canonical result.
+  - formatStreamEvent(cls, event: Mapping[str, Any]) -> Optional[str] - Summarize one stream-json NDJSON event into a concise progress line.
+  - parseJsonOutput(cls, stdout_text: str) -> Tuple[Optional[Any], str] - Parse single JSON or NDJSON stdout into (parsed_obj, extracted_text).
+  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Execute one headless JSON or stream-json print task and return result.
 
 ### core/lib/python/mxy/core/ledger/ByteWatermark.py (222 lines, 8,267 bytes | Test: OK (core/tests/python/mxy/core/ledger/TestByteWatermark.py))
 

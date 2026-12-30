@@ -1,12 +1,15 @@
 """Unit tests for mxy.core.harness.PrintDriver."""
 
+"""Unit tests for mxy.core.harness.PrintDriver."""
+
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-from typing import List, Sequence
+from typing import Any, List, Sequence
 
 _CORE_LIB = Path(__file__).resolve().parents[5] / "lib" / "python"
 if _CORE_LIB.is_dir() and str(_CORE_LIB) not in sys.path:
@@ -167,6 +170,103 @@ class TestPrintDriver(unittest.TestCase):
         self.assertEqual(res["exit_code"], 1)
         self.assertEqual(res["output"], "")
         self.assertTrue("Bash" in res["error"])
+
+    def test_buildCommand_stream(self) -> None:
+        """Select stream-json output format on agy when stream is enabled."""
+        drv = harness.PrintDriver()
+        cmd = drv.buildCommand(
+            {"provider": "agy", "prompt": "Check", "stream": True},
+            binary_path="/opt/homebrew/bin/agy",
+        )
+        self.assertEqual(
+            cmd,
+            ["/opt/homebrew/bin/agy", "--output-format", "stream-json", "--print=Check"],
+        )
+
+    def test_formatStreamEvent(self) -> None:
+        """Format init, tool_info, response delta, and completion events."""
+        init_txt = harness.PrintDriver.formatStreamEvent(
+            {"type": "init", "conversation_id": "bcaa224b-c5e2-4320"}
+        )
+        self.assertEqual(init_txt, "session started (bcaa224b)")
+        tool_txt = harness.PrintDriver.formatStreamEvent(
+            {
+                "type": "step_update",
+                "step": {
+                    "status": "ACTIVE",
+                    "tool_info": {"name": "Read", "parameters": {"path": "tasks/Makefile"}},
+                },
+            }
+        )
+        self.assertEqual(tool_txt, "tool Read (active): tasks/Makefile")
+        delta_txt = harness.PrintDriver.formatStreamEvent({"text_delta": "chunk"})
+        self.assertEqual(delta_txt, "generating response...")
+        done_txt = harness.PrintDriver.formatStreamEvent(
+            {"status": "SUCCESS", "response": "ok", "usage": {"total_tokens": 120}}
+        )
+        self.assertEqual(done_txt, "completed (SUCCESS, tokens=120)")
+
+    def test_parseJsonOutput_stream(self) -> None:
+        """Unwrap terminal summary dict from agy stream-json NDJSON output."""
+        ndjson = "\n".join(
+            [
+                json.dumps({"type": "init", "conversation_id": "abc12345"}),
+                json.dumps({"text_delta": "partial"}),
+                json.dumps(
+                    {
+                        "conversation_id": "abc12345",
+                        "status": "SUCCESS",
+                        "response": "final summary",
+                        "usage": {"total_tokens": 500},
+                    }
+                ),
+            ]
+        )
+        parsed, text_out = harness.PrintDriver.parseJsonOutput(ndjson)
+        self.assertIsInstance(parsed, dict)
+        self.assertEqual(parsed["conversation_id"], "abc12345")
+        self.assertEqual(text_out, "final summary")
+
+    def test_run_streaming(self) -> None:
+        """Stream live NDJSON progress lines, deduplicate deltas, and parse result."""
+        lines = [
+            json.dumps({"type": "init", "conversation_id": "deadbeef-1111"}) + "\n",
+            json.dumps({"step": {"status": "ACTIVE", "tool_info": {"name": "Bash"}}}) + "\n",
+            json.dumps({"text_delta": "a"}) + "\n",
+            json.dumps({"text_delta": "b"}) + "\n",
+            json.dumps({"status": "SUCCESS", "response": "streamed-ok", "usage": {"total_tokens": 99}}) + "\n",
+        ]
+
+        class _FakeStreamProc:
+            def __init__(self) -> None:
+                self.stdout = io.StringIO("".join(lines))
+                self.stderr = io.StringIO("")
+
+            def poll(self) -> int:
+                return 0
+
+            def wait(self) -> int:
+                return 0
+
+            def kill(self) -> None:
+                pass
+
+        progress: List[str] = []
+        with tempfile.TemporaryDirectory() as td:
+            drv = harness.PrintDriver(
+                popen_fn=lambda *_a, **_kw: _FakeStreamProc(),
+                which_fn=lambda _n: "/opt/homebrew/bin/agy",
+                progress_fn=progress.append,
+            )
+            res = drv.run(
+                {"provider": "agy", "prompt": "Go", "cwd": td, "stream": True}
+            )
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["output"], "streamed-ok")
+        self.assertEqual(res["parsed_json"]["status"], "SUCCESS")
+        gen_lines = [p for p in progress if "generating response..." in p]
+        self.assertEqual(len(gen_lines), 1)
+        self.assertTrue(any("tool Bash (active)" in p for p in progress))
 
 
 if __name__ == "__main__":

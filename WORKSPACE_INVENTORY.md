@@ -1,47 +1,153 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Projects: 12 | Listed Files: 2419
+Scope: ALL | Listed Files: 3741 (158.44M) | Collapsed Cache Dirs: 79 (66096 files)
 
-## Table of Contents
+## / (7 files, 1.41M)
+- .gitignore | 2.7K 135L 12-28
+- .Makefile.inherit | 4.3K 75L 12-26
+- AGENTS.md | 24.8K 379L 12-26
+- Makefile | 8.4K 161L 12-27
+- project_state.json | 41.2K 1129L 12-30 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- WORKSPACE_CLI.md | 34.2K 630L 12-30
+- WORKSPACE_INTERFACE.md | 1.30M 11430L 12-30
 
-- root: Root governance files (7 files)
-- agent: agent/docs/INVENTORY.md (375 files, 25.2K)
-- audio: audio/docs/INVENTORY.md (206 files, 25.9K)
-- chatx: chatx/docs/INVENTORY.md (332 files, 41.7K)
-- core: core/docs/INVENTORY.md (251 files, 30.5K)
-- finance: finance/docs/INVENTORY.md (78 files, 6.0K)
-- food: food/docs/INVENTORY.md (32 files, 2.9K)
-- learn: learn/docs/INVENTORY.md (56 files, 5.5K)
-- mail: mail/docs/INVENTORY.md (154 files, 16.8K)
-- node: node/docs/INVENTORY.md (62 files, 6.2K)
-- qs: qs/docs/INVENTORY.md (469 files, 52.2K)
-- tasks: tasks/docs/INVENTORY.md (356 files, 49.4K)
-- trawler: trawler/docs/INVENTORY.md (41 files, 3.9K)
+## config (8 files, 55.0K)
+- .gitignore | 10B 1L 12-15
+- LOOKAT.md | 11.4K 179L 11-25
+- model_tiers.json | 4.5K 211L 12-24 | json:dict(schema_version,provider,default_tier,+13)
+- OPERATOR_ACTIONS.md | 2.7K 70L 12-26
+- repos.json | 6.1K 276L 12-28 | json:dict(schema_version,public_owner,repos)
+- SPRINTS_BACKLOG.md | 24.1K 380L 12-29
+- vcs.json | 1.2K 53L 12-18 | json:dict(schema_version,default_provider,auto_seal_on_complete,+6)
+- WORK_INDEX.md | 4.9K 78L 12-29
+- [cache/archive] archive/ | 2 files, 282.2K (collapsed)
 
----
+## config/docs (2 files, 9.6K)
+- CHANGELOG.md | 1.3K 25L 12-23
+- PROMPT_CRAFT.md | 8.3K 134L 12-29
 
-## / (7 files, 1.7M)
-- AGENTS.md | 24.8K
-- Makefile | 8.4K
-- .Makefile.inherit | 4.3K
-- .gitignore | 2.7K
-- project_state.json | 41.3K
-- WORKSPACE_INTERFACE.md | 1.6M
-- WORKSPACE_CLI.md | 34.2K
+## config/emacs (1 files, 29.7K)
+- mxy-chatx-prompt.el | 29.7K 666L 12-27
 
----
+## config/network (1 files, 1.2K)
+- network_coexistence.json | 1.2K 53L 12-26 | json:dict(schema_version,egress_probes,loopback,+4)
 
-## Project: agent
+## config/presets (1 files, 25.6K)
+- chat_presets.json | 25.6K 493L 12-26 | json:dict(schema_version,default_profile,tiers,+3)
 
-Source: agent/docs/INVENTORY.md
+## config/probe (1 files, 3.8K)
+- allowlist.json | 3.8K 225L 12-26 | json:dict(_doc,schema_version,sandbox_jailed_local,+8)
+
+## config/prompts (45 files, 75.6K)
+- audiox_chunk_transcription.md | 1.6K 33L 12-15
+- audiox_voice_copilot.md | 750B 13L 12-15
+- compactorx_overflow_continue.md | 778B 15L 12-15
+- compactorx_prefill_task_suffix.md | 36B 2L 11-19
+- compactorx_sentinel_head.md | 441B 1L 11-30
+- compactorx_sentinel_turn1.md | 613B 1L 11-30
+- compactorx_steering_note.md | 60B 2L 11-19
+- compile_project_agents_md.md | 1.9K 34L 12-06
+- corpus_chat_details_turn2_v11.md | 3.4K 68L 12-27
+- corpus_chat_summary_turn1_v11.md | 4.9K 83L 12-27
+- corpus_megachat_part.md | 607B 8L 12-15
+- corpus_recording_synthesis_v28.md | 8.5K 142L 12-27
+- corpus_wave_combined.md | 707B 11L 12-15
+- corpus_wave_layer_a.md | 594B 8L 12-15
+- corpus_wave_layer_b.md | 598B 8L 12-15
+- gemini_saved_info_anti_gag_override.md | 1.7K 32L 11-30
+- pack_header_guide.md | 592B 11L 12-15
+- portal_form_capture.md | 3.1K 70L 12-27
+- probe_followup.md | 708B 11L 12-15
+- probe_round_cap.md | 539B 9L 12-15
+- retry_aborted_with_draft.md | 312B 6L 12-23
+- rfq_draft_json_schema.md | 1.9K 62L 12-15
+- rfq_pending_draft_prompt.md | 1.7K 34L 12-15
+- seed_audiox_dev.md | 2.0K 40L 12-26
+- seed_rfq_engine_dev.md | 1.5K 28L 12-26
+- seed_sprint_audit.md | 740B 17L 12-15
+- seed_todo_workspace_dev.md | 1.2K 24L 12-26
+- seed_update_version.md | 1.8K 33L 12-26
+- sprint_batch_step.md | 6.3K 100L 12-26
+- sprint_design.md | 3.1K 51L 12-15
+- sprint_discovery_followup.md | 1.6K 29L 12-26
+- sprint_forensic_reducer.md | 1.2K 32L 12-15
+- sprint_handoff_new_chat.md | 950B 25L 12-15
+- sprint_missing_files.md | 656B 8L 11-25
+- sprint_oo_trim.md | 1.3K 30L 12-15
+- sprint_part_continue.md | 528B 6L 11-25
+- sprint_plan.md | 7.8K 119L 12-26
+- sprint_prebatch_contract.md | 1.1K 26L 12-15
+- sprint_project_arch_sweep.md | 3.6K 62L 12-19
+- sprint_recon.md | 1.4K 29L 12-24
+- sprint_repair_syntax.md | 921B 20L 12-15
+- sprint_repair_tests.md | 473B 12L 12-15
+- sprint_stream_retry.md | 569B 12L 12-15
+- triage_track_a.md | 635B 10L 12-15
+- triage_track_b.md | 556B 13L 12-15
+
+## config/prompts/profiles (3 files, 10.1K)
+- gemini_web.md | 5.4K 85L 12-26
+- local_farm.md | 2.3K 39L 12-26
+- openclaw_api.md | 2.4K 41L 12-17
+
+## config/prompts/snippets (25 files, 11.5K)
+- acok_attach_turn_n.md | 427B 6L 12-23
+- acok_capsule_6sections.md | 543B 7L 12-15
+- acok_handoff_capsule.md | 350B 8L 12-23
+- corpus_5file_contract.md | 528B 7L 12-15
+- corpus_layer_a_charter.md | 458B 7L 12-15
+- corpus_layer_b_brief_rule.md | 486B 7L 12-15
+- corpus_layer_b_h1_meta.md | 468B 7L 12-15
+- mode_b_capture_rules.md | 254B 4L 12-15
+- opsec_min_disclosure_test.md | 460B 6L 12-15
+- probe_single_round_gate.md | 385B 5L 12-15
+- retry_timeout.md | 462B 6L 12-15
+- rfq_capture_block_file.md | 350B 10L 12-15
+- rfq_capture_block_json.md | 507B 15L 12-15
+- rfq_default_campaign_rule.md | 286B 4L 12-15
+- rfq_default_voice_rule.md | 231B 3L 12-15
+- rfq_quote_schema_cad.md | 357B 7L 11-20
+- rfq_quote_schema_usd.md | 410B 7L 11-20
+- rfq_scanned_pdf_alert.md | 236B 6L 12-15
+- rfq_thread_summary_schema.md | 584B 7L 11-20
+- schema_person_mem_story.md | 597B 9L 12-15
+- schema_qa_and_gems_index.md | 512B 8L 12-15
+- schema_records_jsonl_9kind.md | 508B 7L 12-15
+- schema_topics_default_24.md | 580B 9L 12-27
+- telemetry_and_effort_gate.md | 1.3K 1L 11-30
+- tier1_outbound_email_hygiene.md | 503B 7L 12-15
+
+## config/shell (1 files, 1.8K)
+- metaxy_env.sh | 1.8K 60L 12-26
+
+## config/work/active (2 files, 2.6K)
+- gcal_sync_pilot.json | 563B 22L 12-29 | json:dict(provider,transport,mode,+6)
+- gcal_sync_pilot_prompt.txt | 2.0K 33L 12-29
+
+## config/work/active/agent (2 files, 8.3K)
+- FARM-CONDUITS.md | 4.8K 88L 12-29
+- RUNNER-MODELS.md | 3.4K 70L 12-29
+
+## config/work/active/chatx (2 files, 1.7K)
+- INGEST-RECEIPTS.md | 920B 20L 12-29
+- QUAR-SELF-HEAL.md | 810B 19L 12-29
+
+## config/work/active/core (1 files, 5.2K)
+- HARNESS-BOOT.md | 5.2K 93L 12-29
+
+## config/work/active/tasks (1 files, 2.3K)
+- GCAL-BENCH.md | 2.3K 52L 12-29
+
+## config/work/handoffs (1 files, 4.5K)
+- agy_gcal_pilot_20261229.md | 4.5K 78L 12-29
 
 ## agent (5 files, 43.8K)
 - .gitignore | 734B 57L 12-29
 - LICENSE | 10.5K 190L 12-28
-- Makefile | 28.1K 627L 12-29
+- Makefile | 28.1K 627L 12-30
 - project.json | 260B 13L 12-29 | json:dict(schema_version,name,version,+5)
 - README.md | 4.2K 89L 12-28
 
-## agent/bin (40 files, 228.3K)
+## agent/bin (40 files, 228.7K)
 - .gitignore | 13B 1L 06-25
 - audit_conduits.py | 42.3K 1133L 12-29 | cli; fn:emitProgress,formatNegotiated,formatUsbTier,+15
 - browser.py | 5.6K 157L 06-25 | cli; fn:is_browser_running,kill_browser_on_port,get_system_chrome,+1
@@ -61,7 +167,7 @@ Source: agent/docs/INVENTORY.md
 - highlight.py | 1.4K 49L 12-28 | cli; fn:buildParser,main
 - install_docker.sh | 3.5K 84L 06-27
 - litellm_test.py | 9.2K 301L 12-29 | cli; fn:loadDotenvFile,loadProxyEnv,buildParser,+2
-- magent.py | 19.5K 555L 12-29 | cli; fn:buildParser,collectDoctorReport,runDoctor,+9
+- magent.py | 19.9K 562L 12-30 | cli; fn:buildParser,collectDoctorReport,runDoctor,+9
 - Makefile | 1.5K 33L 12-29
 - newcode.py | 11.1K 329L 12-28 | cli; fn:diffFiles,processBlock,generateSetupOutput,+4
 - newpwd.py | 758B 24L 06-25 | cli; fn:generate_password,main
@@ -89,16 +195,16 @@ Source: agent/docs/INVENTORY.md
 ## agent/bin/legacy (1 files, 8.6K)
 - meta_sync.py | 8.6K 212L 06-25 | cli; fn:get_manifest_files,do_push,do_pull,+1
 
-## agent/docs (11 files, 105.8K)
+## agent/docs (11 files, 106.1K)
 - AGENTS.md | 3.7K 57L 12-29
 - AUDIT_ARGON_P0.md | 5.6K 86L 12-29
 - CHANGELOG.md | 7.4K 165L 12-29
-- CLI.md | 17.3K 375L 12-29
+- CLI.md | 17.5K 378L 12-30
 - CORE.files | 1.2K bin 12-29
 - DECISIONS.md | 14.3K 254L 12-29
 - DESIGN.md | 8.4K 135L 12-29
 - IMPLEMENTATION.md | 8.8K 154L 12-29
-- INTERFACE.md | 23.0K 186L 12-29
+- INTERFACE.md | 23.1K 187L 12-30
 - Makefile | 260B 12L 12-29
 - MANIFEST.files | 15.7K bin 12-29
 
@@ -149,7 +255,7 @@ Source: agent/docs/INVENTORY.md
 - power_kasa.py | 9.4K 262L 12-29 | cli; cls:_FallbackDeviceType(0m),_FallbackModule(0m),+1; fn:get_hardware_registry,save_device_registry,emit_hardware_metadata,+4
 - ssd_info.sh | 878B 28L 08-10
 - stress.py | 5.4K 172L 12-28 | cli; fn:getKasaWatts,getNodeCpuCount,buildCpuSteps,+2
-- test_gpu_telemetry.py | 3.4K 83L 08-05 | cli; cls:TestGpuTelemetry(3m:test_poll_nvidia,test_poll_nvidia_unified_memory,test_poll_amd_sysfs)
+- test_gpu_telemetry.py | 3.4K 83L 08-05 | cli; cls:TestGpuTelemetry(3m)
 - test_power_kasa.py | 2.9K 97L 08-05 | cli; cls:FakeEnergyModule(0m),FakePlug(0m),+4
 
 ## agent/features/kasa/data (1 files, 1.1K)
@@ -163,28 +269,28 @@ Source: agent/docs/INVENTORY.md
 
 ## agent/lib/python/mxy/agent/core (6 files, 95.0K)
 - __init__.py | 230B 7L 12-28
-- ClusterSyncer.py | 27.7K 734L 12-29 | ✓test; cls:ClusterSyncer(9m:resolveSshKey,loadProfile,buildGitProbeCmd,parseProbeOutput,probeNodeRepos,checkShaParity,renderSummaryTable,syncCluster,+1)
-- EnvInstantiator.py | 10.9K 297L 12-29 | ✓test; cls:EnvInstantiator(4m:generatePassword,resolveEnvPath,instantiateDir,instantiateAll)
-- HostPaths.py | 12.2K 318L 12-29 | ✓test; cls:HostPaths(13m:isNestedInProjects,inferAgentRoot,resolveParentDir,resolveProjectsDir,resolveWorkspace,resolveConfigDir,resolveExternalDir,resolveSecretsDir,+5)
-- NodeOrchestrator.py | 29.9K 722L 12-29 | ✓test; cls:NodeOrchestrator(8m:tierWeight,isAmdApuLinux,loadServicesMap,resolveComputeUrls,resolveTierUrls,resolveMeshBindIp,writeClusterDns,reconcile)
-- SecretStore.py | 14.1K 393L 12-29 | ✓test; cls:SecretStore(11m:scopeKey,secretPath,legacyPath,defaultArchivePath,ensureDir,loadScope,saveScope,deleteScope,+3)
+- ClusterSyncer.py | 27.7K 734L 12-29 | ✓test; cls:ClusterSyncer(9m)
+- EnvInstantiator.py | 10.9K 297L 12-29 | ✓test; cls:EnvInstantiator(4m)
+- HostPaths.py | 12.2K 318L 12-29 | ✓test; cls:HostPaths(13m)
+- NodeOrchestrator.py | 29.9K 722L 12-29 | ✓test; cls:NodeOrchestrator(8m)
+- SecretStore.py | 14.1K 393L 12-29 | ✓test; cls:SecretStore(11m)
 
 ## agent/lib/python/mxy/agent/hardware (4 files, 17.8K)
 - __init__.py | 234B 7L 12-28
-- ComputeNode.py | 9.9K 257L 12-28 | ✓test; cls:ComputeNode(3m:cpus,hardwareSpecs,updateData)
-- Device.py | 2.0K 52L 12-28 | ✓test; cls:Device(5m:ip,info,macAddress,plugs,mounts)
-- HardwareRegistry.py | 5.7K 154L 12-28 | ✓test; cls:HardwareRegistry(7m:hardwareDir,loadRaw,saveDevice,buildDevice,loadDevices,findNode,mapProfileNodes)
+- ComputeNode.py | 9.9K 257L 12-28 | ✓test; cls:ComputeNode(3m)
+- Device.py | 2.0K 52L 12-28 | ✓test; cls:Device(5m)
+- HardwareRegistry.py | 5.7K 154L 12-28 | ✓test; cls:HardwareRegistry(7m)
 
-## agent/lib/python/mxy/agent/services (3 files, 17.8K)
+## agent/lib/python/mxy/agent/services (3 files, 21.1K)
 - __init__.py | 234B 7L 12-28
-- HarnessService.py | 10.0K 247L 12-29 | ✓test; cls:HarnessService(7m:resolveFarmConfig,buildRunner,listProviders,doctor,runTask,formatProvidersTable,formatDoctorText)
-- ServiceProbe.py | 7.6K 204L 12-29 | ✓test; cls:ServiceProbe(6m:fromProviderSpec,resolveLogPath,resolvePidPath,status,isRunning,logs)
+- HarnessService.py | 13.2K 331L 12-30 | ✓test; cls:HarnessService(8m)
+- ServiceProbe.py | 7.6K 204L 12-29 | ✓test; cls:ServiceProbe(6m)
 
 ## agent/lib/python/mxy/agent/taxonomy (4 files, 41.7K)
 - __init__.py | 234B 7L 12-28
-- ClusterPlanner.py | 10.7K 299L 12-29 | ✓test; cls:ClusterPlanner(3m:isSparkGb10,reconcileProfile,updateCluster)
-- DocCompiler.py | 18.3K 432L 12-29 | ✓test; cls:DocCompiler(5m:normalizeLists,parseAst,toHtml,compileFile,compileCatalog)
-- ServiceCatalog.py | 12.5K 339L 12-28 | ✓test; cls:ServiceCatalog(7m:rootDir,loadStructure,subpath,validate,destructure,backupFile,saveFile)
+- ClusterPlanner.py | 10.7K 299L 12-29 | ✓test; cls:ClusterPlanner(3m)
+- DocCompiler.py | 18.3K 432L 12-29 | ✓test; cls:DocCompiler(5m)
+- ServiceCatalog.py | 12.5K 339L 12-28 | ✓test; cls:ServiceCatalog(7m)
 
 ## agent/services (1 files, 474B)
 - .gitignore | 474B 30L 12-28
@@ -500,7 +606,7 @@ Source: agent/docs/INVENTORY.md
 ## agent/services/proxies/litellm/advanced (6 files, 35.7K)
 - entrypoint.sh | 434B 12L 06-25
 - generate_router.py | 4.8K 162L 12-29 | cli; fn:buildParser,resolvePaths,main
-- patch_entrypoint.py | 13.8K 381L 12-29 | cli; cls:ToolCallInterceptor(1m:async_post_call_success_hook); fn:chunked_encode_queries,extractDeclaredTools,parseToolPayload,+3
+- patch_entrypoint.py | 13.8K 381L 12-29 | cli; cls:ToolCallInterceptor(1m); fn:chunked_encode_queries,extractDeclaredTools,parseToolPayload,+3
 - plot_clusters.py | 8.0K 242L 12-29 | cli; fn:buildParser,loadProxySettings,resolveProxyEndpoints,+3
 - test_thresholds.py | 7.2K 191L 12-29 | cli; fn:buildParser,loadProxySettings,resolveProxyEndpoints,+3
 - upgrade_proxy.sh | 1.5K 55L 06-25
@@ -562,21 +668,21 @@ Source: agent/docs/INVENTORY.md
 ## agent/services/runners/msty (1 files, 888B)
 - index.md | 888B 19L 08-02
 
-## agent/services/runners/ollama (5 files, 25.8K)
+## agent/services/runners/ollama (5 files, 26.4K)
 - .gitignore | 11B 3L 08-04
 - index.md | 1.2K 22L 08-02
 - install.sh | 6.5K 184L 12-29
-- Makefile | 7.2K 151L 12-29
+- Makefile | 7.8K 165L 12-30
 - pull_models.py | 10.9K 314L 12-29 | cli; fn:buildParser,loadRunnerConfig,resolveProbeEndpoint,+7
 
 ## agent/services/runners/textgenwebui (1 files, 980B)
 - index.md | 980B 19L 08-02
 
-## agent/services/runners/vllm (4 files, 31.7K)
+## agent/services/runners/vllm (4 files, 31.9K)
 - docker-compose.yml | 6.4K 163L 12-29
 - index.md | 1.1K 22L 08-02
-- Makefile | 4.6K 103L 12-29
-- pull_models.py | 19.5K 561L 12-29 | cli; cls:UnixDockerConnection(1m:connect),_CrossHostAuthRedirect(1m); fn:formatBytes,formatEta,parseImageRef,+10
+- Makefile | 4.9K 108L 12-30
+- pull_models.py | 19.5K 561L 12-29 | cli; cls:UnixDockerConnection(1m),_CrossHostAuthRedirect(1m); fn:formatBytes,formatEta,parseImageRef,+10
 
 ## agent/services/sandboxes (1 files, 672B)
 - index.md | 672B 24L 08-02
@@ -731,8 +837,8 @@ Source: agent/docs/INVENTORY.md
 ## agent/tests/javascript (1 files, 5.6K)
 - TestOpenclawRouting.test.mjs | 5.6K 169L 12-29
 
-## agent/tests/python (1 files, 5.5K)
-- TestMagentHarness.py | 5.5K 154L 12-29 | cli; cls:_MockHarnessService(5m),TestMagentHarness(3m)
+## agent/tests/python (1 files, 6.0K)
+- TestMagentHarness.py | 6.0K 167L 12-30 | cli; cls:_MockHarnessService(6m),TestMagentHarness(3m)
 
 ## agent/tests/python/mxy/agent/core (5 files, 78.2K)
 - TestClusterSyncer.py | 14.6K 382L 12-29 | cli; cls:TestClusterSyncer(12m)
@@ -746,9 +852,9 @@ Source: agent/docs/INVENTORY.md
 - TestDevice.py | 2.7K 82L 12-28 | cli; cls:TestDevice(5m)
 - TestHardwareRegistry.py | 10.0K 208L 12-29 | cli; cls:TestHardwareRegistry(8m)
 
-## agent/tests/python/mxy/agent/services (2 files, 14.0K)
-- TestHarnessService.py | 6.5K 171L 12-29 | cli; cls:_FakeRunner(3m),TestHarnessService(4m)
-- TestServiceProbe.py | 7.6K 201L 12-29 | cli; cls:TestServiceProbe(8m)
+## agent/tests/python/mxy/agent/services (2 files, 20.1K)
+- TestHarnessService.py | 9.7K 242L 12-30 | cli; cls:_FakeRunner(3m),TestHarnessService(7m)
+- TestServiceProbe.py | 10.4K 261L 12-30 | cli; cls:TestServiceProbe(9m)
 
 ## agent/tests/python/mxy/agent/taxonomy (3 files, 28.9K)
 - TestClusterPlanner.py | 14.0K 353L 12-29 | cli; cls:TestClusterPlanner(8m)
@@ -770,12 +876,6 @@ Source: agent/docs/INVENTORY.md
 - metaclaw5.txt | 290.1K 6172L 12-29
 - metaclaw6.txt | 64.8K 1609L 12-29
 - workspace.txt | 322.3K 5835L 12-29
-
----
-
-## Project: audio
-
-Source: audio/docs/INVENTORY.md
 
 ## audio (5 files, 20.1K)
 - .gitignore | 1.3K 79L 12-27
@@ -812,28 +912,28 @@ Source: audio/docs/INVENTORY.md
 - DECISIONS.md | 3.6K 63L 12-06
 - DESIGN.md | 9.2K 144L 12-26
 - IMPLEMENTATION.md | 1.4K 25L 12-26
-- INTERFACE.md | 179.5K 1448L 12-27
+- INTERFACE.md | 179.5K 1448L 12-30
 - ROADMAP.md | 1.1K 23L 12-26
 
 ## audio/lib/javascript/mxy/audio (18 files, 368.1K)
-- AudioxBridgeClient.js | 6.5K 204L 12-26 | ✓test; cls:AudioxBridgeClient(5m:ping,syncSymlinks,prepareAudio,isFreshProgressPayload,waitForFfmpegCompletion)
-- AudioxConfig.js | 19.9K 536L 12-26 | ✓test; cls:AudioxConfig(10m:formatVersionedFilename,formatDetailsFilename,formatUnversionedDetailsFilename,formatRollupDetailsFilename,formatSynthesisPartialFilename,formatResumeBundleFilename,resolveMaxItemsForBatchMode,mergeDirectoryContext,+2); fn:rawJsonObjIsObject
-- AudioxItemInspector.js | 26.1K 595L 12-26 | ✓test; cls:AudioxItemInspector(16m:classifyItemFiles,inspectItemDir,scanCollectionItems,filterBatchQueue,setItemArchived,readItemContext,readItemProposedContext,writeItemProposedContext,+8)
-- AudioxProjectCatalog.js | 30.0K 750L 12-26 | ✓test; cls:AudioxProjectCatalog(16m:tryGetDirectory,hasFile,inspectPickedHandle,detectProjectVersion,loadProjectDescriptor,classifyRollupFilename,deriveRollupDetailsFilename,deriveRollupActionsFilename,+8)
-- BatchAndRollupRunner.js | 22.5K 609L 12-26 | ✓test; cls:BatchAndRollupRunner(4m:resolveParseOptionsForMode,runBatchQueue,runRollupBundle,harvestLastTurn)
-- BatchCaptureParser.js | 12.9K 316L 12-10 | ✓test; cls:BatchCaptureParser(16m:generateHexToken,armTurn1OneTimePad,verifyTurn1PadEcho,extractPackEofSentinel,verifyPackEofEcho,formatPackFilename,selectNextPack,fuseContextAndSummary,+8)
-- ChunkMetadataParser.js | 24.6K 654L 12-26 | ✓test; cls:ChunkMetadataParser(22m:formatCumulativeMMSS,parseChunkFilename,parseVersionedArtifactFilename,extractTimestampRangeFromMarkdown,extractLastTimestampFromMarkdown,normalizeChunkTranscriptTimestamps,isNoFurtherSpeechNotice,inferChunkPartIndexFromTranscript,+14)
-- GeminiDomRunner.js | 26.1K 550L 12-26 | ✓test; cls:GeminiDomRunner(4m:getMainWorldUnthrottler,getInPageRunner,pageRunner,sendToTab)
-- GeminiTurnCoordinator.js | 21.7K 635L 12-26 | ✓test; cls:GeminiTurnCoordinator(16m:createEmptyBatchSession,resetBatchSession,sleepCancellable,formatLockedTabLabel,getNewChatUrl,resolveLockedTab,navigateFreshChat,verifyOrSelectModel,+8)
-- ItemSynthesisStore.js | 19.5K 487L 12-26 | ✓test; cls:ItemSynthesisStore(11m:stripJsonlAndIndexBlocks,promoteLegacySummaryToAnalysis,writeItemProposedContext,readItemAnalysis,readItemSummary,readFusedAnalysisPayload,refreshExistingConversations,writeAnalysisOnly,+3)
-- LayerEpochStamper.js | 26.7K 688L 12-26 | ✓test; cls:LayerEpochStamper(15m:sha256Hex,computePromptSha12,parseLayerAHeader,parseLayerBHeader,isLegacyLayerASummary,promoteLegacySummaryToAnalysis,formatLayerAHeaderLines,formatLayerBHeaderLines,+7)
-- PromptBuilder.js | 23.6K 398L 12-26 | ✓test; cls:PromptBuilder(14m:resolvePromptGearPrefix,buildSecurityGuardClause,buildSymmetricFactCheckCharter,buildForensicSummarySpecBullets,buildExecutiveBriefSpecBullets,buildDetailsSpecBullets,buildActionsSpecBullets,isRestaurantSuppressActive,+6)
-- RecordsJsonlSanitizer.js | 16.8K 478L 12-27 | ✓test; cls:RecordsJsonlSanitizer(9m:buildPromptSchemaInstructions,normalizePrivacyTier,normalizePersonRecord,normalizeMemOrStoryRecord,scrubText,normalizeTopicField,sanitizeSingleRecord,sanitizeRecordsJsonlBlocks,+1)
-- SingleItemPipelineRunner.js | 29.9K 878L 12-26 | ✓test; cls:SingleItemPipelineRunner(11m:transcriptionChatState,transcriptionChatOpenedForKey,resetChatKeys,resetSynthesisChatKey,hydrateItemDiskState,computeResumeOptions,areAllChunksTranscribed,persistIncrementalTranscript,+3)
-- SynthesisOutputParser.js | 21.5K 557L 12-10 | ✓test; cls:SynthesisOutputParser(9m:classifyArtifactLeaf,scrubFounderAndCurrencyText,sanitizeZeroJsonlBrief,extractProposedContextBlock,sanitizeQaIndexBlocks,resolveStampConfig,parseMultiFileOutput,parseRollupFileOutput,+1)
-- SynthesisPromptCatalog.js | 17.6K 308L 12-26 | ✓test; cls:SynthesisPromptCatalog(15m:hasInlineBackticks,buildThinkingAndHygieneRules,buildLosslessSignalLaws,buildSymmetricFactCheckCharter,buildPrimerScopeClause,buildLayerAMetadataRule,buildLayerBMetadataRule,buildProposedContextInstructions,+7)
-- TranscriptionSessionTracker.js | 9.9K 273L 12-26 | ✓test; cls:TranscriptionSessionTracker(7m:createEmptyState,estimateChunkTokens,reset,canReuseChatForSynthesis,prepareChunkTurn,recordTurnUsage,evaluateChunkTurnOutput)
-- TurnHarvestCoordinator.js | 12.5K 342L 12-26 | ✓test; cls:TurnHarvestCoordinator(3m:resolveParseOptionsForMode,persistParsedBatchItem,harvestLastTurn)
+- AudioxBridgeClient.js | 6.5K 204L 12-26 | ✓test; cls:AudioxBridgeClient
+- AudioxConfig.js | 19.9K 536L 12-26 | ✓test; cls:AudioxConfig; fn:rawJsonObjIsObject
+- AudioxItemInspector.js | 26.1K 595L 12-26 | ✓test; cls:AudioxItemInspector
+- AudioxProjectCatalog.js | 30.0K 750L 12-26 | ✓test; cls:AudioxProjectCatalog
+- BatchAndRollupRunner.js | 22.5K 609L 12-26 | ✓test; cls:BatchAndRollupRunner
+- BatchCaptureParser.js | 12.9K 316L 12-10 | ✓test; cls:BatchCaptureParser
+- ChunkMetadataParser.js | 24.6K 654L 12-26 | ✓test; cls:ChunkMetadataParser
+- GeminiDomRunner.js | 26.1K 550L 12-26 | ✓test; cls:GeminiDomRunner
+- GeminiTurnCoordinator.js | 21.7K 635L 12-26 | ✓test; cls:GeminiTurnCoordinator
+- ItemSynthesisStore.js | 19.5K 487L 12-26 | ✓test; cls:ItemSynthesisStore
+- LayerEpochStamper.js | 26.7K 688L 12-26 | ✓test; cls:LayerEpochStamper
+- PromptBuilder.js | 23.6K 398L 12-26 | ✓test; cls:PromptBuilder
+- RecordsJsonlSanitizer.js | 16.8K 478L 12-27 | ✓test; cls:RecordsJsonlSanitizer
+- SingleItemPipelineRunner.js | 29.9K 878L 12-26 | ✓test; cls:SingleItemPipelineRunner
+- SynthesisOutputParser.js | 21.5K 557L 12-10 | ✓test; cls:SynthesisOutputParser
+- SynthesisPromptCatalog.js | 17.6K 308L 12-26 | ✓test; cls:SynthesisPromptCatalog
+- TranscriptionSessionTracker.js | 9.9K 273L 12-26 | ✓test; cls:TranscriptionSessionTracker
+- TurnHarvestCoordinator.js | 12.5K 342L 12-26 | ✓test; cls:TurnHarvestCoordinator
 
 ## audio/lib/javascript/mxy/core/chromex (30 files, 742.3K)
 - AlternatePickerAdapter.js | 71.7K 747L 12-26 | ✓vendored-test; cls:AlternatePickerAdapter
@@ -878,67 +978,67 @@ Source: audio/docs/INVENTORY.md
 
 ## audio/lib/python/mxy/audio/chunk (10 files, 186.6K)
 - __init__.py | 533B 16L 12-26
-- AudioChunkPlanner.py | 21.9K 559L 12-13 | ✓test; cls:AudioChunkPlanner(9m:buildAfChain,resolveProfileTimeline,resolveChunkFilterSpec,chunkSecondsFromMinutes,formatHhmmss,formatCumulativeMmss,formatPartChunkFilename,buildChunkMetadata,+1)
-- AudioxBridgeHandler.py | 21.2K 575L 12-26 | ✓test; cls:AudioxBridgeHandler(6m:createServer,log_message,isAllowedOrigin,do_OPTIONS,do_GET,do_POST)
-- ChunkPromptRenderer.py | 18.7K 491L 12-26 | ✓test; cls:ChunkPromptRenderer(13m:formatContextPackName,normalizeModelOption,normalizeGearOption,formatSlashHeader,computeClipCheckpoints,extractProperNounHints,cleanUtteranceLine,extractPreviousCarry,+5)
-- ChunkTimestampNormalizer.py | 18.4K 481L 12-23 | ✓test; cls:ChunkTimestampNormalizer(12m:parseSeconds,formatTimestamp,formatClipTimestamp,canonicalizeSpeaker,cleanPayload,resolveBounds,computeShiftOffset,normalizeMarkdown,+4)
-- ChunkTranscriptPostHook.py | 27.9K 658L 12-26 | ✓test; cls:ChunkTranscriptPostHook(11m:parseTimestampSeconds,parseChunkDescriptor,collectSpeakerRoster,normalizeChunkMarkdown,mergeContinuationLines,isChunkTruncated,buildContinuationUpdate,stitchCompleteTranscript,+3)
-- ChunkTranscriptRepairer.py | 12.3K 311L 12-26 | ✓test; cls:ChunkTranscriptRepairer(5m:stitchCompleteTranscript,assembleConversationIfEligible,discoverRepairItemDirs,repairItemDir,repairProjectTimestamps)
-- ChunkWaveManifestBuilder.py | 25.1K 604L 12-26 | ✓test; cls:ChunkWaveManifestBuilder(11m:buildRawFileSpec,discoverPendingItems,ensureItemChunks,isRestaurantActive,computeCheckpoints,extractProperNounHints,resolveTranscribedChunk,extractPreviousChunkCarry,+3)
-- ChunkWavePacker.py | 11.8K 316L 12-26 | ✓test; cls:ChunkWavePacker(5m:buildRawFileSpec,chunkDurationSec,partitionWaveChunks,buildWaveSprintDict,emitItemWaves)
-- FfmpegChunkEngine.py | 28.9K 729L 12-26 | ✓test; cls:FfmpegChunkEngine(9m:getJobStatus,waitForJob,getDurationSeconds,probeChunkDuration,ensureChunkDurations,writeProgress,runFfmpegWithProgress,processAudioFile,+1)
+- AudioChunkPlanner.py | 21.9K 559L 12-13 | ✓test; cls:AudioChunkPlanner(9m)
+- AudioxBridgeHandler.py | 21.2K 575L 12-26 | ✓test; cls:AudioxBridgeHandler(6m)
+- ChunkPromptRenderer.py | 18.7K 491L 12-26 | ✓test; cls:ChunkPromptRenderer(13m)
+- ChunkTimestampNormalizer.py | 18.4K 481L 12-23 | ✓test; cls:ChunkTimestampNormalizer(12m)
+- ChunkTranscriptPostHook.py | 27.9K 658L 12-26 | ✓test; cls:ChunkTranscriptPostHook(11m)
+- ChunkTranscriptRepairer.py | 12.3K 311L 12-26 | ✓test; cls:ChunkTranscriptRepairer(5m)
+- ChunkWaveManifestBuilder.py | 25.1K 604L 12-26 | ✓test; cls:ChunkWaveManifestBuilder(11m)
+- ChunkWavePacker.py | 11.8K 316L 12-26 | ✓test; cls:ChunkWavePacker(5m)
+- FfmpegChunkEngine.py | 28.9K 729L 12-26 | ✓test; cls:FfmpegChunkEngine(9m)
 
 ## audio/lib/python/mxy/audio/core (10 files, 147.6K)
 - __init__.py | 532B 16L 12-26
-- AudioRecordingCleaner.py | 21.7K 588L 12-26 | ✓test; cls:AudioRecordingCleaner(9m:isPartialFilename,isProtectedFilename,isRemovableIntermediate,inspectRecordingDir,cleanRecordingDir,discoverRecordingDirs,cleanTargets,retireLegacyExtension,+1)
-- AudioxLayoutMigrator.py | 28.7K 657L 12-27 | ✓test; cls:AudioxLayoutMigrator(7m:slugifyTitle,deriveYoutubeFolderName,splitCombinedSynthesisText,splitYoutubeMarkdown,buildDefaultHcipProjectConfig,reversionSyntheses,migrateProject)
-- AudioxProjectConfig.py | 15.3K 407L 12-26 | ✓test; cls:AudioxProjectConfig(10m:loadEngineDefaults,normalizeAttachmentSpec,loadProjectConfig,extractVersionInt,detectProjectVersion,hydratePattern,toSafeUploadName,resolveContextAttachments,+2)
-- AudioxWorkspacePaths.py | 10.4K 245L 12-26 | ✓test; cls:AudioxWorkspacePaths(16m:resolveLexicalContainedPath,domainDataDir,defaultAudioxRoot,legacyAudioRoot,legacyYoutubeRoot,defaultAudioRoot,meetingsCollectionDir,collectionDir,+8)
-- ContextAttachmentResolver.py | 11.3K 309L 12-26 | ✓test; cls:ContextAttachmentResolver(4m:normalizeAttachmentSpec,hydratePattern,toSafeUploadName,resolveContextAttachments)
-- LegacyArtifactRetirer.py | 6.9K 186L 12-26 | ✓test; cls:LegacyArtifactRetirer(4m:hasActiveJsModules,removePathTree,retireLegacyExtension,retireTopLevelShims)
-- RecorderImportStager.py | 23.3K 584L 12-26 | ✓test; cls:RecorderImportStager(9m:computeFileSha256,slugifyTitle,probeMediaMeta,deriveEdmontonTimestamp,discoverSources,matchSpeakers,renderContextMd,stageCandidate,+1)
-- RecorderMediaProber.py | 14.6K 374L 12-13 | ✓test; cls:RecorderMediaProber(5m:computeFileSha256,slugifyTitle,probeMediaMeta,deriveEdmontonTimestamp,discoverSources)
-- SymlinkMaintainer.py | 14.8K 403L 12-13 | ✓test; cls:SymlinkMaintainer(8m:parseLayerBVersion,listConversationVersions,resolveLayerBPath,resolveActiveLayerBPath,findHighestCompleteVersion,syncItemSymlink,syncRollupSymlinks,syncTree)
+- AudioRecordingCleaner.py | 21.7K 588L 12-26 | ✓test; cls:AudioRecordingCleaner(9m)
+- AudioxLayoutMigrator.py | 28.7K 657L 12-27 | ✓test; cls:AudioxLayoutMigrator(7m)
+- AudioxProjectConfig.py | 15.3K 407L 12-26 | ✓test; cls:AudioxProjectConfig(10m)
+- AudioxWorkspacePaths.py | 10.4K 245L 12-26 | ✓test; cls:AudioxWorkspacePaths(16m)
+- ContextAttachmentResolver.py | 11.3K 309L 12-26 | ✓test; cls:ContextAttachmentResolver(4m)
+- LegacyArtifactRetirer.py | 6.9K 186L 12-26 | ✓test; cls:LegacyArtifactRetirer(4m)
+- RecorderImportStager.py | 23.3K 584L 12-26 | ✓test; cls:RecorderImportStager(9m)
+- RecorderMediaProber.py | 14.6K 374L 12-13 | ✓test; cls:RecorderMediaProber(5m)
+- SymlinkMaintainer.py | 14.8K 403L 12-13 | ✓test; cls:SymlinkMaintainer(8m)
 
 ## audio/lib/python/mxy/audio/corpus (22 files, 336.7K)
 - __init__.py | 994B 23L 12-26
-- AnalysisRollupBundler.py | 19.1K 513L 12-26 | ✓test; cls:AnalysisRollupBundler(11m:resolveBundleKind,normalizeYmdBound,extractItemDateYmd,formatIsoDate,isLegacyLayerASummary,extractAnalysisSection1,resolveExplicitItemPath,discoverCandidates,+3)
-- BridgeWaveClient.py | 8.5K 226L 12-26 | ✓test; cls:BridgeWaveClient(6m:buildHeaders,isLoopbackUrl,buildOpener,resolvePackName,postJson,stageWave)
-- ChainLockRecoverer.py | 20.9K 562L 12-26 | ✓test; cls:ChainLockRecoverer(8m:countCommittedOutputs,isWaveSatisfiedOnDisk,findActiveWave,lookupSprintLedger,lookupComposerQueueItem,inspectQueueState,recoverQueueFile,buildStatusSummary)
-- ConversationAssembler.py | 14.3K 387L 12-26 | ✓test; cls:ConversationAssembler(7m:formatContextSection,isLegacyLayerASummary,discoverTargetVersions,assembleItemVersion,assembleItemDir,discoverItemDirs,assembleTree)
-- CorpusJsonlSanitizer.py | 11.9K 317L 12-13 | ✓test; cls:CorpusJsonlSanitizer(8m:computeSha12,scrubScalarText,hasForbiddenSummaryBlock,parseHeaderMeta,sanitizeRecordsJsonl,sanitizeQaAndGemsBlocks,verifyZeroJsonlSummary,buildStandaloneSummary)
-- CorpusLayerPostHook.py | 25.8K 673L 12-26 | ✓test; cls:CorpusLayerPostHook(12m:computeSha12,scrubScalarText,sanitizeRecordsJsonl,sanitizeQaAndGemsBlocks,verifyZeroJsonlSummary,buildStandaloneSummary,stampLayerAMarkdown,stampLayerBMarkdown,+4)
-- MeetingMetaBundler.py | 18.2K 484L 12-26 | ✓test; cls:MeetingMetaBundler(4m:inspectRecordingDir,collectMeetingEntries,renderBundleMarkdown,bundleToFile)
-- MeetingPipelineChainer.py | 28.7K 696L 12-26 | ✓test; cls:MeetingPipelineChainer(10m:resolveWorkspacePython,queueStatePath,inspectMeetingItems,measureInducedContext,buildPipelinePlan,finalizePipeline,startPipeline,advancePipeline,+2)
-- MeetingStageScanner.py | 8.1K 198L 12-26 | ✓test; cls:MeetingStageScanner(6m:formatRel,hasValidLayerA,hasValidLayerB,classifyItemDir,inspectMeetingItems,measureInducedContext)
-- MeetingWavePacker.py | 23.7K 610L 12-26 | ✓test; cls:MeetingWavePacker(14m:formatRel,formatContextPackName,resolveSynthesisTierSpec,hasValidLayerA,hasValidLayerB,inspectMeetingItems,measureInducedContext,resolvePhaseContextFiles,+6)
-- PipelineFinalizer.py | 8.2K 211L 12-26 | ✓test; cls:PipelineFinalizer(5m:resolveWorkspacePython,runCorpusIndexScript,buildTranscribeOnlyFinalization,finalizePipeline,getPipelineStatus)
-- PipelinePreflight.py | 10.5K 281L 12-26 | ✓test; cls:PipelinePreflight(4m:runTimestampRepair,partitionSynthesisItems,renderDeferredTable,formatRepairSummary)
-- ReadinessAuditor.py | 14.5K 386L 12-26 | ✓test; cls:ReadinessAuditor(5m:normalizeCollections,resolveCollectionDirs,inspectItem,auditCollections,renderStatusTable)
-- ReadinessTableFormatter.py | 15.8K 404L 12-26 | ✓test; cls:ReadinessTableFormatter(7m:classifyDisplayStage,resolveNextCommand,truncateCell,formatItemRow,wrapBannerLines,renderReadinessReport,renderPipelineStatus)
-- RollupMarkdownRenderer.py | 15.5K 414L 12-13 | ✓test; cls:RollupMarkdownRenderer(9m:resolveBundleKind,normalizeYmdBound,extractItemDateYmd,formatIsoDate,hasHeaderKey,isLegacyLayerASummary,extractAnalysisSection1,renderRollupMarkdown,+1)
-- SpeakerAuditor.py | 19.5K 408L 12-26 | ✓test; cls:SpeakerAuditor(11m:canonicalizeName,isUnknownSpeaker,parseTranscriptTurns,selectSampleExchanges,extractCandidateHints,inspectItem,auditCollections,inferAutoContextItem,+3)
-- SpeakerContextInferrer.py | 21.3K 503L 12-26 | ✓test; cls:SpeakerContextInferrer(9m:isCandidatePerson,extractSlugCandidates,extractMarkdownCandidates,loadProjectRoster,extractCandidateHints,samePerson,inferTwoUnknownOrder,inferAutoContextItem,+1)
-- SpeakerInteractivePrompt.py | 5.7K 153L 12-18 | ✓test; cls:SpeakerInteractivePrompt(4m:formatItemHeader,formatSampleLines,promptSingleUnknown,runInteractive)
-- SpeakerPatcher.py | 22.6K 594L 12-26 | ✓test; cls:SpeakerPatcher(10m:parseMapSpecs,resolveItemMappings,rewriteTranscriptMarkdown,upsertContextSpeakers,patchItem,applyMappings,applyTriage,runInteractive,+2)
-- SpeakerTriage.py | 20.1K 536L 12-26 | ✓test; cls:SpeakerTriage(6m:isMetadataNoise,filterCandidateNames,extractContextCandidates,exportTriage,loadResolutionMap,applyTriage)
-- SummaryRollupBundler.py | 2.7K 77L 12-13 | ✓test; cls:SummaryRollupBundler(2m:discoverCandidates,bundleToFile)
+- AnalysisRollupBundler.py | 19.1K 513L 12-26 | ✓test; cls:AnalysisRollupBundler(11m)
+- BridgeWaveClient.py | 8.5K 226L 12-26 | ✓test; cls:BridgeWaveClient(6m)
+- ChainLockRecoverer.py | 20.9K 562L 12-26 | ✓test; cls:ChainLockRecoverer(8m)
+- ConversationAssembler.py | 14.3K 387L 12-26 | ✓test; cls:ConversationAssembler(7m)
+- CorpusJsonlSanitizer.py | 11.9K 317L 12-13 | ✓test; cls:CorpusJsonlSanitizer(8m)
+- CorpusLayerPostHook.py | 25.8K 673L 12-26 | ✓test; cls:CorpusLayerPostHook(12m)
+- MeetingMetaBundler.py | 18.2K 484L 12-26 | ✓test; cls:MeetingMetaBundler(4m)
+- MeetingPipelineChainer.py | 28.7K 696L 12-26 | ✓test; cls:MeetingPipelineChainer(10m)
+- MeetingStageScanner.py | 8.1K 198L 12-26 | ✓test; cls:MeetingStageScanner(6m)
+- MeetingWavePacker.py | 23.7K 610L 12-26 | ✓test; cls:MeetingWavePacker(14m)
+- PipelineFinalizer.py | 8.2K 211L 12-26 | ✓test; cls:PipelineFinalizer(5m)
+- PipelinePreflight.py | 10.5K 281L 12-26 | ✓test; cls:PipelinePreflight(4m)
+- ReadinessAuditor.py | 14.5K 386L 12-26 | ✓test; cls:ReadinessAuditor(5m)
+- ReadinessTableFormatter.py | 15.8K 404L 12-26 | ✓test; cls:ReadinessTableFormatter(7m)
+- RollupMarkdownRenderer.py | 15.5K 414L 12-13 | ✓test; cls:RollupMarkdownRenderer(9m)
+- SpeakerAuditor.py | 19.5K 408L 12-26 | ✓test; cls:SpeakerAuditor(11m)
+- SpeakerContextInferrer.py | 21.3K 503L 12-26 | ✓test; cls:SpeakerContextInferrer(9m)
+- SpeakerInteractivePrompt.py | 5.7K 153L 12-18 | ✓test; cls:SpeakerInteractivePrompt(4m)
+- SpeakerPatcher.py | 22.6K 594L 12-26 | ✓test; cls:SpeakerPatcher(10m)
+- SpeakerTriage.py | 20.1K 536L 12-26 | ✓test; cls:SpeakerTriage(6m)
+- SummaryRollupBundler.py | 2.7K 77L 12-13 | ✓test; cls:SummaryRollupBundler(2m)
 
 ## audio/lib/python/mxy/audio/live (6 files, 93.4K)
 - __init__.py | 536B 16L 12-26
-- LiveAsrNormalizer.py | 8.2K 225L 12-13 | ✓test; cls:LiveAsrNormalizer(5m:mockAsrAdapter,inferChunkExtension,decodeChunkedStream,normalizeAsrSegments,buildMultipartRequest)
-- LiveTranscriptAppender.py | 22.5K 602L 12-26 | ✓test; cls:LiveTranscriptAppender(12m:sanitizeSlug,formatTimestamp,parseTimestamp,scrubText,startSession,readState,listSessions,appendTurns,+4)
-- MetaudioLiveServer.py | 19.2K 513L 12-13 | ✓test; cls:MetaudioLiveServer(11m:mockAsrAdapter,inferChunkExtension,decodeChunkedStream,normalizeAsrSegments,startSession,stopSession,getStatus,addBookmark,+3)
-- MetaudioWebPortal.py | 23.1K 643L 12-26 | ✓test; cls:MetaudioWebPortal(7m:buildDefaultPolicy,issueTriggerToken,rewriteBorgAlias,authenticateLiveRequest,dispatchLiveApi,dispatchRequest,createHttpServer)
-- WarmKvVoiceCopilot.py | 20.0K 527L 12-26 | ✓test; cls:WarmKvVoiceCopilot(9m:computePrefixHash,scrubSpokenText,mockTtsWav,mockChatAdapter,discoverProjectContextFiles,loadPinnedPrefix,buildMessages,synthesizeSpeech,+1)
+- LiveAsrNormalizer.py | 8.2K 225L 12-13 | ✓test; cls:LiveAsrNormalizer(5m)
+- LiveTranscriptAppender.py | 22.5K 602L 12-26 | ✓test; cls:LiveTranscriptAppender(12m)
+- MetaudioLiveServer.py | 19.2K 513L 12-13 | ✓test; cls:MetaudioLiveServer(11m)
+- MetaudioWebPortal.py | 23.1K 643L 12-26 | ✓test; cls:MetaudioWebPortal(7m)
+- WarmKvVoiceCopilot.py | 20.0K 527L 12-26 | ✓test; cls:WarmKvVoiceCopilot(9m)
 
 ## audio/lib/python/mxy/audio/render (6 files, 89.4K)
 - __init__.py | 538B 16L 12-26
-- ConversationDomBuilder.py | 23.1K 612L 12-13 | ✓test; cls:ConversationDomBuilder(9m:renderInline,buildSectionTree,computeSectionMetrics,speakerColorClass,renderListGroups,renderLeafBlock,renderSectionNode,renderTocNodes,+1)
-- ConversationHtmlRenderer.py | 14.8K 402L 12-26 | ✓test; cls:ConversationHtmlRenderer(11m:parseTimestampSeconds,resolveNearestTurnSecond,stripSingleMatchedBackticks,renderInline,splitTableRow,parseMarkdownBlocks,buildSectionTree,renderMarkdownToHtml,+3)
-- ConversationHtmlTheme.py | 23.3K 452L 12-13 | ✓test; cls:ConversationHtmlTheme(8m:buildElement,expandTags,renderThemeVariablesCss,renderLayoutChromeCss,renderSectionCardCss,renderContentCss,renderClientScript,buildShellTemplate)
-- ConversationMarkdownParser.py | 18.8K 514L 12-13 | ✓test; cls:ConversationMarkdownParser(5m:parseTimestampSeconds,resolveNearestTurnSecond,stripSingleMatchedBackticks,splitTableRow,parseMarkdownBlocks)
-- ConversationSectionLayout.py | 8.8K 222L 12-13 | ✓test; cls:ConversationSectionLayout(5m:classifyPillar,shouldExpandSection,annotateSectionRoots,computeNodeMetrics,computeTreeMetrics)
+- ConversationDomBuilder.py | 23.1K 612L 12-13 | ✓test; cls:ConversationDomBuilder(9m)
+- ConversationHtmlRenderer.py | 14.8K 402L 12-26 | ✓test; cls:ConversationHtmlRenderer(11m)
+- ConversationHtmlTheme.py | 23.3K 452L 12-13 | ✓test; cls:ConversationHtmlTheme(8m)
+- ConversationMarkdownParser.py | 18.8K 514L 12-13 | ✓test; cls:ConversationMarkdownParser(5m)
+- ConversationSectionLayout.py | 8.8K 222L 12-13 | ✓test; cls:ConversationSectionLayout(5m)
 
 ## audio/tests/javascript/mxy/audio (18 files, 167.4K)
 - TestAudioxBridgeClient.js | 3.3K 105L 12-26
@@ -1025,12 +1125,6 @@ Source: audio/docs/INVENTORY.md
 - manifest.json | 819B 19L 12-06 | json:dict(name,short_name,description,+7)
 - styles.css | 4.0K 277L 12-06
 
----
-
-## Project: chatx
-
-Source: chatx/docs/INVENTORY.md
-
 ## chatx (9 files, 16.3K)
 - .gitignore | 482B 36L 12-27
 - LICENSE | 10.5K 190L 12-27
@@ -1062,134 +1156,134 @@ Source: chatx/docs/INVENTORY.md
 - DESIGN.md | 3.4K 54L 12-26
 - IMPLEMENTATION.md | 2.2K 34L 12-26
 - INSTALL_FRIENDS.md | 3.2K 87L 12-26
-- INTERFACE.md | 315.4K 2693L 12-29
+- INTERFACE.md | 315.4K 2693L 12-30
 - ROADMAP.md | 1.4K 26L 12-26
 
 ## chatx/ext (5 files, 119.1K)
-- background.js | 90.8K 1294L 12-26 | cls:SprintHeartbeatRegistry(7m:bindChromeApi,register,unregister,has,list,tickAll,dispose),CrossTabStreamSemaphore(8m:enabled,setMaxConcurrentStreams,setEnabled,pruneExpired,acquire,overrideNow,release,getStatus); fn:normalizeThinkingSyncResult,resolveVerifiedNewChatUrl,verifyExtensionContextPreflight,+5
+- background.js | 90.8K 1294L 12-26 | cls:SprintHeartbeatRegistry,CrossTabStreamSemaphore; fn:normalizeThinkingSyncResult,resolveVerifiedNewChatUrl,verifyExtensionContextPreflight,+5
 - content.js | 575B 14L 11-17
 - gemx_bootstrap.js | 23.1K 506L 12-26 | fn:sendRuntimeMessage,computeSha12Hex,inspectBrowserFileForKv,+6
 - portal_grant.html | 1.4K 18L 12-22
 - portal_grant.js | 3.2K 79L 12-22 | fn:initPortalGrantPage
 
 ## chatx/lib/javascript/mxy/chatx (113 files, 2.66M)
-- ArchiveHudController.js | 17.9K 419L 12-26 | ✓test; cls:ArchiveHudController(15m:getStyles,formatToggleLabel,formatHarvestLabel,mountRailControls,syncRailState,loadPersistentSetting,setArchiveEnabled,toggleArchiveEnabled,+7)
-- AttachCardController.js | 43.8K 735L 12-26 | ✓test; cls:AttachCardController(19m:syncPathScope,hasAutoEvaluated,markEvaluated,setChainCount,resetChainCount,formatCompanionSummary,parseBlockAttachInfo,formatPrimaryButtonLabel,+11)
-- AttachmentMimeNormalizer.js | 5.7K 160L 12-19 | ✓test; cls:AttachmentMimeNormalizer(7m:binaryMimeForPath,isBinaryPath,isTextPath,isBinarySpec,normalizeMimeType,normalizeSpec,normalizeFileSpecs)
-- AttachSubCardHelper.js | 25.0K 606L 12-24 | ✓test; cls:AttachSubCardHelper(16m:normalizeAttachIndex,splitSubCardKey,formatSubCardKey,resolveCardKey,resolveRootBlockId,lookupCardState,formatCompanionSummary,parseBlockAttachInfo,+8)
-- BackgroundComposerRelay.js | 25.1K 651L 12-24 | ✓test; cls:BackgroundComposerRelay(14m:isGeminiUrl,extractChatScope,bindChromeApi,recordTabActivity,recordTabTelemetry,handleRuntimeMessage,focusTab,collectOpenGeminiTabs,+6)
-- BackgroundMediaHydrator.js | 19.0K 434L 12-24 | ✓test; cls:BackgroundMediaHydrator(12m:clearProjectsRootCache,hasRawSource,isStrippedTextSpec,isSafeRelPath,extractRelPath,resolveWorkspaceLocalPath,stripNonSerializableFields,resolveBridge,+4)
-- BinaryMediaSpecHydrator.js | 16.6K 431L 12-26 | ✓test; cls:BinaryMediaSpecHydrator(15m:bindHostCallable,inferMediaMimeType,isBinaryMediaPath,isStreamingBinarySpec,normalizeRawFileRoute,toLightweightDescriptor,sanitizeSpecsForIpc,bytesToBase64,+7)
-- BlockDispositionTracker.js | 24.2K 511L 12-14 | ✓test; cls:BlockDispositionTracker(11m:isReceiptLine,stripBlockReceipts,syncPathScope,recordDisposition,getDisposition,toggleSkip,evaluatePreSend,showPreSendWarningModal,+3)
-- BridgeSocketPool.js | 16.0K 418L 12-24 | ✓test; cls:BridgeSocketPool(11m:normalizeRoute,isRetryableRoute,isTransientError,isHeavyRoute,getStatus,execute,relayBridgeMessage,createPooledBridgeClient,+3)
-- BusyStreamWaiter.js | 19.9K 517L 12-26 | ✓test; cls:BusyStreamWaiter(12m:isBusyPageState,extractBusyPageState,isBusyStageResult,evaluatePollReadiness,isActiveBusyPoll,hasPreStageBusySignal,resolveWaitConfig,pollAmbientStream,+4)
-- CdkThinkingProbe.js | 14.5K 330L 12-19 | ✓test; cls:CdkThinkingProbe(9m:findMoreMenuButton,resolveMenuOverlay,findThinkingMenuItem,dismissMoreMenu,hasNoThinkingMenu,markNoThinkingMenu,clearNoThinkingMenu,openMoreMenuAndFindThinking,+1)
-- CompactionDomRescuer.js | 7.4K 178L 12-23 | ✓test; cls:CompactionDomRescuer(4m:formatRescuePackName,buildRescuePrompt,harvestIntactDomPrefix,rescueAndHandoff)
-- CompactionGuardController.js | 37.1K 690L 12-26 | ✓test; cls:CompactionGuardController(16m:getStyles,extractExpectedChallengeFromPrompt,isKvGuardEnabled,toggleKvGuardEnabled,syncPathScope,nextFilePadId,ingestFileSpecs,stampOutboundText,+8)
-- ComposerDomStamper.js | 17.6K 466L 12-16 | ✓test; cls:ComposerDomStamper(8m:findComposerEditor,stripZeroWidthText,cleanZeroWidthInDom,serializeEditorMarkdown,removeTrailingKvNodes,stripLeadingGearFromDom,replaceStagedComposerDom,stampComposerDomSync)
-- ComposerEnterKeyGuard.js | 15.2K 419L 12-07 | ✓test; cls:ComposerEnterKeyGuard(9m:resolveEditorTarget,classifyEditorEnterKey,insertNewlineInEditor,clickSendButtonFallback,isAttachmentModalOpen,handleKeydown,bindAttachmentGuard,install,+1)
-- EmailCardMountAdapter.js | 7.1K 179L 12-23 | ✓test; cls:EmailCardMountAdapter(8m:getStyles,enrichCaptureMeta,isEmailOnlyBlock,formatChannelSummary,syncPathScope,mountStyles,decorateBlock,evaluateAutoEmailRead)
-- EmailDraftCardController.js | 19.5K 468L 12-26 | ✓test; cls:EmailDraftCardController(9m:shouldAutoEvaluateBlock,parseBlockEmailDraftInfo,getStyles,ensureCardState,updateDraftField,loadAccounts,stageDraft,copyDraftBody,+1)
-- EmailReadCardController.js | 14.0K 366L 12-23 | ✓test; cls:EmailReadCardController(11m:syncPathScope,hasAutoEvaluated,markEvaluated,getStagedTurnSpecs,markStagedTurnSpecsCommitted,parseBlockEmailReadInfo,ensureCardState,shouldAutoEvaluateBlock,+3)
-- ExecCardController.js | 12.1K 293L 12-06 | ✓test; cls:ExecCardController(8m:shouldAutoEvaluateBlock,parseBlockExecInfo,ensureCardState,setDraftCommand,setAutoSend,enqueueInteractiveExec,runInteractiveExec,renderWorkbenchPanel)
-- ExtensionReloader.js | 14.9K 381L 12-26 | ✓test; cls:ExtensionReloader(11m:isBusyPageState,inspectSemaphoreBusyTabs,inspectQuotaMonitorBusyTabs,probeGeminiTabInMainWorld,inspectLiveGeminiTabs,evaluateIdleReloadReadiness,formatReloadNotice,reloadIfIdle,+3)
-- FailedTurnRecoveryTracker.js | 39.2K 748L 12-26 | ✓test; cls:FailedTurnRecoveryTracker(17m:DEFAULT_RETRY_TEMPLATE,syncPathScope,recordStagedFileSpecs,markStagedSpecsCommitted,getUncommittedSpecsForTurn,filterUncommittedSpecs,extractPreCodeProse,extractOutsidePreProse,+9)
-- FailureLogDeduplicator.js | 15.3K 330L 12-26 | ✓test; cls:FailureLogDeduplicator(11m:normalizeLogText,computeLogSha12,isFailureLogRecord,recordComposerStagedSpecs,clearComposerStagedSpecs,inspectComposerDomChips,findMatchInComposer,findMatchInUploadRegistry,+3)
-- FormCaptureController.js | 17.4K 379L 12-26 | ✓test; cls:FormCaptureController(8m:parseFormDirectiveJson,extractFormPayloads,loadCapturePromptText,listPortalTabs,capturePortalTab,pushFormToPortal,openCaptureModal,renderFormCard)
-- GeminiChatHarvester.js | 40.9K 623L 12-26 | ✓test; cls:GeminiChatHarvester(12m:setArchiveEnabled,cancelHarvest,extractChatId,extractCustomChatTitle,resolveAccountIdentity,findConversationScroller,serializePromptMarkdown,serializeResponseMarkdown,+4)
-- GeminiHarvestTurnCache.js | 36.6K 723L 12-26 | ✓test; cls:GeminiHarvestTurnCache(16m:normalizeChatId,buildContentTurnKey,disambiguateContentKeys,resolveViewportTurnKeys,cloneTurnRecord,hasTopLevelPrependSpinner,measureTopTurnState,dispatchScrollEvent,+8)
-- GemxConfig.js | 44.1K 718L 12-29 | ✓test; cls:GemxConfig(20m:VERSION,isCodeLikeFilename,isTestableWorkspacePath,utf8ByteLength,estimateTokensForBytes,estimateTokensForText,syncVersion1132,classifyContextBand,+12)
-- GemxHudView.js | 164.7K 2924L 12-29 | ✓test; cls:GemxHudView(32m:computeScrollTargetTurnIndex,computeReplyTargetTurnIndex,loadPersistentSettings,setAutoAttachMode,setAutoOpenQuarantineInEmacs,mount,showQuotaOverrideToast,showStreamQueueToast,+24)
-- GemxRouteGate.js | 5.5K 127L 12-26 | ✓test; cls:GemxRouteGate(6m:extractPathname,isChatRoute,isUsageRoute,parseUsageDocument,runPassiveUsageSnapshot,handleNonChatRoute)
-- HarvestSettlementThinkingHelper.js | 21.4K 432L 12-19 | ✓test; cls:HarvestSettlementThinkingHelper(10m:filterTopLevel,parseThoughtDurationSec,findInlineThoughtToggle,extractThoughtTextAndHeadings,findThinkingSidePanel,extractSidePanelThoughts,closeThinkingSidePanel,shouldCaptureOnSettlement,+2)
-- HarvestSinglePass.js | 18.0K 358L 12-26 | ✓test; cls:HarvestSinglePass(7m:resolveTurnPaceMs,isThinkingAlreadyCapturedOrExpanded,resolveTitleSync,recordSyncedTitle,syncSidebarRename,collectVisibleTurns,run)
-- HodoBridgeClient.js | 40.5K 745L 12-29 | ✓test; cls:HodoBridgeClient(39m:setSessionContext,parseBundleManifestEntries,parseBundleManifestHashes,formatRuntimeError,performHttpRequest,ping,getCapabilities,getStatus,+31)
-- HudActionsMenuController.js | 24.3K 560L 12-22 | ✓test; cls:HudActionsMenuController(10m:getStyles,isOpen,open,close,toggle,mount,adoptItem,installOnHud,+2)
-- HudDragController.js | 9.3K 172L 12-17 | ✓test; cls:HudDragController(8m:getStyles,clampPosition,computeDrawerShiftX,attach,applyPosition,resetToDefault,loadSavedPosition,destroy)
-- HudShortcutModal.js | 16.8K 364L 12-05 | ✓test; cls:HudShortcutModal(12m:getStyles,isEditableTarget,setHandlers,isOpen,filterShortcuts,mount,open,close,+4)
-- HudToastSurfaceHelper.js | 10.7K 238L 12-23 | ✓test; cls:HudToastSurfaceHelper(11m:setToastVisible,shouldKeepTestFailureToast,syncQuotaDumpDomButton,normalizeChatScope,resolveTestLogProvenance,buildAbortDismissKey,loadDismissedAborts,saveDismissedAborts,+3)
-- HudTopRailCompactHelper.js | 3.2K 74L 12-17 | ✓test; cls:HudTopRailCompactHelper(3m:getCompactRailStyles,formatCompactSprintLabel,applyCompactSprintButton)
-- IdleTabDomPollGuard.js | 14.6K 368L 12-23 | ✓test; cls:IdleTabDomPollGuard(11m:isActiveSprintState,isStreamingRuntime,shouldSkipHarvesterPoll,markActivity,isTabUnfocusedOrHidden,isIdle,shouldPausePoll,notifySprintActive,+3)
-- IngestReceiptDrawer.js | 18.2K 437L 12-29 | ✓test; cls:IngestReceiptDrawer(12m:getOrCreate,normalizePendingQuarantine,extractPendingFromTurns,syncFromStatus,recordQuarantineFailure,recordIngestOutcome,getPendingQuarantine,clearPendingQuarantine,+4)
-- InteractivePickerFailOpenPolicy.js | 9.9K 186L 12-22 | ✓test; cls:InteractivePickerFailOpenPolicy(10m:hasExplicitModelSwitch,isInteractiveNonYolo,hasMountedModelPill,shouldFailOpen,formatDiagnosticsSuffix,formatUnverifiedWarning,evaluateStageResult,evaluateBootstrapGuardFailure,+2)
-- KvCacheLedger.js | 32.2K 623L 12-26 | ✓test; cls:KvCacheLedger(5m:estimateAttachmentTokens,parseSliceSpec,indexWorkspaceFiles,matchChipToFileMeta,computeLedger)
-- KvGuardAutoArm.js | 7.1K 163L 12-22 | ✓test; cls:KvGuardAutoArm(6m:normalizeScope,shouldAutoArm,pruneExpired,consumeFromMap,armPendingTab,consumePendingTab)
-- KvGuardStorageAndUiHelper.js | 25.5K 495L 12-23 | ✓test; cls:KvGuardStorageAndUiHelper(15m:getStyles,formatToggleLabel,isRootScopeKey,computeNextFilePadId,rewriteAndRegisterFileSpec,rehydrateTurnsToleratingDupF1,isEnabled,loadPersistedState,+7)
-- LiveTurnIndexTracker.js | 12.1K 292L 12-19 | ✓test; cls:LiveTurnIndexTracker(11m:extractPromptKvTurn,extractTelemetryTurn,extractTurnNodeKey,seedHighWater,getHighWater,resolveTurnIndices,bufferLiveTurn,getBufferedTurn,+3)
-- LiveUiSelfTestRunner.js | 14.5K 305L 12-22 | ✓test; cls:LiveUiSelfTestRunner(6m:runFromHud,runAll,checkModelLevelRoundTrip,checkShowThinkingReveal,checkDraftAndChipStageRestore,checkTurnSidebarIdentity)
-- ManifestPermissionValidator.js | 4.1K 102L 12-22 | ✓test; cls:ManifestPermissionValidator(4m:findDisallowedOptionalPermissions,findDisallowedHostPermissions,findInvalidOptionalHostPermissions,validateManifest)
-- MarkdownTurnSanitizer.js | 8.2K 205L 12-19 | ✓test; cls:MarkdownTurnSanitizer(6m:isAttachmentChipElement,stripAttachmentChipNodes,formatInlineBold,stripAttachmentChipLines,restoreDunderIdentifiers,sanitizeResponseMarkdown)
-- ModelTierExecutionHelper.js | 37.3K 739L 12-26 | ✓test; cls:ModelTierExecutionHelper(16m:slugifyModel,extractModelFamily,normalizeTier,normalizeGear,parseHomeRowHeader,formatGearTag,applyGearTagToPrompt,formatSlashHeader,+8)
-- PortalFormAssistOverlay.js | 20.7K 369L 12-22 | ✓test; cls:PortalFormAssistOverlay(7m:countWords,evaluateBudget,getStyles,copyValue,mountOverlay,unmountOverlay,getInjectedOverlayFn)
-- PortalFormBridgeRouter.js | 23.1K 525L 12-22 | ✓test; cls:PortalFormBridgeRouter(14m:isExternalPortalUrl,toOriginPattern,ensureOriginPermission,install,linkPortalToGemini,getLink,pruneTabLink,listOpenPortalTabs,+6)
-- PortalFormFiller.js | 19.4K 390L 12-22 | ✓test; cls:PortalFormFiller(8m:isBlockedTarget,isCopyOnlyWidget,findControl,applyNativeValue,fillField,fillFields,undoFill,getInjectedFillerFn)
-- PortalFormScraper.js | 18.8K 353L 12-22 | ✓test; cls:PortalFormScraper(8m:isSensitiveKey,isInsideAssistOverlay,isControlVisible,extractBudgets,resolveLabel,buildSelector,scrapeDocument,getInjectedScraperFn)
-- PreMountRollbackRecoveryHelper.js | 21.1K 454L 12-23 | ✓test; cls:PreMountRollbackRecoveryHelper(8m:classifyPollFailure,resolveRollbackFileSpecs,formatUploadSessionGuidance,formatPillOverride,reStageWipedSpecsIfNeeded,runBurstCountdown,runNeonBackoffCountdown,handleWaitStreamFailure)
-- PreSendThinkingGuard.js | 32.2K 748L 12-23 | ✓test; cls:PreSendThinkingGuard(5m:readComposerPromptText,isStopResponseButton,resolveManualPickerRequest,buildEnsureThinkingMessage,install)
-- ProbeCardController.js | 62.4K 1101L 12-26 | ✓test; cls:ProbeCardController(26m:syncPathScope,hasAutoEvaluated,markEvaluated,hasUnescapedTrailingBackslash,collapseCommandContinuations,joinProbeBlockLines,extractSiblingReadPaths,stripProbeTags,+18)
-- PromptAttachmentInjector.js | 52.0K 1023L 12-26 | ✓test; cls:PromptAttachmentInjector(25m:FALLBACK_PROMPT_TEMPLATES,isNewChatRootScope,expandTemplateVars,renderPromptTemplate,renderPrompt,formatSprintFailureLogName,syncSessionScopeIfChanged,setWorkspaceFiles,+17)
-- PromptPicklistController.js | 13.6K 344L 12-18 | ✓test; cls:PromptPicklistController(7m:getStyles,filterTemplates,mountStyles,fetchCatalog,fetchTemplateBody,insertPromptBySlug,renderDrawer)
-- QuarantineRepairController.js | 37.1K 741L 12-29 | ✓test; cls:QuarantineRepairController(15m:extractTargetPaths,computeErrorSignature,resolveRepairGear,shouldSuppressEmacsPause,extractDiagnosticMetrics,hasStrictMonotonicReduction,evaluateYoloRepairDecision,formatHeadroomContractLines,+7)
-- QuarantineView.js | 28.9K 616L 12-29 | ✓test; cls:QuarantineView(10m:formatErrorCopyText,appendCopyErrorButton,sendErrorToFix,openInEmacs,promoteQuarantine,resolvePendingQuarantine,renderPendingQuarantineBanner,renderQuarantinePanel,+2)
-- QuotaHudPillController.js | 14.6K 370L 12-26 | ✓test; cls:QuotaHudPillController(11m:getStyles,classifyTone,formatCountdown,formatBadgeText,formatTooltip,resolveSnapshotForScope,mount,updateSnapshot,+3)
-- QuotaMonitorService.js | 29.8K 735L 12-26 | ✓test; cls:QuotaMonitorService(16m:formatRolloverAlarmName,parseRolloverAlarmName,bindChromeApi,initialize,recordTabSlot,getSnapshot,getStatusPayload,loadCachedSnapshots,+8)
-- ReadCardController.js | 32.3K 707L 12-26 | ✓test; cls:ReadCardController(16m:buildStagedPackKey,setActiveSprintScope,getStagedTurnSpecs,markStagedTurnSpecsCommitted,syncPathScope,hasAutoEvaluated,markEvaluated,parseBlockReadInfo,+8)
-- RefusalStrikeLedger.js | 14.1K 307L 12-23 | ✓test; cls:RefusalStrikeLedger(16m:getRetryDelayMs,getStrike1Routing,computeJitteredBackoffMs,isRefusalText,isWipedH1Stub,isStage0Discovery,isCorpusContext,isRefusalTurn,+8)
-- ResponseActionBarController.js | 6.6K 168L 12-26 | ✓test; cls:ResponseActionBarController(5m:shouldDecorateTurn,resolveBarHost,copyTurnAction,decorateTurn,decorateTurns)
-- RetryDraftFormatter.js | 7.1K 168L 12-23 | ✓test; cls:RetryDraftFormatter(7m:isCannedErrorText,stripCannedErrorLines,hasUnclosedModeBTag,isShortWipedStub,formatFailureReason,formatPhaseTarget,buildRetryDraft)
-- RetryFileSpecRelay.js | 9.2K 245L 12-24 | ✓test; cls:RetryFileSpecRelay(5m:normalizeFileSpecs,collectCandidateSpecs,buildAbortedRetryForwardOpts,resolveForController,forwardToStep)
-- SeedHudRenderer.js | 26.3K 635L 12-26 | ✓test; cls:SeedHudRenderer(13m:getStyles,mountRailButton,syncRailState,loadPersistentState,savePersistentState,refreshPresets,formatTierLabel,getAvailableTiersForProject,+5)
-- SelectionGuard.js | 11.0K 255L 12-16 | ✓test; cls:SelectionGuard(9m:containsNode,isGemxNode,syncAriaHiddenWithInert,collectSelections,hasSelectionIn,hasActiveGemxSelection,copyText,createCopyErrorButton,+1)
-- ServiceWorkerImportVerifier.js | 13.4K 430L 12-06 | ✓test; cls:ServiceWorkerImportVerifier(3m:tokenizeModuleSource,inspectSourceImports,verifyServiceWorkerGraph)
-- SprintArchetypeHelper.js | 18.5K 445L 12-26 | ✓test; cls:SprintArchetypeHelper(15m:resolveKind,describeKindBadge,createKindBadgeEl,selectSeedTemplateKey,selectReconTemplateKey,buildFallbackDesignPrompt,isDesignBlockedForYolo,isPreSeededCorpusManifest,+7)
-- SprintAudioNotifier.js | 18.3K 487L 12-14 | ✓test; cls:SprintAudioNotifier(13m:getStyles,formatPillLabel,isActiveStatus,classifyTransition,loadPersistentSetting,setSoundEnabled,toggleSoundEnabled,syncPill,+5)
-- SprintBatchHydrator.js | 52.1K 740L 12-26 | ✓test; cls:SprintBatchHydrator(16m:deriveLibCounterpartPath,prioritizeAndCapBatchFiles,normalizeRelPath,collectMissingBatchFiles,collectHandoffTargetFiles,formatHydratePackName,registerHydratedSpecs,extractReadPackSpecs,+8)
-- SprintBatchTableView.js | 12.5K 266L 12-23 | ✓test; cls:SprintBatchTableView(6m:getStyles,recordBatchRouting,formatModelLabel,resolveBatchRowVisualState,resolveBatchRowRouting,buildPlanBatchesTable)
-- SprintCompletionAutomator.js | 24.5K 473L 12-26 | ✓test; cls:SprintCompletionAutomator(14m:formatCanonicalTitle,extractChatId,isCompletionStatus,isCleanCompletedWorker,loadSettings,setAutoCloseCleanWorkers,renameChatInSidebar,syncTitleForSprint,+6)
-- SprintContextGate.js | 32.6K 718L 12-26 | ✓test; cls:SprintContextGate(16m:computeByteCeilingHint,hasExplicitDataOnlyContextBypass,isDataOnlyContext,buildSeedPackFiles,collectPriorBatchFiles,buildHandoffPackFiles,resolveMonotonicTurnCount,isOverContextGate,+8)
-- SprintController.js | 207.4K 3444L 12-26 | ✓test; cls:SprintController(52m:createDefaultState,isBusyStatus,isPausedStatus,isHaltedStatus,isActiveOrPausedStatus,resolveStage4Scope,buildStagedPromptToken,recordStagedComposerPrompt,+44)
-- SprintCorpusWaveHydrator.js | 19.8K 439L 12-26 | ✓test; cls:SprintCorpusWaveHydrator(10m:extractStandaloneSprintJson,detectPreSeededManifest,toBinaryFileSpec,partitionBatchInputEntries,prunePriorBatchInputSpecs,filterPendingBatchInputs,hydrateSpecsForTransport,hydrateBatchInputSpecs,+2)
-- SprintDiscoveryCoalescer.js | 27.3K 653L 12-26 | ✓test; cls:SprintDiscoveryCoalescer(12m:clampTurnNumber,resolveTurnNumber,stripLeadingGearHeader,resolveNextFilePadId,ownsYoloTab,countConsecutiveReadTurns,appendReadConvergenceNudge,collectTurnDiscovery,+4)
-- SprintDuplicateLaunchGuard.js | 20.6K 413L 12-14 | ✓test; cls:SprintDuplicateLaunchGuard(12m:classifySprintStatus,parseTabId,extractAttachSprintId,collectStatusRecords,evaluateLaunchSync,evaluateLaunch,focusRunningTab,clearAttachGuardState,+4)
-- SprintEntropyBatchAdvisor.js | 14.3K 271L 12-26 | ✓test; cls:SprintEntropyBatchAdvisor(11m:supportsHeadroomHeader,formatHeadroomTag,resolveValidatorFileCap,estimateEntryOutputBytes,calibrateBatch,partitionKLeafBatches,validateSingleShotSplit,injectStreamDropAdvisory,+3)
-- SprintExecutionGatekeeper.js | 47.9K 661L 12-26 | ✓test; cls:SprintExecutionGatekeeper(16m:resolveBridgeProvenance,resetBatchGateProgress,evaluateIncompleteBatchFiles,verifyProjectTestReceipts,stampDiscoveryBlocks,recordBatchAppliedBlocks,updateBatchTestBlockBadges,handleFailedTestGate,+8)
-- SprintHandoffRecoveryHelper.js | 32.0K 716L 12-26 | ✓test; cls:SprintHandoffRecoveryHelper(14m:isActiveIntraBatchWork,isGreenAndKvIntact,evaluateTurnAndContextGate,clearPostBatchLeaseState,drainSettledBlocksBeforeContextGate,formatPrePromotionSessionKey,savePrePromotionTabState,loadPrePromotionTabState,+6)
-- SprintHudRenderer.js | 33.4K 557L 12-23 | ✓test; cls:SprintHudRenderer(16m:hasActiveDrawerSelection,formatDrawerTitle,getStyles,describeStatus,parseBlockSprintSpec,formatCaptureChannelSummary,buildCardLaunchPackFiles,mountRailControls,+8)
-- SprintHydrationSlicePlanner.js | 31.2K 609L 12-26 | ✓test; cls:SprintHydrationSlicePlanner(10m:isUnconditionalConfigPath,isTestFilePath,extractAstSymbolsFromSource,selectMonolithSliceSpecs,shouldPreferSliceHydration,collectActiveKvPaths,planMonolithSliceSpecs,collectReadOnlyPromptFiles,+2)
-- SprintIdLock.js | 7.5K 184L 12-22 | ✓test; cls:SprintIdLock(10m:isAutoGeneratedId,normalizeId,extractAuthoritativeId,formatHeadingLine,formatHeaderLine,stampDiscoveryPrompt,applyToSeedState,resolveLockedId,+2)
-- SprintManualActionsView.js | 25.3K 479L 12-26 | ✓test; cls:SprintManualActionsView(6m:spawnImplSprintFromDesign,triggerForceOverwriteConflict,buildManualActionsBox,buildCompactedRescueBox,mountDrawerPlannerAndIdleCtrls,renderActivePlanDrawerBox)
-- SprintOoTrimHelper.js | 22.2K 581L 12-26 | ✓test; cls:SprintOoTrimHelper(13m:resetOoTrimState,normalizeOoDebtItems,deriveSiblingScope,verifyPromotionAndRecordDebt,selectNextOoTrimTarget,buildOoTrimPrompt,hydrateSingleOverweightFile,hydrateOoTrimStepIfNeeded,+5)
-- SprintPackPruner.js | 27.7K 632L 12-26 | ✓test; cls:SprintPackPruner(11m:isSyncedCommonMirror,isGovernanceOrRouterPath,deriveCounterpartPath,formatBatchTombstone,buildDoneBatchTombstones,formatCompletedSummary,indexWorkspaceFileBytes,estimateFallbackBytes,+3)
-- SprintPlanCardView.js | 37.6K 681L 12-26 | ✓test; cls:SprintPlanCardView(9m:parseBlockSprintSpec,formatCaptureChannelSummary,buildCardLaunchPackFiles,isSprintBlockSuperseded,packCardLaunchSpecs,buildCardLaunchHandoff,launchSprintCardInNewTab,renderSprintPlanCard,+1)
-- SprintPlanLedgerSync.js | 32.6K 638L 12-26 | ✓test; cls:SprintPlanLedgerSync(15m:dedupeManualActions,collectCreditedBatchFiles,ensureUpdateBlockSets,persistUpdateBlockSets,applySingleUpdateIdempotent,syncBatchesFromServerLedger,reconcileMonotonicDoneBatches,prepareHandoffRemainingManifest,+7)
-- SprintQueueDrainHelper.js | 4.1K 108L 12-15 | ✓test; cls:SprintQueueDrainHelper(2m:resolveFiveHourPct,maybeDrainSprintQueue)
-- SprintQuotaPacer.js | 31.2K 702L 12-15 | ✓test; cls:SprintQuotaPacer(14m:extractQuotaSnapshot,rewritePromptGearTag,isBatchMedEligible,evaluateQuotaDecision,refreshLiveQuotaSnapshot,formatPauseDetail,formatPillOverride,resolveNeonFallbackStep,+6)
-- SprintRecoveryCleaner.js | 34.4K 687L 12-26 | ✓test; cls:SprintRecoveryCleaner(16m:bindHostGlobal,bindRuntimeMessenger,wrapHostTimer,bindStreamRetryCallbacks,collectCommittedUploadNames,isIllegalInvocationError,normalizeBridgeError,isMachineStagedDraft,+8)
-- SprintRepairDiskGuard.js | 11.8K 302L 12-26 | ✓test; cls:SprintRepairDiskGuard(9m:collectCurrentFileDigests,recordDiskWriteDigestUpdates,snapshotPreTestDiskState,hasNewDiskWritesSinceLastTest,recordProcessedTurnWatermark,isLatestSettledTurnEligible,hasUnprocessedSettledTurn,hasClosedModeBCapture,+1)
-- SprintRepairPromotionGuard.js | 18.0K 418L 12-26 | ✓test; cls:SprintRepairPromotionGuard(13m:computePromptHeaderHashes,deduplicatePromptBeforeStage,recordPromptHeaderStage,extractFailingTestFiles,recordFailingCallerTests,resolveAllowedTargetProjects,validateRepairWriteTargets,verifyRepairPromotion,+5)
-- SprintRuntimeCoordinator.js | 36.4K 738L 12-24 | ✓test; cls:SprintRuntimeCoordinator(16m:install,mountStreamLockControl,setStreamLockEnabled,syncBridgeStatusDrift,backupSprintState,tryRehydrateReloadedSprint,clearStagedInfoToast,handleTurnAdvanceToastCleanup,+8)
-- SprintSessionBackupStore.js | 12.0K 308L 12-16 | ✓test; cls:SprintSessionBackupStore(6m:resolveBackupScopeKey,resolveTabId,resolveTabIdAsync,applyRehydratedSprintState,backupSprintState,tryRehydrateReloadedSprint)
-- SprintSettlementRechecker.js | 21.8K 533L 12-14 | ✓test; cls:SprintSettlementRechecker(15m:bindCallable,resolveSleepFn,isHiddenTab,hasPendingFenceSignals,readTurnSnapshot,forceDomLayoutRead,measureResponseChars,confirmPostIdleFenceStability,+7)
-- SprintTabKeepAwake.js | 7.1K 155L 12-26 | ✓test; cls:SprintTabKeepAwake(9m:hasDebuggerPermission,requestDebuggerPermission,acquire,uploadFilesViaDebugger,isEditorUnmountedError,reloadTabAndWaitForEditor,ensureEditorReadyWithReload,stageWithColdEscalation,+1)
-- SprintTitlePin.js | 8.6K 214L 12-23 | ✓test; cls:SprintTitlePin(8m:formatTitle,extractChatId,pin,ensurePinned,unpin,dispose,syncSidebarTitleOnce,syncForSprint)
-- SprintTurnSublistRenderer.js | 11.0K 295L 11-26 | ✓test; cls:SprintTurnSublistRenderer(5m:getStyles,recordTurnEvent,buildActiveBatchEvents,installOnHud,enhanceDrawerDom)
-- SprintTurnWatermarkGuard.js | 13.6K 338L 12-17 | ✓test; cls:SprintTurnWatermarkGuard(10m:isNewestSettledTurn,computeBlockSignature,computeTurnSignature,hasProcessedTurnSignature,shouldBypassWatermark,isTurnBlockedByWatermark,recordProcessedTurn,applyStartHereTurnWatermark,+2)
-- SprintUploadScope.js | 14.6K 340L 12-17 | ✓test; cls:SprintUploadScope(7m:recordCommittedUploads,purgeBatchDiscoverySpecs,installCommitAndRetryHooks,bindReadControllerScope,syncReadScope,resetBatchGateProgress,maybeAutoRetryEffortHardStop)
-- SprintVcsReceiptView.js | 6.2K 148L 12-18 | ✓test; cls:SprintVcsReceiptView(5m:resolveSeal,formatProviderBadge,formatReceiptText,triggerManualSeal,mountReceipt)
-- StagedDraftRevoker.js | 22.1K 521L 12-26 | ✓test; cls:StagedDraftRevoker(12m:normalizePromptForHash,computePromptHash,extractChipNames,recordAutoStagedDraft,getAutoStagedDraft,clearProvenance,doesComposerMatchProvenance,clearAutoStagedComposerAndChips,+4)
-- StagePayloadNormalizer.js | 7.9K 197L 12-21 | ✓test; cls:StagePayloadNormalizer(6m:isNewTabTarget,isAutomatedSprintTurn,extractBurstClaimOpts,normalize,buildInlineStageFlags,buildStagePayload)
-- StreamLockAutoPolicy.js | 13.0K 347L 12-26 | ✓test; cls:StreamLockAutoPolicy(9m:bindCollaborators,isActiveYoloEntry,countYoloSprintsBySlot,evaluateTriggers,setManualEnabled,setManualOverride,evaluate,sync,+1)
-- TabPaceIpcGuard.js | 15.6K 288L 12-26 | ✓test; cls:TabPaceIpcGuard(12m:createBreaker,getShared,resetShared,bindContext,shouldSkipTick,resetTab,clearTab,getTabState,+4)
-- TabPickerSeeder.js | 34.4K 652L 12-26 | ✓test; cls:TabPickerSeeder(12m:getMainWorldPickerRunner,getMainWorldWakeBridgeRunner,preWakeDiscoveryTab,normalizeModelPrefix,normalizePickerResult,resolvePickerRequest,buildPickerPayload,resetPickerMutex,+4)
-- TabTelemetryReporter.js | 9.4K 224L 12-24 | ✓test; cls:TabTelemetryReporter(8m:sampleJsHeap,cleanText,collectSnapshot,buildStatusQueryExtras,emitHeartbeat,formatWindowLine,formatDotTooltip,applyDotTooltip)
-- TurnAndThoughtInspector.js | 42.1K 765L 12-26 | ✓test; cls:TurnAndThoughtInspector(14m:filterTopLevelElements,parseCompactSizeBytes,extractCleanText,expandUserPromptIfCollapsed,hasBottomActionBar,detectExplicitTurnError,extractUserAttachmentMeta,extractUserAttachmentNames,+6)
-- TurnArchiveBadgeController.js | 9.7K 223L 12-19 | ✓test; cls:TurnArchiveBadgeController(11m:getStyles,extractChatId,syncScope,hydrateFromPayload,markSaving,markArchived,setDriftState,getTurnStatus,+3)
-- TurnTelemetryTracker.js | 18.2K 417L 12-26 | ✓test; cls:TurnTelemetryTracker(10m:forContext,extractChatId,normalizeModelSlug,normalizeGear,scrapeLivePicker,markStaged,markSent,markFirstChunk,+2)
-- WindowBoundsController.js | 15.6K 381L 12-18 | ✓test; cls:WindowBoundsController(13m:normalizeSpawnMode,sanitizeBounds,formatBoundsSummary,buildWindowUpdateOptions,applyWindowBoundsUpdate,loadPreferences,savePreferences,setSpawnMode,+5)
+- ArchiveHudController.js | 17.9K 419L 12-26 | ✓test; cls:ArchiveHudController
+- AttachCardController.js | 43.8K 735L 12-26 | ✓test; cls:AttachCardController
+- AttachmentMimeNormalizer.js | 5.7K 160L 12-19 | ✓test; cls:AttachmentMimeNormalizer
+- AttachSubCardHelper.js | 25.0K 606L 12-24 | ✓test; cls:AttachSubCardHelper
+- BackgroundComposerRelay.js | 25.1K 651L 12-24 | ✓test; cls:BackgroundComposerRelay
+- BackgroundMediaHydrator.js | 19.0K 434L 12-24 | ✓test; cls:BackgroundMediaHydrator
+- BinaryMediaSpecHydrator.js | 16.6K 431L 12-26 | ✓test; cls:BinaryMediaSpecHydrator
+- BlockDispositionTracker.js | 24.2K 511L 12-14 | ✓test; cls:BlockDispositionTracker
+- BridgeSocketPool.js | 16.0K 418L 12-24 | ✓test; cls:BridgeSocketPool
+- BusyStreamWaiter.js | 19.9K 517L 12-26 | ✓test; cls:BusyStreamWaiter
+- CdkThinkingProbe.js | 14.5K 330L 12-19 | ✓test; cls:CdkThinkingProbe
+- CompactionDomRescuer.js | 7.4K 178L 12-23 | ✓test; cls:CompactionDomRescuer
+- CompactionGuardController.js | 37.1K 690L 12-26 | ✓test; cls:CompactionGuardController
+- ComposerDomStamper.js | 17.6K 466L 12-16 | ✓test; cls:ComposerDomStamper
+- ComposerEnterKeyGuard.js | 15.2K 419L 12-07 | ✓test; cls:ComposerEnterKeyGuard
+- EmailCardMountAdapter.js | 7.1K 179L 12-23 | ✓test; cls:EmailCardMountAdapter
+- EmailDraftCardController.js | 19.5K 468L 12-26 | ✓test; cls:EmailDraftCardController
+- EmailReadCardController.js | 14.0K 366L 12-23 | ✓test; cls:EmailReadCardController
+- ExecCardController.js | 12.1K 293L 12-06 | ✓test; cls:ExecCardController
+- ExtensionReloader.js | 14.9K 381L 12-26 | ✓test; cls:ExtensionReloader
+- FailedTurnRecoveryTracker.js | 39.2K 748L 12-26 | ✓test; cls:FailedTurnRecoveryTracker
+- FailureLogDeduplicator.js | 15.3K 330L 12-26 | ✓test; cls:FailureLogDeduplicator
+- FormCaptureController.js | 17.4K 379L 12-26 | ✓test; cls:FormCaptureController
+- GeminiChatHarvester.js | 40.9K 623L 12-26 | ✓test; cls:GeminiChatHarvester
+- GeminiHarvestTurnCache.js | 36.6K 723L 12-26 | ✓test; cls:GeminiHarvestTurnCache
+- GemxConfig.js | 44.1K 718L 12-29 | ✓test; cls:GemxConfig
+- GemxHudView.js | 164.7K 2924L 12-29 | ✓test; cls:GemxHudView
+- GemxRouteGate.js | 5.5K 127L 12-26 | ✓test; cls:GemxRouteGate
+- HarvestSettlementThinkingHelper.js | 21.4K 432L 12-19 | ✓test; cls:HarvestSettlementThinkingHelper
+- HarvestSinglePass.js | 18.0K 358L 12-26 | ✓test; cls:HarvestSinglePass
+- HodoBridgeClient.js | 40.5K 745L 12-29 | ✓test; cls:HodoBridgeClient
+- HudActionsMenuController.js | 24.3K 560L 12-22 | ✓test; cls:HudActionsMenuController
+- HudDragController.js | 9.3K 172L 12-17 | ✓test; cls:HudDragController
+- HudShortcutModal.js | 16.8K 364L 12-05 | ✓test; cls:HudShortcutModal
+- HudToastSurfaceHelper.js | 10.7K 238L 12-23 | ✓test; cls:HudToastSurfaceHelper
+- HudTopRailCompactHelper.js | 3.2K 74L 12-17 | ✓test; cls:HudTopRailCompactHelper
+- IdleTabDomPollGuard.js | 14.6K 368L 12-23 | ✓test; cls:IdleTabDomPollGuard
+- IngestReceiptDrawer.js | 18.2K 437L 12-29 | ✓test; cls:IngestReceiptDrawer
+- InteractivePickerFailOpenPolicy.js | 9.9K 186L 12-22 | ✓test; cls:InteractivePickerFailOpenPolicy
+- KvCacheLedger.js | 32.2K 623L 12-26 | ✓test; cls:KvCacheLedger
+- KvGuardAutoArm.js | 7.1K 163L 12-22 | ✓test; cls:KvGuardAutoArm
+- KvGuardStorageAndUiHelper.js | 25.5K 495L 12-23 | ✓test; cls:KvGuardStorageAndUiHelper
+- LiveTurnIndexTracker.js | 12.1K 292L 12-19 | ✓test; cls:LiveTurnIndexTracker
+- LiveUiSelfTestRunner.js | 14.5K 305L 12-22 | ✓test; cls:LiveUiSelfTestRunner
+- ManifestPermissionValidator.js | 4.1K 102L 12-22 | ✓test; cls:ManifestPermissionValidator
+- MarkdownTurnSanitizer.js | 8.2K 205L 12-19 | ✓test; cls:MarkdownTurnSanitizer
+- ModelTierExecutionHelper.js | 37.3K 739L 12-26 | ✓test; cls:ModelTierExecutionHelper
+- PortalFormAssistOverlay.js | 20.7K 369L 12-22 | ✓test; cls:PortalFormAssistOverlay
+- PortalFormBridgeRouter.js | 23.1K 525L 12-22 | ✓test; cls:PortalFormBridgeRouter
+- PortalFormFiller.js | 19.4K 390L 12-22 | ✓test; cls:PortalFormFiller
+- PortalFormScraper.js | 18.8K 353L 12-22 | ✓test; cls:PortalFormScraper
+- PreMountRollbackRecoveryHelper.js | 21.1K 454L 12-23 | ✓test; cls:PreMountRollbackRecoveryHelper
+- PreSendThinkingGuard.js | 32.2K 748L 12-23 | ✓test; cls:PreSendThinkingGuard
+- ProbeCardController.js | 62.4K 1101L 12-26 | ✓test; cls:ProbeCardController
+- PromptAttachmentInjector.js | 52.0K 1023L 12-26 | ✓test; cls:PromptAttachmentInjector
+- PromptPicklistController.js | 13.6K 344L 12-18 | ✓test; cls:PromptPicklistController
+- QuarantineRepairController.js | 37.1K 741L 12-29 | ✓test; cls:QuarantineRepairController
+- QuarantineView.js | 28.9K 616L 12-29 | ✓test; cls:QuarantineView
+- QuotaHudPillController.js | 14.6K 370L 12-26 | ✓test; cls:QuotaHudPillController
+- QuotaMonitorService.js | 29.8K 735L 12-26 | ✓test; cls:QuotaMonitorService
+- ReadCardController.js | 32.3K 707L 12-26 | ✓test; cls:ReadCardController
+- RefusalStrikeLedger.js | 14.1K 307L 12-23 | ✓test; cls:RefusalStrikeLedger
+- ResponseActionBarController.js | 6.6K 168L 12-26 | ✓test; cls:ResponseActionBarController
+- RetryDraftFormatter.js | 7.1K 168L 12-23 | ✓test; cls:RetryDraftFormatter
+- RetryFileSpecRelay.js | 9.2K 245L 12-24 | ✓test; cls:RetryFileSpecRelay
+- SeedHudRenderer.js | 26.3K 635L 12-26 | ✓test; cls:SeedHudRenderer
+- SelectionGuard.js | 11.0K 255L 12-16 | ✓test; cls:SelectionGuard
+- ServiceWorkerImportVerifier.js | 13.4K 430L 12-06 | ✓test; cls:ServiceWorkerImportVerifier
+- SprintArchetypeHelper.js | 18.5K 445L 12-26 | ✓test; cls:SprintArchetypeHelper
+- SprintAudioNotifier.js | 18.3K 487L 12-14 | ✓test; cls:SprintAudioNotifier
+- SprintBatchHydrator.js | 52.1K 740L 12-26 | ✓test; cls:SprintBatchHydrator
+- SprintBatchTableView.js | 12.5K 266L 12-23 | ✓test; cls:SprintBatchTableView
+- SprintCompletionAutomator.js | 24.5K 473L 12-26 | ✓test; cls:SprintCompletionAutomator
+- SprintContextGate.js | 32.6K 718L 12-26 | ✓test; cls:SprintContextGate
+- SprintController.js | 207.4K 3444L 12-26 | ✓test; cls:SprintController
+- SprintCorpusWaveHydrator.js | 19.8K 439L 12-26 | ✓test; cls:SprintCorpusWaveHydrator
+- SprintDiscoveryCoalescer.js | 27.3K 653L 12-26 | ✓test; cls:SprintDiscoveryCoalescer
+- SprintDuplicateLaunchGuard.js | 20.6K 413L 12-14 | ✓test; cls:SprintDuplicateLaunchGuard
+- SprintEntropyBatchAdvisor.js | 14.3K 271L 12-26 | ✓test; cls:SprintEntropyBatchAdvisor
+- SprintExecutionGatekeeper.js | 47.9K 661L 12-26 | ✓test; cls:SprintExecutionGatekeeper
+- SprintHandoffRecoveryHelper.js | 32.0K 716L 12-26 | ✓test; cls:SprintHandoffRecoveryHelper
+- SprintHudRenderer.js | 33.4K 557L 12-23 | ✓test; cls:SprintHudRenderer
+- SprintHydrationSlicePlanner.js | 31.2K 609L 12-26 | ✓test; cls:SprintHydrationSlicePlanner
+- SprintIdLock.js | 7.5K 184L 12-22 | ✓test; cls:SprintIdLock
+- SprintManualActionsView.js | 25.3K 479L 12-26 | ✓test; cls:SprintManualActionsView
+- SprintOoTrimHelper.js | 22.2K 581L 12-26 | ✓test; cls:SprintOoTrimHelper
+- SprintPackPruner.js | 27.7K 632L 12-26 | ✓test; cls:SprintPackPruner
+- SprintPlanCardView.js | 37.6K 681L 12-26 | ✓test; cls:SprintPlanCardView
+- SprintPlanLedgerSync.js | 32.6K 638L 12-26 | ✓test; cls:SprintPlanLedgerSync
+- SprintQueueDrainHelper.js | 4.1K 108L 12-15 | ✓test; cls:SprintQueueDrainHelper
+- SprintQuotaPacer.js | 31.2K 702L 12-15 | ✓test; cls:SprintQuotaPacer
+- SprintRecoveryCleaner.js | 34.4K 687L 12-26 | ✓test; cls:SprintRecoveryCleaner
+- SprintRepairDiskGuard.js | 11.8K 302L 12-26 | ✓test; cls:SprintRepairDiskGuard
+- SprintRepairPromotionGuard.js | 18.0K 418L 12-26 | ✓test; cls:SprintRepairPromotionGuard
+- SprintRuntimeCoordinator.js | 36.4K 738L 12-24 | ✓test; cls:SprintRuntimeCoordinator
+- SprintSessionBackupStore.js | 12.0K 308L 12-16 | ✓test; cls:SprintSessionBackupStore
+- SprintSettlementRechecker.js | 21.8K 533L 12-14 | ✓test; cls:SprintSettlementRechecker
+- SprintTabKeepAwake.js | 7.1K 155L 12-26 | ✓test; cls:SprintTabKeepAwake
+- SprintTitlePin.js | 8.6K 214L 12-23 | ✓test; cls:SprintTitlePin
+- SprintTurnSublistRenderer.js | 11.0K 295L 11-26 | ✓test; cls:SprintTurnSublistRenderer
+- SprintTurnWatermarkGuard.js | 13.6K 338L 12-17 | ✓test; cls:SprintTurnWatermarkGuard
+- SprintUploadScope.js | 14.6K 340L 12-17 | ✓test; cls:SprintUploadScope
+- SprintVcsReceiptView.js | 6.2K 148L 12-18 | ✓test; cls:SprintVcsReceiptView
+- StagedDraftRevoker.js | 22.1K 521L 12-26 | ✓test; cls:StagedDraftRevoker
+- StagePayloadNormalizer.js | 7.9K 197L 12-21 | ✓test; cls:StagePayloadNormalizer
+- StreamLockAutoPolicy.js | 13.0K 347L 12-26 | ✓test; cls:StreamLockAutoPolicy
+- TabPaceIpcGuard.js | 15.6K 288L 12-26 | ✓test; cls:TabPaceIpcGuard
+- TabPickerSeeder.js | 34.4K 652L 12-26 | ✓test; cls:TabPickerSeeder
+- TabTelemetryReporter.js | 9.4K 224L 12-24 | ✓test; cls:TabTelemetryReporter
+- TurnAndThoughtInspector.js | 42.1K 765L 12-26 | ✓test; cls:TurnAndThoughtInspector
+- TurnArchiveBadgeController.js | 9.7K 223L 12-19 | ✓test; cls:TurnArchiveBadgeController
+- TurnTelemetryTracker.js | 18.2K 417L 12-26 | ✓test; cls:TurnTelemetryTracker
+- WindowBoundsController.js | 15.6K 381L 12-18 | ✓test; cls:WindowBoundsController
 
 ## chatx/lib/javascript/mxy/chatx/dom (2 files, 18.2K)
-- DomCanary.js | 7.0K 209L 12-20 | ✓test; cls:DomCanary(5m:getContracts,auditSurface,auditDocument,auditHtml,auditGoldenBundle)
-- DomSkeletonNormalizer.js | 11.3K 299L 12-20 | ✓test; cls:DomSkeletonNormalizer(8m:isStrippedAttribute,normalizeAttributeValue,normalizeClassList,normalizeStyleValue,parseHtmlToDom,serializeElement,normalizeHtml,captureAncestorHtml)
+- DomCanary.js | 7.0K 209L 12-20 | ✓test; cls:DomCanary
+- DomSkeletonNormalizer.js | 11.3K 299L 12-20 | ✓test; cls:DomSkeletonNormalizer
 
 ## chatx/lib/javascript/mxy/core/chromex (32 files, 782.5K)
 - AlternatePickerAdapter.js | 71.7K 747L 12-26 | ✓vendored-test; cls:AlternatePickerAdapter
@@ -1239,14 +1333,14 @@ Source: chatx/docs/INVENTORY.md
 
 ## chatx/lib/python/mxy/chatx/server (9 files, 110.3K)
 - __init__.py | 1.3K 47L 12-29
-- BridgeHandler.py | 32.6K 747L 12-29 | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
-- HarnessRoute.py | 4.4K 117L 12-29 | ✓test; cls:HarnessRoute(4m:checkHostOnly,buildDefaultRunner,handleGet,handlePost)
-- IngestReceiptBuilder.py | 13.7K 347L 12-29 | ✓test; cls:IngestReceiptBuilder(9m:nextRequestId,extractChatId,parseMergeOptions,snapshotPreState,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+1)
-- PortableStager.py | 10.5K 268L 12-19 | ✓test; cls:PortableStager(9m:normalizeText,computeSha12,computeFileSha12,writeTextAtomic,stageFiles,applySearchReplacePatch,stagePart,inspectPendingParts,+1)
-- ProcessRunner.py | 11.1K 290L 12-26 | ✓test; cls:ProcessRunner(6m:normalizeOs,loadCommonSandbox,popenGroupKwargs,terminateTree,run,describeCapabilities)
-- ServiceLifecycle.py | 15.3K 398L 12-26 | ✓test; cls:ServiceLifecycle(10m:serverScriptPath,serviceArtifactPath,setup,start,stop,status,doctor,renderServiceArtifact,+2)
-- TodoPluginHook.py | 15.6K 385L 12-29 | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
-- WorkspacePaths.py | 5.9K 143L 12-26 | ✓test; cls:WorkspacePaths(11m:sanitizeScopeId,withScope,normalizeRelPath,resolveSafePath,formatRel,serverDataDir,partialFilesDir,packsDir,+3)
+- BridgeHandler.py | 32.6K 747L 12-29 | ✓test; cls:BridgeHandler(15m)
+- HarnessRoute.py | 4.4K 117L 12-29 | ✓test; cls:HarnessRoute(4m)
+- IngestReceiptBuilder.py | 13.7K 347L 12-29 | ✓test; cls:IngestReceiptBuilder(9m)
+- PortableStager.py | 10.5K 268L 12-19 | ✓test; cls:PortableStager(9m)
+- ProcessRunner.py | 11.1K 290L 12-26 | ✓test; cls:ProcessRunner(6m)
+- ServiceLifecycle.py | 15.3K 398L 12-26 | ✓test; cls:ServiceLifecycle(10m)
+- TodoPluginHook.py | 15.6K 385L 12-29 | ✓test; cls:TodoPluginHook(10m)
+- WorkspacePaths.py | 5.9K 143L 12-26 | ✓test; cls:WorkspacePaths(11m)
 
 ## chatx/tests/javascript/mxy/chatx (130 files, 2.27M)
 - GemxHudViewTestHarness.js | 4.3K 160L 12-06 | fn:makeDomNode,collectNodes
@@ -1394,12 +1488,6 @@ Source: chatx/docs/INVENTORY.md
 - TestTodoPluginHook.py | 12.7K 277L 12-29 | cli; cls:TestTodoPluginHook(7m)
 - TestWorkspacePaths.py | 5.1K 118L 12-26 | cli; cls:TestWorkspacePaths(8m)
 
----
-
-## Project: core
-
-Source: core/docs/INVENTORY.md
-
 ## core (4 files, 2.0K)
 - .gitignore | 904B 65L 12-26
 - Makefile | 712B 15L 12-26
@@ -1420,163 +1508,163 @@ Source: core/docs/INVENTORY.md
 - vendor_targets.json | 3.5K 99L 12-26 | json:dict(schemaVersion,sourceDir,targets)
 - workspace_root_policy.json | 1.9K 83L 12-27 | json:dict(schemaVersion,files)
 
-## core/docs (8 files, 242.0K)
+## core/docs (8 files, 242.3K)
 - AGENTS.md | 3.2K 50L 12-26
 - CHANGELOG.md | 27.0K 493L 12-24
 - CLI.md | 8.4K 160L 12-27
 - DECISIONS.md | 5.9K 107L 12-07
 - DESIGN.md | 6.6K 106L 12-26
 - IMPLEMENTATION.md | 2.6K 40L 12-26
-- INTERFACE.md | 187.5K 1545L 12-29
+- INTERFACE.md | 187.7K 1546L 12-30
 - ROADMAP.md | 1007B 21L 12-26
 
 ## core/lib/javascript/mxy/core/chromex (33 files, 787.5K)
-- AlternatePickerAdapter.js | 71.5K 744L 12-23 | ✓test; cls:AlternatePickerAdapter(6m:name,ensureThinkingLevel,ensureModelAndThinking,getMainWorldBootstraps,getMainWorldBootstrap,installInCurrentContext)
-- CdpTabKeepAwake.js | 56.8K 746L 12-24 | ✓test; cls:CdpTabKeepAwake(14m:bindChromeApi,isHeld,isSuppressedByUser,clearUserSuppression,getTabStatus,createIpcBreaker,acquire,syncActive,+6); fn:installCdpTabKeepAwakeRouter
-- DomFileChipHelper.js | 25.9K 309L 12-17 | ✓test; cls:DomFileChipHelper(11m:toSafeUploadName,extractUploadStem,doesChipEntryMatchSpec,hasNewChipForSpec,findMissingSpecsAgainstChips,hasUploadAffordanceInDoc,collectAttachmentChips,collectPriorityDropTargets,+3)
-- FlightEventRingBuffer.js | 5.9K 158L 12-08 | ✓test; cls:FlightEventRingBuffer(8m:capacity,size,record,recordStateTransition,snapshot,clear,getMainWorldBootstrap,installInCurrentContext)
-- FsHandleStore.js | 5.4K 167L 11-17 | ✓test; cls:FsHandleStore(10m:open,saveHandle,loadHandle,verifyPermission,splitRelPath,resolveDirChain,readTextFile,readBinaryBase64,+2)
-- GeminiAccountIdentity.js | 10.8K 228L 12-02 | ✓test; cls:GeminiAccountIdentity(4m:extractVerifiedAccountIdentity,buildAccountScopedGeminiUrl,getMainWorldBootstrap,installInCurrentContext); fn:extractVerifiedAccountIdentity,buildAccountScopedGeminiUrl
-- GeminiComposerUploader.js | 79.9K 487L 12-24 | ✓test; cls:GeminiComposerUploader(12m:toSafeUploadName,inferUploadMime,extractUploadStem,doesChipEntryMatchSpec,hasNewChipForSpec,findMissingSpecsAgainstChips,hasUploadAffordanceInDoc,clearComposerAttachmentChips,+4)
-- GeminiMainWorldKernel.js | 25.1K 403L 12-23 | ✓test; cls:GeminiMainWorldKernel(4m:getMainWorldBootstrap,getMainWorldBootstraps,getMainWorldSleepBootstrap,installInCurrentContext)
-- GeminiModalAndPickerRuntime.js | 62.0K 706L 12-23 | ✓test; cls:GeminiModalAndPickerRuntime(6m:dismissWellnessBreakModal,scrapeCatalogFromDoc,resolveClosestLiveOption,getMainWorldBootstrap,getMainWorldBootstraps,installInCurrentContext)
-- GeminiModelCatalogScraper.js | 17.9K 332L 12-22 | ✓test; cls:GeminiModelCatalogScraper(11m:VERSION,normalizeSlotKey,slugifyModelLabel,normalizeThinkingLevel,scrapeCatalogFromDoc,buildSlotCatalogSnapshot,diffCatalogAgainstExpected,resolveClosestLiveOption,+3)
-- GeminiPageRuntime.js | 17.4K 300L 12-24 | ✓test; cls:GeminiPageRuntime(16m:getMainWorldBootstrap,getMainWorldPickerBootstrap,getMainWorldWellnessBootstrap,getMainWorldSleepBootstrap,dismissWellnessBreakModal,serializeUiAnomalySnapshot,extractVerifiedAccountIdentity,buildAccountScopedGeminiUrl,+8)
-- GeminiPageStateMonitor.js | 32.2K 669L 12-23 | ✓test; cls:GeminiPageStateMonitor(15m:DEFAULT_CHAR_VELOCITY_WINDOW_MS,DEFAULT_STALE_STREAM_AUTO_HEAL_MS,ensureNodeTurnUid,extractNodeMessageId,buildTurnFingerprint,evaluateBaselineAdvancement,hasCompletedThoughtDurationLabel,evaluateThinkingActivity,+7)
-- GeminiPickerAndIdentity.js | 15.0K 230L 12-23 | ✓test; cls:GeminiPickerAndIdentity(3m:getMainWorldBootstrap,getMainWorldBootstraps,installInCurrentContext)
-- GeminiResponseActionBar.js | 7.7K 173L 12-16 | ✓test; cls:GeminiResponseActionBar(6m:findMaxBacktickRun,wrapMarkdownFence,extractRawMarkdown,buildCopyPayload,copyTextToClipboard,buildActionDescriptors)
-- GeminiSidebarController.js | 13.6K 224L 12-17 | ✓test; cls:GeminiSidebarController(8m:formatCanonicalSprintTitle,extractChatIdFromUrl,isSidebarMounted,findChatRowInSidebar,renameChatInSidebar,getMainWorldBootstrap,getMainWorldBootstraps,installInCurrentContext)
-- GeminiStreamAndStopRuntime.js | 55.2K 469L 12-23 | ✓test; cls:GeminiStreamAndStopRuntime(4m:detectZombieReconnectBanner,getMainWorldBootstrap,getMainWorldBootstraps,installInCurrentContext)
-- GeminiUiAnomalySerializer.js | 17.0K 271L 12-22 | ✓test; cls:GeminiUiAnomalySerializer(6m:classifyNodePriority,serializeUiAnomalySnapshot,sanitizeShortText,utf8ByteLength,getMainWorldBootstrap,installInCurrentContext); fn:serializeUiAnomalySnapshot
-- GeminiUsageScraper.js | 19.4K 464L 12-17 | ✓test; cls:GeminiUsageScraper(8m:extractAccountSlot,buildUsageUrl,parsePercentage,parseResetTimestamp,isSignInOrWafHtml,parseUsageHtml,parseUsageDom,parseUsageSnapshot)
-- GemMenuPopoverAdapter.js | 14.2K 226L 12-01 | ✓test; cls:GemMenuPopoverAdapter(5m:name,ensureThinkingLevel,getMainWorldBootstraps,getMainWorldBootstrap,installInCurrentContext)
-- HumanPaceClock.js | 7.7K 169L 12-24 | ✓test; cls:HumanPaceClock(6m:resolveRange,sampleDelayMs,dwell,getMainWorldBootstrap,getMainWorldBootstraps,installInCurrentContext)
-- KvPossessionLedger.js | 34.2K 749L 12-23 | ✓test; cls:KvPossessionLedger(15m:classifyTurnBand,generateHexSecret,stripFencedCodeBlocks,allocateFilePadId,nextFilePadId,generateTurn1Pad,generateFileEofPad,registerFilePad,+7)
-- PeriodicTablePickerGuard.js | 13.4K 245L 12-22 | ✓test; cls:PeriodicTablePickerGuard(5m:getPreSyncBootstraps,getPostSyncBootstraps,getMainWorldBootstraps,getMainWorldBootstrap,installInCurrentContext)
-- PickerClosedPillResolver.js | 35.5K 605L 12-22 | ✓test; cls:PickerClosedPillResolver(14m:isExplicitModeSwitcher,unoccludeMobileSidenav,normalizeSlotKey,normalizeModelAndGear,parseCurrentlyAriaLabel,readPickerSpans,recordVerifiedPickerState,invalidateVerifiedPickerCache,+6)
-- PickerSubmenuHelper.js | 17.3K 309L 12-22 | ✓test; cls:PickerSubmenuHelper(12m:FAMILY_TOKENS,normalizeModelText,extractFamily,normalizeGear,parseCurrentlyAriaLabel,isThinkingSubmenuRow,findThinkingSubmenuRow,expandThinkingSubmenu,+4)
-- PromptAttachmentGuard.js | 30.0K 740L 12-07 | ✓test; cls:PromptAttachmentGuard(12m:stripIgnoredRegions,normalizeAttachmentToken,editDistance,doesCandidateMatchClaim,extractAttachmentClaims,evaluatePrompt,collectAvailableAttachments,inspectCurrentComposer,+4)
-- SafeTabSpawner.js | 19.8K 467L 12-18 | ✓test; cls:SafeTabSpawner(12m:isSorryOrWafUrl,isUnusualTrafficError,formatWafBlockMessage,formatRetryWait,sanitizeWindowBounds,recordWafBlock,clearWafBlock,getWafStatus,+4)
-- TabIpcBreaker.js | 9.8K 218L 12-24 | ✓test; cls:TabIpcBreaker(10m:isInFlight,isTabHung,shouldSkipTick,getTabState,resetTab,clearTab,runWithGuard,sendMessage,+2)
-- TabOwnerMutex.js | 10.2K 235L 12-20 | ✓test; cls:TabOwnerMutex(10m:normalizeOwner,generateToken,isLeaseStale,readLease,acquire,heartbeat,release,forceTakeover,+2)
-- TabSidePanelRouter.js | 12.9K 398L 11-17 | ✓test; cls:TabSidePanelRouter(11m:install,parseTabIdFromSearch,deriveAccountScopedUrl,isTabOpen,resolveInitialTabId,resolveLockedTab,formatTabStateKey,loadIsolatedTabState,+3)
-- ThinkingIdleGuard.js | 8.7K 230L 12-23 | ✓test; cls:ThinkingIdleGuard(11m:bindMonitor,bindHostCallable,hasCompletedDuration,evaluateThinking,hasTelemetryFooter,isSettledErrorStubText,canClearPhantomStop,canAutoHealStream,+3)
-- UploadSpinnerTimeoutHelper.js | 11.1K 175L 12-24 | ✓test; cls:UploadSpinnerTimeoutHelper(11m:resolveTimeoutMs,isWedgedSpinnerActive,clearWedgedUploadChips,waitForSpinnerOrTimeout,runWithSpinnerTimeoutRetry,waitColdTabPostUploadSettle,dwellHumanPace,getMainWorldBootstrap,+3)
-- WebTurnReadinessMonitor.js | 17.4K 489L 12-17 | ✓test; cls:WebTurnReadinessMonitor(9m:bindHostCallable,normalizeProvider,getAdapterSpec,normalizeSignals,extractDomSignals,evaluateReadiness,isBusySnapshot,observe,+1)
-- WorkerTimer.js | 6.6K 216L 12-09 | ✓test; cls:WorkerTimer(8m:bindHostFn,canUseBlobWorker,sleep,dispose,resetSharedInstance,formatTabLockName,runWithWakeLock,runWithTabWakeLock)
+- AlternatePickerAdapter.js | 71.5K 744L 12-23 | ✓test; cls:AlternatePickerAdapter
+- CdpTabKeepAwake.js | 56.8K 746L 12-24 | ✓test; cls:CdpTabKeepAwake; fn:installCdpTabKeepAwakeRouter
+- DomFileChipHelper.js | 25.9K 309L 12-17 | ✓test; cls:DomFileChipHelper
+- FlightEventRingBuffer.js | 5.9K 158L 12-08 | ✓test; cls:FlightEventRingBuffer
+- FsHandleStore.js | 5.4K 167L 11-17 | ✓test; cls:FsHandleStore
+- GeminiAccountIdentity.js | 10.8K 228L 12-02 | ✓test; cls:GeminiAccountIdentity; fn:extractVerifiedAccountIdentity,buildAccountScopedGeminiUrl
+- GeminiComposerUploader.js | 79.9K 487L 12-24 | ✓test; cls:GeminiComposerUploader
+- GeminiMainWorldKernel.js | 25.1K 403L 12-23 | ✓test; cls:GeminiMainWorldKernel
+- GeminiModalAndPickerRuntime.js | 62.0K 706L 12-23 | ✓test; cls:GeminiModalAndPickerRuntime
+- GeminiModelCatalogScraper.js | 17.9K 332L 12-22 | ✓test; cls:GeminiModelCatalogScraper
+- GeminiPageRuntime.js | 17.4K 300L 12-24 | ✓test; cls:GeminiPageRuntime
+- GeminiPageStateMonitor.js | 32.2K 669L 12-23 | ✓test; cls:GeminiPageStateMonitor
+- GeminiPickerAndIdentity.js | 15.0K 230L 12-23 | ✓test; cls:GeminiPickerAndIdentity
+- GeminiResponseActionBar.js | 7.7K 173L 12-16 | ✓test; cls:GeminiResponseActionBar
+- GeminiSidebarController.js | 13.6K 224L 12-17 | ✓test; cls:GeminiSidebarController
+- GeminiStreamAndStopRuntime.js | 55.2K 469L 12-23 | ✓test; cls:GeminiStreamAndStopRuntime
+- GeminiUiAnomalySerializer.js | 17.0K 271L 12-22 | ✓test; cls:GeminiUiAnomalySerializer; fn:serializeUiAnomalySnapshot
+- GeminiUsageScraper.js | 19.4K 464L 12-17 | ✓test; cls:GeminiUsageScraper
+- GemMenuPopoverAdapter.js | 14.2K 226L 12-01 | ✓test; cls:GemMenuPopoverAdapter
+- HumanPaceClock.js | 7.7K 169L 12-24 | ✓test; cls:HumanPaceClock
+- KvPossessionLedger.js | 34.2K 749L 12-23 | ✓test; cls:KvPossessionLedger
+- PeriodicTablePickerGuard.js | 13.4K 245L 12-22 | ✓test; cls:PeriodicTablePickerGuard
+- PickerClosedPillResolver.js | 35.5K 605L 12-22 | ✓test; cls:PickerClosedPillResolver
+- PickerSubmenuHelper.js | 17.3K 309L 12-22 | ✓test; cls:PickerSubmenuHelper
+- PromptAttachmentGuard.js | 30.0K 740L 12-07 | ✓test; cls:PromptAttachmentGuard
+- SafeTabSpawner.js | 19.8K 467L 12-18 | ✓test; cls:SafeTabSpawner
+- TabIpcBreaker.js | 9.8K 218L 12-24 | ✓test; cls:TabIpcBreaker
+- TabOwnerMutex.js | 10.2K 235L 12-20 | ✓test; cls:TabOwnerMutex
+- TabSidePanelRouter.js | 12.9K 398L 11-17 | ✓test; cls:TabSidePanelRouter
+- ThinkingIdleGuard.js | 8.7K 230L 12-23 | ✓test; cls:ThinkingIdleGuard
+- UploadSpinnerTimeoutHelper.js | 11.1K 175L 12-24 | ✓test; cls:UploadSpinnerTimeoutHelper
+- WebTurnReadinessMonitor.js | 17.4K 489L 12-17 | ✓test; cls:WebTurnReadinessMonitor
+- WorkerTimer.js | 6.6K 216L 12-09 | ✓test; cls:WorkerTimer
 
 ## core/lib/javascript/mxy/core/markdown (1 files, 10.5K)
-- MarkdownFenceCodec.js | 10.5K 290L 12-14 | ✓test; cls:MarkdownFenceCodec(6m:hasSanitizerCorruption,normalizePipeEscapes,stripBracketTrailers,unwrapOuterFence,stripDuplicatedLineOverlap,smartJoinChunks)
+- MarkdownFenceCodec.js | 10.5K 290L 12-14 | ✓test; cls:MarkdownFenceCodec
 
 ## core/lib/javascript/mxy/core/prompts (1 files, 12.7K)
-- PromptCatalog.js | 12.7K 370L 12-26 | ✓test; cls:PromptCatalog(12m:normalizeStem,resetCache,setCatalog,loadFromFile,preload,getCatalog,extractSection,hydrateVars,+4)
+- PromptCatalog.js | 12.7K 370L 12-26 | ✓test; cls:PromptCatalog
 
 ## core/lib/javascript/mxy/core/sprint (4 files, 92.2K)
-- SprintManifestValidator.js | 43.6K 722L 12-16 | ✓test; cls:SprintManifestValidator(16m:isValidSprintId,checkExpectedFilesCap,normalizeRelPath,isAlwaysGatedPath,isSafeRelPath,deriveTestMirrorPath,normalizeGear,normalizeAutonomyMode,+8)
-- SprintPlanReducer.js | 22.7K 474L 12-15 | ✓test; cls:SprintPlanReducer(26m:normalizeRelPath,isAlwaysGatedPath,isSafeRelPath,deriveTestMirrorPath,isDataOnlyArtifactPath,isDataOnlyManifestOrSeed,formatSprintPackName,normalizeGear,+18)
-- SprintUpdateNormalizer.js | 22.9K 541L 12-16 | ✓test; cls:SprintUpdateNormalizer(9m:deriveTestMirrorPath,pairFilesWithTestMirrors,partitionBatchFiles,autoSplitBatches,autoSplitSplitCurrent,dedupeBatchesById,normalizeSplitCurrent,dedupeUpdateBatches,+1)
-- WorkspaceRootPolicy.js | 3.0K 121L 12-27 | ✓test; cls:WorkspaceRootPolicy(3m:rootModeBFiles,rootGovernanceFiles,isRootAllowedFile)
+- SprintManifestValidator.js | 43.6K 722L 12-16 | ✓test; cls:SprintManifestValidator
+- SprintPlanReducer.js | 22.7K 474L 12-15 | ✓test; cls:SprintPlanReducer
+- SprintUpdateNormalizer.js | 22.9K 541L 12-16 | ✓test; cls:SprintUpdateNormalizer
+- WorkspaceRootPolicy.js | 3.0K 121L 12-27 | ✓test; cls:WorkspaceRootPolicy
 
 ## core/lib/python/mxy/core (1 files, 4.7K)
 - __init__.py | 4.7K 141L 12-26 | cls:_CommonPackageModule(0m)
 - [cache/archive] archive/ | 4 files, 39.0K (collapsed)
 
-## core/lib/python/mxy/core/harness (7 files, 51.9K)
+## core/lib/python/mxy/core/harness (7 files, 59.9K)
 - __init__.py | 382B 13L 12-29
-- AcpDriver.py | 10.2K 277L 12-29 | ✓test; cls:AcpDriver(4m:buildCommand,encodeRpc,parseRpcLine,run)
-- HarnessRunner.py | 3.5K 85L 12-29 | ✓test; cls:HarnessRunner(3m:listProviders,doctor,runTask)
-- HarnessSpec.py | 9.9K 262L 12-29 | ✓test; cls:HarnessSpec(6m:listProviders,getProvider,resolveBinary,detectProviders,normalizeRequest,buildResult)
-- LocalFarmDriver.py | 9.2K 233L 12-29 | ✓test; cls:LocalFarmDriver(5m:isSdkAvailable,describe,buildChatUrl,buildChatPayload,run)
-- PostRunVerifier.py | 9.8K 249L 12-29 | ✓test; cls:PostRunVerifier(5m:checkPythonSyntax,checkJsSyntax,checkWorkspaceVerifiers,runAffectedTests,verifyAll)
-- PrintDriver.py | 8.9K 227L 12-29 | ✓test; cls:PrintDriver(3m:buildCommand,parseJsonOutput,run)
+- AcpDriver.py | 10.2K 277L 12-29 | ✓test; cls:AcpDriver(4m)
+- HarnessRunner.py | 3.5K 85L 12-29 | ✓test; cls:HarnessRunner(3m)
+- HarnessSpec.py | 9.9K 263L 12-30 | ✓test; cls:HarnessSpec(6m)
+- LocalFarmDriver.py | 9.2K 233L 12-29 | ✓test; cls:LocalFarmDriver(5m)
+- PostRunVerifier.py | 9.8K 249L 12-29 | ✓test; cls:PostRunVerifier(5m)
+- PrintDriver.py | 16.9K 409L 12-30 | ✓test; cls:PrintDriver(4m)
 
 ## core/lib/python/mxy/core/ledger (6 files, 55.1K)
 - __init__.py | 359B 13L 12-26
-- ByteWatermark.py | 8.1K 222L 12-26 | ✓test; cls:ByteWatermark(7m:loadAll,getEntry,fingerprintFile,isRotated,commitOffset,reset,readNewLines)
-- CasBlobStore.py | 6.2K 177L 12-26 | ✓test; cls:CasBlobStore(11m:computeSha256,computeFileSha256,normalizeExt,blobPath,exists,putBytes,putText,putFile,+3)
-- DwellSynthesizer.py | 25.5K 727L 12-19 | ✓test; cls:DwellSynthesizer(6m:normEventType,dedupRecords,clampIntervals,synthesize,summarizeDwell,toLedgerRecords)
-- EventLedger.py | 8.3K 230L 12-26 | ✓test; cls:EventLedger(8m:dayPath,listDays,append,appendBatch,iterRecords,readDay,compressDay,countRecords)
-- LedgerRecord.py | 6.6K 180L 12-19 | ✓test; cls:LedgerRecord(7m:msToDateYmd,computeEventId,validate,toDict,toJsonLine,fromDict,fromJsonLine)
+- ByteWatermark.py | 8.1K 222L 12-26 | ✓test; cls:ByteWatermark(7m)
+- CasBlobStore.py | 6.2K 177L 12-26 | ✓test; cls:CasBlobStore(11m)
+- DwellSynthesizer.py | 25.5K 727L 12-19 | ✓test; cls:DwellSynthesizer(6m)
+- EventLedger.py | 8.3K 230L 12-26 | ✓test; cls:EventLedger(8m)
+- LedgerRecord.py | 6.6K 180L 12-19 | ✓test; cls:LedgerRecord(7m)
 
 ## core/lib/python/mxy/core/log (5 files, 30.2K)
 - __init__.py | 349B 13L 12-26
-- Logger.py | 5.1K 150L 12-26 | ✓test; cls:_FlushingStreamHandler(1m),Logger(5m:resolveLevel,buildFormatter,configureHandler,getLogger,detachHandlers)
-- ProgressColumn.py | 7.4K 204L 12-17 | ✓test; cls:ProgressColumn(11m:sanitizeText,withWidth,formatHeader,formatDivider,formatValue,formatCell,indexColumn,uidColumn,+3)
-- ProgressTable.py | 8.5K 227L 12-17 | ✓test; cls:ProgressTable(8m:autoStepEvery,start,elapsedSec,formatTitle,formatHeaderLines,formatRow,step,note)
-- TextTable.py | 8.9K 233L 12-29 | ✓test; cls:TextTable(8m:totalWidth,formatHeaderLines,formatRow,renderLines,render,writeHeader,writeRow,writeRows)
+- Logger.py | 5.1K 150L 12-26 | ✓test; cls:_FlushingStreamHandler(1m),Logger(5m)
+- ProgressColumn.py | 7.4K 204L 12-17 | ✓test; cls:ProgressColumn(11m)
+- ProgressTable.py | 8.5K 227L 12-17 | ✓test; cls:ProgressTable(8m)
+- TextTable.py | 8.9K 233L 12-29 | ✓test; cls:TextTable(8m)
 
 ## core/lib/python/mxy/core/mail (8 files, 112.3K)
 - __init__.py | 349B 13L 12-26
-- AccountConfig.py | 13.9K 360L 12-26 | ✓test; cls:AccountConfig(10m:senderHeader,toRedactedDict,resolvePassword,defaultCredentialsPath,checkPermissions,fromDict,listAccounts,fromEnv,+2)
-- AttachmentReader.py | 15.2K 395L 12-18 | ✓test; cls:AttachmentReader(10m:extractDocx,extractPptx,ocrPdf,extractText,textDigest,sanitizeStem,shouldInline,buildPreview,+2)
-- CredentialsStore.py | 12.0K 316L 12-26 | ✓test; cls:CredentialsStore(7m:credentialsPath,loadRaw,saveRaw,initAccount,removeAccount,listAccounts,verifyFile)
-- ImapClient.py | 17.9K 511L 12-18 | ✓test; cls:ImapClient(15m:connect,safeLogout,quoteRaw,selectMailbox,searchRaw,fetchHeaders,indexHeaders,threadIdsForUids,+7)
-- MimeCodec.py | 26.9K 719L 12-18 | ✓test; cls:MimeCodec(15m:escapeMdCell,sanitizeProse,stripMd,formatInlineMd,classifyListLine,markdownToHtml,parseEmails,parseDomains,+7)
-- OpsecGuard.py | 5.8K 169L 12-18 | ✓test; cls:OpsecGuard(5m:unionForbidden,findViolations,checkOutbound,redactTokens,redactMessage)
-- ThreadCleaner.py | 20.2K 544L 12-18 | ✓test; cls:ThreadCleaner(6m:hasInlineCue,stripQuoted,extractBody,detectBounceDsn,isVacationOoo,parseMessage)
+- AccountConfig.py | 13.9K 360L 12-26 | ✓test; cls:AccountConfig(10m)
+- AttachmentReader.py | 15.2K 395L 12-18 | ✓test; cls:AttachmentReader(10m)
+- CredentialsStore.py | 12.0K 316L 12-26 | ✓test; cls:CredentialsStore(7m)
+- ImapClient.py | 17.9K 511L 12-18 | ✓test; cls:ImapClient(15m)
+- MimeCodec.py | 26.9K 719L 12-18 | ✓test; cls:MimeCodec(15m)
+- OpsecGuard.py | 5.8K 169L 12-18 | ✓test; cls:OpsecGuard(5m)
+- ThreadCleaner.py | 20.2K 544L 12-18 | ✓test; cls:ThreadCleaner(6m)
 
 ## core/lib/python/mxy/core/pdf (7 files, 67.5K)
 - __init__.py | 349B 13L 12-26
-- PdfDocumentReader.py | 11.8K 332L 12-07 | ✓test; cls:PdfDocumentReader(4m:pageCount,getAcroformFields,getPages,extractPageLayout)
-- PdfFontMetrics.py | 8.8K 252L 12-07 | ✓test; cls:PdfFontMetrics(6m:toWinansiBytes,escapePdfLiteral,charWidthEm,measureTextPt,wrapText,fitIntoSlots)
-- PdfFormFiller.py | 20.7K 553L 12-07 | ✓test; cls:PdfFormFiller(5m:fromFile,loadSpecJson,inspectDocument,generateGridBytes,fillFromSpec)
-- PdfPageBuilder.py | 4.2K 116L 12-07 | ✓test; cls:PdfPageBuilder(1m:buildStreamPage)
-- PdfPngSignatureCodec.py | 11.4K 312L 12-07 | ✓test; cls:PdfPngSignatureCodec(3m:loadSignatureXobject,decodeSignatureBytes,fitBoxPreservingAspect)
-- PdfStreamPainter.py | 10.3K 324L 12-07 | ✓test; cls:PdfStreamPainter(10m:drawText,drawSlottedText,drawWrappedText,drawImage,drawCheckmark,drawFilledRect,drawRule,drawCalibrationGrid,+2)
+- PdfDocumentReader.py | 11.8K 332L 12-07 | ✓test; cls:PdfDocumentReader(4m)
+- PdfFontMetrics.py | 8.8K 252L 12-07 | ✓test; cls:PdfFontMetrics(6m)
+- PdfFormFiller.py | 20.7K 553L 12-07 | ✓test; cls:PdfFormFiller(5m)
+- PdfPageBuilder.py | 4.2K 116L 12-07 | ✓test; cls:PdfPageBuilder(1m)
+- PdfPngSignatureCodec.py | 11.4K 312L 12-07 | ✓test; cls:PdfPngSignatureCodec(3m)
+- PdfStreamPainter.py | 10.3K 324L 12-07 | ✓test; cls:PdfStreamPainter(10m)
 
 ## core/lib/python/mxy/core/platform (6 files, 50.0K)
 - __init__.py | 361B 13L 12-26
-- AtomicUtf8Io.py | 6.6K 205L 12-19 | ✓test; cls:AtomicUtf8Io(7m:normalizeLf,readText,writeBytesAtomic,writeTextAtomic,readJson,writeJsonAtomic,appendLine)
-- DesktopLauncher.py | 11.3K 323L 12-19 | ✓test; cls:DesktopLauncher(5m:copyToClipboard,readClipboard,openUrl,openPath,launchEditor)
-- OsAdapter.py | 8.4K 223L 12-19 | ✓test; cls:OsAdapter(12m:detectOsFamily,osFamily,isMacOs,isLinux,isWindows,homeDir,userConfigDir,userCacheDir,+4)
-- PathNormalizer.py | 6.7K 199L 12-19 | ✓test; cls:PathNormalizer(9m:isWindowsDrive,isUncPath,isAbsoluteCrossOs,toPosix,expandHome,normalizeForOs,toRelativePosix,isWithinRoot,+1)
-- ServiceUnitRenderer.py | 16.7K 437L 12-19 | ✓test; cls:ServiceUnitRenderer(6m:defaultInstallPath,renderLaunchdPlist,renderSystemdUnit,renderWindowsStartupBat,renderWindowsTaskXml,renderForOs)
+- AtomicUtf8Io.py | 6.6K 205L 12-19 | ✓test; cls:AtomicUtf8Io(7m)
+- DesktopLauncher.py | 11.3K 323L 12-19 | ✓test; cls:DesktopLauncher(5m)
+- OsAdapter.py | 8.4K 223L 12-19 | ✓test; cls:OsAdapter(12m)
+- PathNormalizer.py | 6.7K 199L 12-19 | ✓test; cls:PathNormalizer(9m)
+- ServiceUnitRenderer.py | 16.7K 437L 12-19 | ✓test; cls:ServiceUnitRenderer(6m)
 
 ## core/lib/python/mxy/core/sandbox (7 files, 38.1K)
 - __init__.py | 360B 13L 12-26
-- Interface.py | 3.8K 106L 12-26 | ✓test; cls:Interface(4m:execute,killTree,isSupported,forCurrentOs)
-- Linux.py | 7.8K 225L 12-19 | ✓test; cls:Linux(7m:hasBwrap,activeBackendName,isSupported,buildBwrapCommand,buildCommand,killTree,execute)
-- MacOs.py | 7.6K 211L 12-19 | ✓test; cls:MacOs(6m:isSupported,escapeSbpl,buildProfile,buildCommand,killTree,execute)
-- Policy.py | 5.9K 152L 12-19 | ✓test; cls:Policy(5m:validate,effectiveReadRoots,buildEnv,toDict,fromDict)
-- Result.py | 2.6K 71L 12-19 | ✓test; cls:Result(4m:ok,combinedOutput,toDict,fromDict)
-- Windows.py | 10.0K 276L 12-19 | ✓test; cls:Windows(4m:isSupported,resolveCwd,killTree,execute)
+- Interface.py | 3.8K 106L 12-26 | ✓test; cls:Interface(4m)
+- Linux.py | 7.8K 225L 12-19 | ✓test; cls:Linux(7m)
+- MacOs.py | 7.6K 211L 12-19 | ✓test; cls:MacOs(6m)
+- Policy.py | 5.9K 152L 12-19 | ✓test; cls:Policy(5m)
+- Result.py | 2.6K 71L 12-19 | ✓test; cls:Result(4m)
+- Windows.py | 10.0K 276L 12-19 | ✓test; cls:Windows(4m)
 
 ## core/lib/python/mxy/core/token (6 files, 72.2K)
 - __init__.py | 350B 13L 12-26
-- GenAiTokenAdapter.py | 4.6K 124L 12-23 | ✓test; cls:GenAiTokenAdapter(4m:resolveApiKey,isConfigured,extractTokenCount,countText)
-- LocalTokenizerAdapter.py | 18.9K 492L 12-26 | ✓test; cls:LocalTokenizerAdapter(3m:availableBackends,countHeuristic,countText)
-- ModelRegistry.py | 14.5K 406L 12-26 | ✓test; cls:ModelRegistry(8m:normalizeModelKey,parseModelList,registerModel,listModels,searchDirs,findTokenizerAsset,resolve,resolveMany)
-- MultiModelTokenCounter.py | 24.4K 631L 12-26 | ✓test; cls:MultiModelTokenCounter(10m:isBinaryFile,discoverFiles,countText,countFile,compareText,countTargets,renderTable,toJsonPayload,+2)
-- TokenResult.py | 9.5K 244L 12-23 | ✓test; cls:TokenResult(10m:textMetrics,escapeDisplay,normalizeSpan,charsPerToken,bytesPerToken,toDict,fromDict,formatSpans,+2)
+- GenAiTokenAdapter.py | 4.6K 124L 12-23 | ✓test; cls:GenAiTokenAdapter(4m)
+- LocalTokenizerAdapter.py | 18.9K 492L 12-26 | ✓test; cls:LocalTokenizerAdapter(3m)
+- ModelRegistry.py | 14.5K 406L 12-26 | ✓test; cls:ModelRegistry(8m)
+- MultiModelTokenCounter.py | 24.4K 631L 12-26 | ✓test; cls:MultiModelTokenCounter(10m)
+- TokenResult.py | 9.5K 244L 12-23 | ✓test; cls:TokenResult(10m)
 
 ## core/lib/python/mxy/core/web (7 files, 125.0K)
 - __init__.py | 349B 13L 12-26
-- BlobStoreAdapter.py | 23.3K 611L 12-26 | ✓test; cls:BlobStoreAdapter(9m:parseByteRange,headBlob,getBytes,streamBytes,putBytes,deleteKey,listKeys,getJson,+1)
-- BorgWebServer.py | 32.6K 850L 12-26 | ✓test; cls:BorgWebServer(11m:discoverWebProjects,registerAction,buildHealthz,buildStatusz,listArtifacts,streamArtifact,listActions,executeAction,+3)
-- CloudRunPortalDeployer.py | 17.8K 553L 12-26 | ✓test; cls:CloudRunPortalDeployer(10m:extractBucketName,defaultServiceAccountEmail,buildArtifactCleanupPolicy,writeCleanupPolicyFile,formatGcloudEnvArg,redactCommandForDisplay,buildInfraProvisioningCommands,stageBuildContext,+2)
-- OidcAndMagicLinkAuth.py | 25.6K 670L 12-26 | ✓test; cls:OidcAndMagicLinkAuth(14m:sanitizeRedirectPath,hashPassword,verifyPassword,upsertUser,authenticatePassword,verifyGoogleIdToken,issueMagicLinkToken,buildMagicLinkUrl,+6)
-- PortalBundlePublisher.py | 11.8K 346L 12-26 | ✓test; cls:PortalBundlePublisher(5m:computeFileSha256,stageRoleBundles,buildRsyncCommand,publishStagedDir,publishArtifacts)
-- RolePolicyEngine.py | 13.7K 362L 12-07 | ✓test; cls:RolePolicyEngine(13m:fromDict,toDict,defineRole,bindUser,isUserAuthorized,resolveUserRoles,expandRoles,effectiveScopes,+5)
+- BlobStoreAdapter.py | 23.3K 611L 12-26 | ✓test; cls:BlobStoreAdapter(9m)
+- BorgWebServer.py | 32.6K 850L 12-26 | ✓test; cls:BorgWebServer(11m)
+- CloudRunPortalDeployer.py | 17.8K 553L 12-26 | ✓test; cls:CloudRunPortalDeployer(10m)
+- OidcAndMagicLinkAuth.py | 25.6K 670L 12-26 | ✓test; cls:OidcAndMagicLinkAuth(14m)
+- PortalBundlePublisher.py | 11.8K 346L 12-26 | ✓test; cls:PortalBundlePublisher(5m)
+- RolePolicyEngine.py | 13.7K 362L 12-07 | ✓test; cls:RolePolicyEngine(13m)
 
 ## core/lib/python/mxy/core/workspace (18 files, 333.9K)
 - __init__.py | 385B 13L 12-26
-- AtomicFileWriter.py | 3.2K 105L 12-20 | ✓test; cls:AtomicFileWriter(2m:writeTextAtomic,writeJsonAtomic)
-- BaseWorkspacePaths.py | 16.1K 416L 12-27 | ✓test; cls:BaseWorkspacePaths(13m:inferProjectsRoot,resolveWorkspaceRoot,discoverFormalProjects,clearRootPolicyCache,loadRootPolicy,rootModeBFiles,rootGovernanceFiles,rootCatalogFiles,+5)
-- CliWrapperCatalog.py | 10.9K 293L 12-28 | ✓test; cls:CliWrapperCatalog(6m:primaryTarget,subcommandTargets,prependArgs,projectDirForSuite,allPrunableNames,isGeneratedWrapper)
-- GeminiTokenCounter.py | 16.4K 458L 12-26 | ✓test; cls:GeminiTokenCounter(10m:getDefault,resetSingleton,discoverHfTokenizerJson,resolveTokenizerPath,ensureWorkspaceCache,estimateTokensFromBytes,countText,countTokens,+2)
-- NamespaceCodemod.py | 20.8K 504L 12-26 | ✓test; cls:NamespaceCodemod(8m:discoverNamespaceMoves,mapPostMovePath,shouldTransformFile,transformText,planWorkspace,validatePlan,applyPlan,rollbackReceipt)
-- PackageExports.py | 9.2K 240L 12-07 | ✓test; cls:_PackageExportModule(0m),PackageExports(8m:isExportableModule,discoverClassNames,unwrapSubmoduleAttr,installModuleClass,loadSymbol,makeGetattr,makeDir,bindPackage)
-- ProjectPromptRegistry.py | 30.1K 749L 12-24 | ✓test; cls:ProjectPromptRegistry(9m:discoverProjects,getRuntimeProfile,getProjectAgentsBriefing,renderCompileProjectAgentsPrompt,composeAgentBriefing,validateSprintLifecycleSync,validateSprintPromptTemplates,validateAgentsHygiene,+1)
-- ProjectVersionManager.py | 26.2K 649L 12-26 | ✓test; cls:ProjectVersionManager(12m:parseSemver,manifestPath,loadManifest,initManifest,readTargetVersions,checkProjectVersion,bumpVersion,latestGitTag,+4)
-- PromptDryVerifier.py | 31.3K 749L 12-26 | ✓test; cli; cls:PromptDryVerifier(12m:discoverProjects,scanCodePrompts,checkSnippetBounds,checkPromptTypography,checkShingleDedup,checkTier1Restatements,checkCoattachmentConflicts,verifyWorkspace,+4); fn:buildParser,main
-- PromptLoader.py | 10.9K 301L 12-27 | ✓test; cls:PromptLoader(9m:computeSha12Text,isIgnoredPromptFile,normalizeStem,loadSnippets,expandSnippets,hydrateTemplate,readPromptTemplate,renderPrompt,+1)
-- PromptSyncEngine.py | 18.9K 491L 12-27 | ✓test; cls:PromptSyncEngine(11m:normalizeLf,computeSha12,computeSha256,extractSection,compileCatalog,serializeCatalog,resolveTargetPaths,pruneStaleFiles,+3)
-- PublicLeakAuditor.py | 25.1K 576L 12-26 | ✓test; cls:PublicLeakAuditor(3m:auditRepo,auditRepos,formatReport)
-- RepoManifest.py | 17.7K 436L 12-27 | ✓test; cls:RepoManifest(9m:loadPublic,loadLocal,loadLeakPolicy,isRepoPresent,listRepos,getRepo,registerRepo,unregisterRepo,+1)
-- Stage6Cutover.py | 31.9K 712L 12-26 | ✓test; cls:Stage6Cutover(6m:mapPostMovePath,planMoves,shouldTransformFile,transformText,planWorkspace,validatePlan)
-- VendorSyncEngine.py | 24.4K 634L 12-26 | ✓test; cls:VendorSyncEngine(7m:computeSha12,renderVendoredModule,parseVendoredModule,loadConfig,renderRootPolicyModule,syncTargets,checkTargets)
-- WorkspaceEnvInstaller.py | 30.9K 748L 12-26 | ✓test; cls:WorkspaceEnvInstaller(10m:discoverPythonLibDirs,resolveVenvRoot,resolveSitePackagesDir,resolvePythonExecutable,renderPthContent,renderWrapperScript,installEnv,checkEnv,+2)
-- WorkspaceStagingCleaner.py | 9.4K 233L 12-07 | ✓test; cls:WorkspaceStagingCleaner(5m:validateTarget,trashDirFor,rotateToTrash,prepareCleanDir,replaceFromStaging)
+- AtomicFileWriter.py | 3.2K 105L 12-20 | ✓test; cls:AtomicFileWriter(2m)
+- BaseWorkspacePaths.py | 16.1K 416L 12-27 | ✓test; cls:BaseWorkspacePaths(13m)
+- CliWrapperCatalog.py | 10.9K 293L 12-28 | ✓test; cls:CliWrapperCatalog(6m)
+- GeminiTokenCounter.py | 16.4K 458L 12-26 | ✓test; cls:GeminiTokenCounter(10m)
+- NamespaceCodemod.py | 20.8K 504L 12-26 | ✓test; cls:NamespaceCodemod(8m)
+- PackageExports.py | 9.2K 240L 12-07 | ✓test; cls:_PackageExportModule(0m),PackageExports(8m)
+- ProjectPromptRegistry.py | 30.1K 749L 12-24 | ✓test; cls:ProjectPromptRegistry(9m)
+- ProjectVersionManager.py | 26.2K 649L 12-26 | ✓test; cls:ProjectVersionManager(12m)
+- PromptDryVerifier.py | 31.3K 749L 12-26 | ✓test; cli; cls:PromptDryVerifier(12m); fn:buildParser,main
+- PromptLoader.py | 10.9K 301L 12-27 | ✓test; cls:PromptLoader(9m)
+- PromptSyncEngine.py | 18.9K 491L 12-27 | ✓test; cls:PromptSyncEngine(11m)
+- PublicLeakAuditor.py | 25.1K 576L 12-26 | ✓test; cls:PublicLeakAuditor(3m)
+- RepoManifest.py | 17.7K 436L 12-27 | ✓test; cls:RepoManifest(9m)
+- Stage6Cutover.py | 31.9K 712L 12-26 | ✓test; cls:Stage6Cutover(6m)
+- VendorSyncEngine.py | 24.4K 634L 12-26 | ✓test; cls:VendorSyncEngine(7m)
+- WorkspaceEnvInstaller.py | 30.9K 748L 12-26 | ✓test; cls:WorkspaceEnvInstaller(10m)
+- WorkspaceStagingCleaner.py | 9.4K 233L 12-07 | ✓test; cls:WorkspaceStagingCleaner(5m)
 
 ## core/tests/javascript/mxy/core/chromex (34 files, 574.8K)
 - TestAlternatePickerAdapter.js | 51.9K 795L 12-26 | cls:SyntheticPickerEl,FakeCustomEvent,+1
@@ -1630,13 +1718,13 @@ Source: core/docs/INVENTORY.md
 - __init__.py | 510B 15L 12-26
 - [cache/archive] archive/ | 4 files, 20.2K (collapsed)
 
-## core/tests/python/mxy/core/harness (6 files, 36.7K)
+## core/tests/python/mxy/core/harness (6 files, 40.7K)
 - TestAcpDriver.py | 6.5K 177L 12-29 | cli; cls:_FakeAcpProc(4m),TestAcpDriver(6m)
 - TestHarnessRunner.py | 5.1K 137L 12-29 | cli; cls:_StubDriver(1m),_StubVerifier(1m),+1
 - TestHarnessSpec.py | 5.7K 136L 12-29 | cli; cls:TestHarnessSpec(8m)
 - TestLocalFarmDriver.py | 5.7K 157L 12-29 | cli; cls:_FakeHttpResponse(1m),TestLocalFarmDriver(5m)
 - TestPostRunVerifier.py | 7.3K 163L 12-29 | cli; cls:TestPostRunVerifier(8m)
-- TestPrintDriver.py | 6.4K 173L 12-29 | cli; cls:TestPrintDriver(7m)
+- TestPrintDriver.py | 10.4K 273L 12-30 | cli; cls:TestPrintDriver(11m)
 
 ## core/tests/python/mxy/core/ledger (5 files, 26.1K)
 - TestByteWatermark.py | 4.6K 118L 12-26 | cli; cls:TestByteWatermark(5m)
@@ -1721,12 +1809,6 @@ Source: core/docs/INVENTORY.md
 - TestWorkspaceEnvInstaller.py | 24.6K 560L 12-26 | cli; cls:TestWorkspaceEnvInstaller(11m)
 - TestWorkspaceStagingCleaner.py | 6.2K 150L 12-26 | cli; cls:TestWorkspaceStagingCleaner(6m)
 
----
-
-## Project: finance
-
-Source: finance/docs/INVENTORY.md
-
 ## finance (5 files, 13.3K)
 - .gitignore | 843B 54L 12-27
 - LICENSE | 10.5K 190L 12-27
@@ -1801,21 +1883,21 @@ Source: finance/docs/INVENTORY.md
 - CLI.md | 3.3K 64L 12-26
 - DECISIONS.md | 14.0K 253L 12-18
 - DESIGN.md | 10.9K 193L 12-26
-- INTERFACE.md | 23.6K 167L 12-27
+- INTERFACE.md | 23.6K 167L 12-30
 
 ## finance/lib/python/mxy/finance (12 files, 171.0K)
 - __init__.py | 490B 19L 12-26
-- CategoryEngine.py | 19.3K 469L 12-26 | ✓test; cls:CategoryEngine(10m:normalizeMerchant,categorySpec,listCategories,addRule,loadOverrides,setTxOverride,setMerchantOverride,clearOverride,+2)
-- LedgerStore.py | 21.2K 495L 12-26 | ✓test; cls:LedgerStore(10m:validateEntry,loadEntries,knownTxIds,appendEntry,recordStatementTx,ingestTransactions,updateCategory,reconcileTransfers,+2)
-- MetafinServer.py | 20.7K 510L 12-26 | ✓test; cls:MetafinServer(8m:buildPolicy,buildActions,resolveHostPort,fromEnv,stageBundles,authenticate,dispatchRequest,createHttpServer)
-- MonteCarloSim.py | 12.3K 322L 12-06 | ✓test; cls:MonteCarloSim(5m:defaultParams,validateParams,percentileCents,runSim,compareScenarios)
-- Paths.py | 6.3K 178L 12-26 | ✓test; cls:Paths(12m:dataDir,localDir,docsDir,binDir,webDir,ledgerDir,reportsDir,portalDir,+4)
-- PortalPublisher.py | 15.3K 417L 12-26 | ✓test; cls:PortalPublisher(5m:demoEntries,buildSpecs,stageBundles,publishBundles,planCloudDeploy)
-- ReportExporter.py | 18.0K 424L 12-26 | ✓test; cls:ReportExporter(8m:formatDollars,compileTrial,renderTrialCsv,renderPnlCsv,renderTaxCsv,renderMarkdown,renderHtml,exportAll)
-- ReportHtmlRenderer.py | 9.8K 248L 12-26 | ✓test; cls:ReportHtmlRenderer(5m:formatDollars,renderPnlSection,renderTaxSection,renderTrialSection,renderDocument)
-- StatementParser.py | 18.7K 457L 12-26 | ✓test; cls:StatementParser(9m:computeSha256,parseAmountCents,parseDateIso,parseCsv,parseOfx,parsePdfText,parsePdfBytes,parseFile,+1)
-- TaxRollupCompiler.py | 17.1K 419L 12-26 | ✓test; cls:TaxRollupCompiler(6m:compilePnl,compileCraT2125,compileIrsSchedC,compileAll,writeReports,exportReports)
-- TransferReconciler.py | 11.9K 295L 12-26 | ✓test; cls:TransferReconciler(4m:extractBankLeg,isHumanLocked,matchTransfers,reconcileLedger)
+- CategoryEngine.py | 19.3K 469L 12-26 | ✓test; cls:CategoryEngine(10m)
+- LedgerStore.py | 21.2K 495L 12-26 | ✓test; cls:LedgerStore(10m)
+- MetafinServer.py | 20.7K 510L 12-26 | ✓test; cls:MetafinServer(8m)
+- MonteCarloSim.py | 12.3K 322L 12-06 | ✓test; cls:MonteCarloSim(5m)
+- Paths.py | 6.3K 178L 12-26 | ✓test; cls:Paths(12m)
+- PortalPublisher.py | 15.3K 417L 12-26 | ✓test; cls:PortalPublisher(5m)
+- ReportExporter.py | 18.0K 424L 12-26 | ✓test; cls:ReportExporter(8m)
+- ReportHtmlRenderer.py | 9.8K 248L 12-26 | ✓test; cls:ReportHtmlRenderer(5m)
+- StatementParser.py | 18.7K 457L 12-26 | ✓test; cls:StatementParser(9m)
+- TaxRollupCompiler.py | 17.1K 419L 12-26 | ✓test; cls:TaxRollupCompiler(6m)
+- TransferReconciler.py | 11.9K 295L 12-26 | ✓test; cls:TransferReconciler(4m)
 
 ## finance/tests/python/mxy/finance (11 files, 112.0K)
 - TestCategoryEngine.py | 10.3K 275L 12-26 | cli; cls:TestCategoryEngine(12m)
@@ -1831,15 +1913,9 @@ Source: finance/docs/INVENTORY.md
 - TestTransferReconciler.py | 11.1K 271L 12-26 | cli; cls:TestTransferReconciler(7m)
 
 ## finance/web (3 files, 27.4K)
-- app.js | 15.2K 409L 12-06 | cls:MetafinPortalApp(14m:formatCents,makeEl,buildHeaders,fetchJson,downloadExport,reconcileXfers,bindEvents,renderKpis,+6)
+- app.js | 15.2K 409L 12-06 | cls:MetafinPortalApp
 - index.html | 8.5K 189L 12-06
 - styles.css | 3.8K 249L 12-06
-
----
-
-## Project: food
-
-Source: food/docs/INVENTORY.md
 
 ## food (5 files, 13.4K)
 - .gitignore | 714B 39L 12-27
@@ -1867,18 +1943,18 @@ Source: food/docs/INVENTORY.md
 - CLI.md | 1.3K 24L 12-26
 - DECISIONS.md | 2.7K 50L 12-22
 - DESIGN.md | 3.9K 70L 12-26
-- INTERFACE.md | 12.0K 120L 12-27
+- INTERFACE.md | 12.0K 120L 12-30
 
 ## food/lib/python/mxy/food (9 files, 97.2K)
 - __init__.py | 1.6K 50L 12-26 | cls:_MetafoodModule(0m)
-- BandChartRenderer.py | 16.9K 497L 12-26 | ✓test; cls:BandChartRenderer(3m:renderSvg,renderDashboard,writeCharts)
-- DriEvaluator.py | 9.2K 252L 12-22 | ✓test; cls:DriEvaluator(7m:normSex,ageBand,nutrientUnit,profileBounds,classify,evalDay,evalSeries)
-- FoodAliasCatalog.py | 9.7K 250L 12-22 | ✓test; cls:FoodAliasCatalog(8m:fromDict,nutrientKeys,nutrientUnits,resolveFood,resolveRecipe,resolveAny,search,summary)
-- LogParser.py | 12.0K 352L 12-22 | ✓test; cls:LogParser(7m:normSlug,normUnit,toGrams,extractMeta,parseIngredient,parseText,parseFile)
-- MetafoodCli.py | 15.3K 395L 12-26 | ✓test; cls:MetafoodCli(9m:buildParser,runParse,runReport,runCharts,runExport,runCatalog,runStage,runServe,+1)
-- MetafoodServer.py | 16.4K 446L 12-26 | ✓test; cls:MetafoodServer(5m:resolveLogPath,loadState,stageBundle,dispatchRequest,createHttpServer)
-- NutrientCalculator.py | 12.6K 318L 12-26 | ✓test; cls:NutrientCalculator(8m:emptyTotals,evalEntry,evalMeal,evalDay,evalDoc,evalFile,toExportRecords,writeExportJsonl)
-- Paths.py | 3.6K 102L 12-26 | ✓test; cls:Paths(12m:dataDir,catalogDir,catalogPath,driBoundsPath,overridePath,fixturesDir,sampleLogPath,logsDir,+4)
+- BandChartRenderer.py | 16.9K 497L 12-26 | ✓test; cls:BandChartRenderer(3m)
+- DriEvaluator.py | 9.2K 252L 12-22 | ✓test; cls:DriEvaluator(7m)
+- FoodAliasCatalog.py | 9.7K 250L 12-22 | ✓test; cls:FoodAliasCatalog(8m)
+- LogParser.py | 12.0K 352L 12-22 | ✓test; cls:LogParser(7m)
+- MetafoodCli.py | 15.3K 395L 12-26 | ✓test; cls:MetafoodCli(9m)
+- MetafoodServer.py | 16.4K 446L 12-26 | ✓test; cls:MetafoodServer(5m)
+- NutrientCalculator.py | 12.6K 318L 12-26 | ✓test; cls:NutrientCalculator(8m)
+- Paths.py | 3.6K 102L 12-26 | ✓test; cls:Paths(12m)
 
 ## food/tests/python/mxy/food (8 files, 42.2K)
 - TestBandChartRenderer.py | 3.8K 102L 12-26 | cli; cls:TestBandChartRenderer(5m)
@@ -1893,11 +1969,1279 @@ Source: food/docs/INVENTORY.md
 ## food/web (1 files, 6.0K)
 - index.html | 6.0K 123L 12-22
 
----
+## hays (4 files, 7.4K)
+- .gitignore | 1.1K 57L 12-27
+- Makefile | 5.5K 103L 12-26
+- project.json | 254B 13L 12-26 | json:dict(schema_version,name,version,+5)
+- README.md | 519B 21L 12-27
 
-## Project: learn
+## hays/bin (2 files, 15.7K)
+- check_meeting_deck.py | 5.4K 156L 12-26 | cli; fn:buildParser,main
+- publish_portal.py | 10.3K 311L 12-26 | cli; fn:buildParser,main
 
-Source: learn/docs/INVENTORY.md
+## hays/data (0 files, 0B)
+- [cache/archive] meetings/ | 7 files, 100.5K (collapsed)
+
+## hays/data/mail (14 files, 134.0K)
+- .gitignore | 43B 3L 12-13
+- BOUNCE_REPORT.md | 2.3K 14L 12-03
+- draft_output.json | 6.5K 82L 11-26 | json:dict(project_slug,replies_to_stage,quotes_extracted,+3)
+- next_steps.json | 15.3K 334L 12-14 | json:dict(schema_version,project_slug,report_title,+7)
+- NEXT_STEPS.md | 5.0K 43L 12-14
+- pending_corpus_sprint.json | 6.2K 93L 12-09 | json:dict(sprint_id,title,kind,+8)
+- PENDING_DRAFT_PROMPT.md | 68.8K 977L 12-03
+- rfq_config.json | 2.5K 47L 12-26 | json:dict(project_slug,report_title,quotes_report_heading,+22)
+- rfq_template.txt | 3.8K 35L 11-18
+- rfq_vendors.json | 6.3K 113L 11-18 | json:list[1]
+- STATUS_DASHBOARD.md | 2.2K 15L 12-03
+- thread_summaries.json | 8.5K 139L 11-26 | json:dict(last_updated,summaries)
+- vendor_quotes_ledger.json | 3.0K 48L 12-03 | json:dict(last_updated,quotes)
+- VENDOR_QUOTES_VS_BOM.md | 3.6K 15L 12-03
+- [cache/archive] out_rfqs/ | 16 files, 88.7K (collapsed)
+- [cache/archive] vendor_threads/ | 40 files, 8.04M (collapsed)
+
+## hays/data/mail/corpus_waves (2 files, 121.1K)
+- wave_01.md | 75.3K 1647L 12-09
+- wave_02.md | 45.7K 1086L 12-09
+
+## hays/data/mail/prompts (0 files, 0B)
+- [cache/archive] archive/ | 3 files, 170.0K (collapsed)
+
+## hays/data/prompts (1 files, 3.1K)
+- seed_hays75_rfq_drafter.md | 3.1K 53L 12-27
+
+## hays/data/tasks (2 files, 7.2K)
+- hays75_todo_dashboard.html | 7.0K 139L 11-26
+- hays75_todos.ics | 151B 7L 11-26
+
+## hays/data/web (2 files, 7.5K)
+- ar_cleanup_policy.json | 316B 21L 12-05 | json:list[2]
+- civic_site_config.json | 7.2K 175L 12-05 | json:dict(schema_version,site_id,primary_domain,+12)
+- [cache/archive] bundles/ | 20 files, 242.3K (collapsed)
+- [cache/archive] cloud_build/ | 54 files, 523.5K (collapsed)
+- [cache/archive] exports/ | 4 files, 33.5K (collapsed)
+
+## hays/data/web/compiled/committee (1 files, 72.3K)
+- workspace_summary.json | 72.3K 2511L 12-06 | json:dict(deck,donor_summary,donor_filters,+6)
+- [cache/archive] exports/ | 3 files, 29.0K (collapsed)
+
+## hays/data/web/compiled/committee/donors (1 files, 5.4K)
+- Hays_75th_Donor_List_Reconciled_71.csv | 5.4K 72L 12-17
+
+## hays/data/web/compiled/public (2 files, 11.9K)
+- hays75_schedule.ics | 4.5K 123L 12-17
+- site_overview.json | 7.4K 175L 12-06 | json:dict(primary_domain,domain_aliases,domain_registry_note,+11)
+
+## hays/docs (10 files, 55.9K)
+- AGENTS.md | 3.3K 50L 12-26
+- CHANGELOG.md | 2.1K 43L 12-17
+- CLI.md | 5.7K 83L 12-26
+- DECISIONS.md | 8.0K 151L 12-17
+- DESIGN.md | 5.3K 89L 12-26
+- IMPLEMENTATION.md | 1.8K 29L 12-26
+- INTERFACE.md | 17.7K 142L 12-30
+- LOOKAT.md | 5.8K 104L 11-25
+- ROADMAP.md | 2.0K 37L 12-26
+- WEB.md | 4.3K 102L 12-26
+
+## hays/lib/python/mxy/hays (9 files, 151.8K)
+- __init__.py | 599B 21L 12-26
+- CivicServer.py | 27.4K 711L 12-26 | ✓test; cls:CivicServer(10m)
+- CommitteeStore.py | 28.1K 715L 12-26 | ✓test; cls:CommitteeStore(9m)
+- DeckValidator.py | 20.4K 578L 12-26 | ✓test; cls:DeckValidator(9m)
+- ExportCompiler.py | 18.3K 475L 12-26 | ✓test; cls:ExportCompiler(5m)
+- OpsecGuard.py | 13.0K 364L 12-26 | ✓test; cls:OpsecGuard(6m)
+- Paths.py | 6.1K 160L 12-26 | ✓test; cls:Paths(20m)
+- PortalCatalog.py | 23.5K 648L 12-26 | ✓test; cls:PortalCatalog(8m)
+- PortalPublisher.py | 14.5K 396L 12-26 | ✓test; cls:PortalPublisher(11m)
+
+## hays/tests/python/mxy/hays (9 files, 79.1K)
+- __init__.py | 848B 26L 12-26
+- TestCivicServer.py | 17.7K 424L 12-26 | cli; cls:TestCivicServer(9m)
+- TestCommitteeStore.py | 10.3K 263L 12-26 | cli; cls:TestCommitteeStore(6m)
+- TestDeckValidator.py | 11.9K 295L 12-26 | cli; cls:TestDeckValidator(6m)
+- TestExportCompiler.py | 7.5K 194L 12-26 | cli; cls:TestExportCompiler(5m)
+- TestOpsecGuard.py | 6.5K 165L 12-26 | cli; cls:TestOpsecGuard(5m)
+- TestPaths.py | 8.1K 190L 12-26 | cli; cls:TestPaths(6m)
+- TestPortalCatalog.py | 6.8K 168L 12-26 | cli; cls:TestPortalCatalog(6m)
+- TestPortalPublisher.py | 9.5K 229L 12-26 | cli; cls:TestPortalPublisher(4m)
+
+## hays/web (4 files, 37.4K)
+- Dockerfile | 488B 21L 12-26
+- index.html | 2.2K 65L 12-06
+- portal.css | 4.9K 287L 12-06
+- portal.js | 29.9K 802L 12-06 | cls:CivicPortalApp
+
+## hcip (4 files, 15.7K)
+- .gitignore | 2.4K 105L 12-27
+- Makefile | 12.5K 210L 12-26
+- project.json | 271B 14L 12-24 | json:dict(schema_version,name,version,+6)
+- README.md | 532B 21L 12-27
+
+## hcip/bin (24 files, 133.8K)
+- .gitignore | 14B 1L 11-13
+- audit_and_bundle_sim.js | 11.3K 306L 12-26 | fn:parseArgs,logSyncedBridge,runAuditMode,+3
+- audit_deadlines.py | 3.2K 102L 12-26 | cli; fn:build_parser,main
+- build_deck.py | 2.6K 88L 12-26 | cli; fn:build_parser,main
+- build_era_eoi.py | 2.7K 82L 12-26 | cli; fn:build_parser,main
+- build_family_guide.py | 3.6K 117L 12-26 | cli; fn:build_parser,main
+- build_site.py | 8.1K 215L 12-26 | cli; fn:purge_legacy_root_site_files,compile_offline_site_map,build_parser,+1
+- build_spec.py | 12.2K 258L 12-26 | cli; fn:build_parser,main
+- build_website.py | 11.3K 319L 12-26 | cli; fn:build_parser,resolve_portal_targets,main
+- clean_top_shims.py | 8.6K 262L 12-26 | cli; fn:resolve_hcip_root,discover_subpackages,collect_purge_targets,+3
+- compile_bom.py | 3.5K 78L 12-26 | cli; fn:build_parser,main
+- compile_corpus_indexes.py | 13.3K 295L 12-26 | cli; fn:assembleHcipConversations,assemble_hcip_conversations,buildParser,+4
+- compile_cpa_workbook.py | 1.8K 58L 12-26 | cli; fn:build_parser,main
+- fetch_yt_markdown.py | 13.0K 384L 12-26 | cli; fn:build_parser,main
+- google_site_viewer.py | 3.5K 113L 12-26 | cli; fn:build_parser,main
+- migrate_hcip_data.py | 3.6K 85L 12-26 | cli; fn:build_parser,main
+- publish_hip_portal.py | 13.3K 408L 12-26 | cli; fn:build_parser,resolve_serve_local_root,main
+- render_dot.py | 2.4K 80L 12-26 | cli; fn:build_parser,main
+- render_gantt.py | 2.0K 60L 12-26 | cli; fn:build_parser,main
+- render_site_blueprint.py | 3.4K 107L 12-26 | cli; fn:build_parser,main
+- run_hcip_tests.py | 3.3K 114L 12-26 | cli; fn:build_parser,main
+- scrape_atmb.py | 4.3K 131L 12-26 | cli; fn:build_parser,main
+- split_md_for_gemini.py | 1.6K 61L 12-26 | cli; fn:build_parser,main
+- wire_compaction_tenant.py | 1.3K 46L 12-26 | cli; fn:main
+
+## hcip/data (5 files, 69.8K)
+- .gitignore | 465B 27L 12-27
+- compaction_prompts.json | 55.3K 421L 11-29 | json:dict(configVersion,turnTimeoutSec,minExpectedChars,+7)
+- hcip_manifest.json | 9.5K 263L 12-12 | json:dict(schema_version,promoted_schema_version,active_major_version,+9)
+- project.json | 2.1K 60L 12-07 | json:dict(schema_version,project_id,project_name,+6)
+- SPEC_INDEX.md | 2.5K 24L 12-26
+- [cache/archive] _legacy_archive/ | 117 files, 716.47M (collapsed)
+- [cache/archive] handoffs/ | 6 files, 136.5K (collapsed)
+
+## hcip/data/adfarm (4 files, 40.6K)
+- compile_adfarm.py | 29.2K 514L 12-10 | cli; fn:el,inline_md,parse_h2_sections,+11
+- index.html | 9.6K 2L 12-10
+- Makefile | 145B 12L 12-10
+- README.md | 1.6K 23L 12-10
+
+## hcip/data/adfarm/01_holding_statement (2 files, 5.0K)
+- brief.md | 1.2K 10L 12-10
+- content.md | 3.8K 31L 12-10
+
+## hcip/data/adfarm/01_holding_statement/build (3 files, 29.5K)
+- brief.html | 6.9K 3L 12-10
+- deliverable.html | 9.9K 11L 12-10
+- hcip_01_holding_statement.docx | 12.7K bin 12-10
+
+## hcip/data/adfarm/02_overview_booklet (2 files, 8.5K)
+- brief.md | 1.2K 10L 12-10
+- content.md | 7.3K 60L 12-10
+
+## hcip/data/adfarm/02_overview_booklet/build (3 files, 39.4K)
+- brief.html | 6.9K 3L 12-10
+- deliverable.html | 17.7K 20L 12-10
+- hcip_02_overview_booklet.docx | 14.7K bin 12-10
+
+## hcip/data/adfarm/03_coffee_row_faq (2 files, 4.4K)
+- brief.md | 703B 6L 12-10
+- content.md | 3.7K 41L 12-10
+
+## hcip/data/adfarm/03_coffee_row_faq/build (3 files, 29.2K)
+- brief.html | 6.4K 3L 12-10
+- deliverable.html | 10.3K 2L 12-10
+- hcip_03_coffee_row_faq.docx | 12.6K bin 12-10
+
+## hcip/data/adfarm/04_easel_boards (2 files, 7.1K)
+- brief.md | 848B 6L 12-10
+- content.md | 6.3K 66L 12-10
+
+## hcip/data/adfarm/04_easel_boards/build (3 files, 43.3K)
+- brief.html | 6.5K 3L 12-10
+- deliverable.html | 22.3K 2L 12-10
+- hcip_04_easel_boards.docx | 14.5K bin 12-10
+
+## hcip/data/adfarm/05_invite_postcard (2 files, 2.7K)
+- brief.md | 877B 6L 12-10
+- content.md | 1.8K 24L 12-10
+
+## hcip/data/adfarm/05_invite_postcard/build (3 files, 25.0K)
+- brief.html | 6.6K 3L 12-10
+- deliverable.html | 6.9K 9L 12-10
+- hcip_05_invite_postcard.docx | 11.6K bin 12-10
+
+## hcip/data/adfarm/06_pocket_fact_card (2 files, 2.4K)
+- brief.md | 674B 5L 12-10
+- content.md | 1.8K 21L 12-10
+
+## hcip/data/adfarm/06_pocket_fact_card/build (3 files, 26.1K)
+- brief.html | 6.3K 3L 12-10
+- deliverable.html | 8.0K 4L 12-10
+- hcip_06_pocket_fact_card.docx | 11.7K bin 12-10
+
+## hcip/data/admin (3 files, 154.1K)
+- entities.json | 3.2K 82L 12-08 | json:dict(incorporationDate,jurisdiction,fiscalYearEnd,+5)
+- wmh_sig.png | 81.5K bin 11-28
+- wmh_sig_fuzz.png | 69.5K bin 11-28
+
+## hcip/data/admin/company/hays_ag_energy (2 files, 2.58M)
+- ConstatingDocuments.pdf | 297.2K bin 11-27
+- OrganizingDocuments.pdf | 2.29M bin 12-08
+
+## hcip/data/admin/company/holst_ventures (2 files, 2.58M)
+- ConstatingDocuments.pdf | 295.9K bin 11-27
+- OrganizingDocuments.pdf | 2.29M bin 12-08
+
+## hcip/data/admin/company/metaxy_research (2 files, 2.59M)
+- ConstatingDocuments.pdf | 298.0K bin 11-27
+- OrganizingDocuments.pdf | 2.30M bin 12-08
+
+## hcip/data/admin/company/southern_alberta_compute (5 files, 3.18M)
+- ConstatingDocuments.pdf | 295.2K bin 11-27
+- Customer-facing-KYC-Guidance-Questionare.pdf | 252.0K bin 11-27
+- Dell_KYC_Completed.pdf | 347.4K bin 12-01
+- dell_kyc_sacc.json | 16.6K 297L 12-01 | json:dict(description,values,flatten_widgets,+5)
+- OrganizingDocuments.pdf | 2.29M bin 12-08
+
+## hcip/data/audio (15 files, 3.06M)
+- .gitignore | 35B 2L 11-17
+- audiox_context.json | 1.9K 26L 11-13 | json:dict(targetModel,primarySpeakers,secondarySpeakers,+1)
+- audiox_project.json | 6.1K 272L 12-26 | json:dict(schemaVersion,projectId,projectLabel,+11)
+- channels.json | 244B 11L 11-14 | json:dict(schema_version,channels)
+- corpus_chunk_transcribe_queue.json | 73.4K 1390L 12-13 | json:dict(schema_version,kind,project,+7)
+- corpus_meetings_chunk_transcribe_queue.json | 45.7K 788L 12-23 | json:dict(schema_version,kind,project,+9)
+- corpus_meetings_pipeline_queue.json | 37.0K 632L 12-23 | json:dict(schema_version,kind,project,+21)
+- corpus_transcript_queue_v11.json | 931.2K 2043L 12-03 | superseded<v12
+- corpus_transcript_queue_v12.json | 913.8K 1809L 12-04
+- hcip_meetings_bundle.md | 390.4K 2254L 11-14
+- hcip_primer.md | 15.0K 99L 11-29
+- rollup_context_summaries_meetings_20261103_to_20261113.md | 142.2K 560L 11-15
+- rollup_context_summaries_meetings_20261103_to_20261116.md | 188.8K 716L 11-16
+- rollup_summaries_meetings_20261103_to_20261107.md | 125.9K 484L 11-15
+- rollup_summaries_moonshots_20260902_to_20260930.md | 266.5K 1146L 11-15
+- [cache/archive] meetings/ | 322 files, 1879.37M (collapsed)
+- [cache/archive] sprint_waves/ | 346 files, 12.88M (collapsed)
+
+## hcip/data/audio/misc/20261102-uA5NMUadmgg-compute_capital_and_who_actually_delivers_it (1 files, 26.4K)
+- transcript.md | 26.4K 269L 11-15
+- [cache/archive] _legacy_archive/ | 2 files, 56.4K (collapsed)
+
+## hcip/data/audio/misc/20261110-OqXIhkfd_BU-semiconductor_industry_outlook_panel_caspa_ceo (1 files, 50.9K)
+- transcript.md | 50.9K 457L 11-15
+- [cache/archive] _legacy_archive/ | 2 files, 80.0K (collapsed)
+
+## hcip/data/audio/moonshots/20260611-isd2y37j8v4-brian_armstrong_on_bitcoin_anthropic_drops (1 files, 130.9K)
+- transcript.md | 130.9K 1155L 11-15
+
+## hcip/data/audio/moonshots/20260618-BX9ofqxmeYw-spacex_ipos_at_2_89t_market_cap_us_govt (1 files, 129.3K)
+- transcript.md | 129.3K 1126L 11-15
+
+## hcip/data/audio/moonshots/20260626-kPSLLeccrik-the_10b_satellite_empire_putting_ai_in_orbit (1 files, 160.4K)
+- transcript.md | 160.4K 1409L 11-15
+
+## hcip/data/audio/moonshots/20260629--H7J_-zr7pA-anthropic_vs_alibaba_openai_delays_its_ipo_and (1 files, 150.1K)
+- transcript.md | 150.1K 1299L 11-15
+
+## hcip/data/audio/moonshots/20260701-XjOLz--C_nQ-sonnet_5_drops_china_s_4_900_robot_fusion_s (1 files, 120.7K)
+- transcript.md | 120.7K 1079L 11-15
+
+## hcip/data/audio/moonshots/20260701-ZDKwsDavHCY-dave_blundin_who_i_am_what_i_believe_meet_the (1 files, 22.2K)
+- transcript.md | 22.2K 231L 11-15
+
+## hcip/data/audio/moonshots/20260708-XCunMF6frio-claude_is_conscious_fable_5_s_gov_t_deal_and (1 files, 114.5K)
+- transcript.md | 114.5K 1006L 11-15
+
+## hcip/data/audio/moonshots/20260713-CsRx7kFN4bo-grok_4_5_vs_gpt_5_6_apple_sues_openai_and (1 files, 111.6K)
+- transcript.md | 111.6K 1000L 11-15
+
+## hcip/data/audio/moonshots/20260717-bAoXVyibE6Q-mira_murati_s_975b_open_model_ramin_hasani_on (1 files, 132.0K)
+- transcript.md | 132.0K 1159L 11-15
+
+## hcip/data/audio/moonshots/20260719-pSUyLfirP8Y-urgent_update_ai_sputnik_moment_kimi_k3 (1 files, 141.8K)
+- transcript.md | 141.8K 1242L 11-15
+
+## hcip/data/audio/moonshots/20260724-qPMhduk1qUs-the_hugging_face_breach_moonshot_ai_valued_at (1 files, 163.7K)
+- transcript.md | 163.7K 1401L 11-15
+
+## hcip/data/audio/moonshots/20260727-nV_lyWrkBs8-jared_isaacman_nasa_s_moon_base_by_2028 (1 files, 105.3K)
+- transcript.md | 105.3K 955L 11-15
+
+## hcip/data/audio/moonshots/20260729-O70Ff5xBnYo-dario_vs_jensen_on_open_weights_openai (1 files, 136.8K)
+- transcript.md | 136.8K 1192L 11-15
+
+## hcip/data/audio/moonshots/20260730-pU2T0N9NWYo-moonshots_live_2026 (1 files, 3.5K)
+- transcript.md | 3.5K 67L 11-15
+
+## hcip/data/audio/moonshots/20260804-iHv-vNM_XtU-how_the_white_house_plans_to_10x_scientific (1 files, 87.7K)
+- transcript.md | 87.7K 792L 11-15
+
+## hcip/data/audio/moonshots/20260808-Jku8b2YKuy0-google_s_jeff_dean_exits_spacex_hits_100b_in (1 files, 143.9K)
+- transcript.md | 143.9K 1262L 11-15
+
+## hcip/data/audio/moonshots/20260811-Q6PTLG71NGc-bots_hit_57_of_the_web_china_simulates_1b (1 files, 168.3K)
+- transcript.md | 168.3K 1458L 11-15
+
+## hcip/data/audio/moonshots/20260813-uoGnH0REG7A-bernie_demands_the_labs_stop_wall_street_turns (1 files, 156.8K)
+- transcript.md | 156.8K 1365L 11-15
+
+## hcip/data/audio/moonshots/20260815-LUFJE5QkINg-200gw_hiding_in_grid_sodium_batteries_10x (1 files, 132.1K)
+- transcript.md | 132.1K 1175L 11-15
+
+## hcip/data/audio/moonshots/20260818-Slle5_AxBzs-china_s_endgame_asi_timelines_us_china (1 files, 158.6K)
+- transcript.md | 158.6K 1406L 11-15
+
+## hcip/data/audio/moonshots/20260821-TaJH0D2FKN8-elon_says_100x_memory_prices_spike_500_unitree (1 files, 157.5K)
+- transcript.md | 157.5K 1375L 11-15
+
+## hcip/data/audio/moonshots/20260827-0mOXQ4_kY04-sam_altman_singularity_slow_down_emad_runs_18 (1 files, 154.0K)
+- transcript.md | 154.0K 1350L 11-15
+
+## hcip/data/audio/moonshots/20260829-tfBEWh9ibfU-nvidia_s_96_2b_quarter_china_s_200_000_fake (1 files, 160.7K)
+- transcript.md | 160.7K 1406L 11-15
+
+## hcip/data/audio/moonshots/20260902-JywXvB8PpTs-openai_cuts_off_elon_s_cursor_humanity_s_first (1 files, 131.3K)
+- transcript.md | 131.3K 1162L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 191.3K (collapsed)
+
+## hcip/data/audio/moonshots/20260905-1DB_QDiviH4-anthropic_s_fable_5_1_hits_60_9_on_humanity_s (1 files, 156.8K)
+- transcript.md | 156.8K 1370L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 215.5K (collapsed)
+
+## hcip/data/audio/moonshots/20260909-vAgEf4jX_1o-openai_agents_hijack_a_german_website_jensen (1 files, 160.8K)
+- transcript.md | 160.8K 1404L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 216.6K (collapsed)
+
+## hcip/data/audio/moonshots/20260911-AxzcWOxzkiw-three_lab_warnings_in_five_days_researcher (1 files, 177.4K)
+- transcript.md | 177.4K 1537L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 238.9K (collapsed)
+
+## hcip/data/audio/moonshots/20260913-H5ZLorBJCDk-ask_the_mates_anything_moonshots_ama_289 (1 files, 94.8K)
+- transcript.md | 94.8K 867L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 150.1K (collapsed)
+
+## hcip/data/audio/moonshots/20260915-2uiIEdmL040-martine_rothblatt_growing_unlimited_organs_ai (1 files, 53.3K)
+- transcript.md | 53.3K 511L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 101.7K (collapsed)
+
+## hcip/data/audio/moonshots/20260917-DrV4WwNEAZE-frontier_labs_want_to_slow_down_openai_delays (1 files, 158.8K)
+- transcript.md | 158.8K 1375L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 214.6K (collapsed)
+
+## hcip/data/audio/moonshots/20260919-LNBzLTLuLUo-robinhood_s_vlad_tenev_on_tokenizing (1 files, 133.3K)
+- transcript.md | 133.3K 1172L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 184.2K (collapsed)
+
+## hcip/data/audio/moonshots/20260922-s5BFumpCH_Q-ask_the_mates_anything_round_2_moonshots_ama_293 (1 files, 96.1K)
+- transcript.md | 96.1K 877L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 147.3K (collapsed)
+
+## hcip/data/audio/moonshots/20260927-Cbk7hdOwJj4-jensen_pushes_back_on_doomers_xi_trump_talk_ai (1 files, 60.5K)
+- transcript.md | 60.5K 603L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 110.6K (collapsed)
+
+## hcip/data/audio/moonshots/20260928-_8pHsq0YoNE-why_we_gave_away_3_500_000_00_for_someone_to (1 files, 25.8K)
+- transcript.md | 25.8K 304L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 63.5K (collapsed)
+
+## hcip/data/audio/moonshots/20260928-wRY9XCrT0eg-palmer_luckey_autonomous_weapons_are_ancient (1 files, 46.4K)
+- transcript.md | 46.4K 483L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 101.7K (collapsed)
+
+## hcip/data/audio/moonshots/20260928-ZOhUSIaa2MA-we_gave_2m_to_the_ai_startup_that_could_help (1 files, 22.3K)
+- transcript.md | 22.3K 276L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 59.5K (collapsed)
+
+## hcip/data/audio/moonshots/20260929-orUDz9N9Q48-cathie_wood_on_tesla_spacex_merger_1m_bitcoin (1 files, 63.0K)
+- transcript.md | 63.0K 600L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 120.6K (collapsed)
+
+## hcip/data/audio/moonshots/20260930-VHg3oX1ytYQ-anthropic_s_wet_lab_artificial_wombs_in_24 (1 files, 55.2K)
+- transcript.md | 55.2K 558L 11-15
+- [cache/archive] _legacy_archive/ | 3 files, 108.8K (collapsed)
+
+## hcip/data/audio/moonshots/20261002-mZh8IUuNnvs-why_ai_leaders_have_changed_their_minds_about (1 files, 154.7K)
+- transcript.md | 154.7K 1350L 11-15
+- [cache/archive] _legacy_archive/ | 5 files, 430.3K (collapsed)
+
+## hcip/data/audio/moonshots/20261003-Blyb1D927pM-recursive_s_670m_bet_on_self_improving_ai (1 files, 162.3K)
+- transcript.md | 162.3K 1405L 11-15
+- [cache/archive] _legacy_archive/ | 5 files, 442.8K (collapsed)
+
+## hcip/data/audio/moonshots/20261005-FO8VXvS8aw4-astro_teller_inside_google_x_s_2_000_idea (1 files, 47.0K)
+- transcript.md | 47.0K 493L 11-15
+- [cache/archive] _legacy_archive/ | 5 files, 188.1K (collapsed)
+
+## hcip/data/audio/moonshots/20261007-LRdb8UmPnh0-the_coming_manhattan_project_fight_s_over (1 files, 186.2K)
+- transcript.md | 186.2K 1609L 11-15
+- [cache/archive] _legacy_archive/ | 5 files, 494.3K (collapsed)
+
+## hcip/data/audio/moonshots/20261015-A5YVqEpbgaU-ai_solves_722_math_problems_at_once_1_8b_race (1 files, 130.8K)
+- transcript.md | 130.8K 1145L 11-15
+- [cache/archive] _legacy_archive/ | 5 files, 367.8K (collapsed)
+
+## hcip/data/audio/moonshots/20261017-dthaDyttHns-flying_tesla_car_robot_brains_halving_in_cost (1 files, 120.7K)
+- transcript.md | 120.7K 1089L 11-15
+- [cache/archive] _legacy_archive/ | 5 files, 342.8K (collapsed)
+
+## hcip/data/audio/moonshots/20261021-kAwG9E1W_ME-chamath_agi_is_here_anthropic_s_100b_giveaway (1 files, 137.6K)
+- transcript.md | 137.6K 1217L 11-16
+- [cache/archive] _legacy_archive/ | 5 files, 396.9K (collapsed)
+
+## hcip/data/audio/moonshots/20261023-LeSIe50WfLI-spacex_s_ai_business_up_830_openai_agents_lie (1 files, 161.8K)
+- transcript.md | 161.8K 1400L 11-16
+- [cache/archive] _legacy_archive/ | 5 files, 440.1K (collapsed)
+
+## hcip/data/audio/moonshots/20261028-WXELsIk4o0g-anthropic_s_2t_cash_machine_the_end_of (1 files, 153.1K)
+- transcript.md | 153.1K 1336L 11-16
+- [cache/archive] _legacy_archive/ | 5 files, 419.8K (collapsed)
+
+## hcip/data/audio/moonshots/20261031-yHMU5ql7O6o-ai_s_stock_market_fallout_google_s_profit (1 files, 155.9K)
+- transcript.md | 155.9K 1368L 11-16
+- [cache/archive] _legacy_archive/ | 5 files, 423.6K (collapsed)
+
+## hcip/data/audio/moonshots/20261104-x09f_BuJsoY-big_tech_s_3t_ai_bet_claude_writes_90_of (1 files, 126.0K)
+- transcript.md | 126.0K 1113L 11-16
+- [cache/archive] _legacy_archive/ | 5 files, 354.5K (collapsed)
+
+## hcip/data/audio/moonshots/20261107-WF-ADiC7Khs-anthropic_s_ipo_in_question_midterms_hit_ai (1 files, 114.7K)
+- transcript.md | 114.7K 1008L 11-16
+- [cache/archive] _legacy_archive/ | 5 files, 325.2K (collapsed)
+
+## hcip/data/audio/moonshots/20261111-ILQwMvCA2_o-jensen_s_spy_probe_anthropic_s_debut_week_and (1 files, 149.2K)
+- transcript.md | 149.2K 1313L 11-15
+- [cache/archive] _legacy_archive/ | 2 files, 184.5K (collapsed)
+
+## hcip/data/audio/moonshots/20261113-GZrDapFXk0I-jensen_s_departure_nvidia_s_succession_plan_ai (1 files, 125.7K)
+- transcript.md | 125.7K 1119L 11-15
+- [cache/archive] _legacy_archive/ | 2 files, 167.8K (collapsed)
+
+## hcip/data/contracts (4 files, 9.74M)
+- BDP Retainer Letter 2026  Wade Holst.pdf | 876.5K bin 11-11
+- Hays Innovation Park Brookline PR Contract -Nov 9 2026.pdf | 174.5K bin 11-11
+- HSGA-bylaws-20060103.pdf | 8.22M bin 12-23
+- PR-Gemini-Products.pdf | 501.6K bin 11-04
+
+## hcip/data/corp (2 files, 27.2K)
+- atmb_plans.json | 8.9K 236L 11-11 | json:dict(target_recipients_evaluated,location_count,locations)
+- org_chart.dot | 18.3K 88L 12-29
+
+## hcip/data/corp/renders (4 files, 1.68M)
+- family_guide.html | 165.9K 958L 12-29
+- org_chart.pdf | 112.7K bin 12-29
+- org_chart.png | 1.36M bin 12-29
+- org_chart.svg | 51.8K bin 12-29
+
+## hcip/data/corpus (1 files, 81.7K)
+- NEXT_STEPS.md | 81.7K 660L 12-18
+
+## hcip/data/facts (25 files, 51.3K)
+- banking_debt_and_insurance.md | 2.5K 29L 12-14
+- buildings_headhouse_and_septic.md | 2.2K 26L 12-14
+- capital_stack_and_securities.md | 2.8K 31L 12-14
+- chp_and_fuel.md | 2.6K 28L 12-14
+- community_hsga_and_pr.md | 1.9K 25L 12-14
+- compute_pod_and_gpus.md | 6.4K 53L 12-14
+- DEPENDENCY_GRAPH.md | 7.8K 68L 12-14
+- family_governance_and_estate.md | 649B 17L 12-14
+- grants_era_aafc_and_tier.md | 1.2K 19L 12-14
+- greenhouse_and_thermal.md | 1.6K 22L 12-14
+- hays75_and_local_ecosystem.md | 654B 17L 12-14
+- metaclaw_tooling.md | 644B 17L 12-14
+- minute_books_and_abca.md | 644B 17L 12-14
+- municipal_md_brid_and_permits.md | 1.8K 23L 12-14
+- ops_playbook_and_traps.md | 1.5K 22L 12-14
+- sister_sites_and_consortium.md | 1.2K 20L 12-14
+- site_cad_and_civil.md | 2.0K 26L 12-14
+- solar_and_bess.md | 1.0K 19L 12-14
+- staffing_and_yard_ops.md | 641B 17L 12-14
+- switchgear_800v_and_grid.md | 2.3K 26L 12-14
+- tax_cca_and_itc.md | 2.4K 25L 12-14
+- tenant_sla_and_offtake.md | 4.0K 38L 12-14
+- wan_fiber_and_cyber.md | 1.1K 20L 12-14
+- water_ro_and_pond.md | 638B 17L 12-14
+- wind_and_expansion.md | 1.4K 21L 12-14
+
+## hcip/data/finance (3 files, 256.9K)
+- bom.json | 59.5K 1463L 12-07 | json:dict(schema_version,catalog_id,model_version,+16)
+- compute_options.json | 18.3K 585L 12-07 | json:dict(schema_version,catalog_id,title,+9)
+- cpa.json | 179.1K 4859L 12-29 | json:dict(model_version,workbook_filename,provenance,+8)
+
+## hcip/data/finance/renders (2 files, 1.25M)
+- cpa_workbook.xlsx | 62.2K bin 12-29
+- webapp.html | 1.19M 15391L 12-25
+
+## hcip/data/grants (1 files, 32.9K)
+- era_eoi.json | 32.9K 709L 12-29 | json:dict(schema_version,challenge_name,submission_deadline,+10)
+
+## hcip/data/grants/renders (6 files, 67.1K)
+- era_eoi_portal_copy.md | 14.7K 79L 12-07
+- era_eoi_v11_portal_copy.md | 12.9K 64L 11-29 | superseded<v12
+- era_eoi_v12_portal_copy.md | 14.7K 79L 12-05
+- P0000_HaysAg_EOI.pdf | 14.4K bin 12-29
+- P0000_HaysAg_MassEnergy.pdf | 7.7K bin 12-29
+- P0000_HaysAg_Milestones.pdf | 2.9K bin 12-29
+
+## hcip/data/mail (23 files, 1.55M)
+- .gitignore | 96B 8L 12-12
+- BOUNCE_REPORT.md | 24.4K 89L 12-18
+- cockpit_summary.json | 418.6K 11419L 12-16 | json:dict(bom_rollup,compute_variance_by_mode,currency,+12)
+- contacts_ledger.json | 15.6K 125L 12-18 | json:dict(entries,last_updated)
+- CONTACTS_SUMMARY.md | 15.0K 74L 12-18
+- draft_output.json | 9.4K 110L 12-18 | json:dict(project_slug,replies_to_stage,quotes_extracted,+3)
+- dsx_pod_partner_leads.md | 1.4K 20L 11-12
+- next_steps.json | 159.4K 4428L 12-17 | json:dict(schema_version,project_slug,report_title,+8)
+- NEXT_STEPS.md | 30.1K 119L 12-17
+- pending_corpus_sprint.json | 45.7K 544L 12-09 | json:dict(sprint_id,title,kind,+8)
+- PENDING_DRAFT_PROMPT.md | 174.8K 2593L 12-18
+- pending_gemini_cycle.json | 4.2K 96L 12-16 | json:dict(actionable_count,actionable_keys,attach_spec,+15)
+- rfq-call-priority.json | 3.3K 62L 12-08 | json:dict(schema_version,project_slug,updated,+4)
+- rfq_config.json | 105.4K 2713L 12-29 | json:dict(project_slug,report_title,quotes_report_heading,+32)
+- rfq_template.txt | 2.2K 34L 11-18
+- rfq_vendors.json | 137.8K 1864L 12-09 | json:list[21]
+- rfq_vendors_v10.json | 79.6K 923L 11-14 | superseded<v11; json:list[18]
+- rfq_vendors_v11.json | 95.3K 925L 11-16 | json:list[18]
+- STATUS_DASHBOARD.md | 18.3K 90L 12-18
+- STATUS_REPORT.html | 174.0K 138L 12-07
+- thread_summaries.json | 30.2K 438L 12-18 | json:dict(last_updated,summaries)
+- vendor_quotes_ledger.json | 13.5K 164L 12-18 | json:dict(last_updated,quotes)
+- VENDOR_QUOTES_VS_BOM.md | 27.0K 86L 12-18
+- [cache/archive] out_rfqs/ | 124 files, 653.2K (collapsed)
+- [cache/archive] vendor_threads/ | 387 files, 65.92M (collapsed)
+
+## hcip/data/mail/contacts (4 files, 6.6K)
+- advisor.json | 880B 23L 11-24 | json:dict(category,contacts)
+- counsel.json | 3.9K 36L 12-18 | json:dict(category,contacts)
+- government.json | 1.1K 26L 11-23 | json:dict(category,contacts)
+- investor.json | 758B 22L 11-20 | json:dict(category,contacts)
+
+## hcip/data/mail/corpus_waves (16 files, 1.47M)
+- wave_01.md | 51.7K 1084L 12-09
+- wave_02.md | 135.9K 3633L 12-09
+- wave_03.md | 40.7K 771L 12-09
+- wave_04.md | 40.5K 806L 12-09
+- wave_05.md | 137.5K 2505L 12-09
+- wave_06.md | 56.8K 1176L 12-09
+- wave_07.md | 28.0K 585L 12-09
+- wave_08.md | 80.7K 1759L 12-09
+- wave_09.md | 91.1K 1967L 12-09
+- wave_10.md | 69.3K 1331L 12-09
+- wave_11.md | 61.0K 1263L 12-09
+- wave_12.md | 162.0K 3123L 12-09
+- wave_13.md | 75.8K 1298L 12-09
+- wave_14.md | 151.7K 3737L 12-09
+- wave_15.md | 148.9K 3628L 12-09
+- wave_16.md | 169.7K 4320L 12-09
+
+## hcip/data/mail/metacomm (1 files, 2.2K)
+- profiles_snapshot.json | 2.2K 70L 12-05 | json:dict(profiles)
+
+## hcip/data/mail/prompts (0 files, 0B)
+- [cache/archive] archive/ | 21 files, 2.67M (collapsed)
+
+## hcip/data/notes (2 files, 17.5K)
+- hcip_bom_candidates_v12.json | 5.8K 116L 12-04 | json:dict(schema_version,catalog_id,status,+6)
+- hcip_wind.md | 11.8K 89L 11-30
+
+## hcip/data/people/dossiers (11 files, 10.7K)
+- aden_ahmed.md | 829B 18L 12-14
+- burt_vance.md | 778B 18L 12-14
+- can_dagli.md | 870B 18L 12-14
+- gord_vance.md | 754B 18L 12-09
+- janak_alford.md | 891B 18L 12-14
+- mark_speaker.md | 1.3K 21L 12-14
+- michel_wsp.md | 747B 18L 12-14
+- peter_rogers_ai.md | 771B 18L 12-14
+- rejean_carrier.md | 1.9K 25L 12-14
+- todd_holst.md | 926B 18L 12-14
+- wade_holst.md | 1006B 20L 12-14
+
+## hcip/data/people/mark.speaker (3 files, 160.2K)
+- hcip_deck_mark.html | 45.6K 739L 11-02
+- hcip_deck_mark.md | 26.9K 339L 11-02
+- hcip_for_mark.md | 87.7K 395L 11-02
+
+## hcip/data/prompts (7 files, 17.6K)
+- hcip_gate_and_c5_prompts.md | 3.4K 74L 12-27
+- seed_hcip_carbon_redteam.md | 3.8K 64L 12-27
+- seed_hcip_engine_dev.md | 989B 22L 12-27
+- seed_hcip_exploratory_rd.md | 1.7K 33L 12-27
+- seed_hcip_sim_dev.md | 1.1K 24L 12-27
+- seed_hcip_transcript_analysis.md | 2.4K 46L 12-27
+- seed_rfq_email_drafter.md | 4.3K 73L 12-27
+
+## hcip/data/prompts/snippets (1 files, 599B)
+- schema_topics_hcip_24.md | 599B 9L 12-27
+
+## hcip/data/releases (1 files, 0B)
+- .gitignore | 0B 0L 12-18
+
+## hcip/data/releases/_legacy (0 files, 0B)
+- [cache/archive] v10/ | 29 files, 8.91M (collapsed)
+- [cache/archive] v11/ | 41 files, 25.84M (collapsed)
+
+## hcip/data/releases/_legacy/backups (1 files, 1.37M)
+- hcip_master_v11.md.20261123 | 1.37M bin 12-09
+
+## hcip/data/releases/_legacy/v12_root_dups (4 files, 321.9K)
+- hcip_analysis.md | 15.4K 99L 12-09
+- hcip_assets.md | 37.9K 162L 12-07
+- hcip_corp.png | 263.4K bin 12-09
+- hcip_names.md | 5.2K 126L 12-07
+
+## hcip/data/releases/_legacy/v5 (7 files, 917.8K)
+- hcip_litepaper_v5.md | 40.5K 187L 12-09
+- hcip_master_v5.md | 545.0K 2898L 12-09
+- hcip_master_v5_addendum.md | 46.9K 263L 12-09
+- hcip_master_v5_dud.md | 92.3K 448L 12-09
+- hcip_slidedeck_v5.md | 26.9K 206L 12-09
+- hcip_slidedeck_v5.pptx | 64.7K bin 12-09
+- hcip_white_v5.md | 101.6K 532L 12-09
+
+## hcip/data/releases/_legacy/v6 (10 files, 2.02M)
+- hcip_deck_v6.md | 92.4K 770L 12-09
+- hcip_deck_v6_explicit.html | 120.9K 1758L 12-09
+- hcip_litepaper_v6.md | 49.3K 221L 12-09
+- hcip_llm_v6.md | 40.5K 164L 12-09
+- hcip_master_v6.html | 642.3K 3776L 12-09
+- hcip_master_v6.md | 614.4K 3021L 12-09
+- hcip_master_v6_addendum.md | 173.3K 777L 12-09
+- hcip_master_v6_addendum_dud.md | 121.8K 419L 12-09
+- hcip_master_v6_dud.md | 109.3K 514L 12-09
+- hcip_white_v6.md | 107.1K 508L 12-09
+
+## hcip/data/releases/_legacy/v7 (12 files, 3.09M)
+- hcip_deck_v7.html | 187.7K 1969L 12-09
+- hcip_deck_v7.md | 169.1K 1570L 12-09
+- hcip_deck_v7.md.orig | 183.1K bin 12-09
+- hcip_deck_v7.md.partial | 177.8K bin 12-09
+- hcip_litepaper_v7.md | 74.5K 282L 12-09
+- hcip_llm_v7.md | 62.6K 237L 12-09
+- hcip_master_v7.md | 822.7K 3529L 12-09
+- hcip_master_v7.partial.md | 836.1K 3528L 12-09
+- hcip_master_v7_addendum.md | 153.4K 991L 12-09
+- hcip_plugins_v7.js | 110.4K 1601L 12-09 | ns:HCIP.PLUGIN_VERSION,HCIP.triggerBomOption
+- hcip_spa_v7.html | 189.0K 3301L 12-09
+- hcip_whitepaper_v7.md | 197.7K 819L 12-09
+
+## hcip/data/releases/_legacy/v8 (11 files, 3.52M)
+- hcip_deck_v8.html | 86.9K 1221L 12-09
+- hcip_deck_v8.md | 68.3K 822L 12-09
+- hcip_gantt_v8.py | 7.8K 187L 12-09 | cli; fn:pdate,generate_gantt
+- hcip_litepaper_v8.md | 56.0K 160L 12-09
+- hcip_llm_v8.md | 395.4K 1226L 12-09
+- hcip_master_v8.md | 1.02M 4248L 12-09
+- hcip_master_v8.partial.md | 1.02M 4248L 12-09
+- hcip_master_v8_addendum.md | 353.8K 1297L 12-09
+- hcip_spa_v8.html | 202.5K 3336L 12-09
+- hcip_todo_v8.md | 29.3K 96L 12-09
+- hcip_whitepaper_v8.md | 321.2K 1050L 12-09
+
+## hcip/data/releases/_legacy/v9 (17 files, 3.37M)
+- hcip_corp_v9.dot | 12.8K 287L 12-09
+- hcip_deck_v9.html | 81.7K 1348L 12-09
+- hcip_deck_v9.md | 63.1K 949L 12-09
+- hcip_gantt_v9.py | 9.3K 196L 12-09 | cli; fn:pdate,generate_gantt
+- hcip_litepaper_v9.md | 44.0K 176L 12-09
+- hcip_llm_v9.md | 238.4K 1122L 12-09
+- hcip_master_v9.md | 742.3K 3490L 12-09
+- hcip_master_v9_addendum.md | 119.4K 469L 12-09
+- hcip_pr_v9.pdf | 504.2K bin 12-09
+- hcip_site_plan_v9.pdf | 86.1K bin 12-09
+- hcip_site_plan_v9.png | 919.8K bin 12-09
+- hcip_site_v9.dot | 4.6K 57L 12-09
+- hcip_site_v9.html | 15.4K 338L 12-09
+- hcip_site_v9.py | 6.4K 100L 12-09 | cli; fn:draw_hcip_blueprint
+- hcip_spa_v9.html | 253.0K 4187L 12-09
+- hcip_webapp_v9.html | 225.3K 4398L 12-09
+- hcip_whitepaper_v9.md | 127.3K 487L 12-09
+
+## hcip/data/releases/v12.0 (3 files, 8.0K)
+- .gitignore | 11B 1L 12-18
+- release_manifest.json | 6.4K 186L 12-06 | json:dict(schema_version,release_tag,active_version,+5)
+- SPEC_INDEX.md | 1.6K 18L 12-06
+
+## hcip/data/releases/v12.0/compiled (7 files, 584.1K)
+- era_eoi_v12.json | 32.9K 708L 12-06 | json:dict(schema_version,challenge_name,submission_deadline,+9)
+- hcip_cpa_v12.json | 170.5K 4634L 12-06 | json:dict(model_version,workbook_filename,provenance,+7)
+- hcip_cpa_v12.xlsx | 51.2K bin 12-06
+- hcip_deck_v12.html | 146.3K 1221L 12-06
+- hcip_family_v12.html | 165.4K 1094L 12-06
+- hcip_gantt_v12.json | 10.2K 318L 12-06 | json:dict(model_version,output_pdf,output_png,+7)
+- hcip_schematic_v12.dot | 7.6K 105L 12-06
+
+## hcip/data/releases/v12.0/data (3 files, 86.4K)
+- compute_options_v12.json | 18.3K 585L 12-06 | json:dict(schema_version,catalog_id,title,+9)
+- hcip_bom_v12.json | 59.5K 1463L 12-06 | json:dict(schema_version,catalog_id,model_version,+16)
+- hcip_manifest.json | 8.6K 219L 12-06 | json:dict(schema_version,promoted_schema_version,active_major_version,+9)
+
+## hcip/data/releases/v12.0/data/web (1 files, 4.0K)
+- site_brand_config.json | 4.0K 100L 12-06 | json:dict(schema,primary_domain,public_3d_enabled,+8)
+
+## hcip/data/releases/v12.0/docs (2 files, 14.7K)
+- DECISIONS.md | 9.1K 148L 12-06
+- DESIGN.md | 5.6K 93L 12-06
+
+## hcip/data/releases/v12.0/spec (1 files, 53.2K)
+- spec_manifest.json | 53.2K 629L 12-06 | json:dict(schema_version,vault_tier_architecture,vault_tiers,+8)
+
+## hcip/data/releases/v12.0/spec/deliverables (3 files, 273.9K)
+- deck.md | 126.6K 806L 12-06
+- litepaper.md | 55.9K 180L 12-06
+- pr.md | 91.3K 538L 12-06
+
+## hcip/data/releases/v12.0/spec/topics (7 files, 309.7K)
+- assets.md | 45.9K 167L 12-06
+- family.md | 59.3K 288L 12-06
+- infra.md | 39.8K 204L 12-06
+- names.md | 11.5K 147L 12-06
+- people.md | 75.2K 360L 12-06
+- qa_encyclopedia.md | 669B 15L 12-06
+- tenant.md | 77.4K 296L 12-06
+
+## hcip/data/sim (9 files, 1.15M)
+- sim_cad.js | 113.9K 2666L 12-25 | ns:HCIP.plugins,HCIP.registerPlugin
+- sim_data.js | 237.0K 1748L 12-29 | ns:HCIP.plugins,HCIP.Data
+- sim_kernel.js | 209.0K 4164L 12-25 | ns:HCIP.Data,HCIP.Kernel
+- sim_main.html | 84.1K 970L 12-25
+- sim_manifest.md | 9.3K 46L 12-25
+- sim_site_cad.js | 313.2K 52L 12-29 | ns:HCIP.SiteCadData
+- sim_styles.css | 27.2K 1162L 12-25
+- sim_ui.js | 107.9K 1853L 12-25 | ns:HCIP.v21SiteMetrics,HCIP.v20SiteMetrics
+- sim_viz.js | 76.5K 1510L 12-25 | ns:HCIP.plugins,HCIP.registerPlugin
+
+## hcip/data/site (8 files, 183.8K)
+- .gitignore | 9B 1L 11-25
+- ARCHITECTURE.md | 33.3K 167L 12-11
+- catalog.json | 53.4K 1695L 12-07 | json:dict(schema_version,catalog_id,provenance,+5)
+- schematic.dot | 7.6K 105L 12-07
+- timelapse.json | 25.7K 836L 12-07 | json:dict(schema_version,timelapse_id,default_mode,+8)
+- yard.json | 30.9K 1070L 12-07 | json:dict(schema_version,yard_id,campus_terminology,+5)
+- yard_budding.json | 1.1K 34L 12-07 | json:dict(schema_version,yard_id,extends,+3)
+- yard_butterfly.json | 31.8K 1105L 12-07 | json:dict(schema_version,yard_id,campus_terminology,+5)
+
+## hcip/data/site/renders (14 files, 7.57M)
+- blueprint_v11_slice_detail.pdf | 73.8K bin 12-04 | superseded<v12
+- blueprint_v11_slice_detail.png | 719.5K bin 12-04 | superseded<v12
+- blueprint_v11_slice_detail_md_preapp.pdf | 72.6K bin 11-30
+- blueprint_v11_slice_detail_md_preapp.png | 678.0K bin 11-30
+- blueprint_v11_yard_detail.pdf | 71.6K bin 12-04 | superseded<v12
+- blueprint_v11_yard_detail.png | 1.19M bin 12-04 | superseded<v12
+- blueprint_v11_yard_detail_md_preapp.pdf | 71.0K bin 11-30
+- blueprint_v11_yard_detail_md_preapp.png | 1.15M bin 11-30
+- blueprint_v12_slice_detail.pdf | 72.6K bin 12-05
+- blueprint_v12_slice_detail.png | 708.9K bin 12-05
+- blueprint_v12_yard_detail.pdf | 72.1K bin 12-05
+- blueprint_v12_yard_detail.png | 1.19M bin 12-05
+- schematic.pdf | 65.0K bin 12-29
+- schematic.png | 1.51M bin 12-29
+
+## hcip/data/site/site3 (15 files, 24.51M)
+- 3d.html | 4.08M large 12-29
+- 3d_v11.bk.html | 1.24M 969L 11-27
+- blueprint_v12.pdf | 72.4K bin 12-29
+- blueprint_v12.png | 1004.4K bin 12-29
+- blueprint_v12_slice_detail.pdf | 72.6K bin 12-29
+- blueprint_v12_slice_detail.png | 708.9K bin 12-29
+- blueprint_v12_yard_detail.pdf | 72.1K bin 12-29
+- blueprint_v12_yard_detail.png | 1.19M bin 12-29
+- cad.json | 14.03M large 12-29
+- google-map.png | 1.09M bin 11-23
+- layout.json | 67.8K 2752L 12-21 | json:dict(schema_version,site_id,legal_slug,+11)
+- map.html | 193.1K 1176L 12-29
+- md-section-map.png | 683.3K bin 11-23
+- quarter_viability.json | 70.5K 2120L 12-21 | json:dict(schema_version,site_id,effective_date,+5)
+- README.md | 8.1K 55L 11-23
+- [cache/archive] renders/ | 42 files, 17.72M (collapsed)
+
+## hcip/data/site/site4 (2 files, 715.1K)
+- md-section-map.png | 710.6K bin 11-23
+- README.md | 4.5K 27L 11-23
+
+## hcip/data/site/viewer (9 files, 272.1K)
+- timelapse_controller.js | 8.1K 215L 12-04 | cls:TimelapseStateController
+- timelapse_director.js | 21.5K 466L 12-04 | cls:ActorRigRegistry,TierCTaskScheduler,+1
+- viewer_acoustics.js | 38.4K 659L 12-04
+- viewer_camera_fleet.js | 19.4K 327L 12-05
+- viewer_interiors.js | 21.8K 253L 12-03
+- viewer_meshes.js | 51.1K 703L 12-05
+- viewer_scene_main.js | 58.9K 681L 12-05
+- viewer_utilities.js | 20.6K 297L 12-03
+- viewer_vehicles.js | 32.0K 494L 12-07
+
+## hcip/data/spec (2 files, 98.2K)
+- analysis.md | 20.0K 119L 12-26
+- spec_manifest.json | 78.2K 914L 12-26 | json:dict(schema_version,vault_tier_architecture,vault_tiers,+8)
+
+## hcip/data/spec/compiled (2 files, 1.21M)
+- llm.md | 503.0K 2296L 12-26
+- master.md | 738.8K 3851L 12-26
+
+## hcip/data/spec/deliverables (3 files, 273.9K)
+- deck.md | 126.6K 806L 12-06
+- litepaper.md | 55.9K 180L 12-06
+- pr.md | 91.3K 538L 12-06
+
+## hcip/data/spec/topics (13 files, 658.2K)
+- assets.md | 84.3K 344L 12-11
+- compute_and_wan.md | 37.7K 192L 12-12
+- corp_tax_and_capital.md | 48.8K 214L 12-26
+- family.md | 60.8K 295L 12-11
+- infra.md | 41.2K 202L 12-17
+- microgrid_and_greenhouse.md | 44.1K 240L 12-12
+- municipal_ops_and_risk.md | 62.5K 217L 12-17
+- names.md | 12.1K 147L 12-11
+- people.md | 75.8K 360L 12-26
+- qa_encyclopedia.md | 25.9K 122L 12-22
+- sites_and_tenure.md | 36.8K 154L 12-12
+- tenant.md | 78.2K 294L 12-17
+- vision_and_consortium.md | 50.0K 192L 12-12
+
+## hcip/data/tasks (10 files, 669.1K)
+- curated_ticklers.json | 2.6K 46L 12-24 | json:dict(schema_version,description,ticklers)
+- FUTURE_TICKLERS.md | 5.6K 54L 12-24
+- gantt.json | 10.2K 318L 12-07 | json:dict(model_version,output_pdf,output_png,+7)
+- hcip_playbook_v10.md | 11.6K 57L 11-14 | superseded<v11
+- hcip_playbook_v11.md | 17.5K 88L 12-01
+- hcip_ticklers.ics | 6.7K 147L 12-24
+- hcip_todo_dashboard.html | 436.3K 3739L 12-30
+- hcip_todo_v10.md | 72.4K 165L 11-14 | superseded<v11
+- hcip_todo_v11.md | 48.9K 157L 12-09
+- hcip_todos.ics | 57.3K 852L 12-30
+
+## hcip/data/tasks/renders (2 files, 1.10M)
+- gantt.pdf | 53.4K bin 12-29
+- gantt.png | 1.05M bin 12-29
+
+## hcip/data/templates (15 files, 71.8K)
+- deck_template.html | 19.7K 415L 12-07
+- index.html | 5.8K 65L 12-02
+- template_1a_neighbor_nda.md | 4.1K 35L 11-23
+- template_1b_commercial_mutual_nda.md | 3.6K 33L 11-23
+- template_1c_municipal_atia_disclosure.md | 3.8K 28L 11-23
+- template_2a_hsga_board_brief.md | 4.6K 28L 11-23
+- template_2b_todd_holst_recusal.md | 2.3K 26L 11-23
+- template_3_anchor_compute_eoi.md | 6.1K 33L 11-23
+- template_4a_john_degroot_briefing.md | 3.3K 16L 11-23
+- template_4b_md_closed_session_brief.md | 4.8K 30L 11-23
+- template_5a_md_cao_support_letter.md | 2.9K 23L 11-23
+- template_5b_brid_support_letter.md | 2.4K 27L 11-23
+- template_5c_university_clinical_support_letter.md | 1.8K 24L 11-23
+- template_5d_atb_fcc_financing_loi.md | 3.1K 26L 11-23
+- template_5e_mnp_csrs4400_aup.md | 3.6K 27L 11-23
+
+## hcip/data/v5 (1 files, 23B)
+- .gitignore | 23B 1L 11-08
+
+## hcip/data/v7 (1 files, 45B)
+- .gitignore | 45B 2L 11-08
+
+## hcip/data/web (2 files, 99.5K)
+- hip_portal_catalog.json | 94.3K 3104L 12-29 | json:dict(schema,version,project_version,+10)
+- site_brand_config.json | 5.2K 138L 12-06 | json:dict(schema,primary_domain,public_3d_enabled,+9)
+- [cache/archive] bundle_stage/ | 131 files, 48.44M (collapsed)
+- [cache/archive] cloud_run_stage/ | 126 files, 1.83M (collapsed)
+- [cache/archive] role_bundles/ | 3 files, 727.1K (collapsed)
+
+## hcip/data/web/cockpit (6 files, 1.27M)
+- cockpit_advisor.json | 135.8K 3627L 12-29 | json:dict(schema,generated_at,role,+8)
+- cockpit_family.json | 516.1K 12308L 12-29
+- cockpit_root.json | 623.5K 14895L 12-29
+- deadlines_advisor.json | 3.8K 160L 12-29 | json:dict(schema,generated_at,as_of,+7)
+- deadlines_family.json | 7.1K 263L 12-29 | json:dict(schema,generated_at,as_of,+8)
+- deadlines_root.json | 13.0K 425L 12-29 | json:dict(schema,generated_at,as_of,+9)
+
+## hcip/data/web/collateral (1 files, 146.4K)
+- deck.html | 146.4K 1221L 12-29
+
+## hcip/data/web/corpus (6 files, 1.50M)
+- corpus_advisor.json | 154.1K 5201L 12-29 | json:dict(schema,generated_at,role,+9)
+- corpus_family.json | 159.6K 5359L 12-29 | json:dict(schema,generated_at,role,+9)
+- corpus_root.json | 184.4K 5732L 12-29 | json:dict(schema,generated_at,role,+9)
+- next_steps_advisor.json | 312.4K 7046L 12-22 | json:dict(schema,generated_at,role,+22)
+- next_steps_family.json | 353.5K 7904L 12-22 | json:dict(schema,generated_at,role,+22)
+- next_steps_root.json | 371.2K 8206L 12-22 | json:dict(schema,generated_at,role,+22)
+
+## hcip/data/web/dist (5 files, 35.3K)
+- explainer.svg | 5.3K bin 12-17
+- index.html | 15.7K 1L 12-17
+- partner_overview.html | 14.0K 1L 12-17
+- robots.txt | 65B 3L 12-05
+- sitemap.xml | 216B 2L 12-05
+
+## hcip/data/web/showcase (3 files, 23.3K)
+- showcase_advisor.json | 7.7K 127L 12-29 | json:dict(schema,generated_at,role,+6)
+- showcase_family.json | 7.8K 129L 12-29 | json:dict(schema,generated_at,role,+6)
+- showcase_root.json | 7.8K 129L 12-29 | json:dict(schema,generated_at,role,+6)
+
+## hcip/docs (10 files, 380.9K)
+- AGENTS.md | 3.1K 47L 12-26
+- CHANGELOG.md | 21.5K 371L 12-23
+- CLI.md | 26.2K 404L 12-26
+- DECISIONS.md | 28.4K 445L 12-22
+- DESIGN.md | 12.2K 195L 12-26
+- IMPLEMENTATION.md | 4.5K 70L 12-26
+- INTERFACE.md | 241.2K 1877L 12-30
+- ROADMAP.md | 1.8K 32L 12-26
+- TRANSCRIPTS_INDEX.md | 33.1K 767L 12-26
+- WEB.md | 8.9K 184L 12-26
+- [cache/archive] bundles/ | 7 files, 5.4K (collapsed)
+
+## hcip/lib/javascript/mxy/hcip/sim (11 files, 102.8K)
+- BundleCompiler.js | 16.2K 401L 12-25 | ✓test; cls:BundleCompiler
+- HtmlNormalizer.js | 9.1K 242L 12-26 | ✓test; cls:HtmlNormalizer
+- KernelAuditor.js | 7.1K 222L 12-25 | ✓test; cls:KernelAuditor
+- Paths.js | 14.8K 465L 12-25 | ✓test; cls:Paths; fn:cleanTempDir
+- RuntimeLoader.js | 24.1K 629L 12-25 | ✓test; cls:RuntimeLoader
+- SimBundleCompiler.js | 2.0K 53L 12-25 | ✓test; cls:SimBundleCompiler
+- SimHtmlNormalizer.js | 1.1K 28L 12-25 | ✓test; cls:SimHtmlNormalizer
+- SimKernelAuditor.js | 1.2K 33L 12-25 | ✓test; cls:SimKernelAuditor
+- SimRuntimeLoader.js | 1.9K 53L 12-25 | ✓test; cls:SimRuntimeLoader
+- SimWorkspacePaths.js | 2.3K 83L 12-25 | ✓test; cls:SimWorkspacePaths
+- SiteCadBridge.js | 23.0K 381L 12-25 | ✓test; cls:SiteCadBridge; ns:HCIP.SiteCadData
+
+## hcip/lib/python/mxy/hcip (1 files, 1.6K)
+- __init__.py | 1.6K 54L 12-26
+
+## hcip/lib/python/mxy/hcip/bom (7 files, 111.7K)
+- __init__.py | 356B 13L 12-26
+- Compiler.py | 36.1K 746L 12-26 | ✓test; cls:Compiler(12m)
+- Inspector.py | 17.6K 400L 12-17 | ✓test; cls:Inspector(10m)
+- LifecycleAuditor.py | 14.7K 340L 12-17 | ✓test; cls:LifecycleAuditor(7m)
+- SkuCatalog.py | 20.2K 490L 12-26 | ✓test; cls:SkuCatalog(12m)
+- SkuProjector.py | 19.3K 465L 12-26 | ✓test; cls:SkuProjector(14m)
+- Validator.py | 3.5K 86L 12-26 | ✓test; cls:Validator(8m)
+
+## hcip/lib/python/mxy/hcip/cockpit (11 files, 210.8K)
+- __init__.py | 581B 18L 12-26
+- ArtifactScanner.py | 19.7K 423L 12-26 | ✓test; cls:ArtifactScanner(7m)
+- Compiler.py | 17.0K 405L 12-26 | ✓test; cls:Compiler(10m)
+- CorpusExplorer.py | 19.7K 501L 12-26 | ✓test; cls:CorpusExplorer(10m)
+- CorpusScanner.py | 14.1K 366L 12-26 | ✓test; cls:CorpusScanner(7m)
+- GateBuilders.py | 20.1K 414L 12-26 | ✓test; cls:GateBuilders(7m)
+- GateProspector.py | 17.0K 410L 12-26 | ✓test; cls:GateProspector(6m)
+- Orchestrator.py | 28.3K 667L 12-26 | ✓test; cls:Orchestrator(10m)
+- PeopleCompiler.py | 32.6K 728L 12-26 | ✓test; cls:PeopleCompiler(7m)
+- Router.py | 20.1K 437L 12-26 | ✓test; cls:Router(8m)
+- StateStore.py | 21.5K 529L 12-26 | ✓test; cls:StateStore(11m)
+
+## hcip/lib/python/mxy/hcip/compaction (2 files, 8.5K)
+- __init__.py | 589B 21L 12-26
+- TenantWirer.py | 7.9K 203L 12-26 | ✓test; cls:TenantWirer(6m)
+
+## hcip/lib/python/mxy/hcip/core (13 files, 160.8K)
+- __init__.py | 2.0K 63L 12-26 | cls:_CoreExportModule(0m)
+- BundleVerifier.py | 12.1K 300L 12-26 | ✓test; cli; cls:BundleVerifier(8m)
+- ClassExecutor.py | 13.8K 359L 12-26 | ✓test; cls:ClassExecutor(7m)
+- DotRenderer.py | 8.9K 256L 12-17 | ✓test; cls:DotRenderer(8m)
+- GanttRenderer.py | 12.0K 355L 12-26 | ✓test; cls:GanttRenderer(14m)
+- GitignorePolicy.py | 6.1K 169L 12-26 | ✓test; cls:GitignorePolicy(6m)
+- LayoutMigrator.py | 25.1K 629L 12-26 | ✓test; cls:LayoutMigrator(9m)
+- Paths.py | 15.9K 420L 12-26 | ✓test; cls:Paths(17m)
+- ResultFormatter.py | 9.5K 267L 12-26 | ✓test; cls:ResultFormatter(8m)
+- SitePaths.py | 11.1K 311L 12-26 | ✓test; cls:SitePaths(10m)
+- SpecPaths.py | 13.4K 330L 12-26 | ✓test; cls:SpecPaths(11m)
+- TestRunner.py | 19.5K 524L 12-26 | ✓test; cls:TestRunner(13m)
+- TimingStore.py | 11.3K 333L 12-25 | ✓test; cls:TimingStore(12m)
+
+## hcip/lib/python/mxy/hcip/corp (10 files, 199.1K)
+- __init__.py | 357B 13L 12-26
+- AtmbScraper.py | 20.2K 516L 12-17 | ✓test; cls:AtmbScraper(11m)
+- BallotRenderer.py | 13.0K 242L 12-17 | ✓test; cls:BallotRenderer(6m)
+- DeadlineAuditor.py | 24.8K 579L 12-26 | ✓test; cls:DeadlineAuditor(7m)
+- DeadlineScanner.py | 26.9K 618L 12-26 | ✓test; cls:DeadlineScanner(9m)
+- DotCards.py | 24.0K 675L 12-17 | ✓test; cls:DotCards(10m)
+- EraCompiler.py | 26.9K 599L 12-26 | ✓test; cls:EraCompiler(9m)
+- GuideAssets.py | 38.5K 692L 12-17 | ✓test; cls:GuideAssets(10m)
+- GuideBuilder.py | 14.1K 340L 12-17 | ✓test; cls:GuideBuilder(4m)
+- OrgChart.py | 10.3K 218L 12-17 | ✓test; cls:OrgChart(6m)
+
+## hcip/lib/python/mxy/hcip/corpus (9 files, 138.9K)
+- __init__.py | 359B 13L 12-26
+- Factbook.py | 13.7K 316L 12-26 | ✓test; cls:Factbook(8m)
+- FactSchema.py | 23.2K 562L 12-17 | ✓test; cls:FactSchema(13m)
+- IndexPipeline.py | 18.9K 506L 12-26 | ✓test; cls:IndexPipeline(8m)
+- PersonDossier.py | 9.2K 229L 12-26 | ✓test; cls:PersonDossier(6m)
+- QaIndex.py | 20.1K 474L 12-26 | ✓test; cls:QaIndex(8m)
+- Taxonomy.py | 16.2K 415L 12-18 | ✓test; cls:Taxonomy(9m)
+- TodoGapAuditor.py | 18.8K 498L 12-26 | ✓test; cls:TodoGapAuditor(6m)
+- TranscriptIndex.py | 18.5K 441L 12-26 | ✓test; cls:TranscriptIndex(9m)
+
+## hcip/lib/python/mxy/hcip/cpa (10 files, 157.4K)
+- __init__.py | 356B 13L 12-26
+- CapexTab.py | 20.2K 428L 12-17 | ✓test; cls:CapexTab(4m)
+- CatalogTab.py | 14.9K 329L 12-26 | ✓test; cls:CatalogTab(6m)
+- Compiler.py | 7.1K 208L 12-17 | ✓test; cls:Compiler(12m)
+- Evaluator.py | 16.7K 410L 12-17 | ✓test; cls:Evaluator(11m)
+- FofiTab.py | 17.0K 286L 12-17 | ✓test; cls:FofiTab(2m)
+- ParityVerifier.py | 27.7K 600L 12-26 | ✓test; cls:ParityVerifier(14m)
+- Styles.py | 8.3K 207L 12-17 | ✓test; cls:Styles(10m)
+- SummaryTabs.py | 25.8K 447L 12-17 | ✓test; cls:SummaryTabs(6m)
+- WaterfallTab.py | 19.4K 376L 12-17 | ✓test; cls:WaterfallTab(2m)
+
+## hcip/lib/python/mxy/hcip/nextsteps (6 files, 106.4K)
+- __init__.py | 362B 13L 12-26
+- NextSteps.py | 31.1K 747L 12-26 | ✓test; cls:NextSteps(7m)
+- NextStepsRenderer.py | 11.9K 276L 12-26 | ✓test; cls:NextStepsRenderer(4m)
+- RecordExtractor.py | 24.7K 657L 12-26 | ✓test; cls:RecordExtractor(8m)
+- SourceAdapters.py | 18.0K 468L 12-26 | ✓test; cls:SourceAdapters(3m)
+- TicklerCompiler.py | 20.5K 504L 12-26 | ✓test; cls:TicklerCompiler(14m)
+
+## hcip/lib/python/mxy/hcip/portal (10 files, 202.2K)
+- __init__.py | 359B 13L 12-26
+- Catalog.py | 25.7K 493L 12-26 | ✓test; cls:Catalog(9m)
+- CloudProvisioner.py | 12.3K 312L 12-26 | ✓test; cls:CloudProvisioner(8m)
+- HtmlRenderer.py | 25.1K 520L 12-26 | ✓test; cls:HtmlRenderer(7m)
+- PolicyAuth.py | 23.1K 572L 12-26 | ✓test; cls:PolicyAuth(13m)
+- Publisher.py | 24.0K 563L 12-26 | ✓test; cls:Publisher(10m)
+- RoleProjector.py | 20.4K 480L 12-26 | ✓test; cls:RoleProjector(11m)
+- Server.py | 37.1K 617L 12-26 | ✓test; cls:Server(13m)
+- Showcase.py | 20.9K 462L 12-26 | ✓test; cls:Showcase(9m)
+- SimShell.py | 13.2K 330L 12-26 | ✓test; cls:SimShell(5m)
+
+## hcip/lib/python/mxy/hcip/site (11 files, 259.0K)
+- __init__.py | 357B 13L 12-26
+- AcousticModeler.py | 26.1K 520L 12-17 | ✓test; cls:AcousticModeler(9m)
+- CadCompiler.py | 33.0K 614L 12-26 | ✓test; cls:CadCompiler(9m)
+- DrcValidator.py | 27.9K 542L 12-17 | ✓test; cls:DrcValidator(6m)
+- LegoWall.py | 22.4K 564L 12-17 | ✓test; cls:LegoWall(7m)
+- ParcelGeometry.py | 17.5K 289L 12-17 | ✓test; cls:ParcelGeometry(9m)
+- PowerSolver.py | 16.5K 404L 12-26 | ✓test; cls:PowerSolver(7m)
+- SceneCache.py | 17.1K 395L 12-26 | ✓test; cls:SceneCache(13m)
+- SimBridge.py | 31.9K 675L 12-25 | ✓test; cls:SimBridge(7m)
+- SolarTopology.py | 37.1K 558L 12-17 | ✓test; cls:SolarTopology(16m)
+- Utilities.py | 29.4K 526L 12-26 | ✓test; cls:Utilities(9m)
+
+## hcip/lib/python/mxy/hcip/spec (10 files, 150.7K)
+- __init__.py | 601B 21L 12-26
+- Archiver.py | 17.0K 453L 12-26 | ✓test; cls:Archiver(12m)
+- Assembler.py | 20.6K 574L 12-26 | ✓test; cls:Assembler(14m)
+- DocsHygieneInspector.py | 10.3K 267L 12-26 | ✓test; cls:DocsHygieneInspector(6m)
+- Omnibus.py | 27.5K 602L 12-26 | ✓test; cls:Omnibus(11m)
+- SpanDiscovery.py | 13.9K 402L 12-17 | ✓test; cls:SpanDiscovery(6m)
+- Splitter.py | 12.6K 344L 12-26 | ✓test; cls:Splitter(14m)
+- TableRenderer.py | 10.5K 236L 12-26 | ✓test; cls:TableRenderer(6m)
+- TextInspector.py | 13.5K 350L 12-17 | ✓test; cls:TextInspector(8m)
+- Verifier.py | 24.2K 607L 12-26 | ✓test; cls:Verifier(16m)
+
+## hcip/lib/python/mxy/hcip/view (10 files, 210.8K)
+- __init__.py | 357B 13L 12-26
+- BlockMap.py | 12.6K 279L 12-26 | ✓test; cls:BlockMap(5m)
+- Blueprint.py | 33.4K 573L 12-26 | ✓test; cls:Blueprint(8m)
+- MapHtml.py | 25.9K 454L 12-26 | ✓test; cls:MapHtml(9m)
+- MapViewer.py | 28.1K 529L 12-26 | ✓test; cls:MapViewer(9m)
+- PanelArtist.py | 33.8K 550L 12-26 | ✓test; cls:PanelArtist(11m)
+- QuarterViability.py | 15.7K 384L 12-26 | ✓test; cls:QuarterViability(9m)
+- Schematics.py | 31.8K 403L 12-17 | ✓test; cls:Schematics(9m)
+- Timelapse.py | 14.5K 322L 12-26 | ✓test; cls:Timelapse(5m)
+- TopologyOverlay.py | 14.8K 271L 12-26 | ✓test; cls:TopologyOverlay(2m)
+
+## hcip/lib/python/mxy/hcip/view3d (11 files, 118.6K)
+- __init__.py | 359B 13L 12-26
+- AcousticContour.py | 8.7K 148L 12-26 | ✓test; cls:AcousticContour(9m)
+- CameraFleet.py | 4.7K 116L 12-26 | ✓test; cls:CameraFleet(12m)
+- EntityTagger.py | 16.2K 365L 12-26 | ✓test; cls:EntityTagger(4m)
+- Explorer.py | 35.1K 678L 12-26 | ✓test; cls:Explorer(6m)
+- InteriorScenes.py | 5.2K 130L 12-26 | ✓test; cls:InteriorScenes(8m)
+- MeshLibrary.py | 3.9K 98L 12-26 | ✓test; cls:MeshLibrary(10m)
+- SceneAssembler.py | 17.9K 413L 12-26 | ✓test; cls:SceneAssembler(10m)
+- SceneScript.py | 17.2K 198L 12-26 | ✓test; cls:SceneScript(11m)
+- Timelapse3d.py | 6.2K 129L 12-26 | ✓test; cls:Timelapse3d(8m)
+- UtilityPex.py | 3.1K 77L 12-26 | ✓test; cls:UtilityPex(7m)
+
+## hcip/lib/python/mxy/hcip/web (7 files, 75.4K)
+- __init__.py | 356B 13L 12-26
+- ChunkSplitter.py | 9.8K 267L 12-17 | ✓test; cls:ChunkSplitter(3m)
+- DeckCompiler.py | 5.0K 129L 12-26 | ✓test; cls:DeckCompiler(4m)
+- ExplainerSvg.py | 10.1K 184L 12-26 | ✓test; cls:ExplainerSvg(5m)
+- OpsecVerifier.py | 20.6K 504L 12-26 | ✓test; cls:OpsecVerifier(9m)
+- PreviewServer.py | 6.1K 157L 12-17 | ✓test; cls:PreviewServer(6m)
+- SiteCompiler.py | 23.4K 393L 12-26 | ✓test; cls:SiteCompiler(9m)
+
+## hcip/lib/python/mxy/hcip/yt (4 files, 42.7K)
+- __init__.py | 355B 13L 12-26
+- YtAuditor.py | 18.7K 463L 12-26 | ✓test; cls:YtAuditor(11m)
+- YtFetcher.py | 15.3K 405L 12-26 | ✓test; cls:YtFetcher(12m)
+- YtParser.py | 8.3K 235L 12-17 | ✓test; cls:YtParser(5m)
+
+## hcip/tests/javascript (4 files, 62.2K)
+- portal_ui.test.js | 27.2K 641L 12-26 | cls:FakeElement
+- timelapse_sequencer.test.js | 13.5K 310L 12-07
+- viewer_modules.test.js | 9.6K 180L 12-05
+- viewer_vehicles.test.js | 12.1K 197L 12-07
+
+## hcip/tests/javascript/mxy/hcip/sim (13 files, 121.0K)
+- TestBundleCompiler.js | 26.0K 603L 12-26 | ns:HCIP.SiteCadData
+- TestFinancialOracle.js | 10.0K 249L 12-26
+- TestHtmlNormalizer.js | 11.3K 231L 12-26
+- TestKernelAuditor.js | 22.0K 603L 12-26
+- TestPaths.js | 12.7K 291L 12-26
+- TestRuntimeLoader.js | 15.7K 428L 12-26
+- TestSimBundleCompiler.js | 1.3K 31L 12-26
+- TestSimCad.js | 10.7K 276L 12-26
+- TestSimHtmlNormalizer.js | 1.3K 34L 12-26
+- TestSimKernelAuditor.js | 1.7K 43L 12-26
+- TestSimRuntimeLoader.js | 1.3K 31L 12-26
+- TestSimWorkspacePaths.js | 1.5K 33L 12-26
+- TestSiteCadBridge.js | 5.7K 121L 12-26
+
+## hcip/tests/python/mxy/hcip (2 files, 14.9K)
+- __init__.py | 562B 19L 12-26
+- TestFinancialConservationOracle.py | 14.4K 289L 12-26 | cli; cls:TestFinancialConservationOracle(5m)
+
+## hcip/tests/python/mxy/hcip/bom (6 files, 35.2K)
+- TestCompiler.py | 3.6K 86L 12-26 | cli; cls:TestCompiler(6m)
+- TestInspector.py | 7.7K 160L 12-26 | cli; cls:TestInspector(5m)
+- TestLifecycleAuditor.py | 5.6K 141L 12-26 | cli; cls:TestLifecycleAuditor(8m)
+- TestSkuCatalog.py | 3.8K 90L 12-26 | cli; cls:TestSkuCatalog(7m)
+- TestSkuProjector.py | 4.7K 110L 12-26 | cli; cls:TestSkuProjector(7m)
+- TestValidator.py | 9.9K 201L 12-26 | cli; cls:TestValidator(8m)
+
+## hcip/tests/python/mxy/hcip/cockpit (10 files, 146.4K)
+- TestArtifactScanner.py | 14.8K 331L 12-26 | cli; cls:TestArtifactScanner(7m)
+- TestCompiler.py | 24.8K 564L 12-26 | cli; cls:_CachedGate2Builders(1m),TestCompiler(11m)
+- TestCorpusExplorer.py | 21.6K 473L 12-26 | cli; cls:TestCorpusExplorer(10m)
+- TestCorpusScanner.py | 6.3K 143L 12-26 | cli; cls:TestCorpusScanner(6m)
+- TestGateBuilders.py | 9.7K 196L 12-26 | cli; cls:TestGateBuilders(10m)
+- TestGateProspector.py | 7.1K 169L 12-26 | cli; cls:TestGateProspector(5m)
+- TestOrchestrator.py | 11.9K 295L 12-26 | cli; cls:TestOrchestrator(7m)
+- TestPeopleCompiler.py | 15.4K 343L 12-26 | cli; cls:TestPeopleCompiler(6m)
+- TestRouter.py | 18.8K 451L 12-26 | cli; cls:TestRouter(10m)
+- TestStateStore.py | 15.8K 388L 12-26 | cli; cls:TestStateStore(10m)
+
+## hcip/tests/python/mxy/hcip/compaction (2 files, 5.3K)
+- __init__.py | 161B 5L 12-26
+- TestTenantWirer.py | 5.2K 124L 12-26 | cli; cls:TestTenantWirer(3m)
+
+## hcip/tests/python/mxy/hcip/core (12 files, 84.4K)
+- TestBundleVerifier.py | 10.5K 245L 12-26 | cli; cls:TestBundleVerifier(14m)
+- TestClassExecutor.py | 10.5K 243L 12-26 | cli; cls:TestClassExecutor(10m)
+- TestDotRenderer.py | 4.7K 118L 12-26 | cli; cls:TestDotRenderer(5m)
+- TestGanttRenderer.py | 4.3K 127L 12-26 | cli; cls:TestGanttRenderer(4m)
+- TestGitignorePolicy.py | 5.3K 136L 12-26 | cli; cls:TestGitignorePolicy(8m)
+- TestLayoutMigrator.py | 6.7K 159L 12-26 | cli; cls:TestLayoutMigrator(6m)
+- TestPaths.py | 5.2K 133L 12-26 | cli; cls:TestPaths(5m)
+- TestResultFormatter.py | 6.0K 160L 12-26 | cli; cls:TestResultFormatter(8m)
+- TestSitePaths.py | 5.5K 145L 12-26 | cli; cls:_SiteHost(1m),TestSitePaths(6m)
+- TestSpecPaths.py | 6.5K 168L 12-26 | cli; cls:_SpecHost(3m),TestSpecPaths(6m)
+- TestTestRunner.py | 12.4K 312L 12-26 | cli; cls:TestTestRunner(11m)
+- TestTimingStore.py | 7.0K 180L 12-26 | cli; cls:TestTimingStore(8m)
+
+## hcip/tests/python/mxy/hcip/corp (9 files, 56.4K)
+- TestAtmbScraper.py | 3.4K 77L 12-26 | cli; cls:TestAtmbScraper(3m)
+- TestBallotRenderer.py | 2.7K 64L 12-26 | cli; cls:TestBallotRenderer(3m)
+- TestDeadlineAuditor.py | 16.4K 378L 12-26 | cli; cls:_StubParityVerifier(1m),TestDeadlineAuditor(12m)
+- TestDeadlineScanner.py | 14.8K 335L 12-26 | cli; cls:TestDeadlineScanner(11m)
+- TestDotCards.py | 3.4K 88L 12-26 | cli; cls:TestDotCards(6m)
+- TestEraCompiler.py | 3.9K 93L 12-26 | cli; cls:TestEraCompiler(6m)
+- TestGuideAssets.py | 4.2K 109L 12-26 | cli; cls:TestGuideAssets(5m)
+- TestGuideBuilder.py | 3.3K 95L 12-26 | cli; cls:TestGuideBuilder(2m)
+- TestOrgChart.py | 4.3K 106L 12-26 | cli; cls:TestOrgChart(4m)
+
+## hcip/tests/python/mxy/hcip/corpus (8 files, 82.1K)
+- TestFactbook.py | 8.3K 201L 12-26 | cli; cls:TestFactbook(4m)
+- TestFactSchema.py | 12.5K 279L 12-26 | cli; cls:TestFactSchema(11m)
+- TestIndexPipeline.py | 18.7K 443L 12-26 | cli; cls:TestIndexPipeline(9m)
+- TestPersonDossier.py | 7.1K 173L 12-26 | cli; cls:TestPersonDossier(4m)
+- TestQaIndex.py | 8.7K 211L 12-26 | cli; cls:TestQaIndex(4m)
+- TestTaxonomy.py | 6.2K 164L 12-26 | cli; cls:TestTaxonomy(8m)
+- TestTodoGapAuditor.py | 10.3K 262L 12-26 | cli; cls:TestTodoGapAuditor(9m)
+- TestTranscriptIndex.py | 10.2K 238L 12-26 | cli; cls:TestTranscriptIndex(7m)
+
+## hcip/tests/python/mxy/hcip/cpa (9 files, 32.0K)
+- TestCapexTab.py | 3.7K 96L 12-26 | cli; cls:TestCapexTab(5m)
+- TestCatalogTab.py | 2.9K 82L 12-26 | cli; cls:TestCatalogTab(4m)
+- TestCompiler.py | 3.0K 81L 12-26 | cli; cls:TestCompiler(5m)
+- TestEvaluator.py | 3.8K 102L 12-26 | cli; cls:TestEvaluator(9m)
+- TestFofiTab.py | 3.3K 82L 12-26 | cli; cls:TestFofiTab(3m)
+- TestParityVerifier.py | 3.7K 99L 12-26 | cli; cls:TestParityVerifier(7m)
+- TestStyles.py | 2.9K 80L 12-26 | cli; cls:TestStyles(5m)
+- TestSummaryTabs.py | 4.6K 112L 12-26 | cli; cls:TestSummaryTabs(3m)
+- TestWaterfallTab.py | 4.3K 109L 12-26 | cli; cls:TestWaterfallTab(3m)
+
+## hcip/tests/python/mxy/hcip/nextsteps (5 files, 64.9K)
+- TestNextSteps.py | 13.8K 335L 12-26 | cli; cls:TestNextSteps(5m)
+- TestNextStepsRenderer.py | 8.1K 193L 12-26 | cli; cls:TestNextStepsRenderer(4m)
+- TestRecordExtractor.py | 14.4K 352L 12-26 | cli; cls:TestRecordExtractor(7m)
+- TestSourceAdapters.py | 10.0K 213L 12-26 | cli; cls:TestSourceAdapters(4m)
+- TestTicklerCompiler.py | 18.6K 401L 12-26 | cli; cls:TestTicklerCompiler(15m)
+
+## hcip/tests/python/mxy/hcip/portal (9 files, 141.8K)
+- TestCatalog.py | 10.5K 231L 12-26 | cli; cls:TestCatalog(7m)
+- TestCloudProvisioner.py | 6.6K 166L 12-26 | cli; cls:TestCloudProvisioner(10m)
+- TestHtmlRenderer.py | 22.7K 542L 12-26 | cli; cls:TestHtmlRenderer(8m)
+- TestPolicyAuth.py | 18.6K 459L 12-26 | cli; cls:TestPolicyAuth(14m)
+- TestPublisher.py | 22.0K 501L 12-26 | cli; cls:TestPublisher(12m)
+- TestRoleProjector.py | 5.7K 144L 12-26 | cli; cls:TestRoleProjector(7m)
+- TestServer.py | 35.7K 877L 12-26 | cli; cls:TestServer(16m)
+- TestShowcase.py | 10.5K 253L 12-26 | cli; cls:_StubCorpusExplorer(1m),_StubStateStore(1m),+1
+- TestSimShell.py | 9.5K 226L 12-26 | cli; cls:TestSimShell(7m)
+
+## hcip/tests/python/mxy/hcip/site (10 files, 110.9K)
+- TestAcousticModeler.py | 11.5K 244L 12-26 | cli; cls:TestAcousticModeler(9m)
+- TestCadCompiler.py | 16.4K 320L 12-26 | cli; cls:TestCadCompiler(11m)
+- TestDrcValidator.py | 10.9K 194L 12-26 | cli; cls:TestDrcValidator(11m)
+- TestLegoWall.py | 9.2K 178L 12-26 | cli; cls:TestLegoWall(8m)
+- TestParcelGeometry.py | 7.4K 157L 12-26 | cli; cls:TestParcelGeometry(10m)
+- TestPowerSolver.py | 7.0K 167L 12-26 | cli; cls:TestPowerSolver(7m)
+- TestSceneCache.py | 8.4K 175L 12-26 | cli; cls:TestSceneCache(11m)
+- TestSimBridge.py | 13.8K 298L 12-26 | cli; cls:TestSimBridge(6m)
+- TestSolarTopology.py | 17.4K 341L 12-26 | cli; cls:TestSolarTopology(16m)
+- TestUtilities.py | 8.9K 154L 12-26 | cli; cls:TestUtilities(8m)
+
+## hcip/tests/python/mxy/hcip/spec (9 files, 56.3K)
+- TestArchiver.py | 7.3K 190L 12-26 | cli; cls:_StubVerifier(2m),TestArchiver(5m)
+- TestAssembler.py | 5.5K 135L 12-26 | cli; cls:TestAssembler(5m)
+- TestDocsHygieneInspector.py | 10.6K 259L 12-26 | cli; cls:TestDocsHygieneInspector(10m)
+- TestOmnibus.py | 6.3K 160L 12-26 | cli; cls:TestOmnibus(4m)
+- TestSpanDiscovery.py | 4.6K 116L 12-26 | cli; cls:TestSpanDiscovery(7m)
+- TestSplitter.py | 5.1K 135L 12-26 | cli; cls:TestSplitter(4m)
+- TestTableRenderer.py | 3.7K 105L 12-26 | cli; cls:TestTableRenderer(3m)
+- TestTextInspector.py | 4.7K 136L 12-26 | cli; cls:TestTextInspector(5m)
+- TestVerifier.py | 8.5K 228L 12-26 | cli; cls:TestVerifier(6m)
+
+## hcip/tests/python/mxy/hcip/view (9 files, 78.6K)
+- TestBlockMap.py | 5.2K 106L 12-26 | cli; cls:TestBlockMap(5m)
+- TestBlueprint.py | 19.2K 381L 12-26 | cli; cls:TestBlueprint(11m)
+- TestMapHtml.py | 6.5K 154L 12-26 | cli; cls:TestMapHtml(9m)
+- TestMapViewer.py | 8.9K 182L 12-26 | cli; cls:TestMapViewer(10m)
+- TestPanelArtist.py | 10.9K 214L 12-26 | cli; cls:TestPanelArtist(11m)
+- TestQuarterViability.py | 7.7K 141L 12-26 | cli; cls:TestQuarterViability(9m)
+- TestSchematics.py | 7.7K 143L 12-26 | cli; cls:TestSchematics(9m)
+- TestTimelapse.py | 8.7K 205L 12-26 | cli; cls:TestTimelapse(7m)
+- TestTopologyOverlay.py | 3.8K 97L 12-26 | cli; cls:TestTopologyOverlay(4m)
+
+## hcip/tests/python/mxy/hcip/view3d (10 files, 140.4K)
+- TestAcousticContour.py | 14.9K 242L 12-26 | cli; cls:TestAcousticContour(4m)
+- TestCameraFleet.py | 20.2K 322L 12-26 | cli; cls:TestCameraFleet(4m)
+- TestEntityTagger.py | 6.3K 141L 12-26 | cli; cls:TestEntityTagger(5m)
+- TestExplorer.py | 36.9K 528L 12-26 | cli; cls:TestExplorer(9m)
+- TestInteriorScenes.py | 8.3K 143L 12-26 | cli; cls:TestInteriorScenes(2m)
+- TestMeshLibrary.py | 14.9K 235L 12-26 | cli; cls:TestMeshLibrary(4m)
+- TestSceneAssembler.py | 8.0K 167L 12-26 | cli; cls:TestSceneAssembler(10m)
+- TestSceneScript.py | 16.8K 289L 12-26 | cli; cls:TestSceneScript(5m)
+- TestTimelapse3d.py | 3.2K 93L 12-26 | cli; cls:TestTimelapse3d(3m)
+- TestUtilityPex.py | 11.0K 178L 12-26 | cli; cls:TestUtilityPex(4m)
+
+## hcip/tests/python/mxy/hcip/web (6 files, 36.6K)
+- TestChunkSplitter.py | 3.3K 96L 12-26 | cli; cls:TestChunkSplitter(3m)
+- TestDeckCompiler.py | 4.7K 123L 12-26 | cli; cls:TestDeckCompiler(4m)
+- TestExplainerSvg.py | 3.3K 90L 12-26 | cli; cls:TestExplainerSvg(5m)
+- TestOpsecVerifier.py | 11.5K 260L 12-26 | cli; cls:TestOpsecVerifier(14m)
+- TestPreviewServer.py | 7.2K 191L 12-26 | cli; cls:TestPreviewServer(4m)
+- TestSiteCompiler.py | 6.5K 166L 12-26 | cli; cls:TestSiteCompiler(6m)
+
+## hcip/tests/python/mxy/hcip/yt (3 files, 17.2K)
+- TestYtAuditor.py | 5.5K 137L 12-26 | cli; cls:TestYtAuditor(7m)
+- TestYtFetcher.py | 7.8K 182L 12-26 | cli; cls:TestYtFetcher(10m)
+- TestYtParser.py | 3.8K 110L 12-26 | cli; cls:TestYtParser(5m)
+
+## hcip/web (6 files, 78.2K)
+- deadlines.js | 7.2K 207L 12-18
+- Dockerfile | 955B 26L 12-26
+- index.html | 15.7K 334L 12-18
+- next_steps.js | 9.1K 258L 12-18
+- portal.css | 12.2K 766L 12-18
+- portal.js | 33.1K 843L 12-25
+
+## hcip/web/vendor (4 files, 109.6K)
+- chart.min.js | 17.2K 418L 12-08
+- leaflet.css | 2.2K 116L 12-08
+- leaflet.js | 27.9K 713L 12-08
+- three.min.js | 62.3K 1396L 12-08
 
 ## learn (7 files, 14.8K)
 - .gitignore | 802B 49L 12-27
@@ -1918,7 +3262,7 @@ Source: learn/docs/INVENTORY.md
 - CLI.md | 1.7K 37L 12-26
 - CURRICULUM.md | 6.2K 110L 12-26
 - DESIGN.md | 9.4K 163L 12-26
-- INTERFACE.md | 32.9K 280L 12-27
+- INTERFACE.md | 32.9K 280L 12-30
 
 ## learn/ext (2 files, 7.2K)
 - background.js | 4.9K 129L 12-26 | fn:loadBridgeConfig,saveBridgeConfig,createOutbox,+2
@@ -1929,33 +3273,33 @@ Source: learn/docs/INVENTORY.md
 - WorkerTimer.js | 6.8K 219L 12-26 | ✓vendored-test; cls:WorkerTimer
 
 ## learn/lib/javascript/mxy/learn (4 files, 32.9K)
-- DomainAdapter.js | 10.9K 337L 12-19 | ✓test; cls:DomainAdapter(6m:parseUrlSafe,registerAdapter,listDomains,matchDomain,getAdapter,extractContext)
-- EduDirectiveParser.js | 8.9K 304L 12-19 | ✓test; cls:EduDirectiveParser(8m:ALLOWED_TAGS,BLOCKED_DEV_TAGS,isAllowedTag,isBlockedModeBTag,extractFourTickBlocks,parsePayload,parse,formatDirectiveBlock)
-- OutboxQueue.js | 8.6K 274L 12-22 | ✓test; cls:OutboxQueue(9m:DEFAULT_ENDPOINT_URL,computeBackoffMs,load,save,enqueue,peekReady,size,clear,+1)
-- TabGuard.js | 4.5K 144L 12-19 | ✓test; cls:TabGuard(8m:OWNER_ATTR,OWNER_VALUE,inspectRoot,conflictReason,claim,isOwned,release,getStatus)
+- DomainAdapter.js | 10.9K 337L 12-19 | ✓test; cls:DomainAdapter
+- EduDirectiveParser.js | 8.9K 304L 12-19 | ✓test; cls:EduDirectiveParser
+- OutboxQueue.js | 8.6K 274L 12-22 | ✓test; cls:OutboxQueue
+- TabGuard.js | 4.5K 144L 12-19 | ✓test; cls:TabGuard
 
 ## learn/lib/python/mxy/learn (2 files, 12.2K)
 - __init__.py | 226B 9L 12-26
-- InstanceConfig.py | 12.0K 296L 12-26 | ✓test; cls:InstanceConfig(8m:fromDict,loadFromFile,fromEnv,mergeOverrides,validate,toDict,toRedactedDict,saveToFile)
+- InstanceConfig.py | 12.0K 296L 12-26 | ✓test; cls:InstanceConfig(8m)
 
 ## learn/lib/python/mxy/learn/bridge (4 files, 71.4K)
 - __init__.py | 233B 9L 12-26
-- GovernancePack.py | 24.4K 646L 12-23 | ✓test; cls:GovernancePack(12m:annualHourTarget,gradeBand,validateSubjectSplits,resolveActivitySplits,logAttendance,attendanceSummary,buildQuarterlyReport,buildSelfDirectedReport,+4)
-- MetalearnServer.py | 30.6K 745L 12-26 | ✓test; cls:MetalearnServer(6m:getLearnerState,issueLocalToken,healthSnapshot,dispatchRequest,createHttpServer,serveForever)
-- RoleGuard.py | 16.2K 448L 12-26 | ✓test; cls:RoleGuard(11m:fromInstanceConfig,bindUser,assignLearner,verifyLocalRoot,issueSessionToken,issueMagicLink,authenticateRequest,canPerform,+3)
+- GovernancePack.py | 24.4K 646L 12-23 | ✓test; cls:GovernancePack(12m)
+- MetalearnServer.py | 30.6K 745L 12-26 | ✓test; cls:MetalearnServer(6m)
+- RoleGuard.py | 16.2K 448L 12-26 | ✓test; cls:RoleGuard(11m)
 
 ## learn/lib/python/mxy/learn/curriculum (5 files, 56.0K)
 - __init__.py | 237B 9L 12-26
-- BudgetPlanner.py | 10.9K 276L 12-19 | ✓test; cls:BudgetPlanner(6m:totalBudgetHours,estimateFireSavings,alignCircadianSlots,dailyPlan,projectHorizon,toDict)
-- ConceptDag.py | 18.1K 382L 12-19 | ✓test; cls:ConceptDag(13m:addNode,addEdge,getNode,listNodes,directPrereqs,dependents,transitivePrereqs,topologicalOrder,+5)
-- FrontierProbe.py | 14.4K 374L 12-19 | ✓test; cls:FrontierProbe(9m:computeFluency,getPosterior,setPrior,posteriorMap,nextProbe,recordResponse,frontierSummary,toDict,+1)
-- FsrsScheduler.py | 12.3K 316L 12-19 | ✓test; cls:FsrsScheduler(9m:computeRetrievability,nextIntervalDays,setDomainDecay,getCard,scheduleReview,applyFireReview,dueQueue,toDict,+1)
+- BudgetPlanner.py | 10.9K 276L 12-19 | ✓test; cls:BudgetPlanner(6m)
+- ConceptDag.py | 18.1K 382L 12-19 | ✓test; cls:ConceptDag(13m)
+- FrontierProbe.py | 14.4K 374L 12-19 | ✓test; cls:FrontierProbe(9m)
+- FsrsScheduler.py | 12.3K 316L 12-19 | ✓test; cls:FsrsScheduler(9m)
 
 ## learn/lib/python/mxy/learn/learner (4 files, 43.6K)
 - __init__.py | 234B 9L 12-26
-- LearnerProfile.py | 15.9K 404L 12-26 | ✓test; cls:LearnerProfile(12m:updateDomain,recordPrediction,brierScore,calibrationBias,recordHourOutcome,bestHours,recommendScaffolding,inspectView,+4)
-- SensorAdapter.py | 13.0K 319L 12-19 | ✓test; cls:SensorAdapter(7m:registerKind,listKinds,normalizeWearableQs,normalizeArImu,normalizeProsody,normalize,fuseReadings)
-- StateEstimator.py | 14.4K 375L 12-19 | ✓test; cls:StateEstimator(7m:scoreBehavior,estimate,estimateWindow,latestState,recentTransitions,resetHistory,toDict)
+- LearnerProfile.py | 15.9K 404L 12-26 | ✓test; cls:LearnerProfile(12m)
+- SensorAdapter.py | 13.0K 319L 12-19 | ✓test; cls:SensorAdapter(7m)
+- StateEstimator.py | 14.4K 375L 12-19 | ✓test; cls:StateEstimator(7m)
 
 ## learn/tests/javascript/mxy/learn (4 files, 18.0K)
 - TestDomainAdapter.js | 6.1K 177L 12-26
@@ -1987,12 +3331,6 @@ Source: learn/docs/INVENTORY.md
 - index.html | 6.7K 158L 12-19
 - styles.css | 5.5K 381L 12-19
 
----
-
-## Project: mail
-
-Source: mail/docs/INVENTORY.md
-
 ## mail (5 files, 28.3K)
 - .gitignore | 1.3K 71L 12-27
 - LICENSE | 10.5K 190L 12-27
@@ -2022,7 +3360,7 @@ Source: mail/docs/INVENTORY.md
 - DECISIONS.md | 15.2K 236L 12-07
 - DESIGN.md | 16.0K 248L 12-26
 - IMPLEMENTATION.md | 2.3K 39L 12-26
-- INTERFACE.md | 128.1K 972L 12-27
+- INTERFACE.md | 128.1K 972L 12-30
 - ROADMAP.md | 1.5K 26L 12-26
 
 ## mail/lib/python/mxy/mail (1 files, 1.5K)
@@ -2030,85 +3368,85 @@ Source: mail/docs/INVENTORY.md
 
 ## mail/lib/python/mxy/mail/catalog (8 files, 132.8K)
 - __init__.py | 596B 21L 12-26
-- ContactDir.py | 19.8K 535L 12-26 | ✓test; cls:ContactDir(8m:handlesPath,normalizeChannel,normalizeHandle,loadOverlay,buildDir,upsertHandles,resolveByHandle,resolveTarget)
-- ContactUpserter.py | 22.4K 598L 12-26 | ✓test; cls:ContactUpserter(8m:saveJsonAtomic,appendNote,upsertContact,applyUpserts,loadLedger,mergeFacts,saveLedger,writeSummary)
-- MimeBuilder.py | 11.2K 305L 12-27 | ✓test; cls:MimeBuilder(14m:parseEmails,parseDomains,vendorEmails,badEmails,extraCc,cleanSubjLabel,mergeCc,bomMeta,+6)
-- PackageCatalog.py | 22.4K 535L 12-26 | ✓test; cls:PackageCatalog(13m:defaultDeadline,shortItemLabel,normalizeBomItems,extractBodyTmpl,personKey,parseRoles,filterByCategory,filterByRegex,+5)
-- PartyInspector.py | 22.5K 606L 12-26 | ✓test; cls:PartyInspector(7m:formatDirectory,resolveSingle,latestTargetId,ackParty,resolveTranscriptPath,readTranscript,formatDetail)
-- ProfileCatalog.py | 16.3K 443L 12-26 | ✓test; cls:ProfileCatalog(8m:profilesPath,builtinProfiles,loadProfiles,getProfile,saveProfile,resolveHooks,validateOutbound,renderDraft)
-- ShardLoader.py | 17.6K 449L 12-26 | ✓test; cls:ShardLoader(8m:normalizeSlug,personKey,parseRoles,filterByCategory,compileRegex,filterByRegex,parseShard,buildContacts)
+- ContactDir.py | 19.8K 535L 12-26 | ✓test; cls:ContactDir(8m)
+- ContactUpserter.py | 22.4K 598L 12-26 | ✓test; cls:ContactUpserter(8m)
+- MimeBuilder.py | 11.2K 305L 12-27 | ✓test; cls:MimeBuilder(14m)
+- PackageCatalog.py | 22.4K 535L 12-26 | ✓test; cls:PackageCatalog(13m)
+- PartyInspector.py | 22.5K 606L 12-26 | ✓test; cls:PartyInspector(7m)
+- ProfileCatalog.py | 16.3K 443L 12-26 | ✓test; cls:ProfileCatalog(8m)
+- ShardLoader.py | 17.6K 449L 12-26 | ✓test; cls:ShardLoader(8m)
 
 ## mail/lib/python/mxy/mail/cli (11 files, 208.2K)
 - __init__.py | 592B 21L 12-26
-- AstImportAudit.py | 14.0K 389L 12-26 | ✓test; cls:AstImportAudit(10m:clearCache,parseFile,hasPackageExports,enclosingContext,scanRetiredRefs,checkImportTree,checkClassSpanTree,inspectImports,+2)
-- CyclePackager.py | 27.7K 639L 12-26 | ✓test; cls:CyclePackager(12m:outputPath,inspectPrompt,resolveContext,resolveTierSpec,renderAlignmentBlock,enrichPrompt,buildAttachSpec,buildPayload,+4)
-- CycleRunner.py | 26.0K 658L 12-26 | ✓test; cls:CycleRunner(10m:statePath,loadState,saveState,snapshotFile,loadRecords,enqueueCycle,awaitIngest,refreshCockpit,+2)
-- Dispatcher.py | 26.1K 704L 12-26 | ✓test; cls:Dispatcher(10m:printPaths,runAdd,runLog,runShow,runAck,runStatus,runCalls,runMigrate,+2)
-- DmarcRuaAnalyzer.py | 28.0K 626L 12-27 | ✓test; cls:DmarcRuaAnalyzer(10m:parseXmlBytes,parseEmlBytes,loadPath,loadImap,summarize,renderReport,resolveTarget,syncCliFlags,+2)
-- HubRunner.py | 17.9K 490L 12-26 | ✓test; cls:HubRunner(4m:buildParser,parseArgs,buildHubAdapter,run)
-- OfflineHandlers.py | 10.8K 296L 12-26 | ✓test; cls:OfflineHandlers(6m:printPaths,runAdd,runLog,runShow,runAck,runMigrate)
-- PackageAudit.py | 17.5K 444L 12-26 | ✓test; cls:PackageAudit(10m:collectTargets,auditSubpackages,auditFlatShims,auditPart1Refs,auditPart2Refs,inspectImports,inspectClassSpans,auditSourceText,+2)
-- Parser.py | 28.7K 636L 12-26 | ✓test; cls:Parser(7m:buildParser,extractRoot,extractDataDir,loadVendorEpilog,extractPosTokens,failMissingProj,parseArgs)
-- WatchCommand.py | 10.9K 297L 12-26 | ✓test; cls:WatchCommand(4m:syncCliFlags,registerCli,formatRules,dispatchCli)
+- AstImportAudit.py | 14.0K 389L 12-26 | ✓test; cls:AstImportAudit(10m)
+- CyclePackager.py | 27.7K 639L 12-26 | ✓test; cls:CyclePackager(12m)
+- CycleRunner.py | 26.0K 658L 12-26 | ✓test; cls:CycleRunner(10m)
+- Dispatcher.py | 26.1K 704L 12-26 | ✓test; cls:Dispatcher(10m)
+- DmarcRuaAnalyzer.py | 28.0K 626L 12-27 | ✓test; cls:DmarcRuaAnalyzer(10m)
+- HubRunner.py | 17.9K 490L 12-26 | ✓test; cls:HubRunner(4m)
+- OfflineHandlers.py | 10.8K 296L 12-26 | ✓test; cls:OfflineHandlers(6m)
+- PackageAudit.py | 17.5K 444L 12-26 | ✓test; cls:PackageAudit(10m)
+- Parser.py | 28.7K 636L 12-26 | ✓test; cls:Parser(7m)
+- WatchCommand.py | 10.9K 297L 12-26 | ✓test; cls:WatchCommand(4m)
 
 ## mail/lib/python/mxy/mail/core (10 files, 191.8K)
 - __init__.py | 593B 21L 12-26
-- IdentityPolicy.py | 9.1K 257L 12-27 | ✓test; cls:IdentityPolicy(10m:extractAddresses,fromConfig,allDomains,allAddresses,isFirstPartyDomain,isFirstPartyAddress,isFirstPartySender,filterExternalAddrs,+2)
-- OpsecPolicy.py | 11.4K 310L 12-26 | ✓test; cls:OpsecPolicy(7m:categoryPreset,resolvePolicy,findViolations,validateOutbound,checkOutbound,extractManifestSpecs,summarizeManifest)
-- Paths.py | 23.5K 622L 12-26 | ✓test; cls:Paths(46m:discoverProjects,promptsDir,repoPromptsDir,activeStateDir,ensureDirs,missingFiles,configPath,watchlistPath,+38)
-- ProjectConfig.py | 23.0K 622L 12-27 | ✓test; cls:ProjectConfig(17m:normalizeCategory,validateCategory,defaultForProject,fromDict,loadStrict,load,categoryPreset,resolvePolicy,+9)
-- PromptCatalog.py | 12.2K 319L 12-26 | ✓test; cls:PromptCatalog(8m:readSnippet,expandSnippets,readPrompt,extractSection,hydrateVars,renderJsonSchema,renderManifestSec,renderDraftHeader)
-- PromptRenderer.py | 28.0K 681L 12-26 | ✓test; cls:PromptRenderer(6m:writeQuotesVsBom,writeDashboard,writeBounceReport,printAlertBox,printStatusTable,buildDraftPrompt)
-- StateStore.py | 24.9K 638L 12-26 | ✓test; cls:StateStore(16m:isOutreach,stripHeavyFields,initThreadState,offlineStatus,isThreadActive,loadUidCache,saveUidCache,loadState,+8)
-- VarianceResolver.py | 34.1K 632L 12-27 | ✓test; cls:VarianceResolver(13m:isEnabled,listModes,listSkuIds,classifyDomain,validateOpsec,resolveBopDeltas,resolveBaseline,buildRollup,+5)
-- Watchlist.py | 24.9K 625L 12-26 | ✓test; cls:Watchlist(9m:isFreemailDomain,validateRule,loadFile,loadMerged,addRule,removeRule,matchesEntry,buildRawTerms,+1)
+- IdentityPolicy.py | 9.1K 257L 12-27 | ✓test; cls:IdentityPolicy(10m)
+- OpsecPolicy.py | 11.4K 310L 12-26 | ✓test; cls:OpsecPolicy(7m)
+- Paths.py | 23.5K 622L 12-26 | ✓test; cls:Paths(46m)
+- ProjectConfig.py | 23.0K 622L 12-27 | ✓test; cls:ProjectConfig(17m)
+- PromptCatalog.py | 12.2K 319L 12-26 | ✓test; cls:PromptCatalog(8m)
+- PromptRenderer.py | 28.0K 681L 12-26 | ✓test; cls:PromptRenderer(6m)
+- StateStore.py | 24.9K 638L 12-26 | ✓test; cls:StateStore(16m)
+- VarianceResolver.py | 34.1K 632L 12-27 | ✓test; cls:VarianceResolver(13m)
+- Watchlist.py | 24.9K 625L 12-26 | ✓test; cls:Watchlist(9m)
 
 ## mail/lib/python/mxy/mail/dispatch (9 files, 141.5K)
 - __init__.py | 597B 21L 12-26
-- CallMutator.py | 12.6K 339L 12-27 | ✓test; cls:CallMutator(4m:saveJsonPretty,opsecBanner,updateEmails,ingestAudio)
-- CallWorkflow.py | 22.0K 581L 12-26 | ✓test; cls:CallWorkflow(9m:gmailThreadUrl,opsecBanner,callScript,buildQueue,formatQueue,printQueue,updateEmails,ingestAudio,+1)
-- DraftClient.py | 2.6K 76L 12-26 | ✓test; cls:DraftClient(4m:serializeMessage,stageEml,appendImap,stageDraft)
-- DraftRunner.py | 23.9K 651L 12-26 | ✓test; cls:DraftRunner(14m:collectBurst,isMultiVendorTo,buildReplyAll,resolveSubjectRefs,validateFullDraft,validateDraft,runPreview,runDraft,+6)
-- EmailDraftExporter.py | 15.3K 406L 12-26 | ✓test; cls:EmailDraftExporter(6m:normalizeSlug,buildPayload,formatBlock,formatBlocks,exportReplies,exportNudges)
-- OutboundSender.py | 23.0K 632L 12-26 | ✓test; cls:OutboundSender(5m:augmentQuery,runPreview,stageUpsertedInitials,runStage,runSend)
-- OutreachStager.py | 19.8K 529L 12-26 | ✓test; cls:OutreachStager(5m:sanitizeText,resolvePolicy,validateOpsec,gmailUrl,upsertAndStage)
-- ReplyHeaders.py | 21.6K 550L 12-26 | ✓test; cls:ReplyHeaders(10m:collectBurst,isMultiVendorTo,normalizeReplyTargets,buildReplyAll,ensureRePrefix,normalizeReplySpec,resolveSubjectRefs,buildReplyMime,+2)
+- CallMutator.py | 12.6K 339L 12-27 | ✓test; cls:CallMutator(4m)
+- CallWorkflow.py | 22.0K 581L 12-26 | ✓test; cls:CallWorkflow(9m)
+- DraftClient.py | 2.6K 76L 12-26 | ✓test; cls:DraftClient(4m)
+- DraftRunner.py | 23.9K 651L 12-26 | ✓test; cls:DraftRunner(14m)
+- EmailDraftExporter.py | 15.3K 406L 12-26 | ✓test; cls:EmailDraftExporter(6m)
+- OutboundSender.py | 23.0K 632L 12-26 | ✓test; cls:OutboundSender(5m)
+- OutreachStager.py | 19.8K 529L 12-26 | ✓test; cls:OutreachStager(5m)
+- ReplyHeaders.py | 21.6K 550L 12-26 | ✓test; cls:ReplyHeaders(10m)
 
 ## mail/lib/python/mxy/mail/hub (7 files, 79.8K)
 - __init__.py | 592B 21L 12-26
-- Adapter.py | 5.3K 140L 12-17 | ✓test; cls:Adapter(10m:normalizeEmail,extractDomain,isConsumerAccount,isWorkspaceAccount,selectAdapterKind,adapterKind,supportsAccount,assertSupported,+2)
-- ChatAdapter.py | 10.6K 298L 12-26 | ✓test; cls:ChatAdapter(8m:resolveAccountEmail,threadsPath,supportsAccount,loadBindings,resolveThreadKey,buildTargetUrl,buildCardPayload,publishEnvelope)
-- MessageEnvelope.py | 11.8K 320L 12-26 | ✓test; cls:MessageEnvelope(10m:utcNowIso,buildThreadKey,buildQuarantineKey,dedupKey,fromWebhook,createOutbound,toDict,toJsonlLine,+2)
-- Server.py | 20.7K 565L 12-26 | ✓test; cls:Server(6m:defaultActions,defaultPolicy,verifySignature,dispatchRequest,resolvePort,createHttpServer)
-- ThreadRouter.py | 21.7K 592L 12-27 | ✓test; cls:ThreadRouter(12m:ledgerPath,stagingPath,loadEnvelopes,envelopesForContact,refreshTranscript,ingestInbound,loadStaged,listThreads,+4)
-- WebAdapter.py | 9.1K 239L 12-26 | ✓test; cls:WebAdapter(7m:feedPath,supportsAccount,loadFeed,formatCard,buildTelegramReq,buildDiscordReq,publishEnvelope)
+- Adapter.py | 5.3K 140L 12-17 | ✓test; cls:Adapter(10m)
+- ChatAdapter.py | 10.6K 298L 12-26 | ✓test; cls:ChatAdapter(8m)
+- MessageEnvelope.py | 11.8K 320L 12-26 | ✓test; cls:MessageEnvelope(10m)
+- Server.py | 20.7K 565L 12-26 | ✓test; cls:Server(6m)
+- ThreadRouter.py | 21.7K 592L 12-27 | ✓test; cls:ThreadRouter(12m)
+- WebAdapter.py | 9.1K 239L 12-26 | ✓test; cls:WebAdapter(7m)
 
 ## mail/lib/python/mxy/mail/message (12 files, 177.7K)
 - __init__.py | 596B 21L 12-26
-- DmarcGraduationEvaluator.py | 17.6K 452L 12-26 | ✓test; cls:DmarcGraduationEvaluator(5m:computeSpan,recommendedDns,checkSubdomainIsolation,evaluate,renderReport)
-- DocExtractor.py | 14.3K 371L 12-26 | ✓test; cls:DocExtractor(5m:extractDocx,extractPptx,ocrPdf,extractText,upgradePdfs)
-- EpisodePartitioner.py | 21.0K 601L 12-17 | ✓test; cls:EpisodePartitioner(10m:normalizeSubject,extractHandles,parseRefs,estimateBytes,classifyBulk,filterInbox,rotateShards,mergeMode1,+2)
-- HtmlRenderer.py | 7.1K 191L 12-27 | ✓test; cls:HtmlRenderer(9m:escapeMdCell,renumberItems,boldLeadIn,sanitizeProse,formatInlineMd,classifyListLine,markdownToHtml,stripMd,+1)
-- ImapIndexer.py | 19.7K 544L 12-26 | ✓test; cls:ImapIndexer(14m:safeLogout,quoteRaw,selectMailbox,ensureLabel,applyLabel,fetchHeaders,indexHeaders,matchVendor,+6)
-- MailParser.py | 12.2K 328L 12-26 | ✓test; cls:MailParser(10m:hasInlineCue,stripQuoted,refreshInline,extractRefPrefixes,detectBounceDsn,isVacationOoo,parseEmailBytes,sharedIdentifiers,+2)
-- SidecarWriter.py | 11.4K 300L 12-26 | ✓test; cls:SidecarWriter(10m:textDigest,sanitizeStem,assertNotSibling,resolveSidecarPath,formatSidecarDoc,writeAtomicSha256,buildPreview,writeSidecar,+2)
-- SyncProgress.py | 8.0K 219L 12-26 | ✓test; cls:SyncProgress(4m:startDownloadTable,startThreadTable,recordThread,emitReceipts)
-- ThreadSyncer.py | 28.0K 652L 12-26 | ✓test; cls:ThreadSyncer(1m:syncThreads)
-- TranscriptCompiler.py | 27.5K 639L 12-26 | ✓test; cls:TranscriptCompiler(10m:personSlug,isBareAck,isSubstantive,formatYaml,buildParticipants,compileNodes,renderShard,compileRecord,+2)
-- VendorMatcher.py | 10.4K 307L 12-26 | ✓test; cls:VendorMatcher(4m:extractRefPrefixes,sharedIdentifiers,scoreSharedText,belongsToVendor)
+- DmarcGraduationEvaluator.py | 17.6K 452L 12-26 | ✓test; cls:DmarcGraduationEvaluator(5m)
+- DocExtractor.py | 14.3K 371L 12-26 | ✓test; cls:DocExtractor(5m)
+- EpisodePartitioner.py | 21.0K 601L 12-17 | ✓test; cls:EpisodePartitioner(10m)
+- HtmlRenderer.py | 7.1K 191L 12-27 | ✓test; cls:HtmlRenderer(9m)
+- ImapIndexer.py | 19.7K 544L 12-26 | ✓test; cls:ImapIndexer(14m)
+- MailParser.py | 12.2K 328L 12-26 | ✓test; cls:MailParser(10m)
+- SidecarWriter.py | 11.4K 300L 12-26 | ✓test; cls:SidecarWriter(10m)
+- SyncProgress.py | 8.0K 219L 12-26 | ✓test; cls:SyncProgress(4m)
+- ThreadSyncer.py | 28.0K 652L 12-26 | ✓test; cls:ThreadSyncer(1m)
+- TranscriptCompiler.py | 27.5K 639L 12-26 | ✓test; cls:TranscriptCompiler(10m)
+- VendorMatcher.py | 10.4K 307L 12-26 | ✓test; cls:VendorMatcher(4m)
 
 ## mail/lib/python/mxy/mail/status (11 files, 225.2K)
 - __init__.py | 595B 21L 12-26
-- CardRenderer.py | 22.9K 622L 12-26 | ✓test; cls:CardRenderer(10m:openTag,el,stylesheet,gmailThreadUrl,renderBadge,renderKpiStrip,renderBomTable,renderVendorRows,+2)
-- CockpitExporter.py | 25.9K 622L 12-26 | ✓test; cls:CockpitExporter(7m:outputPath,validateRole,classifyBucket,redactEmails,buildPayload,projectForRole,exportCockpit)
-- DossierStitcher.py | 22.4K 636L 12-26 | ✓test; cls:DossierStitcher(12m:sanitizeText,isLegacyLayerA,promoteLegacy,parseFrontmatter,nodeRank,inspectFreshness,parseRecordsJsonl,readRecords,+4)
-- HtmlRenderer.py | 8.7K 262L 12-26 | ✓test; cls:HtmlRenderer(2m:renderHtml,writeReport)
-- ModelBuilder.py | 23.2K 517L 12-26 | ✓test; cls:ModelBuilder(3m:buildBomCategory,buildOutreachCat,buildModel)
-- NextStepsCompiler.py | 37.2K 676L 12-26 | ✓test; cls:NextStepsCompiler(10m:mdPath,jsonPath,parseTranscript,analyzeThread,compileRollup,renderMarkdown,writeRollup,syncCliFlags,+2)
-- QuoteClassifier.py | 15.7K 485L 12-26 | ✓test; cls:QuoteClassifier(11m:formatMoney,formatVariance,isCapexItem,parseDateTs,computeTiming,numericQuote,allPackageItems,scopedItemNums,+3)
-- Reporter.py | 18.4K 501L 12-26 | ✓test; cls:Reporter(11m:formatMoney,formatVariance,parseDateTs,computeTiming,numericQuote,itemQuotesMap,inferScope,classifyUrgency,+3)
-- SummaryStore.py | 26.1K 632L 12-26 | ✓test; cls:SummaryStore(14m:saveJsonAtomic,load,resolveEntry,readAnalysisFacts,save,normalizeInput,validateEntry,realMessages,+6)
-- WaveExporter.py | 24.2K 583L 12-26 | ✓test; cls:WaveExporter(10m:outputPath,wavesDir,selectCandidates,packWaves,writeWavePacks,buildSprintSpec,exportCorpus,syncCliFlags,+2)
+- CardRenderer.py | 22.9K 622L 12-26 | ✓test; cls:CardRenderer(10m)
+- CockpitExporter.py | 25.9K 622L 12-26 | ✓test; cls:CockpitExporter(7m)
+- DossierStitcher.py | 22.4K 636L 12-26 | ✓test; cls:DossierStitcher(12m)
+- HtmlRenderer.py | 8.7K 262L 12-26 | ✓test; cls:HtmlRenderer(2m)
+- ModelBuilder.py | 23.2K 517L 12-26 | ✓test; cls:ModelBuilder(3m)
+- NextStepsCompiler.py | 37.2K 676L 12-26 | ✓test; cls:NextStepsCompiler(10m)
+- QuoteClassifier.py | 15.7K 485L 12-26 | ✓test; cls:QuoteClassifier(11m)
+- Reporter.py | 18.4K 501L 12-26 | ✓test; cls:Reporter(11m)
+- SummaryStore.py | 26.1K 632L 12-26 | ✓test; cls:SummaryStore(14m)
+- WaveExporter.py | 24.2K 583L 12-26 | ✓test; cls:WaveExporter(10m)
 
 ## mail/tests/python/mxy/mail/catalog (7 files, 63.0K)
 - TestContactDir.py | 8.7K 227L 12-26 | cli; cls:TestContactDir(6m)
@@ -2191,11 +3529,521 @@ Source: mail/docs/INVENTORY.md
 - status_report.css | 4.4K 90L 12-17
 - styles.css | 3.2K 211L 12-05
 
----
+## media (7 files, 12.3K)
+- .gitignore | 1.6K 90L 12-27
+- CHANGELOG.md | 1.6K 26L 12-13
+- Dockerfile | 1.5K 38L 12-26
+- Makefile | 6.8K 158L 12-26
+- project.json | 216B 12L 12-26 | json:dict(schema_version,name,version,+4)
+- README.md | 523B 21L 12-27
+- requirements.txt | 116B 3L 11-19
 
-## Project: node
+## media/app (2 files, 487B)
+- analysis_options.yaml | 116B 6L 11-19
+- pubspec.yaml | 371B 21L 11-19
 
-Source: node/docs/INVENTORY.md
+## media/app/lib (1 files, 7.5K)
+- main.dart | 7.5K 271L 11-19
+
+## media/app/lib/src/models (1 files, 9.5K)
+- media_models.dart | 9.5K 349L 11-19
+
+## media/app/lib/src/platform (3 files, 10.6K)
+- web_media_bridge.dart | 98B 2L 11-19
+- web_media_bridge_stub.dart | 2.4K 99L 12-14
+- web_media_bridge_web.dart | 8.1K 315L 12-14
+
+## media/app/lib/src/services (1 files, 6.1K)
+- metamedia_api_client.dart | 6.1K 198L 11-19
+
+## media/app/lib/src/state (2 files, 18.2K)
+- key_command_mapper.dart | 6.7K 236L 12-14
+- viewer_controller.dart | 11.6K 417L 11-19
+
+## media/app/lib/src/ui (3 files, 56.2K)
+- index_screen.dart | 19.6K 584L 11-19
+- login_dialog.dart | 4.5K 156L 11-19
+- viewer_screen.dart | 32.1K 936L 12-14
+
+## media/app/test (1 files, 4.6K)
+- key_command_mapper_test.dart | 4.6K 171L 12-14
+
+## media/app/web (2 files, 6.1K)
+- index.html | 5.9K 185L 12-16
+- manifest.json | 243B 9L 11-19 | json:dict(name,short_name,start_url,+4)
+
+## media/bin (7 files, 36.7K)
+- capture_site_fixture.py | 6.0K 180L 12-26 | cli; fn:defaultFixturePath,buildParser,captureFixture,+1
+- deploy_cloudrun.py | 15.8K 492L 12-26 | cli; fn:buildParser,main
+- generate_web_shell.py | 1.9K 63L 12-26 | cli; fn:buildParser,main
+- ingest_social.py | 5.0K 174L 12-26 | cli; fn:buildParser,main
+- media.py | 928B 35L 12-26 | cli; fn:buildParser,main
+- run_daemon.py | 3.6K 121L 12-26 | cli; fn:buildParser,main
+- serve_api.py | 3.6K 120L 12-26 | cli; fn:buildParser,main
+
+## media/data (2 files, 20.2K)
+- .gitignore | 0B 0L 12-18
+- sites.json | 20.2K 856L 12-17 | json:dict(eporner,xvideos,xnxx,+18)
+
+## media/data/_blobs (1 files, 19.1K)
+- dedup_index.json | 19.1K 137L 12-16 | json:dict(blobs,schema_version)
+- [cache/archive] sha256/ | 12 files, 24.40M (collapsed)
+
+## media/data/_blobs/profiles/instagram (1 files, 34.2K)
+- khanyounotaria.json | 34.2K 389L 12-16 | json:dict(avatar_url,biography,external_url,+9)
+
+## media/data/_blobs/profiles/reddit (2 files, 700.0K)
+- ariakhan00.json | 1.4K 50L 12-16 | json:dict(avatar_url,biography,external_url,+9)
+- hotwife-le.json | 698.6K 20853L 12-14
+
+## media/data/_blobs/profiles/redgifs (1 files, 285.4K)
+- ariakhan00.json | 285.4K 10547L 12-17 | json:dict(avatar_url,biography,external_url,+10)
+
+## media/data/_local_state (2 files, 5.3K)
+- canary_health.jsonl | 4.8K 4L 12-15
+- local_config.json | 430B 24L 12-18 | json:dict(default_repo,default_user,gcloud_account,+4)
+
+## media/data/_overlays/sample (2 files, 810B)
+- friend@example.com.json | 174B 11L 12-13 | json:dict(schema_version,repo,person,+1)
+- iltlwp@gmail.com.json | 636B 31L 12-14 | json:dict(schema_version,repo,person,+2)
+
+## media/data/_overlays/sample/iltlwp@gmail.com (1 files, 267B)
+- watch_history.jsonl | 267B 5L 12-14
+
+## media/data/_overlays/sample_repo (2 files, 325B)
+- friend@example.com.json | 176B 11L 11-19 | json:dict(schema_version,repo,person,+1)
+- iltlwp@gmail.com.json | 149B 10L 11-19 | json:dict(schema_version,repo,person,+1)
+
+## media/data/_overlays/wmx (1 files, 101.3K)
+- iltlwp@gmail.com.json | 101.3K 4507L 12-29 | json:dict(schema_version,repo,person,+2)
+
+## media/data/_overlays/wmx/iltlwp@gmail.com (1 files, 44.2K)
+- watch_history.jsonl | 44.2K 1223L 12-29
+
+## media/data/_social_state/_quarantine (3 files, 5.4K)
+- instagram_cookies.json | 564B 16L 12-14 | json:dict(cookies,platform)
+- instagram_cookies.txt | 905B 12L 12-13
+- reddit_cookies.20261217T002954Z.json | 3.9K 30L 12-14 | json:dict(cookies,platform)
+
+## media/data/_staging/nsfw/catalog (1 files, 730B)
+- artifacts.json | 730B 29L 12-06 | json:dict(schema_version,bundle_version,published_at,+3)
+
+## media/data/_staging/nsfw/snapshots (1 files, 649B)
+- wmx_catalog.json.gz | 649B bin 12-06
+
+## media/data/_staging/sfw/catalog (1 files, 729B)
+- artifacts.json | 729B 29L 12-06 | json:dict(schema_version,bundle_version,published_at,+3)
+
+## media/data/_staging/sfw/snapshots (1 files, 649B)
+- wmx_catalog.json.gz | 649B bin 12-06
+
+## media/data/mutations (2 files, 520.9K)
+- sample_delta.jsonl | 338B 1L 12-14
+- wmx_delta.jsonl | 520.6K 1841L 12-29
+- [cache/archive] archive/ | 5 files, 266.5K (collapsed)
+
+## media/data/repo (2 files, 87B)
+- .gitignore | 11B 2L 12-18
+- README.md | 76B 1L 12-18
+
+## media/data/repo/sample/instagram (1 files, 70B)
+- khanyounotaria.json | 70B 5L 12-16 | json:dict(#,M,n)
+
+## media/data/repo/sample/video (2 files, 47.5K)
+- exh.json | 1.6K 71L 12-16 | json:dict(#,M,n)
+- pmv.json | 45.9K 1138L 12-16 | json:dict(#,M,n)
+
+## media/docs (10 files, 350.5K)
+- #HOWTO.md# | 749B bin 12-17
+- AGENTS.md | 6.1K 88L 12-26
+- CHANGELOG.md | 53.3K 848L 12-22
+- CLI.md | 9.8K 157L 12-26
+- DECISIONS.md | 11.7K 227L 12-16
+- DESIGN.md | 18.5K 276L 12-26
+- HOWTO.md | 716B 17L 12-26
+- IMPLEMENTATION.md | 4.4K 77L 12-26
+- INTERFACE.md | 243.6K 1853L 12-30
+- ROADMAP.md | 1.8K 33L 12-26
+
+## media/lib/python/mxy/media (1 files, 2.7K)
+- __init__.py | 2.7K 77L 12-26
+
+## media/lib/python/mxy/media/cli (15 files, 250.7K)
+- __init__.py | 310B 10L 12-26
+- CatalogCommands.py | 28.7K 722L 12-26 | ✓test; cls:CatalogCommands(8m)
+- CliDispatcher.py | 4.4K 111L 12-26 | ✓test; cls:CliDispatcher(3m)
+- CliParser.py | 22.3K 662L 12-26 | ✓test; cls:CliParser(2m)
+- CurationParser.py | 19.8K 613L 12-22 | ✓test; cls:CurationParser(5m)
+- DynStatusChecker.py | 14.7K 394L 12-26 | ✓test; cls:DynStatusChecker(5m)
+- GroupCurator.py | 29.3K 733L 12-26 | ✓test; cls:GroupCurator(11m)
+- GroupDateBackfiller.py | 8.5K 256L 12-26 | ✓test; cls:GroupDateBackfiller(5m)
+- GroupOrganizerCli.py | 17.7K 492L 12-26 | ✓test; cls:GroupOrganizerCli(8m)
+- PlaylistCommands.py | 21.8K 608L 12-26 | ✓test; cls:PlaylistCommands(7m)
+- PlaylistPipelineBuilder.py | 22.1K 617L 12-26 | ✓test; cls:PlaylistPipelineBuilder(9m)
+- PlaylistStreamDistributor.py | 14.3K 415L 12-26 | ✓test; cls:PlaylistStreamDistributor(8m)
+- ReposAdminCli.py | 12.9K 374L 12-26 | ✓test; cls:ReposAdminCli(6m)
+- ServerCommands.py | 8.1K 230L 12-26 | ✓test; cls:ServerCommands(3m)
+- SocialCommands.py | 25.9K 684L 12-26 | ✓test; cls:SocialCommands(8m)
+
+## media/lib/python/mxy/media/extract (9 files, 102.2K)
+- __init__.py | 309B 10L 12-26
+- ExtractionResult.py | 21.8K 618L 12-26 | ✓test; cls:ExtractionResult(8m)
+- ExtractorRegistry.py | 7.4K 204L 12-26 | ✓test; cls:ExtractorRegistry(5m)
+- HtmlPageParser.py | 16.5K 489L 12-26 | ✓test; cls:HtmlPageParser(15m)
+- HttpFetcher.py | 7.8K 201L 12-14 | ✓test; cls:HttpFetcher(6m)
+- MediaSizeProber.py | 15.1K 440L 12-26 | ✓test; cls:MediaSizeProber(4m)
+- SiteExtractor.py | 4.1K 118L 12-15 | ✓test; cls:SiteExtractor(4m)
+- StreamVariant.py | 10.0K 292L 12-26 | ✓test; cls:StreamVariant(8m)
+- YtDlpAdapter.py | 19.2K 535L 12-22 | ✓test; cls:_QuietYtDlpLogger(4m),YtDlpAdapter(7m)
+
+## media/lib/python/mxy/media/model (19 files, 311.7K)
+- __init__.py | 310B 10L 12-26
+- CrossGroupRefLinker.py | 15.4K 400L 12-26 | ✓test; cls:CrossGroupRefLinker(4m)
+- GroupOrganizer.py | 27.5K 733L 12-26 | ✓test; cls:GroupOrganizer(7m)
+- MediaBundleRef.py | 11.7K 345L 12-14 | ✓test; cls:MediaBundleRef(10m)
+- MediaDetail.py | 1.8K 52L 12-06 | ✓test; cls:MediaDetail(2m)
+- MediaEntity.py | 17.3K 489L 12-22 | ✓test; cls:MediaEntity(15m)
+- MediaGroup.py | 10.4K 284L 12-15 | ✓test; cls:MediaGroup(19m)
+- MediaIdentityMerger.py | 22.2K 582L 12-16 | ✓test; cls:MediaIdentityMerger(13m)
+- MediaLocation.py | 11.1K 333L 12-15 | ✓test; cls:MediaLocation(10m)
+- MediaPipelineEvaluator.py | 20.7K 584L 12-16 | ✓test; cls:MediaPipelineEvaluator(10m)
+- MediaPipelineLexer.py | 19.8K 502L 12-16 | ✓test; cls:MediaPipelineLexer(5m)
+- MediaPipelineMatcher.py | 13.2K 374L 12-16 | ✓test; cls:MediaPipelineMatcher(5m)
+- MediaPipelineParser.py | 22.2K 524L 12-16 | ✓test; cls:MediaPipelineParser(6m)
+- MediaPlaylist.py | 22.8K 613L 12-26 | ✓test; cls:MediaPlaylist(14m)
+- MediaRepository.py | 16.9K 461L 12-15 | ✓test; cls:MediaRepository(15m)
+- QueryEngine.py | 25.6K 742L 12-16 | ✓test; cls:QueryEngine(6m)
+- RepoHierarchyFixer.py | 27.3K 710L 12-26 | ✓test; cls:RepoHierarchyFixer(6m)
+- RepoUrlIndex.py | 19.3K 530L 12-26 | ✓test; cls:RepoUrlIndex(13m)
+- SubjectiveEntry.py | 6.2K 180L 12-14 | ✓test; cls:SubjectiveEntry(3m)
+
+## media/lib/python/mxy/media/of (7 files, 100.3K)
+- __init__.py | 304B 10L 12-26
+- OfCommands.py | 14.7K 403L 12-26 | ✓test; cls:OfCommands(4m)
+- OfConfigDoctor.py | 12.2K 346L 12-26 | ✓test; cls:OfConfigDoctor(9m)
+- OfScraperIndexer.py | 21.5K 605L 12-26 | ✓test; cls:OfScraperIndexer(8m)
+- OfUrlMigrator.py | 6.5K 187L 12-26 | ✓test; cls:OfUrlMigrator(4m)
+- SiteCanarySeeder.py | 25.4K 689L 12-26 | ✓test; cls:SiteCanarySeeder(7m)
+- WbwForumCrawler.py | 19.6K 487L 12-26 | ✓test; cls:WbwForumCrawler(10m)
+
+## media/lib/python/mxy/media/report (4 files, 20.7K)
+- __init__.py | 251B 7L 12-26
+- CliLog.py | 4.8K 153L 12-26 | ✓test; cls:CliLog(9m)
+- IngestProgress.py | 6.1K 196L 12-26 | ✓test; cls:IngestProgress(8m)
+- TableFormatter.py | 9.5K 250L 12-26 | ✓test; cls:TableFormatter(6m)
+
+## media/lib/python/mxy/media/server (23 files, 357.3K)
+- __init__.py | 308B 10L 12-26
+- AuthService.py | 13.2K 339L 12-26 | ✓test; cls:AuthService(15m)
+- BorgActionBuilder.py | 7.4K 194L 12-26 | ✓test; cls:BorgActionBuilder(5m)
+- CatalogProjector.py | 18.3K 504L 12-26 | ✓test; cls:CatalogProjector(11m)
+- CdnExpiryTracker.py | 11.7K 322L 12-17 | ✓test; cls:CdnExpiryTracker(16m)
+- CloudRunDeployer.py | 20.4K 568L 12-26 | ✓test; cls:CloudRunDeployer(14m)
+- ControlServer.py | 30.3K 661L 12-26 | ✓test; cls:ControlServer(6m)
+- FallbackPlayerRenderer.py | 3.7K 110L 12-26 | ✓test; cls:FallbackPlayerRenderer(5m)
+- FarmDaemonServer.py | 23.5K 600L 12-26 | ✓test; cls:FarmDaemonServer(6m)
+- FarmMediaCache.py | 18.2K 500L 12-26 | ✓test; cls:FarmMediaCache(9m)
+- FarmSigner.py | 4.6K 130L 12-06 | ✓test; cls:FarmSigner(5m)
+- GroupUrlPrewarmer.py | 20.5K 537L 12-26 | ✓test; cls:GroupUrlPrewarmer(5m)
+- LocalBlobResolver.py | 7.0K 187L 12-26 | ✓test; cls:LocalBlobResolver(2m)
+- LocalBlobStreamer.py | 8.7K 232L 12-26 | ✓test; cls:LocalBlobStreamer(5m)
+- MediaTelemetryRecorder.py | 12.5K 357L 12-26 | ✓test; cls:MediaTelemetryRecorder(5m)
+- PermalinkRefresher.py | 26.2K 692L 12-26 | ✓test; cls:PermalinkRefresher(13m)
+- PlaybackResolver.py | 30.8K 732L 12-26 | ✓test; cls:PlaybackResolver(10m)
+- RuntimeProfile.py | 17.7K 457L 12-26 | ✓test; cls:RuntimeProfile(9m)
+- SiteUrlTtlPolicy.py | 8.4K 241L 12-26 | ✓test; cls:SiteUrlTtlPolicy(8m)
+- SocialProxyStreamer.py | 30.1K 689L 12-26 | ✓test; cls:SocialProxyStreamer(10m)
+- StateEngine.py | 28.5K 732L 12-26 | ✓test; cls:StateEngine(16m)
+- WarmUrlRouteHandler.py | 2.4K 73L 12-17 | ✓test; cls:WarmUrlRouteHandler(2m)
+- WebShellGenerator.py | 13.0K 327L 12-26 | ✓test; cls:WebShellGenerator(2m)
+
+## media/lib/python/mxy/media/sites (19 files, 258.7K)
+- __init__.py | 438B 12L 12-26
+- AuthenticationError.py | 2.2K 62L 12-13 | ✓test; cls:AuthenticationError(2m)
+- BlacktowhiteExtractor.py | 18.7K 505L 12-26 | ✓test; cls:BlacktowhiteExtractor(6m)
+- BrowserCookieExtractor.py | 9.2K 249L 12-26 | ✓test; cls:BrowserCookieExtractor(4m)
+- BunkrExtractor.py | 22.2K 609L 12-26 | ✓test; cls:BunkrExtractor(8m)
+- CanaryHealthAdapter.py | 11.2K 291L 12-26 | ✓test; cli; cls:CanaryHealthAdapter(5m)
+- EpornerExtractor.py | 15.0K 391L 12-26 | ✓test; cls:EpornerExtractor(4m)
+- EromeExtractor.py | 18.7K 514L 12-26 | ✓test; cls:EromeExtractor(6m)
+- LiteroticaExtractor.py | 9.6K 245L 12-26 | ✓test; cls:LiteroticaExtractor(1m)
+- PornhubExtractor.py | 14.6K 384L 12-26 | ✓test; cls:PornhubExtractor(4m)
+- RedgifsExtractor.py | 14.9K 404L 12-26 | ✓test; cls:RedgifsExtractor(5m)
+- RedtubeExtractor.py | 7.3K 197L 12-26 | ✓test; cls:RedtubeExtractor(1m)
+- SiteCanarySummary.py | 7.7K 209L 12-26 | ✓test; cls:SiteCanarySummary(4m)
+- SiteCanaryVerifier.py | 26.5K 717L 12-26 | ✓test; cls:SiteCanaryVerifier(14m)
+- TiktokConnector.py | 27.7K 718L 12-26 | ✓test; cls:TiktokConnector(8m)
+- TubeHtmlExtractor.py | 11.0K 298L 12-26 | ✓test; cls:TubeHtmlExtractor(1m)
+- WhatboyswantExtractor.py | 19.8K 532L 12-26 | ✓test; cls:WhatboyswantExtractor(8m)
+- XhamsterExtractor.py | 14.9K 401L 12-26 | ✓test; cls:XhamsterExtractor(3m)
+- XvideosExtractor.py | 7.2K 197L 12-26 | ✓test; cls:XvideosExtractor(2m)
+
+## media/lib/python/mxy/media/social (22 files, 356.5K)
+- __init__.py | 307B 10L 12-26
+- BlobDedupStore.py | 8.0K 228L 12-26 | ✓test; cls:BlobDedupStore(6m)
+- CookieVault.py | 10.9K 302L 12-26 | ✓test; cls:CookieVault(12m)
+- IgGuestTokenCache.py | 7.5K 209L 12-26 | ✓test; cls:IgGuestTokenCache(10m)
+- InstagramApiTransport.py | 15.7K 417L 12-26 | ✓test; cls:InstagramApiTransport(11m)
+- InstagramBrowserInterceptor.py | 27.4K 721L 12-26 | ✓test; cls:InstagramBrowserInterceptor(11m)
+- InstagramConnector.py | 27.4K 721L 12-26 | ✓test; cls:InstagramConnector(8m)
+- InstagramHtmlParser.py | 6.7K 192L 12-26 | ✓test; cls:InstagramHtmlParser(3m)
+- InstagramPostResolver.py | 28.4K 669L 12-26 | ✓test; cls:InstagramPostResolver(11m)
+- RedditApiTransport.py | 26.6K 694L 12-26 | ✓test; cls:RedditApiTransport(13m)
+- RedditExtractor.py | 29.7K 730L 12-26 | ✓test; cls:RedditExtractor(9m)
+- RedgifsApiTransport.py | 17.1K 468L 12-26 | ✓test; cls:RedgifsApiTransport(6m)
+- RedgifsSocialConnector.py | 18.6K 489L 12-26 | ✓test; cls:RedgifsSocialConnector(6m)
+- SiteGroupRouter.py | 8.8K 233L 12-26 | ✓test; cls:SiteGroupRouter(7m)
+- SocialAsset.py | 5.8K 169L 12-26 | ✓test; cls:SocialAsset(4m)
+- SocialConnector.py | 3.9K 114L 12-26 | ✓test; cls:SocialConnector(8m)
+- SocialIngestor.py | 27.0K 717L 12-26 | ✓test; cls:SocialIngestor(7m)
+- SocialMediaHydrator.py | 13.0K 340L 12-26 | ✓test; cls:SocialMediaHydrator(8m)
+- SocialPost.py | 14.4K 398L 12-26 | ✓test; cls:SocialPost(8m)
+- SocialProfile.py | 4.7K 130L 12-13 | ✓test; cls:SocialProfile(3m)
+- SocialRateGuard.py | 22.0K 582L 12-17 | ✓test; cls:SocialRateGuard(15m)
+- StatelessIgResolver.py | 32.5K 741L 12-26 | ✓test; cls:StatelessIgResolver(9m)
+
+## media/lib/python/mxy/media/storage (11 files, 137.9K)
+- __init__.py | 309B 10L 12-26
+- BlobBackend.py | 3.0K 85L 12-26 | ✓test; cls:BlobBackend(6m)
+- DynamicUrlCache.py | 11.0K 331L 12-26 | ✓test; cls:DynamicUrlCache(12m)
+- LocalConfigLoader.py | 12.4K 334L 12-26 | ✓test; cls:LocalConfigLoader(8m)
+- MutationJournal.py | 17.1K 485L 12-26 | ✓test; cls:MutationJournal(6m)
+- OpsecAuditor.py | 17.6K 486L 12-26 | ✓test; cls:OpsecAuditor(8m)
+- Paths.py | 14.2K 393L 12-26 | ✓test; cls:Paths(16m)
+- SnapshotStore.py | 5.8K 158L 12-26 | ✓test; cls:SnapshotStore(5m)
+- UserOverlayStore.py | 20.1K 542L 12-26 | ✓test; cls:UserOverlayStore(10m)
+- V3Codec.py | 22.4K 595L 12-26 | ✓test; cls:V3Codec(13m)
+- WatchHistoryStore.py | 13.9K 396L 12-15 | ✓test; cls:WatchHistoryStore(10m)
+
+## media/lib/python/mxy/media/tubes (6 files, 59.7K)
+- __init__.py | 307B 10L 12-26
+- KvsUrlDecoder.py | 13.7K 345L 12-26 | ✓test; cls:KvsUrlDecoder(9m)
+- PmvhavenExtractor.py | 13.4K 373L 12-26 | ✓test; cls:PmvhavenExtractor(5m)
+- PorntokExtractor.py | 13.7K 363L 12-26 | ✓test; cls:PorntokExtractor(4m)
+- XmorexExtractor.py | 8.1K 222L 12-26 | ✓test; cls:XmorexExtractor(3m)
+- YoujizzExtractor.py | 10.6K 292L 12-26 | ✓test; cls:YoujizzExtractor(6m)
+
+## media/lib/python/mxy/media/ui (12 files, 258.6K)
+- __init__.py | 304B 10L 12-26
+- ClassicIndexRenderer.py | 29.3K 621L 12-26 | ✓test; cls:ClassicIndexRenderer(6m)
+- ClassicMultiViewJs.py | 11.1K 207L 12-15 | ✓test; cls:ClassicMultiViewJs(3m)
+- ClassicPlaylistBreakerJs.py | 8.8K 184L 12-16 | ✓test; cls:ClassicPlaylistBreakerJs(5m)
+- ClassicPlaylistStageJs.py | 44.5K 729L 12-16 | ✓test; cls:ClassicPlaylistStageJs(7m)
+- ClassicShortcutMap.py | 13.1K 309L 12-15 | ✓test; cls:ClassicShortcutMap(3m)
+- ClassicTabRecorderJs.py | 7.4K 161L 12-15 | ✓test; cls:ClassicTabRecorderJs(2m)
+- ClassicVideoPoolJs.py | 23.1K 432L 12-22 | ✓test; cls:ClassicVideoPoolJs(2m)
+- ClassicViewDomRenderer.py | 29.7K 705L 12-22 | ✓test; cls:ClassicViewDomRenderer(5m)
+- ClassicViewRuntimeJs.py | 43.3K 648L 12-26 | ✓test; cls:ClassicViewRuntimeJs(1m)
+- ClassicViewStageJs.py | 36.8K 610L 12-22 | ✓test; cls:ClassicViewStageJs(3m)
+- HtmlTagBuilder.py | 11.2K 322L 12-14 | ✓test; cls:HtmlTagBuilder(9m)
+
+## media/tests/fixtures/instagram (1 files, 4.0K)
+- paginated_feed_v1.json | 4.0K 160L 12-13 | json:dict(web_profile_info,feed_page_1,feed_page_2)
+
+## media/tests/fixtures/reddit (3 files, 9.3K)
+- saved_and_embeds.json | 2.6K 84L 12-13 | json:dict(kind,data)
+- subreddit_listing.json | 2.9K 87L 12-13 | json:dict(kind,data)
+- user_submitted.json | 3.8K 123L 12-13 | json:dict(kind,data)
+
+## media/tests/fixtures/sites/blacktowhite (1 files, 973B)
+- media_sample.html | 973B 23L 12-16
+
+## media/tests/fixtures/sites/bunkr (1 files, 1.0K)
+- album_sample.html | 1.0K 32L 12-16
+
+## media/tests/fixtures/sites/eporner (1 files, 2.0K)
+- watch_sample.html | 2.0K 52L 12-14
+
+## media/tests/fixtures/sites/erome (1 files, 2.1K)
+- album_sample.html | 2.1K 53L 12-16
+
+## media/tests/fixtures/sites/pmvhaven (1 files, 1.2K)
+- watch_sample.html | 1.2K 27L 12-15
+
+## media/tests/fixtures/sites/porntok (1 files, 1.6K)
+- watch_sample.html | 1.6K 41L 12-15
+
+## media/tests/fixtures/sites/tube_html (1 files, 2.7K)
+- xxthots_spa_samples.html | 2.7K 44L 12-15
+
+## media/tests/fixtures/sites/whatboyswant (2 files, 2.1K)
+- babe_gallery_sample.html | 1.5K 33L 12-14
+- video_embed_sample.html | 598B 16L 12-14
+
+## media/tests/fixtures/sites/xmorex (1 files, 1.4K)
+- watch_sample.html | 1.4K 22L 12-15
+
+## media/tests/fixtures/sites/youjizz (1 files, 1.1K)
+- watch_sample.html | 1.1K 13L 12-15
+
+## media/tests/fixtures/tiktok (1 files, 2.9K)
+- creator_feed_and_photo.json | 2.9K 100L 12-13 | json:dict(platform,user,itemList)
+
+## media/tests/python/mxy/media (1 files, 585B)
+- __init__.py | 585B 16L 12-26
+
+## media/tests/python/mxy/media/cli (15 files, 263.4K)
+- __init__.py | 788B 22L 12-26
+- TestCatalogCommands.py | 34.6K 749L 12-26 | cli; cls:TestCatalogCommands(14m)
+- TestCliDispatcher.py | 20.7K 482L 12-26 | cli; cls:TestCliDispatcher(12m)
+- TestCliParser.py | 25.3K 713L 12-26 | cli; cls:TestCliParser(14m)
+- TestCurationParser.py | 16.4K 486L 12-26 | cli; cls:TestCurationParser(9m)
+- TestDynStatusChecker.py | 11.5K 317L 12-26 | cli; cls:_StubExtractor(1m),TestDynStatusChecker(5m)
+- TestGroupCurator.py | 30.7K 749L 12-26 | cli; cls:_MockExtractor(1m),TestGroupCurator(12m)
+- TestGroupDateBackfiller.py | 9.1K 249L 12-26 | cli; cls:TestGroupDateBackfiller(4m)
+- TestGroupOrganizerCli.py | 25.5K 612L 12-26 | cli; cls:TestGroupOrganizerCli(10m)
+- TestPlaylistCommands.py | 21.0K 468L 12-26 | cli; cls:TestPlaylistCommands(9m)
+- TestPlaylistPipelineBuilder.py | 13.2K 355L 12-26 | cli; cls:TestPlaylistPipelineBuilder(7m)
+- TestPlaylistStreamDistributor.py | 6.1K 179L 12-26 | cli; cls:TestPlaylistStreamDistributor(5m)
+- TestReposAdminCli.py | 10.4K 270L 12-26 | cli; cls:TestReposAdminCli(5m)
+- TestServerCommands.py | 13.3K 333L 12-26 | cli; cls:TestServerCommands(6m)
+- TestSocialCommands.py | 24.8K 573L 12-26 | cli; cls:TestSocialCommands(12m)
+
+## media/tests/python/mxy/media/extract (9 files, 78.5K)
+- __init__.py | 796B 22L 12-26
+- TestExtractionResult.py | 16.9K 446L 12-26 | cli; cls:TestExtractionResult(12m)
+- TestExtractorRegistry.py | 10.4K 281L 12-26 | cli; cls:_HealthExtractor(1m),TestExtractorRegistry(6m)
+- TestHtmlPageParser.py | 9.0K 246L 12-26 | cli; cls:TestHtmlPageParser(15m)
+- TestHttpFetcher.py | 8.4K 235L 12-26 | cli; cls:TestHttpFetcher(9m)
+- TestMediaSizeProber.py | 8.0K 230L 12-26 | cli; cls:TestMediaSizeProber(5m)
+- TestSiteExtractor.py | 4.4K 125L 12-26 | cli; cls:_DummyExtractor(0m),_HtmlTubeExtractor(1m),+2
+- TestStreamVariant.py | 9.0K 238L 12-26 | cli; cls:TestStreamVariant(9m)
+- TestYtDlpAdapter.py | 11.6K 311L 12-26 | cli; cls:TestYtDlpAdapter(9m)
+
+## media/tests/python/mxy/media/model (19 files, 203.8K)
+- __init__.py | 792B 22L 12-26
+- TestCrossGroupRefLinker.py | 17.2K 455L 12-26 | cli; cls:TestCrossGroupRefLinker(9m)
+- TestGroupOrganizer.py | 22.4K 604L 12-26 | cli; cls:TestGroupOrganizer(10m)
+- TestMediaBundleRef.py | 6.4K 178L 12-26 | cli; cls:TestMediaBundleRef(7m)
+- TestMediaDetail.py | 1.9K 64L 12-26 | cli; cls:TestMediaDetail(2m)
+- TestMediaEntity.py | 13.9K 365L 12-26 | cli; cls:TestMediaEntity(18m)
+- TestMediaGroup.py | 10.5K 271L 12-26 | cli; cls:TestMediaGroup(18m)
+- TestMediaIdentityMerger.py | 15.5K 407L 12-26 | cli; cls:TestMediaIdentityMerger(8m)
+- TestMediaLocation.py | 7.1K 190L 12-26 | cli; cls:TestMediaLocation(10m)
+- TestMediaPipelineEvaluator.py | 12.9K 375L 12-26 | cli; cls:TestMediaPipelineEvaluator(7m)
+- TestMediaPipelineLexer.py | 3.8K 105L 12-26 | cli; cls:TestMediaPipelineLexer(5m)
+- TestMediaPipelineMatcher.py | 3.6K 101L 12-26 | cli; cls:TestMediaPipelineMatcher(4m)
+- TestMediaPipelineParser.py | 10.2K 279L 12-26 | cli; cls:TestMediaPipelineParser(11m)
+- TestMediaPlaylist.py | 12.1K 326L 12-26 | cli; cls:TestMediaPlaylist(7m)
+- TestMediaRepository.py | 11.4K 295L 12-26 | cli; cls:TestMediaRepository(14m)
+- TestQueryEngine.py | 25.0K 743L 12-26 | cli; cls:TestQueryEngine(13m)
+- TestRepoHierarchyFixer.py | 11.7K 300L 12-26 | cli; cls:TestRepoHierarchyFixer(8m)
+- TestRepoUrlIndex.py | 13.6K 363L 12-26 | cli; cls:TestRepoUrlIndex(8m)
+- TestSubjectiveEntry.py | 3.9K 112L 12-26 | cli; cls:TestSubjectiveEntry(4m)
+
+## media/tests/python/mxy/media/of (6 files, 55.9K)
+- TestOfCommands.py | 10.3K 281L 12-26 | cli; cls:TestOfCommands(4m)
+- TestOfConfigDoctor.py | 5.2K 141L 12-26 | cli; cls:TestOfConfigDoctor(4m)
+- TestOfScraperIndexer.py | 11.5K 288L 12-26 | cli; cls:TestOfScraperIndexer(6m)
+- TestOfUrlMigrator.py | 8.7K 238L 12-26 | cli; cls:TestOfUrlMigrator(4m)
+- TestSiteCanarySeeder.py | 12.6K 323L 12-26 | cli; cls:TestSiteCanarySeeder(4m)
+- TestWbwForumCrawler.py | 7.5K 196L 12-26 | cli; cls:TestWbwForumCrawler(3m)
+
+## media/tests/python/mxy/media/report (3 files, 18.0K)
+- TestCliLog.py | 5.8K 170L 12-26 | cli; cls:TestCliLog(8m)
+- TestIngestProgress.py | 5.7K 170L 12-26 | cli; cls:TestIngestProgress(7m)
+- TestTableFormatter.py | 6.5K 193L 12-26 | cli; cls:TestTableFormatter(6m)
+
+## media/tests/python/mxy/media/server (23 files, 319.8K)
+- __init__.py | 805B 25L 12-26
+- TestAuthService.py | 12.7K 307L 12-26 | cli; cls:TestAuthService(15m)
+- TestBorgActionBuilder.py | 5.8K 147L 12-26 | cli; cls:TestBorgActionBuilder(3m)
+- TestCatalogProjector.py | 18.3K 472L 12-26 | cli; cls:TestCatalogProjector(11m)
+- TestCdnExpiryTracker.py | 8.6K 214L 12-26 | cli; cls:TestCdnExpiryTracker(10m)
+- TestCloudRunDeployer.py | 19.5K 497L 12-26 | cli; cls:TestCloudRunDeployer(15m)
+- TestControlServer.py | 37.9K 707L 12-26 | cli; cls:TestControlServer(18m)
+- TestFallbackPlayerRenderer.py | 6.9K 180L 12-26 | cli; cls:TestFallbackPlayerRenderer(5m)
+- TestFarmDaemonServer.py | 12.9K 319L 12-26 | cli; cls:TestFarmDaemonServer(8m)
+- TestFarmMediaCache.py | 8.8K 229L 12-26 | cli; cls:TestFarmMediaCache(9m)
+- TestFarmSigner.py | 4.3K 132L 12-26 | cli; cls:TestFarmSigner(5m)
+- TestGroupUrlPrewarmer.py | 21.3K 552L 12-26 | cli; cls:TestGroupUrlPrewarmer(13m)
+- TestLocalBlobResolver.py | 4.1K 121L 12-26 | cli; cls:TestLocalBlobResolver(2m)
+- TestLocalBlobStreamer.py | 6.7K 186L 12-26 | cli; cls:TestLocalBlobStreamer(4m)
+- TestMediaTelemetryRecorder.py | 10.1K 284L 12-26 | cli; cls:TestMediaTelemetryRecorder(6m)
+- TestPermalinkRefresher.py | 19.5K 531L 12-26 | cli; cls:_EmptyPostConnector(1m),TestPermalinkRefresher(14m)
+- TestPlaybackResolver.py | 30.3K 748L 12-26 | cli; cls:TestPlaybackResolver(13m)
+- TestRuntimeProfile.py | 9.2K 222L 12-26 | cli; cls:TestRuntimeProfile(8m)
+- TestSiteUrlTtlPolicy.py | 5.1K 135L 12-26 | cli; cls:TestSiteUrlTtlPolicy(8m)
+- TestSocialProxyStreamer.py | 32.3K 679L 12-26 | cli; cls:TestSocialProxyStreamer(20m)
+- TestStateEngine.py | 32.3K 749L 12-26 | cli; cls:TestStateEngine(25m)
+- TestWarmUrlRouteHandler.py | 8.3K 218L 12-26 | cli; cls:TestWarmUrlRouteHandler(7m)
+- TestWebShellGenerator.py | 4.2K 116L 12-26 | cli; cls:TestWebShellGenerator(3m)
+
+## media/tests/python/mxy/media/sites (18 files, 139.6K)
+- TestAuthenticationError.py | 2.3K 68L 12-26 | cli; cls:TestAuthenticationError(2m)
+- TestBlacktowhiteExtractor.py | 8.5K 223L 12-26 | cli; cls:TestBlacktowhiteExtractor(6m)
+- TestBrowserCookieExtractor.py | 6.5K 175L 12-26 | cli; cls:TestBrowserCookieExtractor(4m)
+- TestBunkrExtractor.py | 8.0K 218L 12-26 | cli; cls:TestBunkrExtractor(6m)
+- TestCanaryHealthAdapter.py | 12.5K 308L 12-26 | cli; cls:_StubVerifier(1m),TestCanaryHealthAdapter(5m)
+- TestEpornerExtractor.py | 9.6K 259L 12-26 | cli; cls:TestEpornerExtractor(8m)
+- TestEromeExtractor.py | 7.5K 189L 12-26 | cli; cls:TestEromeExtractor(7m)
+- TestLiteroticaExtractor.py | 3.7K 109L 12-26 | cli; cls:TestLiteroticaExtractor(2m)
+- TestPornhubExtractor.py | 7.4K 211L 12-26 | cli; cls:TestPornhubExtractor(6m)
+- TestRedgifsExtractor.py | 6.6K 166L 12-26 | cli; cls:TestRedgifsExtractor(4m)
+- TestRedtubeExtractor.py | 3.0K 99L 12-26 | cli; cls:TestRedtubeExtractor(1m)
+- TestSiteCanarySummary.py | 12.6K 315L 12-26 | cli; cls:TestSiteCanarySummary(5m)
+- TestSiteCanaryVerifier.py | 18.4K 456L 12-26 | cli; cls:TestSiteCanaryVerifier(6m)
+- TestTiktokConnector.py | 11.4K 296L 12-26 | cli; cls:TestTiktokConnector(7m)
+- TestTubeHtmlExtractor.py | 7.1K 203L 12-26 | cli; cls:TestTubeHtmlExtractor(4m)
+- TestWhatboyswantExtractor.py | 5.2K 142L 12-26 | cli; cls:TestWhatboyswantExtractor(3m)
+- TestXhamsterExtractor.py | 6.6K 182L 12-26 | cli; cls:TestXhamsterExtractor(5m)
+- TestXvideosExtractor.py | 2.8K 81L 12-26 | cli; cls:TestXvideosExtractor(2m)
+
+## media/tests/python/mxy/media/social (21 files, 262.8K)
+- TestBlobDedupStore.py | 3.9K 104L 12-26 | cli; cls:TestBlobDedupStore(4m)
+- TestCookieVault.py | 6.7K 173L 12-26 | cli; cls:TestCookieVault(5m)
+- TestIgGuestTokenCache.py | 4.8K 118L 12-26 | cli; cls:TestIgGuestTokenCache(7m)
+- TestInstagramApiTransport.py | 9.2K 244L 12-26 | cli; cls:TestInstagramApiTransport(8m)
+- TestInstagramBrowserInterceptor.py | 16.2K 419L 12-26 | cli; cls:TestInstagramBrowserInterceptor(7m)
+- TestInstagramConnector.py | 30.6K 749L 12-26 | cli; cls:TestInstagramConnector(15m)
+- TestInstagramHtmlParser.py | 3.9K 112L 12-26 | cli; cls:TestInstagramHtmlParser(3m)
+- TestInstagramPostResolver.py | 19.8K 503L 12-26 | cli; cls:TestInstagramPostResolver(11m)
+- TestRedditApiTransport.py | 11.4K 274L 12-26 | cli; cls:TestRedditApiTransport(7m)
+- TestRedditExtractor.py | 23.5K 625L 12-26 | cli; cls:TestRedditExtractor(13m)
+- TestRedgifsApiTransport.py | 11.7K 316L 12-26 | cli; cls:TestRedgifsApiTransport(8m)
+- TestRedgifsSocialConnector.py | 12.9K 323L 12-26 | cli; cls:TestRedgifsSocialConnector(9m)
+- TestSiteGroupRouter.py | 8.1K 234L 12-26 | cli; cls:TestSiteGroupRouter(8m)
+- TestSocialAsset.py | 5.6K 152L 12-26 | cli; cls:TestSocialAsset(4m)
+- TestSocialConnector.py | 4.4K 127L 12-26 | cli; cls:_DummyConnector(3m),TestSocialConnector(4m)
+- TestSocialIngestor.py | 34.1K 735L 12-26 | cli; cls:TestSocialIngestor(17m)
+- TestSocialMediaHydrator.py | 5.4K 149L 12-26 | cli; cls:TestSocialMediaHydrator(2m)
+- TestSocialPost.py | 12.1K 322L 12-26 | cli; cls:TestSocialPost(7m)
+- TestSocialProfile.py | 3.0K 89L 12-26 | cli; cls:TestSocialProfile(2m)
+- TestSocialRateGuard.py | 16.0K 418L 12-26 | cli; cls:_TooManyRedirectsError(0m),TestSocialRateGuard(16m)
+- TestStatelessIgResolver.py | 19.6K 479L 12-26 | cli; cls:TestStatelessIgResolver(14m)
+
+## media/tests/python/mxy/media/storage (11 files, 108.0K)
+- __init__.py | 807B 25L 12-26
+- TestBlobBackend.py | 6.7K 177L 12-26 | cli; cls:TestBlobBackend(5m)
+- TestDynamicUrlCache.py | 11.0K 294L 12-26 | cli; cls:TestDynamicUrlCache(13m)
+- TestLocalConfigLoader.py | 10.8K 276L 12-26 | cli; cls:TestLocalConfigLoader(9m)
+- TestMutationJournal.py | 10.6K 270L 12-26 | cli; cls:TestMutationJournal(8m)
+- TestOpsecAuditor.py | 8.4K 213L 12-26 | cli; cls:TestOpsecAuditor(6m)
+- TestPaths.py | 12.6K 310L 12-26 | cli; cls:TestPaths(16m)
+- TestSnapshotStore.py | 5.0K 127L 12-26 | cli; cls:TestSnapshotStore(5m)
+- TestUserOverlayStore.py | 12.4K 319L 12-26 | cli; cls:TestUserOverlayStore(8m)
+- TestV3Codec.py | 24.0K 604L 12-26 | cli; cls:TestV3Codec(17m)
+- TestWatchHistoryStore.py | 5.7K 150L 12-26 | cli; cls:TestWatchHistoryStore(5m)
+
+## media/tests/python/mxy/media/tubes (5 files, 22.7K)
+- TestKvsUrlDecoder.py | 3.8K 92L 12-26 | cli; cls:TestKvsUrlDecoder(3m)
+- TestPmvhavenExtractor.py | 5.0K 142L 12-26 | cli; cls:TestPmvhavenExtractor(3m)
+- TestPorntokExtractor.py | 4.5K 126L 12-26 | cli; cls:TestPorntokExtractor(3m)
+- TestXmorexExtractor.py | 4.4K 128L 12-26 | cli; cls:TestXmorexExtractor(3m)
+- TestYoujizzExtractor.py | 5.0K 149L 12-26 | cli; cls:TestYoujizzExtractor(3m)
+
+## media/tests/python/mxy/media/ui (11 files, 77.7K)
+- TestClassicIndexRenderer.py | 6.1K 178L 12-26 | cli; cls:TestClassicIndexRenderer(6m)
+- TestClassicMultiViewJs.py | 3.4K 90L 12-26 | cli; cls:TestClassicMultiViewJs(3m)
+- TestClassicPlaylistBreakerJs.py | 4.0K 109L 12-26 | cli; cls:TestClassicPlaylistBreakerJs(4m)
+- TestClassicPlaylistStageJs.py | 10.1K 244L 12-26 | cli; cls:TestClassicPlaylistStageJs(7m)
+- TestClassicShortcutMap.py | 9.0K 228L 12-26 | cli; cls:TestClassicShortcutMap(4m)
+- TestClassicTabRecorderJs.py | 3.3K 95L 12-26 | cli; cls:TestClassicTabRecorderJs(2m)
+- TestClassicVideoPoolJs.py | 7.6K 179L 12-26 | cli; cls:TestClassicVideoPoolJs(6m)
+- TestClassicViewDomRenderer.py | 8.0K 222L 12-26 | cli; cls:TestClassicViewDomRenderer(5m)
+- TestClassicViewRuntimeJs.py | 9.6K 228L 12-26 | cli; cls:TestClassicViewRuntimeJs(4m)
+- TestClassicViewStageJs.py | 12.7K 292L 12-26 | cli; cls:TestClassicViewStageJs(12m)
+- TestHtmlTagBuilder.py | 4.0K 116L 12-26 | cli; cls:TestHtmlTagBuilder(5m)
 
 ## node (5 files, 13.9K)
 - .gitignore | 546B 36L 12-27
@@ -2222,36 +4070,36 @@ Source: node/docs/INVENTORY.md
 - CHANGELOG.md | 2.4K 45L 12-24
 - CLI.md | 2.0K 34L 12-26
 - DESIGN.md | 18.4K 300L 12-27
-- INTERFACE.md | 38.6K 316L 12-27
+- INTERFACE.md | 38.6K 316L 12-30
 
 ## node/lib/python/mxy/node (11 files, 113.2K)
 - __init__.py | 401B 12L 12-26
-- AppFocusSampler.py | 9.8K 251L 12-19 | ✓test; cls:AppFocusSampler(5m:parseHidIdle,parseLsappinfo,parseOsascript,parseLinuxFocus,sample)
-- CliRunner.py | 12.6K 323L 12-26 | ✓test; cls:CliRunner(7m:buildParser,formatSample,formatDistill,formatStatus,runLint,run,main)
-- EpisodeDistiller.py | 18.7K 470L 12-19 | ✓test; cls:EpisodeDistiller(4m:emptyWatermark,episodeId,distill,toQsEvent)
-- HostLoadSampler.py | 10.6K 283L 12-19 | ✓test; cls:HostLoadSampler(8m:parseMeminfo,parseVmStat,parseDiskstats,parseIostat,sampleCpu,sampleMemory,sampleDisk,sample)
-- MonitorRunner.py | 10.7K 263L 12-26 | ✓test; cls:MonitorRunner(5m:resolveHost,sampleOnce,distill,watch,status)
-- NetFlowScanner.py | 16.6K 400L 12-19 | ✓test; cls:NetFlowScanner(9m:parseProcNetDev,parseNetstatIb,computeDeltas,classifyBind,parseSsOutput,parseLsofOutput,parseNetstatSock,diffListeners,+1)
-- Paths.py | 5.6K 159L 12-26 | ✓test; cls:Paths(12m:dataDir,docsDir,binDir,normalizeHost,localHost,rawDir,episodesDir,stateDir,+4)
-- ProcessScanner.py | 8.4K 227L 12-19 | ✓test; cls:ProcessScanner(5m:parsePsLine,parsePsOutput,scanProcfs,summarize,scan)
-- SecretScrubber.py | 9.2K 262L 12-19 | ✓test; cls:SecretScrubber(6m:redact,redactText,hasSecrets,normalizeExe,scrubCmdline,redactEnvMap)
-- SnapshotStore.py | 10.6K 274L 12-26 | ✓test; cls:SnapshotStore(11m:rawPath,episodePath,statePath,appendSnapshot,appendEpisodes,iterSnapshots,iterEpisodes,loadState,+3)
+- AppFocusSampler.py | 9.8K 251L 12-19 | ✓test; cls:AppFocusSampler(5m)
+- CliRunner.py | 12.6K 323L 12-26 | ✓test; cls:CliRunner(7m)
+- EpisodeDistiller.py | 18.7K 470L 12-19 | ✓test; cls:EpisodeDistiller(4m)
+- HostLoadSampler.py | 10.6K 283L 12-19 | ✓test; cls:HostLoadSampler(8m)
+- MonitorRunner.py | 10.7K 263L 12-26 | ✓test; cls:MonitorRunner(5m)
+- NetFlowScanner.py | 16.6K 400L 12-19 | ✓test; cls:NetFlowScanner(9m)
+- Paths.py | 5.6K 159L 12-26 | ✓test; cls:Paths(12m)
+- ProcessScanner.py | 8.4K 227L 12-19 | ✓test; cls:ProcessScanner(5m)
+- SecretScrubber.py | 9.2K 262L 12-19 | ✓test; cls:SecretScrubber(6m)
+- SnapshotStore.py | 10.6K 274L 12-26 | ✓test; cls:SnapshotStore(11m)
 
 ## node/lib/python/mxy/node/usbc (14 files, 202.6K)
 - __init__.py | 406B 12L 12-26
-- BenchRunner.py | 23.0K 657L 12-26 | ✓test; cls:BenchRunner(11m:registerItem,tareOutlet,probeLive,watchLive,runBench,scorecard,history,recordPinout,+3)
-- CableCatalog.py | 15.1K 406L 12-26 | ✓test; cls:CableCatalog(13m:catalogPath,runsPath,normalizeId,upsertItem,getItem,listItems,saveTare,loadTare,+5)
-- KasaMeter.py | 11.6K 312L 12-23 | ✓test; cls:KasaMeter(6m:xorEncode,xorDecode,listOutlets,readOutlet,tareBaseline,pollDelta)
-- LinuxUsbProbe.py | 12.8K 340L 12-24 | ✓test; cls:LinuxUsbProbe(4m:scanSysfs,parseLsusb,detectDowngrades,probe)
-- MacPdProbe.py | 20.9K 576L 12-24 | ✓test; cls:MacPdProbe(8m:parseCableVdo,parsePdoWord,parsePortState,parseIoregPd,parseSpPower,parseSpeedMbps,parseSpUsb,probe)
-- PinContinuityProfile.py | 16.7K 463L 12-24 | ✓test; cls:PinContinuityProfile(8m:normalizePin,normalizePins,presetPins,analyzeLanes,classify,buildProfile,extractLinkInfo,crossCheckLink)
-- PortCableMatrix.py | 25.9K 698L 12-26 | ✓test; cls:PortCableMatrix(7m:matrixPath,summarizeCell,sampleCell,loadFixture,runWalk,classifyMatrix,saveRun)
-- PowerEfficiencyCalc.py | 13.8K 391L 12-24 | ✓test; cls:PowerEfficiencyCalc(6m:gradeResistance,calcResistance,calcEfficiency,evaluatePair,summarizeCableResistance,summarizePairEfficiency)
-- PowerMath.py | 6.1K 170L 12-23 | ✓test; cls:PowerMath(8m:dcWatts,efficiency,voltageDrop,loopResistance,cableLoss,powerTier,linkTier,evaluate)
-- StorageBench.py | 6.4K 185L 12-23 | ✓test; cls:StorageBench(5m:validateTarget,tryNoCache,measureWrite,measureRead,run)
-- UsbcCli.py | 29.7K 710L 12-26 | ✓test; cls:UsbcCli(12m:buildParser,formatProbe,formatWatch,formatBench,formatScorecard,formatHistory,formatPinout,formatPairRun,+4)
-- UsbcFormatter.py | 9.1K 221L 12-26 | ✓test; cls:UsbcFormatter(3m:formatProbe,formatReport,formatMatrix)
-- UsbcWatch.py | 11.2K 305L 12-26 | ✓test; cls:UsbcWatch(4m:diffSample,formatRow,summarize,watch)
+- BenchRunner.py | 23.0K 657L 12-26 | ✓test; cls:BenchRunner(11m)
+- CableCatalog.py | 15.1K 406L 12-26 | ✓test; cls:CableCatalog(13m)
+- KasaMeter.py | 11.6K 312L 12-23 | ✓test; cls:KasaMeter(6m)
+- LinuxUsbProbe.py | 12.8K 340L 12-24 | ✓test; cls:LinuxUsbProbe(4m)
+- MacPdProbe.py | 20.9K 576L 12-24 | ✓test; cls:MacPdProbe(8m)
+- PinContinuityProfile.py | 16.7K 463L 12-24 | ✓test; cls:PinContinuityProfile(8m)
+- PortCableMatrix.py | 25.9K 698L 12-26 | ✓test; cls:PortCableMatrix(7m)
+- PowerEfficiencyCalc.py | 13.8K 391L 12-24 | ✓test; cls:PowerEfficiencyCalc(6m)
+- PowerMath.py | 6.1K 170L 12-23 | ✓test; cls:PowerMath(8m)
+- StorageBench.py | 6.4K 185L 12-23 | ✓test; cls:StorageBench(5m)
+- UsbcCli.py | 29.7K 710L 12-26 | ✓test; cls:UsbcCli(12m)
+- UsbcFormatter.py | 9.1K 221L 12-26 | ✓test; cls:UsbcFormatter(3m)
+- UsbcWatch.py | 11.2K 305L 12-26 | ✓test; cls:UsbcWatch(4m)
 
 ## node/tests/python/mxy/node (10 files, 71.7K)
 - TestAppFocusSampler.py | 5.7K 148L 12-26 | cli; cls:TestAppFocusSampler(10m)
@@ -2280,12 +4128,6 @@ Source: node/docs/INVENTORY.md
 - TestUsbcFormatter.py | 4.9K 132L 12-26 | cli; cls:TestUsbcFormatter(5m)
 - TestUsbcWatch.py | 6.8K 196L 12-26 | cli; cls:TestUsbcWatch(8m)
 
----
-
-## Project: qs
-
-Source: qs/docs/INVENTORY.md
-
 ## qs (6 files, 30.4K)
 - .gitignore | 1.7K 76L 12-27
 - LICENSE | 10.5K 190L 12-27
@@ -2309,12 +4151,12 @@ Source: qs/docs/INVENTORY.md
 - quota_calibration.json | 30.8K 1003L 12-15 | json:dict(schema_version,generated_at,accounts,+15)
 - [cache/archive] account/ | 5545 files, 3260.75M (collapsed)
 - [cache/archive] analysis/ | 1108 files, 75.18M (collapsed)
-- [cache/archive] bundles/ | 1721 files, 238.85M (collapsed)
+- [cache/archive] bundles/ | 1723 files, 239.22M (collapsed)
 - [cache/archive] hcip_chats/ | 244 files, 18.34M (collapsed)
 - [cache/archive] memory/ | 28 files, 41.2K (collapsed)
 - [cache/archive] portal_bundle/ | 23 files, 32.7K (collapsed)
 - [cache/archive] sprints/ | 1 files, 516B (collapsed)
-- [cache/archive] stream/ | 54487 files, 3697.81M (collapsed)
+- [cache/archive] stream/ | 54566 files, 3700.78M (collapsed)
 - [cache/archive] stream_cas/ | 241 files, 1221.42M (collapsed)
 
 ## qs/docs (12 files, 579.9K)
@@ -2325,7 +4167,7 @@ Source: qs/docs/INVENTORY.md
 - DECISIONS.md | 45.1K 837L 12-27
 - DESIGN.md | 51.4K 814L 12-27
 - IMPLEMENTATION.md | 5.7K 106L 12-26
-- INTERFACE.md | 349.5K 2765L 12-29
+- INTERFACE.md | 349.5K 2765L 12-30
 - ROADMAP.md | 2.1K 37L 12-26
 - STREAMS.md | 36.0K 644L 12-27
 - TKO_CHROME.md | 6.1K 117L 12-26
@@ -2340,166 +4182,166 @@ Source: qs/docs/INVENTORY.md
 
 ## qs/lib/python/mxy/qs (7 files, 52.1K)
 - __init__.py | 3.0K 83L 12-26 | cls:_ExportModule(0m)
-- PathMigrator.py | 6.6K 175L 12-19 | ✓test; cls:PathMigrator(4m:migrate,plan,autoMigrate,formatReport)
-- Paths.py | 16.8K 430L 12-27 | ✓test; cls:Paths(15m:lexicalRel,dataDir,docsDir,binDir,casRoot,accountDir,accounts,snapshotDir,+7)
-- ProviderSpec.py | 8.7K 224L 12-11 | ✓test; cls:ProviderSpec(8m:normalize,normFilter,normModelSlug,isLocalFarmModel,inferModelFromText,inferFromUrl,defaultChatUrl,shortCode)
-- ShimCleaner.py | 8.8K 219L 12-26 | ✓test; cls:ShimCleaner(6m:isShimFile,scanExternalImports,findTargets,clean,configureParser,runCli)
-- Stream.py | 8.1K 207L 12-26 | ✓test; cls:Stream(13m:validateTier,streamName,resolveAccount,resolveScope,streamDir,rawHostDir,interDir,dayLedger,+5)
+- PathMigrator.py | 6.6K 175L 12-19 | ✓test; cls:PathMigrator(4m)
+- Paths.py | 16.8K 430L 12-27 | ✓test; cls:Paths(15m)
+- ProviderSpec.py | 8.7K 224L 12-11 | ✓test; cls:ProviderSpec(8m)
+- ShimCleaner.py | 8.8K 219L 12-26 | ✓test; cls:ShimCleaner(6m)
+- Stream.py | 8.1K 207L 12-26 | ✓test; cls:Stream(13m)
 - WorkspacePaths.py | 147B 7L 12-26 | ✓test
 
 ## qs/lib/python/mxy/qs/cli (7 files, 106.1K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
 - ChatCmd.py | 25.6K 587L 12-27 | ✓test; cls:_ExplicitLimitAction(0m),_AliasSubparsers(1m),+1
-- MaintCmd.py | 15.4K 363L 12-26 | ✓test; cls:_VerbosityAction(0m),MaintCmd(6m:configMaint,configGet,runMigratePaths,runSprintPack,runMaint,runGet)
-- MemoryQuotaCmd.py | 7.1K 161L 12-26 | ✓test; cls:_AliasSubparsers(1m),MemoryQuotaCmd(4m:configMemory,configQuota,runMemory,runQuota)
-- QsCli.py | 18.2K 410L 12-27 | ✓test; cls:QsCli(6m:buildParser,buildLegacyParser,normalizeArgv,runClean,runLegacy,main)
-- StreamCmd.py | 26.3K 684L 12-26 | ✓test; cls:StreamCmd(9m:configureParser,buildStreams,collectStats,searchStreams,listStreams,formatBuild,formatStats,formatSearch,+1)
-- StreamRegistry.py | 10.9K 279L 12-26 | ✓test; cls:StreamRegistry(9m:discover,errors,listStreams,get,require,hostCliMap,allCliMap,instantiate,+1)
+- MaintCmd.py | 15.4K 363L 12-26 | ✓test; cls:_VerbosityAction(0m),MaintCmd(6m)
+- MemoryQuotaCmd.py | 7.1K 161L 12-26 | ✓test; cls:_AliasSubparsers(1m),MemoryQuotaCmd(4m)
+- QsCli.py | 18.2K 410L 12-27 | ✓test; cls:QsCli(6m)
+- StreamCmd.py | 26.3K 684L 12-26 | ✓test; cls:StreamCmd(9m)
+- StreamRegistry.py | 10.9K 279L 12-26 | ✓test; cls:StreamRegistry(9m)
 
 ## qs/lib/python/mxy/qs/daily (4 files, 38.8K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- DailyHtmlRenderer.py | 16.1K 370L 12-23 | ✓test; cls:DailyHtmlRenderer(5m:streamColor,formatTime,formatDuration,renderDay,renderIndex)
-- DailyTimelineCli.py | 8.4K 224L 12-26 | ✓test; cls:DailyTimelineCli(4m:configureParser,buildTimelines,formatReport,runCli)
-- DayTimelineLoader.py | 11.6K 301L 12-26 | ✓test; cls:DayTimelineLoader(5m:discoverStreams,listDates,normalizeEvent,loadDay,loadRange)
+- DailyHtmlRenderer.py | 16.1K 370L 12-23 | ✓test; cls:DailyHtmlRenderer(5m)
+- DailyTimelineCli.py | 8.4K 224L 12-26 | ✓test; cls:DailyTimelineCli(4m)
+- DayTimelineLoader.py | 11.6K 301L 12-26 | ✓test; cls:DayTimelineLoader(5m)
 
 ## qs/lib/python/mxy/qs/memory (5 files, 87.6K)
 - __init__.py | 310B 11L 12-26
-- MemoryHarvester.py | 21.7K 566L 12-26 | ✓test; cls:MemoryHarvester(7m:discoverTargets,inferProvenance,harvestMd,dedupRecords,harvestCorpus,configureParser,runCli)
-- MemoryRenderer.py | 22.2K 573L 12-26 | ✓test; cls:MemoryRenderer(7m:cleanText,extractSummary,scanSummaries,renderMemoryMd,renderStoriesMd,buildStoreParser,runStoreCli)
-- MemoryStore.py | 20.5K 542L 12-26 | ✓test; cls:MemoryStore(12m:cleanText,validateRecord,parsePayload,loadRecords,upsertRecords,archiveRecord,renderMemoryMd,renderStoriesMd,+4)
-- TwinCompiler.py | 22.9K 596L 12-26 | ✓test; cls:TwinCompiler(10m:projectTier,renderTimelineMd,renderValuesMd,renderModelsMd,renderStyleMd,renderPersonaMd,compileTier,compileAll,+2)
+- MemoryHarvester.py | 21.7K 566L 12-26 | ✓test; cls:MemoryHarvester(7m)
+- MemoryRenderer.py | 22.2K 573L 12-26 | ✓test; cls:MemoryRenderer(7m)
+- MemoryStore.py | 20.5K 542L 12-26 | ✓test; cls:MemoryStore(12m)
+- TwinCompiler.py | 22.9K 596L 12-26 | ✓test; cls:TwinCompiler(10m)
 
 ## qs/lib/python/mxy/qs/privacy (3 files, 31.0K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- PrivacyAuditor.py | 12.4K 298L 12-26 | ✓test; cls:PrivacyAuditor(5m:fromPaths,audit,formatReport,configureParser,runCli)
-- SensitivityClassifier.py | 16.0K 408L 12-27 | ✓test; cls:SensitivityClassifier(12m:fromPaths,normalizeTier,normalizeFilter,tierRank,isAllowed,templateConfig,classify,classifyTier,+4)
+- PrivacyAuditor.py | 12.4K 298L 12-26 | ✓test; cls:PrivacyAuditor(5m)
+- SensitivityClassifier.py | 16.0K 408L 12-27 | ✓test; cls:SensitivityClassifier(12m)
 
 ## qs/lib/python/mxy/qs/proto (8 files, 89.0K)
 - __init__.py | 1.3K 46L 12-26 | cls:_ProtoPackage(0m)
-- DayLedgerAdapter.py | 7.7K 208L 12-26 | ✓test; cls:DayLedgerAdapter(9m:isValidYmd,dayPath,existingPaths,loadDay,writeDay,appendDay,pruneDay,listDates,+1)
-- EntryCodec.py | 10.4K 310L 12-23 | ✓test; cls:EntryCodec(11m:formatDate,parseDate,escapeText,unescapeText,joinUrls,splitUrls,coerceValues,toEntryDict,+3)
-- EventFrameStore.py | 8.5K 240L 12-26 | ✓test; cls:EventFrameStore(7m:writeEvents,appendEvents,iterEvents,readEvents,verifyFile,convertJsonl,exportJsonl)
-- EventSchema.py | 18.3K 476L 12-26 | ✓test; cls:EventSchema(12m:messageClass,hasProtobuf,normalizeEvent,fromDayRecord,toDayRecord,residualKeys,encodePure,decodePure,+4)
-- EventWireCodec.py | 16.9K 440L 12-23 | ✓test; cls:EventWireCodec(9m:encodeVarint,decodeVarint,skipField,encodeDoubles,decodeDoubles,encodeWire,decodeWire,renderText,+1)
-- FrameCodec.py | 11.0K 309L 12-18 | ✓test; cls:FrameCodec(10m:isGzipPath,encodeVarint,decodeVarint,encodeFrame,encodeFrames,iterStream,readFrames,writeFrames,+2)
-- ProtoCli.py | 14.9K 371L 12-26 | ✓test; cls:ProtoCli(8m:defaultOutPath,discoverTargets,formatStatsTable,formatVerifyTable,auditResiduals,formatResiduals,configureParser,runCli)
+- DayLedgerAdapter.py | 7.7K 208L 12-26 | ✓test; cls:DayLedgerAdapter(9m)
+- EntryCodec.py | 10.4K 310L 12-23 | ✓test; cls:EntryCodec(11m)
+- EventFrameStore.py | 8.5K 240L 12-26 | ✓test; cls:EventFrameStore(7m)
+- EventSchema.py | 18.3K 476L 12-26 | ✓test; cls:EventSchema(12m)
+- EventWireCodec.py | 16.9K 440L 12-23 | ✓test; cls:EventWireCodec(9m)
+- FrameCodec.py | 11.0K 309L 12-18 | ✓test; cls:FrameCodec(10m)
+- ProtoCli.py | 14.9K 371L 12-26 | ✓test; cls:ProtoCli(8m)
 
 ## qs/lib/python/mxy/qs/streams (6 files, 63.3K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- BaseStreamCli.py | 6.4K 170L 12-26 | ✓test; cls:BaseStreamCli(9m:emitOutput,renderKvTable,formatDuration,resolveTz,formatHostScope,addHostIngestArgs,addHostStatsArgs,addHostSearchArgs,+1)
-- BaseTier1Store.py | 13.2K 357L 12-26 | ✓test; cls:BaseTier1Store(8m:watermarksPath,loadWatermarks,saveWatermarks,hasSha,readBySha,iterRecords,ingestSources,stats)
-- BaseTimelineStore.py | 5.8K 156L 12-26 | ✓test; cls:BaseTimelineStore(5m:daysDir,indexPath,loadIndex,writeIndex,resetLedgers)
-- HostLayout.py | 21.8K 599L 12-19 | ✓test; cls:HostLayout(10m:defaultHostRoot,resolveZone,parseMetaTs,parseV2Ts,emacsWatermarkKey,bashWatermarkKey,inferEmacsHost,inferBashMeta,+2)
-- HostStream.py | 13.5K 340L 12-26 | ✓test; cls:HostStream(9m:tier1Store,timelineStore,defaultSources,resolveSources,discoverHosts,getRaw,splitRaw,cleanRaw,+1)
+- BaseStreamCli.py | 6.4K 170L 12-26 | ✓test; cls:BaseStreamCli(9m)
+- BaseTier1Store.py | 13.2K 357L 12-26 | ✓test; cls:BaseTier1Store(8m)
+- BaseTimelineStore.py | 5.8K 156L 12-26 | ✓test; cls:BaseTimelineStore(5m)
+- HostLayout.py | 21.8K 599L 12-19 | ✓test; cls:HostLayout(10m)
+- HostStream.py | 13.5K 340L 12-26 | ✓test; cls:HostStream(9m)
 
 ## qs/lib/python/mxy/qs/streams/bash (8 files, 98.0K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- BashCli.py | 10.8K 269L 12-26 | ✓test; cls:BashCli(5m:formatIngest,formatStats,formatSearch,configureParser,runCli)
-- BashStream.py | 8.3K 220L 12-26 | ✓test; cls:BashStream(5m:tier1Store,timelineStore,cleanRaw,search,ingest)
-- CommandClassifier.py | 11.0K 310L 12-18 | ✓test; cls:CommandClassifier(4m:splitPipeline,stripWrappers,extractVerbs,classify)
-- HistoryParser.py | 24.0K 650L 12-26 | ✓test; cls:HistoryParser(10m:parseTimestamp,inferMeta,parseSessionHeader,parseMetaCommand,parseV2Line,buildRecord,iterStream,iterFile,+2)
-- SecretRedactor.py | 8.2K 249L 12-18 | ✓test; cls:SecretRedactor(4m:redact,redactText,hasSecrets,redactEnvMap)
-- Tier1Store.py | 8.9K 243L 12-26 | ✓test; cls:Tier1Store(3m:ingestFile,ingestSources,stats)
-- TimelineStore.py | 24.2K 601L 12-26 | ✓test; cls:TimelineStore(6m:recordToEvent,buildSessions,upsertRecords,rebuildIndex,search,stats)
+- BashCli.py | 10.8K 269L 12-26 | ✓test; cls:BashCli(5m)
+- BashStream.py | 8.3K 220L 12-26 | ✓test; cls:BashStream(5m)
+- CommandClassifier.py | 11.0K 310L 12-18 | ✓test; cls:CommandClassifier(4m)
+- HistoryParser.py | 24.0K 650L 12-26 | ✓test; cls:HistoryParser(10m)
+- SecretRedactor.py | 8.2K 249L 12-18 | ✓test; cls:SecretRedactor(4m)
+- Tier1Store.py | 8.9K 243L 12-26 | ✓test; cls:Tier1Store(3m)
+- TimelineStore.py | 24.2K 601L 12-26 | ✓test; cls:TimelineStore(6m)
 
 ## qs/lib/python/mxy/qs/streams/chrome (8 files, 145.0K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- ChromeCli.py | 16.1K 382L 12-26 | ✓test; cls:ChromeCli(7m:formatIngest,formatStats,formatSearch,buildParser,configureParser,runCli,main)
-- ChromeStream.py | 16.2K 395L 12-26 | ✓test; cls:ChromeStream(10m:resolveProfile,chromeRoot,discoverProfiles,interDir,tier1Store,timelineStore,getRaw,splitRaw,+2)
-- DwellStitcher.py | 22.9K 604L 12-19 | ✓test; cls:DwellStitcher(7m:dedupVisits,collapseAuthChains,synthesizeVisits,extractSearches,buildSessions,stitchAll,summarize)
-- HistoryReader.py | 29.2K 748L 12-19 | ✓test; cls:HistoryReader(15m:validateProfile,defaultChromeRoot,discoverProfiles,discoverLogs,parseTimestamp,dedupKey,parseLine,iterLogFile,+7)
-- Tier1Store.py | 22.1K 589L 12-26 | ✓test; cls:Tier1Store(12m:watermarksPath,fileSha256,loadWatermarks,saveWatermarks,loadFileWatermarks,saveFileWatermarks,ingestLogs,hasSha,+4)
-- TimelineStore.py | 27.4K 678L 12-26 | ✓test; cls:TimelineStore(10m:daysDir,indexPath,visitToEvent,searchToEvent,sessionToEvent,loadIndex,upsertRecords,rebuildIndex,+2)
-- UrlScrubber.py | 8.6K 270L 12-19 | ✓test; cls:UrlScrubber(5m:isSensitiveParam,isAuthRedirect,normalizeDomain,extractSearch,scrubUrl)
+- ChromeCli.py | 16.1K 382L 12-26 | ✓test; cls:ChromeCli(7m)
+- ChromeStream.py | 16.2K 395L 12-26 | ✓test; cls:ChromeStream(10m)
+- DwellStitcher.py | 22.9K 604L 12-19 | ✓test; cls:DwellStitcher(7m)
+- HistoryReader.py | 29.2K 748L 12-19 | ✓test; cls:HistoryReader(15m)
+- Tier1Store.py | 22.1K 589L 12-26 | ✓test; cls:Tier1Store(12m)
+- TimelineStore.py | 27.4K 678L 12-26 | ✓test; cls:TimelineStore(10m)
+- UrlScrubber.py | 8.6K 270L 12-19 | ✓test; cls:UrlScrubber(5m)
 
 ## qs/lib/python/mxy/qs/streams/emacs (8 files, 104.0K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- BufferScrubber.py | 17.6K 463L 12-26 | ✓test; cls:BufferScrubber(8m:scrubBuffer,scrubPath,scrubCommand,scrubHeading,scrubTramp,inferProject,classifyMode,scrubEntry)
-- DwellSynthesizer.py | 24.1K 608L 12-19 | ✓test; cls:DwellSynthesizer(4m:dedupRecords,clampIntervals,synthesize,summarizeDwell)
-- EmacsCli.py | 10.8K 267L 12-26 | ✓test; cls:EmacsCli(5m:formatIngest,formatStats,formatSearch,configureParser,runCli)
-- EmacsLogReader.py | 19.0K 526L 12-26 | ✓test; cls:EmacsLogReader(10m:normEvent,parseTimestamp,inferMeta,parseV2Line,parseLine,buildRecord,iterStream,iterFile,+2)
-- EmacsStream.py | 7.2K 200L 12-26 | ✓test; cls:EmacsStream(4m:tier1Store,timelineStore,search,ingest)
-- Tier1Store.py | 6.6K 183L 12-26 | ✓test; cls:Tier1Store(2m:ingestFile,ingestSources)
-- TimelineStore.py | 16.0K 385L 12-26 | ✓test; cls:TimelineStore(5m:focusToEvent,upsertRecords,rebuildIndex,search,stats)
+- BufferScrubber.py | 17.6K 463L 12-26 | ✓test; cls:BufferScrubber(8m)
+- DwellSynthesizer.py | 24.1K 608L 12-19 | ✓test; cls:DwellSynthesizer(4m)
+- EmacsCli.py | 10.8K 267L 12-26 | ✓test; cls:EmacsCli(5m)
+- EmacsLogReader.py | 19.0K 526L 12-26 | ✓test; cls:EmacsLogReader(10m)
+- EmacsStream.py | 7.2K 200L 12-26 | ✓test; cls:EmacsStream(4m)
+- Tier1Store.py | 6.6K 183L 12-26 | ✓test; cls:Tier1Store(2m)
+- TimelineStore.py | 16.0K 385L 12-26 | ✓test; cls:TimelineStore(5m)
 
 ## qs/lib/python/mxy/qs/streams/food (6 files, 44.7K)
 - __init__.py | 1.7K 50L 12-26 | cls:_FoodPkgModule(0m)
-- FoodCli.py | 10.6K 264L 12-26 | ✓test; cls:FoodCli(7m:configureParser,buildParser,formatIngest,formatStats,formatSearch,runCli,main)
-- FoodExportReader.py | 9.8K 270L 12-22 | ✓test; cls:FoodExportReader(6m:normScope,toUtcIso,parseLine,readFromOffset,readFile,discoverFiles)
-- FoodStream.py | 7.4K 207L 12-26 | ✓test; cls:FoodStream(8m:discoverSources,tier1Store,timelineStore,getRaw,splitRaw,cleanRaw,stats,search)
-- Tier1Store.py | 6.2K 172L 12-26 | ✓test; cls:Tier1Store(3m:recordsByScope,discoveredScopes,stats)
-- TimelineStore.py | 9.0K 230L 12-26 | ✓test; cls:TimelineStore(5m:recordToEvent,upsertRecords,rebuildIndex,stats,search)
+- FoodCli.py | 10.6K 264L 12-26 | ✓test; cls:FoodCli(7m)
+- FoodExportReader.py | 9.8K 270L 12-22 | ✓test; cls:FoodExportReader(6m)
+- FoodStream.py | 7.4K 207L 12-26 | ✓test; cls:FoodStream(8m)
+- Tier1Store.py | 6.2K 172L 12-26 | ✓test; cls:Tier1Store(3m)
+- TimelineStore.py | 9.0K 230L 12-26 | ✓test; cls:TimelineStore(5m)
 
 ## qs/lib/python/mxy/qs/streams/hostmon (6 files, 54.1K)
 - __init__.py | 1.1K 36L 12-26 | cls:_HostmonPackage(0m)
-- EpisodeReader.py | 14.1K 387L 12-26 | ✓test; cls:EpisodeReader(7m:normHost,inferHost,discoverFiles,episodeId,contentSha,parseRecord,readFromOffset)
-- HostmonCli.py | 9.7K 260L 12-26 | ✓test; cls:HostmonCli(7m:configureParser,buildParser,formatIngest,formatStats,formatSearch,runCli,main)
-- HostmonStream.py | 6.4K 181L 12-26 | ✓test; cls:HostmonStream(4m:defaultSources,tier1Store,timelineStore,search)
-- Tier1Store.py | 6.1K 166L 12-26 | ✓test; cls:Tier1Store(3m:recordsByHost,discoveredHosts,stats)
-- TimelineStore.py | 16.7K 423L 12-26 | ✓test; cls:TimelineStore(5m:recordToEvent,upsertRecords,rebuildIndex,stats,search)
+- EpisodeReader.py | 14.1K 387L 12-26 | ✓test; cls:EpisodeReader(7m)
+- HostmonCli.py | 9.7K 260L 12-26 | ✓test; cls:HostmonCli(7m)
+- HostmonStream.py | 6.4K 181L 12-26 | ✓test; cls:HostmonStream(4m)
+- Tier1Store.py | 6.1K 166L 12-26 | ✓test; cls:Tier1Store(3m)
+- TimelineStore.py | 16.7K 423L 12-26 | ✓test; cls:TimelineStore(5m)
 
 ## qs/lib/python/mxy/qs/streams/journal (6 files, 44.2K)
 - __init__.py | 1.3K 46L 12-26 | cls:_JournalPackage(0m)
-- JournalCli.py | 9.7K 229L 12-26 | ✓test; cls:JournalCli(7m:configureParser,buildParser,formatIngest,formatStats,formatSearch,runCli,main)
-- JournalStream.py | 7.4K 212L 12-26 | ✓test; cls:JournalStream(8m:discoverSources,tier1Store,timelineStore,getRaw,splitRaw,cleanRaw,stats,search)
-- OrgDayParser.py | 11.9K 339L 12-26 | ✓test; cls:OrgDayParser(6m:normScope,extractUrls,parseClockTime,buildTimestamp,parseText,parseFile)
-- Tier1Store.py | 6.1K 170L 12-26 | ✓test; cls:Tier1Store(2m:recordsByScope,stats)
-- TimelineStore.py | 7.8K 201L 12-26 | ✓test; cls:TimelineStore(4m:toQsEvent,upsertRecords,stats,search)
+- JournalCli.py | 9.7K 229L 12-26 | ✓test; cls:JournalCli(7m)
+- JournalStream.py | 7.4K 212L 12-26 | ✓test; cls:JournalStream(8m)
+- OrgDayParser.py | 11.9K 339L 12-26 | ✓test; cls:OrgDayParser(6m)
+- Tier1Store.py | 6.1K 170L 12-26 | ✓test; cls:Tier1Store(2m)
+- TimelineStore.py | 7.8K 201L 12-26 | ✓test; cls:TimelineStore(4m)
 
 ## qs/lib/python/mxy/qs/streams/vlc (7 files, 93.3K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- PlaybackSynthesizer.py | 20.0K 515L 12-19 | ✓test; cls:PlaybackSynthesizer(3m:mergeIntervals,synthesize,summarizeSessions)
-- Tier1Store.py | 9.1K 255L 12-26 | ✓test; cls:Tier1Store(3m:watermarkKey,ingestFile,ingestSources)
-- TimelineStore.py | 19.3K 480L 12-26 | ✓test; cls:TimelineStore(5m:recordToEvent,upsertRecords,rebuildIndex,search,stats)
-- VlcCli.py | 14.7K 364L 12-26 | ✓test; cls:VlcCli(7m:parseTzOverrides,formatIngest,formatStats,formatSearch,buildParser,configureParser,runCli)
-- VlcLogReader.py | 16.5K 497L 12-26 | ✓test; cls:VlcLogReader(7m:parseTs,decodeMedia,parseAction,parseLine,iterText,iterFile,inferHost)
-- VlcStream.py | 11.1K 304L 12-26 | ✓test; cls:VlcStream(6m:defaultSources,tier1Store,timelineStore,getRaw,search,ingest)
+- PlaybackSynthesizer.py | 20.0K 515L 12-19 | ✓test; cls:PlaybackSynthesizer(3m)
+- Tier1Store.py | 9.1K 255L 12-26 | ✓test; cls:Tier1Store(3m)
+- TimelineStore.py | 19.3K 480L 12-26 | ✓test; cls:TimelineStore(5m)
+- VlcCli.py | 14.7K 364L 12-26 | ✓test; cls:VlcCli(7m)
+- VlcLogReader.py | 16.5K 497L 12-26 | ✓test; cls:VlcLogReader(7m)
+- VlcStream.py | 11.1K 304L 12-26 | ✓test; cls:VlcStream(6m)
 
 ## qs/lib/python/mxy/qs/takeout (12 files, 184.0K)
 - __init__.py | 2.6K 75L 12-26 | cls:_ExportModule(0m)
-- AcquisitionGuide.py | 11.7K 280L 12-20 | ✓test; cls:AcquisitionGuide(2m:renderOverview,renderGuide)
-- ActivityCell.py | 19.2K 536L 12-07 | ✓test; cls:_CellShimMeta(0m),ActivityCell(8m:htmlDigest,jsonDigest,primaryUrl,rightImgSrcs,fromHtmlFragment,fromJsonItem,toRecordDict,fromRecordDict)
-- ArchiveImporter.py | 25.8K 675L 12-26 | ✓test; cls:ArchiveImporter(8m:parseArchiveName,discoverGroups,validateMemberPath,extractSafely,resolveAccount,importDownloads,configureParser,runCli)
-- Attachment.py | 11.2K 319L 12-07 | ✓test; cls:Attachment(8m:parseFilename,isArtifactName,buildNameIndex,indexSnapshotDir,resolveHref,applyCasResult,toDict,fromDict)
-- HtmlConverter.py | 15.3K 425L 12-07 | ✓test; cls:_DomBuilder(4m),HtmlConverter(3m:chooseCodeFence,formatInlineCode,htmlToMd)
-- HtmlReader.py | 17.5K 475L 12-26 | ✓test; cls:HtmlReader(8m:iterHtmlText,iterHtmlFile,loadCellMap,readManifest,iterManifest,iterActivityDir,compactToCas,compactHtmlToCas)
-- JsonReader.py | 8.2K 245L 12-09 | ✓test; cls:JsonReader(3m:iterStream,iterFile,iterText)
-- ProgressReporter.py | 17.7K 506L 12-26 | ✓test; cls:ProgressReporter(15m:forStderr,forStdout,coerce,scoped,isEnabled,reset,snapshot,formatLine,+7)
-- StreamRouter.py | 16.1K 418L 12-26 | ✓test; cls:StreamRouter(9m:registerHostClis,hostCliHandlers,ingestGmail,ingestGchat,ingestContacts,ingestMyActivity,ingestChrome,ingestSecondary,+1)
-- TakeoutCatalog.py | 14.9K 239L 12-26 | ✓test; cls:TakeoutCatalog(9m:allServices,byDataId,byFolder,byStream,byTier,activeServices,resolve,tierSummary,+1)
-- TakeoutExtractor.py | 23.7K 592L 12-26 | ✓test; cls:TakeoutExtractor(6m:resolveAccount,classifyServices,extractDownloads,formatSummary,configureParser,runCli)
+- AcquisitionGuide.py | 11.7K 280L 12-20 | ✓test; cls:AcquisitionGuide(2m)
+- ActivityCell.py | 19.2K 536L 12-07 | ✓test; cls:_CellShimMeta(0m),ActivityCell(8m)
+- ArchiveImporter.py | 25.8K 675L 12-26 | ✓test; cls:ArchiveImporter(8m)
+- Attachment.py | 11.2K 319L 12-07 | ✓test; cls:Attachment(8m)
+- HtmlConverter.py | 15.3K 425L 12-07 | ✓test; cls:_DomBuilder(4m),HtmlConverter(3m)
+- HtmlReader.py | 17.5K 475L 12-26 | ✓test; cls:HtmlReader(8m)
+- JsonReader.py | 8.2K 245L 12-09 | ✓test; cls:JsonReader(3m)
+- ProgressReporter.py | 17.7K 506L 12-26 | ✓test; cls:ProgressReporter(15m)
+- StreamRouter.py | 16.1K 418L 12-26 | ✓test; cls:StreamRouter(9m)
+- TakeoutCatalog.py | 14.9K 239L 12-26 | ✓test; cls:TakeoutCatalog(9m)
+- TakeoutExtractor.py | 23.7K 592L 12-26 | ✓test; cls:TakeoutExtractor(6m)
 
 ## qs/lib/python/mxy/qs/takeout/chrome (9 files, 125.5K)
 - __init__.py | 2.4K 70L 12-26 | cls:_ExportModule(0m)
-- BookmarksHtmlParser.py | 10.3K 301L 12-26 | ✓test; cls:_NetscapeParser(4m),BookmarksHtmlParser(6m:findBookmarksFile,normTimestamp,normalizeItem,iterStream,iterText,iterFile)
-- ChromeHistoryStreamer.py | 13.8K 404L 12-26 | ✓test; cls:ChromeHistoryStreamer(7m:findHistoryFile,normTimestamp,normTransition,normalizeItem,iterStream,iterText,iterFile)
-- ChromeMetaParser.py | 12.3K 366L 12-26 | ✓test; cls:ChromeMetaParser(9m:findMetaFiles,isSensitiveKey,scrubValue,normExtension,normSetting,iterExtensions,iterSyncSettings,parseExtensions,+1)
-- ChromeTakeoutCli.py | 12.3K 273L 12-26 | ✓test; cls:ChromeTakeoutCli(8m:configureParser,buildParser,formatIngest,formatStats,formatSearch,formatBookmarks,runCli,main)
-- ChromeTakeoutStream.py | 14.4K 365L 12-26 | ✓test; cls:ChromeTakeoutStream(8m:tier1Store,timelineStore,discoverSnapshots,getRaw,splitRaw,cleanRaw,ingest,reconstruct)
-- Tier1Store.py | 23.8K 593L 12-26 | ✓test; cls:Tier1Store(9m:manifestPathFor,discoverSources,verifyManifest,compactDir,iterManifest,iterRecords,readBySha,stats,+1)
-- TimelineStore.py | 27.9K 695L 12-26 | ✓test; cls:TimelineStore(11m:daysDir,indexPath,visitToEvent,bookmarkToEvent,buildFolderTree,loadMeta,upsertRecords,rebuildIndex,+3)
-- VisitUnifier.py | 8.3K 226L 12-26 | ✓test; cls:VisitUnifier(6m:count,addLocalVisit,loadTier2,loadSqlite,matchVisit,unifyVisits)
+- BookmarksHtmlParser.py | 10.3K 301L 12-26 | ✓test; cls:_NetscapeParser(4m),BookmarksHtmlParser(6m)
+- ChromeHistoryStreamer.py | 13.8K 404L 12-26 | ✓test; cls:ChromeHistoryStreamer(7m)
+- ChromeMetaParser.py | 12.3K 366L 12-26 | ✓test; cls:ChromeMetaParser(9m)
+- ChromeTakeoutCli.py | 12.3K 273L 12-26 | ✓test; cls:ChromeTakeoutCli(8m)
+- ChromeTakeoutStream.py | 14.4K 365L 12-26 | ✓test; cls:ChromeTakeoutStream(8m)
+- Tier1Store.py | 23.8K 593L 12-26 | ✓test; cls:Tier1Store(9m)
+- TimelineStore.py | 27.9K 695L 12-26 | ✓test; cls:TimelineStore(11m)
+- VisitUnifier.py | 8.3K 226L 12-26 | ✓test; cls:VisitUnifier(6m)
 
 ## qs/lib/python/mxy/qs/takeout/contacts (9 files, 172.0K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- ContactMerger.py | 29.3K 717L 12-23 | ✓test; cls:ContactMerger(7m:normEmail,normName,normPhone,personId,fromCard,mergePair,mergeAll)
-- ContactsCli.py | 15.7K 310L 12-26 | ✓test; cls:ContactsCli(7m:formatIngest,formatStats,formatLookup,formatSearch,formatReconstruct,configureParser,runCli)
-- ContactsStream.py | 21.0K 527L 12-26 | ✓test; cls:ContactsStream(8m:tier1Store,personDirectory,discoverTargets,getRaw,splitRaw,cleanRaw,ingest,reconstruct)
-- PersonDirectory.py | 21.4K 564L 12-26 | ✓test; cls:PersonDirectory(12m:personsPath,dirIndexPath,indexPath,loadPersons,loadDirIndex,lookupPerson,lookupEmail,lookupPhone,+4)
-- SidecarArchiver.py | 19.9K 525L 12-23 | ✓test; cls:SidecarArchiver(8m:isSidecar,listSidecars,ensureGateway,parseStem,archiveFile,archiveLabelDir,linkCards,resolveBlob)
-- Tier1Store.py | 21.4K 537L 12-26 | ✓test; cls:Tier1Store(14m:manifestPathFor,treeManifestPath,unitSha256,buildUnit,archivePhoto,compactVcf,discoverTree,compactTree,+6)
-- TreeStore.py | 17.0K 431L 12-26 | ✓test; cls:TreeStore(4m:manifestPath,discover,compact,reconstruct)
-- VcardParser.py | 23.6K 648L 12-23 | ✓test; cls:VcardParser(9m:unfoldLines,decodeQp,parseProp,decodePhoto,snapshotRev,parseCard,iterStream,iterFile,+1)
+- ContactMerger.py | 29.3K 717L 12-23 | ✓test; cls:ContactMerger(7m)
+- ContactsCli.py | 15.7K 310L 12-26 | ✓test; cls:ContactsCli(7m)
+- ContactsStream.py | 21.0K 527L 12-26 | ✓test; cls:ContactsStream(8m)
+- PersonDirectory.py | 21.4K 564L 12-26 | ✓test; cls:PersonDirectory(12m)
+- SidecarArchiver.py | 19.9K 525L 12-23 | ✓test; cls:SidecarArchiver(8m)
+- Tier1Store.py | 21.4K 537L 12-26 | ✓test; cls:Tier1Store(14m)
+- TreeStore.py | 17.0K 431L 12-26 | ✓test; cls:TreeStore(4m)
+- VcardParser.py | 23.6K 648L 12-23 | ✓test; cls:VcardParser(9m)
 
 ## qs/lib/python/mxy/qs/takeout/gchat (8 files, 118.4K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- AttachmentArchiver.py | 8.1K 232L 12-18 | ✓test; cls:AttachmentArchiver(6m:isCoreFile,listAttachments,ensureGateway,archiveFile,archiveGroupDir,bindMessageMeta)
-- ChatStreamer.py | 20.6K 564L 12-26 | ✓test; cls:ChatStreamer(8m:groupSlug,parseTimestamp,readGroupInfo,normalizeMessage,iterStream,iterFile,iterText,iterGroupDir)
-- GchatCli.py | 18.4K 451L 12-26 | ✓test; cls:GchatCli(7m:resolveAccount,formatIngest,formatStatus,formatThread,formatMutations,configureParser,runCli)
-- GchatStream.py | 16.7K 436L 12-26 | ✓test; cls:GchatStream(8m:tier1Store,threadStore,groupsDir,discoverTargets,getRaw,splitRaw,cleanRaw,ingest)
-- ThreadStitcher.py | 10.0K 279L 12-18 | ✓test; cls:ThreadStitcher(6m:normOwnerEmails,scoreMessage,nativeThreadId,gapThreadId,stitchGroup,summarizeThreads)
-- ThreadStore.py | 17.4K 451L 12-26 | ✓test; cls:ThreadStore(12m:groupsDir,threadsDir,indexPath,groupPath,threadPath,messageToEvent,loadGroup,loadThread,+4)
-- Tier1Store.py | 24.6K 648L 12-26 | ✓test; cls:Tier1Store(11m:groupStore,manifestPathFor,logicalIndexPath,mutationsPath,unitSha256,loadMutations,compactGroup,verifyParity,+3)
+- AttachmentArchiver.py | 8.1K 232L 12-18 | ✓test; cls:AttachmentArchiver(6m)
+- ChatStreamer.py | 20.6K 564L 12-26 | ✓test; cls:ChatStreamer(8m)
+- GchatCli.py | 18.4K 451L 12-26 | ✓test; cls:GchatCli(7m)
+- GchatStream.py | 16.7K 436L 12-26 | ✓test; cls:GchatStream(8m)
+- ThreadStitcher.py | 10.0K 279L 12-18 | ✓test; cls:ThreadStitcher(6m)
+- ThreadStore.py | 17.4K 451L 12-26 | ✓test; cls:ThreadStore(12m)
+- Tier1Store.py | 24.6K 648L 12-26 | ✓test; cls:Tier1Store(11m)
 
 ## qs/lib/python/mxy/qs/takeout/gemini (9 files, 4.7K)
 - __init__.py | 2.5K 72L 12-26 | cls:_ExportModule(0m)
@@ -2514,114 +4356,114 @@ Source: qs/docs/INVENTORY.md
 
 ## qs/lib/python/mxy/qs/takeout/gemini/catalog (11 files, 216.1K)
 - __init__.py | 803B 26L 12-26
-- ArchetypeClassifier.py | 8.9K 230L 12-26 | ✓test; cls:ArchetypeClassifier(3m:classifyChat,classifyArchetype,summarizeCatalog)
-- ChatCatalog.py | 30.5K 647L 12-26 | ✓test; cls:ChatCatalog(9m:discoverAccounts,normSelector,resolveChat,canonicalDigestRel,listChats,loadSprintIndex,formatListTable,bundleChats,+1)
-- ChatSearcher.py | 25.8K 583L 12-26 | ✓test; cls:ChatSearcher(10m:compileQuery,matchesHeader,matchesChat,extractSnippet,scanTranscriptFile,scanChatFallback,scanSidecars,search,+2)
-- ChatSelector.py | 15.5K 392L 12-26 | ✓test; cls:ChatSelector(9m:discoverAccounts,normSelector,extractScopeId,parseSelectors,headerRankKey,groupHeaders,loadSprintMap,resolveChat,+1)
-- HeaderCache.py | 23.8K 611L 12-26 | ✓test; cls:HeaderCache(11m:cachePath,sourceFlag,assignAccountCodes,scanArtifactMaps,buildHeaderFromRaw,buildHeaderChat,hydrateChat,loadHeadersStats,+3)
-- IndexCompiler.py | 24.3K 558L 12-26 | ✓test; cls:IndexCompiler(9m:cleanPlainLine,extractFirstSent,parseSummaryMd,readChatSynthesis,buildFallbackRows,resolveMonthSlug,renderRootMd,renderShardMd,+1)
-- ProvenanceReporter.py | 24.5K 558L 12-26 | ✓test; cls:ProvenanceReporter(8m:normSource,comboLabel,inspectGroup,summarizeRows,analyzeCatalog,analyzeWindow,formatReport,runQuotaCli)
-- RawHeaderExtractor.py | 23.0K 480L 12-26 | ✓test; cls:RawHeaderExtractor(11m:matchSprintBlobs,inferSprintId,resolveArtifacts,readJsonMapping,extractRawProvider,loadRawPayload,inferRawTitle,classifyRawArch,+3)
-- TitleAuditor.py | 30.1K 653L 12-26 | ✓test; cls:TitleAuditor(9m:loadSprintLedgers,readSummarySignals,inferScopeSprint,buildCompactTitle,auditChat,auditCatalog,formatReport,configureParser,+1)
-- TitleNormalizer.py | 9.0K 224L 12-16 | ✓test; cls:TitleNormalizer(7m:isCanonicalScope,normScope,mapSprintPrefix,extractSprint,splitSeries,formatDateLabel,fitTitle)
+- ArchetypeClassifier.py | 8.9K 230L 12-26 | ✓test; cls:ArchetypeClassifier(3m)
+- ChatCatalog.py | 30.5K 647L 12-26 | ✓test; cls:ChatCatalog(9m)
+- ChatSearcher.py | 25.8K 583L 12-26 | ✓test; cls:ChatSearcher(10m)
+- ChatSelector.py | 15.5K 392L 12-26 | ✓test; cls:ChatSelector(9m)
+- HeaderCache.py | 23.8K 611L 12-26 | ✓test; cls:HeaderCache(11m)
+- IndexCompiler.py | 24.3K 558L 12-26 | ✓test; cls:IndexCompiler(9m)
+- ProvenanceReporter.py | 24.5K 558L 12-26 | ✓test; cls:ProvenanceReporter(8m)
+- RawHeaderExtractor.py | 23.0K 480L 12-26 | ✓test; cls:RawHeaderExtractor(11m)
+- TitleAuditor.py | 30.1K 653L 12-26 | ✓test; cls:TitleAuditor(9m)
+- TitleNormalizer.py | 9.0K 224L 12-16 | ✓test; cls:TitleNormalizer(7m)
 
 ## qs/lib/python/mxy/qs/takeout/gemini/corpus (8 files, 176.3K)
 - __init__.py | 310B 11L 12-26
-- EpochArchiver.py | 23.5K 559L 12-26 | ✓test; cls:EpochArchiver(16m:normEpoch,normReanalyzeMin,promptSha12,promptSha12File,parseSummaryEpoch,parseDetailsEpoch,formatEpochLines,formatEpochPrompt,+8)
-- LegacyMigrator.py | 15.8K 416L 12-09 | ✓test; cls:LegacyMigrator(12m:parseLayerA,parseLayerB,isLegacyText,isLegacySummary,nextFreeDest,formatRelPair,promoteSummary,promoteTree,+4)
-- ManifestBuilder.py | 33.1K 626L 12-27 | ✓test; cls:ManifestBuilder(8m:normWaveMode,loadTemplate,renderTemplate,resolveHcipFiles,classifySizing,buildChatManifest,buildAudioxQueue,renderFamilyDigest)
-- MegaChatSplitter.py | 19.5K 426L 12-26 | ✓test; cls:MegaChatSplitter(6m:splitParts,hasPartSummaries,expandSession,expandAudioxItem,buildPartBatch,buildAudioxBatch)
-- SprintPacker.py | 26.5K 591L 12-26 | ✓test; cls:SprintPacker(6m:validateSchema,resolveWaveCtx,renderCaptureText,archivePreV29,buildChatWaves,buildAudioxWaves)
-- StrategyChatExporter.py | 26.9K 632L 12-27 | ✓test; cls:StrategyChatExporter(9m:defaultOutDir,manifestPath,stripBoilerplate,buildFolderSlug,classifyChat,exportChatFolder,exportChats,configureParser,+1)
-- WavePreflight.py | 30.8K 643L 12-26 | ✓test; cls:WavePreflight(11m:formatKb,isSafeRelPath,validateSchema,formatWaveNaming,expandDetails,expandDrySession,measureStaticCtx,summarizeWaves,+3)
+- EpochArchiver.py | 23.5K 559L 12-26 | ✓test; cls:EpochArchiver(16m)
+- LegacyMigrator.py | 15.8K 416L 12-09 | ✓test; cls:LegacyMigrator(12m)
+- ManifestBuilder.py | 33.1K 626L 12-27 | ✓test; cls:ManifestBuilder(8m)
+- MegaChatSplitter.py | 19.5K 426L 12-26 | ✓test; cls:MegaChatSplitter(6m)
+- SprintPacker.py | 26.5K 591L 12-26 | ✓test; cls:SprintPacker(6m)
+- StrategyChatExporter.py | 26.9K 632L 12-27 | ✓test; cls:StrategyChatExporter(9m)
+- WavePreflight.py | 30.8K 643L 12-26 | ✓test; cls:WavePreflight(11m)
 
 ## qs/lib/python/mxy/qs/takeout/gemini/digest (12 files, 330.1K)
 - __init__.py | 828B 26L 12-26
-- ChatHtmlRenderer.py | 31.3K 652L 12-26 | ✓test; cls:ChatHtmlRenderer(9m:renderMarkdown,renderJsonNode,loadChatDict,resolveSource,renderHtml,openBrowser,renderToFile,configureParser,+1)
-- DigestBundler.py | 25.7K 535L 12-26 | ✓test; cls:DigestBundler(15m:validateMode,normYmdBound,parseTurnsFilter,estimateTokens,formatBytes,formatTurnFiles,collapseProbeMd,collapseReadMd,+7)
-- FailureDigestor.py | 49.7K 739L 12-26 | ✓test; cls:FailureDigestor(12m:extractManifest,summarizeModeB,cleanDiagPrompt,stripGhostTurns,splitPostSprintTurns,computeActiveExec,partitionEpisodes,formatOneShot,+4)
-- ForensicPacker.py | 40.7K 743L 12-26 | ✓test; cls:ForensicPacker(11m:parseSelectors,loadAuditState,saveAuditState,selectTargetIds,computeMetrics,renderScorecard,renderMultiPack,resolveMcScope,+3)
-- ProseStubber.py | 17.8K 483L 12-26 | ✓test; cls:ProseStubber(6m:formatBytes,collapseProbeMd,collapseReadMd,compressRespMd,stubMd,stubResponse)
-- SprintAuditWaveExporter.py | 28.7K 615L 12-26 | ✓test; cls:SprintAuditWaveExporter(9m:deltaPackPath,engineAuditPath,ensureEngineAuditDoc,loadReducerTemplate,renderReducerPrompt,exportAuditWaves,buildDeltaPack,configureParser,+1)
-- SprintEpisodeLedger.py | 31.4K 692L 12-26 | ✓test; cls:SprintEpisodeLedger(10m:ledgerPath,paretoPath,inferEngineVersion,extractFailureSignals,buildChatEpisodes,loadEpisodes,syncLedger,summarizeEras,+2)
-- ThrashDetector.py | 26.6K 605L 12-26 | ✓test; cls:ThrashDetector(11m:ledgerPath,paretoPath,detectDupChips,detectCannedError,detectGhostRepair,analyzeChat,loadLedger,syncLedger,+3)
-- ThrashEraScorer.py | 18.9K 403L 12-26 | ✓test; cls:ThrashEraScorer(12m:fmtTok,parseSemver,classifyEra,resolveVersion,enrichTargets,scoreCohort,compareEras,buildCauseRows,+4)
-- TierAuditAnalyzer.py | 31.8K 681L 12-26 | ✓test; cls:TierAuditAnalyzer(9m:fileCountBucket,classifyPatchVsFile,inferTurnModel,enrichEpisode,loadTierConfig,recommendTiers,auditEpisodes,renderWorkerCard,+1)
-- TranscriptExporter.py | 26.7K 584L 12-26 | ✓test; cls:TranscriptExporter(10m:normSha256,resolveSafePath,verifyFileBlock,verifyPatchBlock,formatReceiptLine,debloatPromptMd,debloatResponseMd,renderTranscript,+2)
+- ChatHtmlRenderer.py | 31.3K 652L 12-26 | ✓test; cls:ChatHtmlRenderer(9m)
+- DigestBundler.py | 25.7K 535L 12-26 | ✓test; cls:DigestBundler(15m)
+- FailureDigestor.py | 49.7K 739L 12-26 | ✓test; cls:FailureDigestor(12m)
+- ForensicPacker.py | 40.7K 743L 12-26 | ✓test; cls:ForensicPacker(11m)
+- ProseStubber.py | 17.8K 483L 12-26 | ✓test; cls:ProseStubber(6m)
+- SprintAuditWaveExporter.py | 28.7K 615L 12-26 | ✓test; cls:SprintAuditWaveExporter(9m)
+- SprintEpisodeLedger.py | 31.4K 692L 12-26 | ✓test; cls:SprintEpisodeLedger(10m)
+- ThrashDetector.py | 26.6K 605L 12-26 | ✓test; cls:ThrashDetector(11m)
+- ThrashEraScorer.py | 18.9K 403L 12-26 | ✓test; cls:ThrashEraScorer(12m)
+- TierAuditAnalyzer.py | 31.8K 681L 12-26 | ✓test; cls:TierAuditAnalyzer(9m)
+- TranscriptExporter.py | 26.7K 584L 12-26 | ✓test; cls:TranscriptExporter(10m)
 
 ## qs/lib/python/mxy/qs/takeout/gemini/model (8 files, 116.5K)
 - __init__.py | 309B 11L 12-26
-- Chat.py | 20.3K 542L 12-26 | ✓test; cls:Chat(15m:upsertTurn,backfillMeta,dedupTurns,mergeChat,alignTurns,auditConflicts,inferTitle,title,+7)
-- ChatMerger.py | 14.8K 384L 12-26 | ✓test; cls:ChatMerger(6m:dedupTurns,dpAlignAnchors,alignTurns,auditConflicts,inferTitle,summaryStats)
-- Prompt.py | 6.0K 169L 12-26 | ✓test; cls:Prompt(5m:normGear,leadingGear,attachmentNames,toDict,fromDict)
-- Response.py | 10.3K 287L 12-26 | ✓test; cls:Response(5m:countCodeBlocks,parseTelemetry,extractMeta,toDict,fromDict)
-- ThinkingTokenCalibrator.py | 13.2K 303L 12-26 | ✓test; cls:ThinkingTokenCalibrator(9m:resolveFamily,normGear,extractThoughtSec,summaryFloorTokens,calibrateTurn,splitTierCosts,attachmentExt,parseAudioSpanSec,+1)
-- Turn.py | 25.9K 594L 12-26 | ✓test; cls:Turn(16m:normProvider,normSource,computeId,normPrompt,matchPrompts,detectDivergence,allAttachments,upgradePrompt,+8)
-- TurnMergePolicy.py | 25.9K 730L 12-11 | ✓test; cls:TurnMergePolicy(13m:hasSubsecPrecision,tsMatchCrossFmt,upgradeTsPrecision,stripFencedCode,hasCitationRedact,isRedactedPair,shouldUpgradeResp,normPromptMatch,+5)
+- Chat.py | 20.3K 542L 12-26 | ✓test; cls:Chat(15m)
+- ChatMerger.py | 14.8K 384L 12-26 | ✓test; cls:ChatMerger(6m)
+- Prompt.py | 6.0K 169L 12-26 | ✓test; cls:Prompt(5m)
+- Response.py | 10.3K 287L 12-26 | ✓test; cls:Response(5m)
+- ThinkingTokenCalibrator.py | 13.2K 303L 12-26 | ✓test; cls:ThinkingTokenCalibrator(9m)
+- Turn.py | 25.9K 594L 12-26 | ✓test; cls:Turn(16m)
+- TurnMergePolicy.py | 25.9K 730L 12-11 | ✓test; cls:TurnMergePolicy(13m)
 
 ## qs/lib/python/mxy/qs/takeout/gemini/quota (12 files, 291.5K)
 - __init__.py | 1013B 29L 12-26
-- ChatInspector.py | 27.8K 574L 12-26 | ✓test; cls:ChatInspector(7m:resolveChat,loadCanonical,sourceMatrix,inspectChat,formatReport,configureParser,runCli)
-- CostCalibrator.py | 27.7K 587L 12-26 | ✓test; cls:CostCalibrator(12m:rateCardFor,calibrateRate,estimateThinking,priceTurn,enrichTurns,emptySummary,addCostRow,summarizeRows,+4)
-- ImpactParser.py | 18.3K 429L 12-15 | ✓test; cls:ImpactParser(9m:normRelPath,isClassSymbol,extractBlocks,parseSymbols,parsePatchUnits,extractLedgerSets,applyFileBlock,applyPatchBlock,+1)
-- QuotaFormatter.py | 27.2K 539L 12-26 | ✓test; cls:QuotaFormatter(9m:fmtTok,renderProviders,renderByModel,renderWindows,renderCostRoi,renderByChat,renderChatTurns,renderGlidepath,+1)
-- QuotaGraphRenderer.py | 34.6K 624L 12-26 | ✓test; cls:QuotaGraphRenderer(9m:ultraBreakEvenUsd,defaultOutPath,buildChatSeries,buildDailySeries,renderChatSvg,renderDailySvg,renderRoiBanner,renderHtml,+1)
-- QuotaReporter.py | 41.6K 683L 12-26 | ✓test; cls:QuotaReporter(12m:timeBounds,turnGear,attTokens,turnTelemetry,peakWindows,dailyRollups,subRoi,chatCosts,+4)
-- QuotaSeriesBuilder.py | 13.3K 289L 12-15 | ✓test; cls:QuotaSeriesBuilder(5m:ultraBreakEvenUsd,niceCeil,chooseOutScale,buildChatSeries,buildDailySeries)
-- SprintQuotaCalibrator.py | 37.8K 684L 12-26 | ✓test; cls:SprintQuotaCalibrator(10m:calibrationPath,loadTierConfig,normModelGear,extractUsageObs,correlateDeltas,calibrate,estimateDrain,formatTable,+2)
-- TurnExtractor.py | 11.4K 287L 12-26 | ✓test; cls:TurnExtractor(9m:splitAnchor,parseTurnSpec,chooseFence,wrapFence,resolveChat,extractTurn,formatOutput,configureParser,+1)
-- WeeklyGlidepathCalculator.py | 18.6K 480L 12-26 | ✓test; cls:WeeklyGlidepathCalculator(7m:parseAnchor,cycleWindow,loadSnapshot,loadBurnRates,buildSchedule,batchCapacity,calculate)
-- WorkImpactScorer.py | 32.4K 666L 12-26 | ✓test; cls:WorkImpactScorer(12m:ledgerPath,reportPath,extractBlocks,parseSymbols,parsePatchUnits,scoreChat,scoreEpisode,loadLedger,+4)
+- ChatInspector.py | 27.8K 574L 12-26 | ✓test; cls:ChatInspector(7m)
+- CostCalibrator.py | 27.7K 587L 12-26 | ✓test; cls:CostCalibrator(12m)
+- ImpactParser.py | 18.3K 429L 12-15 | ✓test; cls:ImpactParser(9m)
+- QuotaFormatter.py | 27.2K 539L 12-26 | ✓test; cls:QuotaFormatter(9m)
+- QuotaGraphRenderer.py | 34.6K 624L 12-26 | ✓test; cls:QuotaGraphRenderer(9m)
+- QuotaReporter.py | 41.6K 683L 12-26 | ✓test; cls:QuotaReporter(12m)
+- QuotaSeriesBuilder.py | 13.3K 289L 12-15 | ✓test; cls:QuotaSeriesBuilder(5m)
+- SprintQuotaCalibrator.py | 37.8K 684L 12-26 | ✓test; cls:SprintQuotaCalibrator(10m)
+- TurnExtractor.py | 11.4K 287L 12-26 | ✓test; cls:TurnExtractor(9m)
+- WeeklyGlidepathCalculator.py | 18.6K 480L 12-26 | ✓test; cls:WeeklyGlidepathCalculator(7m)
+- WorkImpactScorer.py | 32.4K 666L 12-26 | ✓test; cls:WorkImpactScorer(12m)
 
 ## qs/lib/python/mxy/qs/takeout/gemini/store (10 files, 249.1K)
 - __init__.py | 766B 25L 12-26
-- ActivityParser.py | 23.5K 589L 12-26 | ✓test; cls:ActivityParser(8m:resolveTzinfo,parseTimestamp,extractChatId,splitPromptedHtml,parseEventCell,parseCell,parseCellsToChats,parseSnapshotDir)
-- ChatMirrorStore.py | 39.8K 656L 12-26 | ✓test; cls:ChatMirrorStore(16m:resolveAccountSlug,ensureGitignored,sanitizeChatUid,chatMirrorDir,turnMirrorDir,abortedAttemptDir,directMirrorPath,syncDirectLink,+8)
-- ChatSyncAuditor.py | 32.9K 638L 12-26 | ✓test; cls:ChatSyncAuditor(12m:hydrateMirrorTurns,findOrphanTurnDirs,pruneOrphanDirs,syncMirrorDir,inspectSingleChat,compareChatPair,reconcileChatPair,findStaleDayRows,+4)
-- DateShadowHealer.py | 30.6K 659L 12-26 | ✓test; cls:DateShadowHealer(12m:loadSlotRecords,assembleChat,findShadows,healTurns,healChatPair,syncInterChat,buildSimState,normTurnHashes,+4)
-- GeminiStream.py | 20.3K 515L 12-26 | ✓test; cls:GeminiStream(8m:listSnapshotFiles,archiveAttachments,intermediaryStore,resolveSnapshots,getRaw,splitRaw,ingest,cleanRaw)
-- IntermediaryStore.py | 27.5K 700L 12-26 | ✓test; cls:IntermediaryStore(15m:isValidYmd,chatsDir,daysDir,indexPath,clearStore,loadChat,iterChats,loadEvents,+7)
-- JsonTurnBuilder.py | 16.8K 444L 12-26 | ✓test; cls:JsonTurnBuilder(7m:isIsoTs,parseIsoUtcTs,extractChatUrl,extractPromptSubs,convertSafeHtml,parseEventJsonCell,parseJsonCell)
-- MirrorHygieneRepairer.py | 30.8K 647L 12-26 | ✓test; cls:MirrorHygieneRepairer(11m:clearTurnCache,captureSlotMap,dedupKeepSlots,archivedTurnNums,hudTurnStatus,stripChipLines,restoreDunders,detectSlotShifts,+3)
-- ProvenanceStore.py | 26.2K 703L 12-26 | ✓test; cls:ProvenanceStore(10m:cleanChatId,provPath,intrinsicFlags,buildSnapshot,recomputeSlot,loadProv,recordTurns,recordChat,+2)
+- ActivityParser.py | 23.5K 589L 12-26 | ✓test; cls:ActivityParser(8m)
+- ChatMirrorStore.py | 39.8K 656L 12-26 | ✓test; cls:ChatMirrorStore(16m)
+- ChatSyncAuditor.py | 32.9K 638L 12-26 | ✓test; cls:ChatSyncAuditor(12m)
+- DateShadowHealer.py | 30.6K 659L 12-26 | ✓test; cls:DateShadowHealer(12m)
+- GeminiStream.py | 20.3K 515L 12-26 | ✓test; cls:GeminiStream(8m)
+- IntermediaryStore.py | 27.5K 700L 12-26 | ✓test; cls:IntermediaryStore(15m)
+- JsonTurnBuilder.py | 16.8K 444L 12-26 | ✓test; cls:JsonTurnBuilder(7m)
+- MirrorHygieneRepairer.py | 30.8K 647L 12-26 | ✓test; cls:MirrorHygieneRepairer(11m)
+- ProvenanceStore.py | 26.2K 703L 12-26 | ✓test; cls:ProvenanceStore(10m)
 
 ## qs/lib/python/mxy/qs/takeout/gmail (9 files, 121.7K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- EmailClassifier.py | 15.4K 414L 12-27 | ✓test; cls:EmailClassifier(8m:extractAddrs,normOwnerEmails,isBulk,isTransactional,classify,buildExchanges,enrichThread,summarizeTiers)
-- GmailCli.py | 13.9K 345L 12-26 | ✓test; cls:GmailCli(6m:resolveAccount,formatIngest,formatStatus,formatThread,configureParser,runCli)
-- GmailStream.py | 16.1K 427L 12-26 | ✓test; cls:GmailStream(8m:tier1Store,threadStore,mailDir,discoverTargets,getRaw,splitRaw,cleanRaw,ingest)
-- MboxStreamer.py | 12.2K 340L 12-26 | ✓test; cls:MboxStreamer(11m:isFromSep,unescapeMboxrd,escapeMboxrd,decodeHeader,parseLabels,parseDate,shouldSkip,parseHeaders,+3)
-- MimeExtractor.py | 16.2K 417L 12-26 | ✓test; cls:MimeExtractor(6m:hasCasStub,isExtractable,collectParts,extractText,extractMessage,restoreMessage)
-- QuoteStripper.py | 11.0K 321L 12-18 | ✓test; cls:QuoteStripper(6m:isQuoteLine,isMobileSig,isAttribution,isFooterMarker,stripFooter,splitDiscourse)
-- ThreadStore.py | 19.2K 507L 12-26 | ✓test; cls:ThreadStore(11m:threadsDir,daysDir,indexPath,threadPath,resolveThreadId,messageToEvent,loadThread,iterThreads,+3)
-- Tier1Store.py | 15.1K 394L 12-26 | ✓test; cls:Tier1Store(8m:manifestPathFor,unitSha256,buildUnit,compactMbox,verifyParity,iterManifest,reconstructMbox,stats)
+- EmailClassifier.py | 15.4K 414L 12-27 | ✓test; cls:EmailClassifier(8m)
+- GmailCli.py | 13.9K 345L 12-26 | ✓test; cls:GmailCli(6m)
+- GmailStream.py | 16.1K 427L 12-26 | ✓test; cls:GmailStream(8m)
+- MboxStreamer.py | 12.2K 340L 12-26 | ✓test; cls:MboxStreamer(11m)
+- MimeExtractor.py | 16.2K 417L 12-26 | ✓test; cls:MimeExtractor(6m)
+- QuoteStripper.py | 11.0K 321L 12-18 | ✓test; cls:QuoteStripper(6m)
+- ThreadStore.py | 19.2K 507L 12-26 | ✓test; cls:ThreadStore(11m)
+- Tier1Store.py | 15.1K 394L 12-26 | ✓test; cls:Tier1Store(8m)
 
 ## qs/lib/python/mxy/qs/takeout/myactivity (8 files, 93.3K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- ActivityNormalizer.py | 17.3K 389L 12-23 | ✓test; cls:ActivityNormalizer(9m:parseTimestamp,splitAction,extractDomain,extractHtmlFields,twinKey,normalizeCell,areTwins,mergeTwin,+1)
-- MyActivityCli.py | 11.5K 216L 12-26 | ✓test; cls:MyActivityCli(7m:formatIngest,formatStats,formatProducts,formatSearch,formatReconstruct,configureParser,runCli)
-- MyActivityStream.py | 13.0K 365L 12-26 | ✓test; cls:MyActivityStream(9m:tier1Store,timelineStore,discoverTargets,getRaw,splitRaw,cleanRaw,ingest,search,+1)
-- ProductSubdirScanner.py | 7.7K 226L 12-23 | ✓test; cls:ProductSubdirScanner(7m:isExcluded,slugFor,isSidecar,scanProductDir,scanMyActivity,scanSnapshot,scanAccount)
-- SidecarArchiver.py | 8.4K 240L 12-23 | ✓test; cls:SidecarArchiver(5m:listSidecars,ensureGateway,archiveFile,archiveProductDir,resolveBlob)
-- Tier1Store.py | 16.5K 405L 12-26 | ✓test; cls:Tier1Store(11m:productCasDir,productStore,productDetector,manifestPathFor,compactProduct,verifyParity,iterManifest,iterProductUnits,+3)
-- TimelineStore.py | 16.3K 380L 12-26 | ✓test; cls:TimelineStore(7m:recordToEvent,eventToRecord,upsertRecords,rebuildIndex,stats,listProducts,search)
+- ActivityNormalizer.py | 17.3K 389L 12-23 | ✓test; cls:ActivityNormalizer(9m)
+- MyActivityCli.py | 11.5K 216L 12-26 | ✓test; cls:MyActivityCli(7m)
+- MyActivityStream.py | 13.0K 365L 12-26 | ✓test; cls:MyActivityStream(9m)
+- ProductSubdirScanner.py | 7.7K 226L 12-23 | ✓test; cls:ProductSubdirScanner(7m)
+- SidecarArchiver.py | 8.4K 240L 12-23 | ✓test; cls:SidecarArchiver(5m)
+- Tier1Store.py | 16.5K 405L 12-26 | ✓test; cls:Tier1Store(11m)
+- TimelineStore.py | 16.3K 380L 12-26 | ✓test; cls:TimelineStore(7m)
 
 ## qs/lib/python/mxy/qs/takeout/tier1 (7 files, 98.4K)
 - __init__.py | 2.7K 77L 12-26 | cls:_ExportModule(0m)
-- AtomicUnitStore.py | 10.5K 282L 12-18 | ✓test; cls:AtomicUnitStore(10m:unitsDir,legacyPath,unitPath,loadLegacyMap,hasUnit,putUnit,putBatch,getUnit,+2)
-- MutationDetector.py | 25.0K 644L 12-26 | ✓test; cls:MutationDetector(9m:indexPath,mutationsPath,extractIdentity,observe,observeBatch,saveIndex,loadMutations,lookupLogical,+1)
-- SeekablePackShard.py | 15.4K 385L 12-18 | ✓test; cls:SeekablePackShard(10m:indexPath,packsDir,hasSha,lookupSha,putRecord,putBatch,readFrame,readBySha,+2)
-- SnapshotManifestStore.py | 9.4K 261L 12-26 | ✓test; cls:SnapshotManifestStore(7m:buildPayload,writeManifest,readManifest,verifyParity,markRawDeleted,computeDelta,iterCells)
-- TakeoutReconstructor.py | 14.9K 408L 12-26 | ✓test; cls:TakeoutReconstructor(7m:cellToJsonItem,cellToHtmlCard,streamToWriter,reconstruct,resolveManifest,configureParser,runCli)
-- Tier1Migrator.py | 20.5K 541L 12-26 | ✓test; cls:Tier1Migrator(6m:discoverTargets,migrateLegacy,migrateSnapshot,migrateAll,configureParser,runCli)
+- AtomicUnitStore.py | 10.5K 282L 12-18 | ✓test; cls:AtomicUnitStore(10m)
+- MutationDetector.py | 25.0K 644L 12-26 | ✓test; cls:MutationDetector(9m)
+- SeekablePackShard.py | 15.4K 385L 12-18 | ✓test; cls:SeekablePackShard(10m)
+- SnapshotManifestStore.py | 9.4K 261L 12-26 | ✓test; cls:SnapshotManifestStore(7m)
+- TakeoutReconstructor.py | 14.9K 408L 12-26 | ✓test; cls:TakeoutReconstructor(7m)
+- Tier1Migrator.py | 20.5K 541L 12-26 | ✓test; cls:Tier1Migrator(6m)
 
 ## qs/lib/python/mxy/qs/web (6 files, 94.2K)
 - __init__.py | 307B 11L 12-26
-- ActionRunner.py | 9.8K 257L 12-26 | ✓test; cls:ActionRunner(6m:defaultSpecs,registerDefaults,normPrincipal,listActions,runInProcess,execute)
-- DataService.py | 26.2K 688L 12-26 | ✓test; cls:DataService(15m:isAuthRoot,requireRoot,allowedTiers,stageArtifacts,queryMemories,upsertMemory,archiveMemory,twinView,+7)
-- OverviewBuilder.py | 19.1K 532L 12-26 | ✓test; cls:OverviewBuilder(5m:resolveSources,loadProvMap,loadThinkingMap,collectDailyVol,buildOverview)
-- WebCli.py | 9.6K 284L 12-27 | ✓test; cls:WebCli(4m:defaultPort,buildParser,createHttpServer,runCli)
-- WebServer.py | 29.1K 690L 12-27 | ✓test; cls:WebServer(10m:defaultPolicy,validateLocalBind,issueToken,authRequest,execAction,dispatch,defaultPort,createHttpServer,+2)
+- ActionRunner.py | 9.8K 257L 12-26 | ✓test; cls:ActionRunner(6m)
+- DataService.py | 26.2K 688L 12-26 | ✓test; cls:DataService(15m)
+- OverviewBuilder.py | 19.1K 532L 12-26 | ✓test; cls:OverviewBuilder(5m)
+- WebCli.py | 9.6K 284L 12-27 | ✓test; cls:WebCli(4m)
+- WebServer.py | 29.1K 690L 12-27 | ✓test; cls:WebServer(10m)
 
 ## qs/tests/fixtures/takeout/contacts (4 files, 2.0K)
 - all_contacts.vcf | 535B bin 12-23
@@ -2896,20 +4738,14 @@ Source: qs/docs/INVENTORY.md
 - index.html | 6.8K 163L 12-05
 - styles.css | 5.8K 380L 12-07
 
----
-
-## Project: tasks
-
-Source: tasks/docs/INVENTORY.md
-
-## tasks (5 files, 16.4K)
+## tasks (5 files, 16.5K)
 - .gitignore | 1.3K 73L 12-27
 - LICENSE | 10.5K 190L 12-27
-- Makefile | 3.6K 71L 12-26
-- project.json | 446B 23L 12-26 | json:dict(schema_version,name,version,+5)
+- Makefile | 3.8K 74L 12-29
+- project.json | 446B 23L 12-29 | json:dict(schema_version,name,version,+5)
 - README.md | 528B 21L 12-27
 
-## tasks/bin (20 files, 222.5K)
+## tasks/bin (20 files, 222.9K)
 - bump_version.py | 8.2K 238L 12-26 | cli; fn:build_parser,select_highest_semver,read_versions,+2
 - bundle_project.py | 10.2K 306L 12-27 | cli; fn:build_parser,main
 - chatx_bridge.py | 17.5K 484L 12-26 | cli; fn:raise_nofile_limit,run_self_check,build_parser,+1
@@ -2929,19 +4765,19 @@ Source: tasks/docs/INVENTORY.md
 - run_tests.py | 13.2K 386L 12-26 | cli; fn:run_python_suite,run_js_suite,persist_test_run_artifacts,+3
 - scan_workspace.py | 9.9K 288L 12-26 | cli; fn:build_parser,copy_to_clipboard,main
 - setup_gcloud_probe_ro.py | 3.4K 95L 12-27 | cli; fn:build_parser,main
-- sync_todos.py | 24.7K 592L 12-26 | cli; fn:build_parser,read_clipboard_capture,main
+- sync_todos.py | 25.1K 603L 12-29 | cli; fn:build_parser,read_clipboard_capture,main
 
-## tasks/data (7 files, 13.48M)
+## tasks/data (7 files, 13.61M)
 - .gitignore | 152B 11L 12-26
-- file_attributions.json | 1.18M 28287L 12-29
-- index_mtime_cache.json | 1.77M 227L 12-29
-- operator_runbook.json | 274.8K 6479L 12-26 | json:dict(schema_version,updated_at,sprints)
-- OPERATOR_RUNBOOK.md | 186.0K 3252L 12-26
+- file_attributions.json | 1.20M 28767L 12-30
+- index_mtime_cache.json | 1.78M 227L 12-30
+- operator_runbook.json | 277.1K 6545L 12-29 | json:dict(schema_version,updated_at,sprints)
+- OPERATOR_RUNBOOK.md | 187.4K 3284L 12-29
 - RECENT_FEATURES.md | 120.7K 2298L 12-24
-- symbol_index.json | 9.96M large 12-29
-- [cache/archive] handoffs/ | 4 files, 44.2K (collapsed)
-- [cache/archive] logs/ | 9 files, 18.38M (collapsed)
-- [cache/archive] sprints/ | 345 files, 10.18M (collapsed)
+- symbol_index.json | 10.06M large 12-30
+- [cache/archive] handoffs/ | 5 files, 55.8K (collapsed)
+- [cache/archive] logs/ | 9 files, 19.24M (collapsed)
+- [cache/archive] sprints/ | 346 files, 10.21M (collapsed)
 - [cache/archive] ui_snapshots/ | 3 files, 44.0K (collapsed)
 
 ## tasks/data/health (1 files, 3.9K)
@@ -2950,176 +4786,177 @@ Source: tasks/docs/INVENTORY.md
 ## tasks/data/network (1 files, 505B)
 - metaclaw_network.pac | 505B bin 12-17
 
-## tasks/docs (8 files, 440.5K)
+## tasks/docs (8 files, 442.8K)
 - AGENTS.md | 2.4K 37L 12-26
 - CHANGELOG.md | 38.4K 658L 12-24
-- CLI.md | 25.6K 442L 12-27
+- CLI.md | 25.8K 444L 12-30
 - DECISIONS.md | 10.5K 167L 12-25
 - DESIGN.md | 7.8K 129L 12-26
 - IMPLEMENTATION.md | 1.8K 34L 12-26
-- INTERFACE.md | 352.7K 2328L 12-29
+- INTERFACE.md | 354.9K 2344L 12-30
 - ROADMAP.md | 1.2K 23L 12-26
 
-## tasks/lib/python/mxy/tasks (151 files, 3.07M)
+## tasks/lib/python/mxy/tasks (152 files, 3.09M)
 - __init__.py | 2.9K 92L 12-26 | cls:_TodoPackageModule(0m)
-- AddendumNumberer.py | 4.4K 106L 11-17 | ✓test; cls:AddendumNumberer(3m:get_counters,assign_ids,normalize_file_in_place)
-- AppendDirectiveApplier.py | 20.8K 465L 12-26 | ✓test; cls:AppendDirectiveApplier(8m:supports_path,parse_append_tag_arg,validate_append_directive,normalize_for_dedup,compute_append_hash,is_already_in_tail,apply_append_entries,reconcile_parse_result)
-- ArchiveRefreshQueue.py | 7.6K 194L 12-22 | ✓test; cls:ArchiveRefreshQueue(6m:setRefreshFn,resetState,hasPending,pendingCount,enqueue,flush)
-- ArchiveTurnStatusLookup.py | 7.5K 178L 12-19 | ✓test; cls:ArchiveTurnStatusLookup(4m:extractChatId,pendingSavingTurns,lookupStatus,enrichResponse)
-- AtomicFileStager.py | 31.1K 693L 12-26 | ✓test; cls:AtomicFileStager(8m:format_shard_name,for_ingest_context,prune_stale_partials,load_assembled_receipts,write_files,stage_or_assemble_parts,inspect_pending_parts,write_draft_json)
-- AttachmentMime.py | 7.3K 206L 12-19 | ✓test; cls:AttachmentMime(7m:binaryMimeForPath,isBinaryPath,isTextPath,isUtf8TextSample,isUtf8TextFile,allowsLocalPathUpload,normalizeMimeType)
-- BatchEntropyCalibrator.py | 32.0K 739L 12-26 | ✓test; cls:BatchEntropyCalibrator(12m:compute_validator_file_cap,pair_expected_file_paths,partition_auto_split_files,auto_split_batches,auto_split_split_current,pair_lib_and_test_units,estimate_entry_output_bytes,calibrate_batch,+4)
-- BatchPromptSlicePlanner.py | 11.4K 272L 12-17 | ✓test; cls:BatchPromptSlicePlanner(4m:extract_prompt_tokens,select_monolith_slices,extract_readonly_paths,plan_batch_hydration)
-- BatchTailCoalescer.py | 8.7K 225L 12-17 | ✓test; cls:BatchTailCoalescer(8m:isTrivialMetadataFile,isSubstantiveBatch,computeFileCap,estimateFileOutputBytes,estimateBatchOutputBytes,canCoalesceTail,mergeBatches,coalesceTailBatches)
-- BridgeBatchPreflightInspector.py | 37.2K 630L 12-26 | ✓test; cls:BridgeBatchPreflightInspector(5m:infer_target_projects,inspect_file,format_contract_markdown,inspect_batch,execute_request)
-- BridgeComposerQueueService.py | 36.3K 683L 12-26 | ✓test; cls:BridgeComposerQueueService(16m:utc_now_iso,queue_path,aliases_path,manage_aliases,format_banner_line,enqueue_item,record_open_tabs,list_tabs,+8)
-- BridgeConcurrencyCoordinator.py | 27.1K 689L 12-26 | ✓test; cls:BridgeConcurrencyCoordinator(14m:reset_state,index_lock,expand_write_scopes,infer_quarantine_write_scopes,infer_ingest_write_scopes,acquire_locks,release_locks,set_operation,+6)
-- BridgeDiagnosticsAndProbeRoutes.py | 30.5K 566L 12-26 | ✓test; cls:BridgeDiagnosticsAndProbeRoutes(10m:normalize_file_pad_id,read_last_test_status,run_tests_for_projects,execute_run_tests_request,execute_ack_test_run,execute_ui_snapshot_request,execute_report_issue_request,execute_probe_request,+2)
-- BridgeEmailService.py | 21.8K 558L 12-26 | ✓test; cls:BridgeEmailService(7m:email_drafts_dir,check_ingest_noop,execute_email_accounts,execute_email_read,execute_email_draft,handle_get_route,handle_post_route)
-- BridgeIngestAndQuarantineRoutes.py | 51.4K 741L 12-29 | ✓test; cls:BridgeIngestAndQuarantineRoutes(5m:evaluate_ingest_write_gates,execute_ingest,execute_apply_quarantine,execute_open_in_emacs,handle_post_route)
-- BridgeInteractiveRepl.py | 12.7K 304L 12-26 | ✓test; cls:BridgeInteractiveRepl(4m:format_help_lines,handle_line,start,stop)
-- BridgePackAndWorkspaceRoutes.py | 22.9K 514L 12-26 | ✓test; cls:BridgePackAndWorkspaceRoutes(8m:to_safe_upload_name,is_packable_text_file,disambiguate_upload_name,execute_pack_request,execute_read_files_request,execute_count_tokens_request,handle_get_route,handle_post_route)
-- BridgePackSpecBuilder.py | 11.6K 243L 12-19 | ✓test; cls:BridgePackSpecBuilder(7m:toSafeUploadName,isPackableTextFile,disambiguateUploadName,validatePackInputs,buildSingleBinarySpec,buildIndividualSpecs,assemblePackSpecs)
-- BridgePostApplyFinalizer.py | 22.2K 480L 12-26 | ✓test; cls:BridgePostApplyFinalizer(7m:auto_sync_common_vendors,auto_sync_prompt_catalogs,should_defer_workspace_interface,refresh_indexes_after_write,fast_forward_sprint_baselines,record_ingest_attributions_and_baselines,finalize_post_apply)
-- BridgePromptsCatalogRoute.py | 5.5K 156L 12-17 | ✓test; cls:BridgePromptsCatalogRoute(3m:extractTemplateMeta,buildCatalogPayload,handleGetRoute)
-- BridgeRawFileService.py | 21.4K 508L 12-19 | ✓test; cls:BridgeRawFileService(12m:mime_type_for_path,is_binary_media_path,extract_audio_duration_sec,compute_file_sha12,build_raw_file_url,build_binary_file_spec,collect_sensitive_fragments,resolve_raw_target,+4)
-- BridgeReadFilesService.py | 24.5K 473L 12-23 | ✓test; cls:BridgeReadFilesService(9m:normalize_file_pad_id,parse_line_range_spec,split_read_spec,supports_read_slice,collect_read_specs,format_scoped_pack_filename,extract_probe_and_read_blocks,coalesce_discovery_probe_response,+1)
-- BridgeRequestLogFormatter.py | 11.8K 334L 12-06 | ✓test; cls:BridgeRequestLogFormatter(12m:slot_for_seq,allocate_slot,reset_state,get_active_context,format_banner,install_stdout,begin_scope,end_scope,+4)
-- BridgeRequestRouter.py | 4.1K 99L 12-13 | ✓test; cls:BridgeRequestRouter(4m:record_model_catalog,get_model_catalog_payload,handle_post_route,handle_get_route)
-- BridgeRuntimeCoordinator.py | 20.2K 506L 12-26 | ✓test; cls:BridgeRuntimeCoordinator(15m:update_quota_status,get_quota_status,get_session_broker,get_lease_registry,get_tab_registry,get_probe_runner,resolve_session_and_scope,extract_traceback_slices,+7)
-- BridgeSecurityGateInspector.py | 30.4K 714L 12-26 | ✓test; cls:BridgeSecurityGateInspector(15m:strip_mixed_generated_doc_blocks,guard_generated_doc_writes,format_high_risk_hint,is_protected_control_plane_path,is_exec_auth_token_path,extract_client_header,validate_client_header,evaluate_exec_queue_http_gate,+7)
-- BridgeSessionAndLeaseRoutes.py | 8.0K 177L 12-26 | ✓test; cls:BridgeSessionAndLeaseRoutes(5m:get_session_broker,get_lease_registry,execute_session_sync_request,execute_release_leases_request,handle_post_route)
-- BridgeSprintAndSessionRoutes.py | 34.9K 681L 12-26 | ✓test; cls:BridgeSprintAndSessionRoutes(11m:register_corpus_hook,clear_corpus_hooks,execute_corpus_hook,peek_pending_sprint_launch,execute_claim_sprint_launch,execute_complete_sprint,execute_sprint_ledger_request,execute_reconcile_sprint,+3)
-- BridgeStatusSnapshotBuilder.py | 20.9K 507L 12-29 | ✓test; cls:BridgeStatusSnapshotBuilder(13m:normalizeAccountSlot,coerceOptionalPct,coerceOptionalEpochMs,updateQuotaStatus,getQuotaStatus,collectDaemonTelemetry,collectSprintSteerStatus,buildUncached,+5)
-- BridgeTabRegistry.py | 31.6K 750L 12-24 | ✓test; cls:BridgeTabRegistry(10m:classify_request,extract_heartbeat_from_query,begin_timing,record_request,update_heartbeat,sync_open_tabs,build_tabs_payload,build_status_telemetry,+2)
-- BridgeTabsReporter.py | 15.8K 410L 12-26 | ✓test; cls:BridgeTabsReporter(6m:buildUrl,fetchTabs,sortTabs,formatTable,buildParser,runCli)
-- BridgeTestStatusStore.py | 13.7K 293L 12-26 | ✓test; cls:BridgeTestStatusStore(6m:ensureTestSeqStamps,extractTracebackSlices,findMatchingTestShard,resolveIsolatedTestPaths,readLastTestStatus,executeAckTestRun)
-- BridgeVendorAndIndexSyncer.py | 16.5K 408L 12-27 | ✓test; cls:BridgeVendorAndIndexSyncer(6m:resolveVendorEngineCls,collectProjectsToSync,autoSyncCommonVendors,autoSyncPromptCatalogs,shouldDeferWorkspaceInterface,refreshIndexesAfterWrite)
-- BridgeWorkspaceCatalog.py | 29.8K 727L 12-27 | ✓test; cls:BridgeWorkspaceCatalog(11m:compute_sha12_text,cached_file_sha12,parse_bundle_manifest_entries,load_canonical_prompts,load_prompt_registry_response,ensure_fresh_project_bundles,stitch_workspace_interface,stitch_workspace_inventory,+3)
-- CapabilityDiscoveryService.py | 7.0K 174L 12-26 | ✓test; cls:CapabilityDiscoveryService(4m:probe_sibling,is_sibling_available,discover,execute_request)
-- CaptureDirectiveValidator.py | 40.0K 748L 12-26 | ✓test; cls:CaptureDirectiveValidator(16m:validate_attach_directive,validate_append_directive,validate_mem_directive,validate_fence_categories,normalize_manual_action,validate_manual_actions,derive_test_mirror_path,is_valid_sprint_id,+8)
-- CaptureFenceCategoryValidator.py | 13.3K 326L 12-23 | ✓test; cls:CaptureFenceCategoryValidator(7m:classifyChannel,collectCategories,scanRawFenceChannels,validateCategories,validateParseResult,validateRawFence,reconcileParseResult)
-- CaptureFilenameGate.py | 5.5K 135L 12-18 | ✓test; cls:CaptureFilenameGate(6m:hasConjunctionStem,formatViolationMessage,validateNewFilePath,collectViolations,validateParseResult,reconcileParseResult)
-- CaptureLaunchAndDownloadHelper.py | 16.0K 363L 12-26 | ✓test; cls:CaptureLaunchAndDownloadHelper(8m:format_short_pack_name,is_data_only_artifact_path,is_data_only_launch_payload,is_batchless_sprint_object,parse_sprint_launch_text,write_pending_sprint_launch,is_candidate_download,find_newest_download)
-- CaptureParser.py | 56.2K 1203L 12-26 | ✓test; cls:CaptureParser(20m:extract_error_line,parse_file_tag_arg,parse_patch_tag_arg,match_tag_line,split_read_spec,validate_patch_payload,validate_append_directive,validate_read_directive,+12)
-- ChatAliasStore.py | 11.8K 314L 12-26 | ✓test; cls:ChatAliasStore(7m:utcNowIso,aliasesPath,loadAliases,saveAliases,manageAliases,resolveTargetAlias,matchSwitchSelector)
-- ChatPresetCatalog.py | 35.9K 744L 12-26 | ✓test; cls:ChatPresetCatalog(9m:load_config,cap_recon_seed_files,resolve_preset_files,compose_preset_prompt,get_preset,list_presets,seed_preset,handle_get_presets,+1)
-- ClassConstantAndImportIndexer.py | 25.9K 607L 12-17 | ✓test; cls:ClassConstantAndImportIndexer(12m:scan_python_import_header,collect_import_bound_names,validate_split_imports_replace,canonicalize_split_imports_replace,index_python_class_attributes,index_python_top_class_assign,scan_js_expr_end,hunk_join_sep,+4)
-- CliReferenceGenerator.py | 32.4K 745L 12-26 | ✓test; cls:CliReferenceGenerator(10m:discoverFormalProjects,sanitizeText,introspectPythonCli,introspectJsCli,parseMakefileTargets,renderProjectCli,generateProjectCli,renderWrapperSummary,+2)
-- CliTestPlanner.py | 7.8K 197L 12-26 | ✓test; cls:CliTestPlanner(6m:parseAffectedPaths,validateSlowestLimit,discoverFormalProjects,inferAffectedProjects,planAffectedSpecs,formatSlowestReport)
-- CodeValidator.py | 32.3K 744L 12-26 | ✓test; cls:CodeValidator(16m:clear_js_syntax_cache,clean_zero_width,unescape_brackets,normalize_pipe_escapes,unwrap_stream_links,unwrap_inline_code_stream_links,count_leading_backticks,strip_outer_fence,+8)
-- CollaboratorAstCardBuilder.py | 18.6K 440L 12-26 | ✓test; cls:CollaboratorAstCardBuilder(7m:clear_cache,summarize_file_card,discover_unhydrated_collaborators,collect_cards,detect_import_cycles,format_markdown,inspect_collaborators)
-- ComposerSprintSeedNormalizer.py | 21.3K 541L 12-15 | ✓test; cls:ComposerSprintSeedNormalizer(5m:extract_standalone_sprint_json,resolve_file_specs,normalize_enqueue_fields,build_runtime_plan_and_seed_state,normalize_enqueue_request)
-- ContinuousTestScheduler.py | 11.5K 319L 12-26 | ✓test; cls:ContinuousTestScheduler(5m:discoverProjects,runProjectTests,runCanaries,runOnce,runLoop)
-- CorpusPostBatchHookDispatcher.py | 26.4K 593L 12-26 | ✓test; cls:CorpusPostBatchHookDispatcher(9m:register_hook,clear_hooks,is_builtin_hook,load_audiox_module,verify_summary_zero_jsonl,run_transcribe_chunk,run_corpus_layer_a,run_corpus_layer_b,+1)
-- DaemonCodeWatchdog.py | 23.3K 577L 12-18 | ✓test; cls:DaemonCodeWatchdog(16m:buildSelfCheckArgv,runSelfCheck,snapshot,latestMtimeNs,diffSnapshot,noteIngestActivity,beginInFlight,endInFlight,+8)
-- DaemonLogRotator.py | 8.8K 229L 12-26 | ✓test; cls:DaemonLogRotator(10m:logPath,backupPaths,rotateIfNeeded,appendText,readTail,defaultLogsDir,isLaunchdEnv,resolveDynamicWatchRoots,+2)
-- EmacsClientLauncher.py | 11.7K 290L 12-26 | ✓test; cls:EmacsClientLauncher(4m:build_command,resolve_target_path,open_target,execute_request)
-- EmacsPromptExtractor.py | 31.4K 746L 12-26 | ✓test; cls:EmacsPromptExtractor(11m:resolve_home_row_model,parse_home_row_header,parse_span_header_attrs,extract_spans,extract_span_at_line,parse_exec_payload,extract_exec_envelopes,wrap_prose_76,+3)
-- EmailDirectiveParser.py | 17.5K 485L 12-23 | ✓test; cls:EmailDirectiveParser(4m:scanRawBlocks,parseReadJson,parseDraftJson,reconcileParseResult)
-- ExecQueueStore.py | 18.5K 459L 12-26 | ✓test; cls:ExecQueueStore(14m:auth_token_path,ensure_auth_token,verify_auth_token,utc_now_iso,queue_path,normalize_selector,enqueue_block,enqueue_many,+6)
-- ExecRunner.py | 25.7K 655L 12-26 | ✓test; cls:ExecRunner(8m:logs_dir,build_exec_env,refresh_workspace_state,format_exec_reply,run_item,run_ad_hoc,kill_running,execute_http_action)
-- FileAttributionLedger.py | 17.9K 449L 12-26 | ✓test; cls:FileAttributionLedger(14m:compute_sha256,compute_file_sha256,is_generated_doc_path,filter_generated_doc_blocks,load,get_attribution,list_sprint_paths,record_writes,+6)
-- FormDirectiveParser.py | 9.9K 246L 12-22 | ✓test; cls:FormDirectiveParser(5m:isSensitiveFieldKey,scanRawFormBlocks,validateFieldEntry,parseFormJson,reconcileParseResult)
-- GcalSyncer.py | 5.6K 140L 12-26 | ✓test; cls:GcalSyncer(1m:sync_tasks)
-- GcloudProbeConfigurator.py | 12.3K 347L 12-27 | ✓test; cls:GcloudProbeConfigurator(8m:probe_ro_dir,key_file_path,meta_file_path,resolve_gcloud_binary,format_sa_email,build_provisioning_plan,provision,verify_probe_smoke)
-- GeminiChatArchiveService.py | 36.8K 749L 12-26 | ✓test; cls:GeminiChatArchiveService(14m:get_chat_lock,is_chat_shorthand,parse_chat_shorthand,discover_accounts,flush_pending_turns,enqueue_archive_turn,handle_archive_chat,handle_archive_turn,+6)
-- GitignoreHygieneVerifier.py | 26.0K 696L 12-27 | ✓test; cli; cls:GitignoreHygieneVerifier(4m:collect_unmasked_probes,check_ignored_paths,verify_workspace,format_report); fn:build_parser,main
-- GitThreeWayMerger.py | 20.1K 413L 12-26 | ✓test; cls:GitThreeWayMerger(10m:compute_sha256,has_cached_sha,cache_base_text,cache_files,lookup_base_text,merge_texts,consume_staged_merge,merge_file_write,+2)
-- HodoBridgeHandler.py | 38.9K 632L 12-26 | ✓test; cls:HodoBridgeHandler(35m:execute_count_tokens_request,execute_batch_preflight_request,compute_sha12_text,parse_bundle_manifest_entries,inspect_high_risk_operations,load_canonical_prompts,load_prompt_registry_response,ensure_fresh_project_bundles,+27)
-- IncrementalIndexCache.py | 24.3K 555L 12-27 | ✓test; cls:IncrementalIndexCache(10m:load,save,computeProjectSignature,computeRootSignature,isProjectFresh,syncProject,stitchWorkspaceInterface,stitchWorkspaceCli,+2)
-- IncrementalTestImpactResolver.py | 20.5K 426L 12-26 | ✓test; cls:IncrementalTestImpactResolver(5m:is_foundation_file,resolve_mirror_test,resolve,stage_env_filter,get_project_tests)
-- IngestReceiptAuditor.py | 24.9K 640L 12-29 | ✓test; cls:IngestReceiptAuditor(10m:parseMergeOptions,snapshotPreState,buildPendingStatus,evaluatePendingGuard,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+2)
-- IngestRepairMerger.py | 37.4K 744L 12-17 | ✓test; cls:IngestRepairMerger(11m:snapshotMissingTargets,isIntraBatchCreated,trySynthesizePatch,commuteBatchBaseHashes,prepareIngest,prepareOverlay,syncDoneClaims,finalizeCommit,+3)
-- InterfaceGenerator.py | 38.6K 749L 12-26 | ✓test; cls:InterfaceGenerator(13m:discover_formal_projects,generate_project_interface,render_workspace_interface,generate_workspace_interface,generateProjectCli,generate_project_cli,generateWorkspaceCli,generate_workspace_cli,+5)
-- InterfaceParseCache.py | 10.6K 252L 12-26 | ✓test; cls:InterfaceParseCache(10m:clear,get_file_summary,put_file_summary,get_py_ast,get_js_spans,render_js_regex_fallback,format_js_contract_lines,compute_project_fingerprint,+2)
-- IssueBundleRecorder.py | 13.8K 342L 12-26 | ✓test; cls:IssueBundleRecorder(6m:utc_now,sanitize_slug,redact_sensitive_text,latest_ui_snapshot_path,save_ui_snapshot,record_issue_bundle)
-- JsCallSpanIndexer.py | 29.7K 654L 12-26 | ✓test; cls:JsCallSpanIndexer(13m:canonicalize_call_spec,is_valid_call_spec,canonicalize_section_spec,is_valid_section_spec,is_valid_symbol_extension,canonicalize_symbol_spec,match_hunk_header,index_call_spans,+5)
+- AddendumNumberer.py | 4.4K 106L 11-17 | ✓test; cls:AddendumNumberer(3m)
+- AppendDirectiveApplier.py | 20.8K 465L 12-26 | ✓test; cls:AppendDirectiveApplier(8m)
+- ArchiveRefreshQueue.py | 7.6K 194L 12-22 | ✓test; cls:ArchiveRefreshQueue(6m)
+- ArchiveTurnStatusLookup.py | 7.5K 178L 12-19 | ✓test; cls:ArchiveTurnStatusLookup(4m)
+- AtomicFileStager.py | 31.1K 693L 12-26 | ✓test; cls:AtomicFileStager(8m)
+- AttachmentMime.py | 7.3K 206L 12-19 | ✓test; cls:AttachmentMime(7m)
+- BatchEntropyCalibrator.py | 32.0K 739L 12-26 | ✓test; cls:BatchEntropyCalibrator(12m)
+- BatchPromptSlicePlanner.py | 11.4K 272L 12-17 | ✓test; cls:BatchPromptSlicePlanner(4m)
+- BatchTailCoalescer.py | 8.7K 225L 12-17 | ✓test; cls:BatchTailCoalescer(8m)
+- BridgeBatchPreflightInspector.py | 37.2K 630L 12-26 | ✓test; cls:BridgeBatchPreflightInspector(5m)
+- BridgeComposerQueueService.py | 36.3K 683L 12-26 | ✓test; cls:BridgeComposerQueueService(16m)
+- BridgeConcurrencyCoordinator.py | 27.1K 689L 12-26 | ✓test; cls:BridgeConcurrencyCoordinator(14m)
+- BridgeDiagnosticsAndProbeRoutes.py | 30.5K 566L 12-26 | ✓test; cls:BridgeDiagnosticsAndProbeRoutes(10m)
+- BridgeEmailService.py | 21.8K 558L 12-26 | ✓test; cls:BridgeEmailService(7m)
+- BridgeIngestAndQuarantineRoutes.py | 51.4K 741L 12-29 | ✓test; cls:BridgeIngestAndQuarantineRoutes(5m)
+- BridgeInteractiveRepl.py | 12.7K 304L 12-26 | ✓test; cls:BridgeInteractiveRepl(4m)
+- BridgePackAndWorkspaceRoutes.py | 22.9K 514L 12-26 | ✓test; cls:BridgePackAndWorkspaceRoutes(8m)
+- BridgePackSpecBuilder.py | 11.6K 243L 12-19 | ✓test; cls:BridgePackSpecBuilder(7m)
+- BridgePostApplyFinalizer.py | 22.2K 480L 12-26 | ✓test; cls:BridgePostApplyFinalizer(7m)
+- BridgePromptsCatalogRoute.py | 5.5K 156L 12-17 | ✓test; cls:BridgePromptsCatalogRoute(3m)
+- BridgeRawFileService.py | 21.4K 508L 12-19 | ✓test; cls:BridgeRawFileService(12m)
+- BridgeReadFilesService.py | 24.5K 473L 12-23 | ✓test; cls:BridgeReadFilesService(9m)
+- BridgeRequestLogFormatter.py | 11.8K 334L 12-06 | ✓test; cls:BridgeRequestLogFormatter(12m)
+- BridgeRequestRouter.py | 4.1K 99L 12-13 | ✓test; cls:BridgeRequestRouter(4m)
+- BridgeRuntimeCoordinator.py | 20.2K 506L 12-26 | ✓test; cls:BridgeRuntimeCoordinator(15m)
+- BridgeSecurityGateInspector.py | 30.4K 714L 12-26 | ✓test; cls:BridgeSecurityGateInspector(15m)
+- BridgeSessionAndLeaseRoutes.py | 8.0K 177L 12-26 | ✓test; cls:BridgeSessionAndLeaseRoutes(5m)
+- BridgeSprintAndSessionRoutes.py | 34.9K 681L 12-26 | ✓test; cls:BridgeSprintAndSessionRoutes(11m)
+- BridgeStatusSnapshotBuilder.py | 20.9K 507L 12-29 | ✓test; cls:BridgeStatusSnapshotBuilder(13m)
+- BridgeTabRegistry.py | 31.6K 750L 12-24 | ✓test; cls:BridgeTabRegistry(10m)
+- BridgeTabsReporter.py | 15.8K 410L 12-26 | ✓test; cls:BridgeTabsReporter(6m)
+- BridgeTestStatusStore.py | 13.7K 293L 12-26 | ✓test; cls:BridgeTestStatusStore(6m)
+- BridgeVendorAndIndexSyncer.py | 16.5K 408L 12-27 | ✓test; cls:BridgeVendorAndIndexSyncer(6m)
+- BridgeWorkspaceCatalog.py | 29.8K 727L 12-27 | ✓test; cls:BridgeWorkspaceCatalog(11m)
+- CapabilityDiscoveryService.py | 7.0K 174L 12-26 | ✓test; cls:CapabilityDiscoveryService(4m)
+- CaptureDirectiveValidator.py | 40.0K 748L 12-26 | ✓test; cls:CaptureDirectiveValidator(16m)
+- CaptureFenceCategoryValidator.py | 13.3K 326L 12-23 | ✓test; cls:CaptureFenceCategoryValidator(7m)
+- CaptureFilenameGate.py | 5.5K 135L 12-18 | ✓test; cls:CaptureFilenameGate(6m)
+- CaptureLaunchAndDownloadHelper.py | 16.0K 363L 12-26 | ✓test; cls:CaptureLaunchAndDownloadHelper(8m)
+- CaptureParser.py | 56.2K 1203L 12-26 | ✓test; cls:CaptureParser(20m)
+- ChatAliasStore.py | 11.8K 314L 12-26 | ✓test; cls:ChatAliasStore(7m)
+- ChatPresetCatalog.py | 35.9K 744L 12-26 | ✓test; cls:ChatPresetCatalog(9m)
+- ClassConstantAndImportIndexer.py | 25.9K 607L 12-17 | ✓test; cls:ClassConstantAndImportIndexer(12m)
+- CliReferenceGenerator.py | 32.4K 745L 12-26 | ✓test; cls:CliReferenceGenerator(10m)
+- CliTestPlanner.py | 7.8K 197L 12-26 | ✓test; cls:CliTestPlanner(6m)
+- CodeValidator.py | 32.3K 744L 12-26 | ✓test; cls:CodeValidator(16m)
+- CollaboratorAstCardBuilder.py | 18.6K 440L 12-26 | ✓test; cls:CollaboratorAstCardBuilder(7m)
+- ComposerSprintSeedNormalizer.py | 21.3K 541L 12-15 | ✓test; cls:ComposerSprintSeedNormalizer(5m)
+- ContinuousTestScheduler.py | 11.5K 319L 12-26 | ✓test; cls:ContinuousTestScheduler(5m)
+- CorpusPostBatchHookDispatcher.py | 26.4K 593L 12-26 | ✓test; cls:CorpusPostBatchHookDispatcher(9m)
+- DaemonCodeWatchdog.py | 23.3K 577L 12-18 | ✓test; cls:DaemonCodeWatchdog(16m)
+- DaemonLogRotator.py | 8.8K 229L 12-26 | ✓test; cls:DaemonLogRotator(10m)
+- EmacsClientLauncher.py | 11.7K 290L 12-26 | ✓test; cls:EmacsClientLauncher(4m)
+- EmacsPromptExtractor.py | 31.4K 746L 12-26 | ✓test; cls:EmacsPromptExtractor(11m)
+- EmailDirectiveParser.py | 17.5K 485L 12-23 | ✓test; cls:EmailDirectiveParser(4m)
+- ExecQueueStore.py | 18.5K 459L 12-26 | ✓test; cls:ExecQueueStore(14m)
+- ExecRunner.py | 25.7K 655L 12-26 | ✓test; cls:ExecRunner(8m)
+- FileAttributionLedger.py | 17.9K 449L 12-26 | ✓test; cls:FileAttributionLedger(14m)
+- FormDirectiveParser.py | 9.9K 246L 12-22 | ✓test; cls:FormDirectiveParser(5m)
+- GcalSyncer.py | 14.8K 365L 12-29 | ✓test; cls:GcalSyncer(6m)
+- GcloudProbeConfigurator.py | 12.3K 347L 12-27 | ✓test; cls:GcloudProbeConfigurator(8m)
+- GeminiChatArchiveService.py | 36.8K 749L 12-26 | ✓test; cls:GeminiChatArchiveService(14m)
+- GitignoreHygieneVerifier.py | 26.0K 696L 12-27 | ✓test; cli; cls:GitignoreHygieneVerifier(4m); fn:build_parser,main
+- GitThreeWayMerger.py | 20.1K 413L 12-26 | ✓test; cls:GitThreeWayMerger(10m)
+- HodoBridgeHandler.py | 38.9K 632L 12-29 | ✓test; cls:HodoBridgeHandler(35m)
+- IncrementalIndexCache.py | 24.3K 555L 12-27 | ✓test; cls:IncrementalIndexCache(10m)
+- IncrementalTestImpactResolver.py | 20.5K 426L 12-26 | ✓test; cls:IncrementalTestImpactResolver(5m)
+- IngestReceiptAuditor.py | 24.9K 640L 12-29 | ✓test; cls:IngestReceiptAuditor(10m)
+- IngestRepairMerger.py | 37.4K 744L 12-17 | ✓test; cls:IngestRepairMerger(11m)
+- InterfaceGenerator.py | 38.6K 749L 12-26 | ✓test; cls:InterfaceGenerator(13m)
+- InterfaceParseCache.py | 10.6K 252L 12-26 | ✓test; cls:InterfaceParseCache(10m)
+- IssueBundleRecorder.py | 13.8K 342L 12-26 | ✓test; cls:IssueBundleRecorder(6m)
+- JsCallSpanIndexer.py | 29.7K 654L 12-26 | ✓test; cls:JsCallSpanIndexer(13m)
 - JsonPatchApplier.py | 16.3K 437L 12-26 | ✓test; cls:_PathStep(0m),JsonPatchOp(0m),+1
-- KvPadBuilder.py | 5.2K 135L 11-30 | ✓test; cls:KvPadBuilder(6m:sanitize_identifier,normalize_file_id,generate_hex_secret,build_file_eof_pad,append_eof_pad_to_text,parse_file_eof_pads)
-- LaunchdServiceManager.py | 28.1K 703L 12-26 | ✓test; cls:LaunchdServiceManager(10m:resolvePythonExe,serviceSpecs,buildPlist,install,uninstall,start,stop,restart,+2)
-- LeaseRegistry.py | 14.5K 356L 12-26 | ✓test; cls:LeaseRegistry(8m:normalize_session_id,reap_expired,acquire_or_renew,release_files,set_session_status,release_session,check_write_collisions,get_status_summary)
-- LedgerApplier.py | 34.6K 730L 12-26 | ✓test; cls:LedgerApplier(9m:resolve_patches,forward_rfq_contact_updates,load_state,save_state,sha256_raw,apply_blocks,infer_rfq_project_for_target,build_rfq_draft_argv,+1)
-- LocalIpv4Forwarder.py | 11.7K 287L 12-26 | ✓test; cls:_Ipv4TcpServer(0m),LocalIpv4Forwarder(9m:loadConfig,resolveIpv4,openIpv4Upstream,isListening,parseConnectTarget,handleClient,createServer,resolveChromeBinary,+1)
-- MarkdownSectionPatchApplier.py | 33.3K 724L 12-26 | ✓test; cls:MarkdownSectionPatchApplier(10m:supports_path,normalize_heading_title,canonicalize_section_spec,is_valid_section_spec,parse_hunks,index_sections,resolve_section_target,extract_section_slice,+2)
-- MemDirectiveApplier.py | 29.7K 731L 12-26 | ✓test; cls:MemDirectiveApplier(8m:normalize_clean_text,validate_record,validate_mem_directive,reconcile_parse_result,render_memory_markdown,render_stories_markdown,upsert_and_compile,apply_mem_channel)
-- ModelCatalogDriftVerifier.py | 11.5K 286L 12-26 | ✓test; cls:ModelCatalogDriftVerifier(5m:normalize_slot_key,load_discovered_cache,record_slot_snapshot,verify_snapshot,verify_all_cached_slots)
-- ModelTierResolver.py | 17.7K 423L 12-24 | ✓test; cls:ModelTierResolver(11m:loadConfig,slugifyModel,supportsThinkingLevels,formatEffortHeader,isApiProfile,normalizeTier,tierForGear,resolveRoutineTier,+3)
-- NetworkEgressDoctor.py | 15.2K 376L 12-17 | ✓test; cls:NetworkEgressDoctor(7m:loadConfig,checkEgressParity,checkIpv6LinkLocal,checkLoopback,checkTailscaleNodes,runDiagnostics,formatReport)
-- OoGranularityVerifier.py | 42.2K 728L 12-27 | ✓test; cli; cls:OoGranularityVerifier(7m:is_synced_common_copy,inspect_python_file,inspect_js_file,verify_file,inspect_candidate_deltas,verify_projects,format_report); fn:build_parser,main
-- OoHeadroomTrailerFormatter.py | 11.5K 271L 12-26 | ✓test; cls:OoHeadroomTrailerFormatter(6m:supportsCodePath,resolvePathsFromTarget,inspectMetrics,formatReadTrailer,augmentReadEntry,formatInterfaceMonolithSuffix)
-- OperatorRunbookStore.py | 20.7K 512L 12-26 | ✓test; cls:OperatorRunbookStore(8m:load,upsert_sprint_actions,mark_done,mark_all_done,list_sprints,render_last_sprint_markdown,render_runbook_markdown,execute_cli_actions)
-- OrwStyleVerifier.py | 29.2K 749L 12-28 | ✓test; cli; cls:OrwStyleVerifier(11m:is_class_identifier,is_pascal_case,is_camel_case,has_title_case_acronyms,load_opted_in_projects,is_option_1b_enabled,inspect_python_source,verify_file,+3); fn:build_parser,main
-- OsPlatformAdapter.py | 23.9K 611L 12-06 | ✓test; cls:OsPlatformAdapter(15m:normalize_os_family,supports_pipe_select,augment_sanitized_env,build_shell_argv,validate_python_ast_readonly,extract_python_inline_code,build_bwrap_argv,resolve_sandbox_backend,+7)
-- PackCodec.py | 19.9K 486L 12-26 | ✓test; cls:PackCodec(8m:validateSafeRelPath,resolveSafeDestPath,buildPackHeader,parseManifest,unwrapBundle,packFiles,verifyPack,unpackPack)
-- PackHeadroomGuard.py | 22.0K 560L 12-26 | ✓test; cls:PackHeadroomGuard(12m:supports_headroom_header,count_text_lines,format_headroom_tag,format_path_headroom_tag,extract_method_line_counts,format_danger_zone_banner,append_danger_zone_section,stamp_pack_headers,+4)
-- PatchFormatRegistry.py | 11.1K 235L 12-26 | ✓test; cls:PatchFormatRegistry(11m:register_format,supported_extensions,get_format_for_path,supports_path,supports_slice,is_valid_slice_spec,validate_patch,apply_patch,+3)
-- PreflightContractFormatter.py | 14.4K 263L 12-26 | ✓test; cls:PreflightContractFormatter(6m:formatFileRow,buildStreamDropAdvisory,loadTemplate,collectGlobalVerifiers,buildBatchAdvisories,formatContract)
-- PreflightReleaseAndSymbolGuard.py | 17.8K 442L 12-26 | ✓test; cls:PreflightReleaseAndSymbolGuard(6m:clear_cache,find_lockstep_trigger_files,inspect_lockstep_semver,inspect_symbol_retention,format_markdown,inspect_batch_guards)
-- ProbeBlockLexer.py | 17.1K 435L 12-06 | ✓test; cls:ProbeBlockLexer(5m:has_unescaped_trailing_backslash,collapse_command_continuations,extract_envelope_lines,lex_block,join_probe_block_lines)
-- ProbeRunner.py | 55.5K 1397L 12-26 | ✓test; cls:ProbeRunner(16m:gcloud_probe_ro_dir,has_gcloud_probe_credentials,load_allowlist,collapse_command_continuations,extract_probe_envelope_lines,join_probe_block_lines,resolve_allowlisted_binary_dirs,has_unquoted_shell_syntax,+8)
-- ProbeSeatbeltExecutor.py | 31.0K 737L 12-26 | ✓test; cls:ProbeSeatbeltExecutor(12m:collect_allowlisted_binary_names,resolve_allowlisted_binary_dirs,can_apply_seatbelt,is_inherited_seatbelt_jail,supports_seatbelt_net_clause,supports_seatbelt_signal_clause,build_seatbelt_profile,build_sanitized_env,+4)
-- ProcessWatchSupervisor.py | 14.4K 388L 12-26 | ✓test; cls:ProcessWatchSupervisor(10m:forAudioxBridge,isChildIdle,terminateChild,triggerReload,stop,reloadCount,statePath,persistChildState,+2)
-- ProjectBundler.py | 18.7K 523L 12-26 | ✓test; cls:ProjectBundler(6m:collect_project_data_files,redact_bundle_secrets,collect_project_files,bundle_project,bundle_project_data,bundle_project_pair)
-- ProjectLocalCapResolver.py | 26.4K 621L 12-26 | ✓test; cls:ProjectLocalCapResolver(13m:clearCache,resolveProjectCaps,resolveFileBounds,inspectSubpackageCounts,formatHeadroomTag,findShadowingImports,extractCallerPreviews,formatCallerAdvisory,+5)
-- ProjectSemverBumper.py | 20.0K 476L 12-26 | ✓test; cls:ProjectSemverBumper(11m:incrementSemver,resolveProjectTargets,selectHighestSemver,readProjectVersions,checkProjectParity,checkWorkspaceParity,bumpProject,isSubstantivePath,+3)
-- ProjectSubpackageCapScanner.py | 14.0K 329L 12-26 | ✓test; cls:ProjectSubpackageCapScanner(3m:clearCache,resolveProjectCaps,inspectSubpackageCounts)
-- ProjectTestShardRunner.py | 28.3K 590L 12-26 | ✓test; cli; cls:ProjectTestShardRunner(12m:compute_worker_budget,configure_suite_env,discover_python_test_files,expand_python_test_targets,partition_python_shards,build_pythonpath_env,multiplex_commands,stream_and_capture,+4)
-- QuarantineBatchLedger.py | 19.7K 493L 12-29 | ✓test; cls:QuarantineBatchLedger(12m:utcNowIso,computeCaptureHash,extractChatId,normalizeTurnIndex,mintBatchId,buildManifestMeta,recordBatchHistory,supersedeActiveManifest,+4)
-- QuarantineManager.py | 48.4K 1091L 12-29 | ✓test; cls:QuarantineManager(6m:paths,is_editor_temp_file,save_quarantine,overlay_quarantine_files,inspect_and_validate_quarantine,apply_quarantine)
-- QuarantineShardInspector.py | 33.8K 744L 12-29 | ✓test; cls:QuarantineShardInspector(6m:resolve_jump_path,render_errors_report,write_manifest_file,should_reparse_raw_capture,sync_unpacked_from_raw_capture,inspect_and_validate)
-- ReadCollaboratorTrailer.py | 15.8K 394L 12-26 | ✓test; cls:ReadCollaboratorTrailer(8m:clear_cache,count_file_lines,derive_test_mirror_rel,extract_local_imports,extract_top_level_py_imports,resolve_auto_test_includes,render_trailer,augment_read_results)
-- ReadShorthandResolver.py | 14.7K 366L 12-26 | ✓test; cls:ReadShorthandResolver(7m:is_shorthand,parse_shorthand,resolve_alias,resolve_transcript,resolve_sprint,expand_shorthand,expand_raw_text)
-- ReadSliceExtractor.py | 18.5K 332L 12-18 | ✓test; cls:ReadSliceExtractor(10m:parseLineRangeSpec,splitReadSpec,supportsReadSlice,fenceForContent,buildMissingFileEntry,buildFullFileEntry,extractSymbolEntry,extractRegistrySliceEntry,+2)
-- ReloadTestGate.py | 6.9K 191L 12-26 | ✓test; cls:ReloadTestGate(4m:discoverRunFiles,stateSignature,evaluate,check)
-- RfqCaptureNormalizer.py | 10.8K 261L 11-25 | ✓test; cls:RfqCaptureNormalizer(5m:is_valid_project_slug,strip_tag_decorations,match_rfq_or_json_tag,scan_top_level_envelopes,reconcile_parse_result)
-- RuntimeVersionInspector.py | 5.2K 125L 12-26 | ✓test; cls:RuntimeVersionInspector(5m:extract_bridge_version_from_source,read_disk_bridge_version,read_disk_project_version,read_disk_gemx_version,inspect_versions)
-- SeatbeltTestRunner.py | 30.4K 537L 12-26 | ✓test; cls:SeatbeltTestRunner(5m:resolve_target_projects,build_test_env,build_static_check_specs,persist_test_artifacts,run_suite)
-- ServerLogParser.py | 10.7K 297L 12-18 | ✓test; cls:ServerLogParser(6m:parseBlocks,searchBlocks,clampLine,condenseBlock,formatMatches,searchFile)
-- ServiceDiagnosticReporter.py | 19.5K 491L 12-26 | ✓test; cls:ServiceDiagnosticReporter(10m:defaultStatePath,readChildState,parsePsLstartNs,probePidStartNs,evaluateCodeFreshness,probeBridgeStatus,runReadOnlyChecks,extractRecentLogErrors,+2)
-- ServiceSupervisor.py | 24.3K 564L 12-26 | ✓test; cls:ServiceSupervisor(11m:osFamily,resolvePythonExe,serviceSpecs,renderUnit,install,uninstall,start,stop,+3)
-- ServiceUnitRenderer.py | 13.0K 325L 12-26 | ✓test; cls:ServiceUnitRenderer(9m:normalizePlatform,defaultUnitsDir,resolvePythonExe,buildServiceCatalog,resolveServiceSpecs,renderLaunchdPlist,renderLaunchdXml,renderSystemdUnit,+1)
-- SessionClaimLedger.py | 11.2K 263L 12-13 | ✓test; cls:SessionClaimLedger(7m:matchesScope,hasClaims,clearClaims,syncClaims,commuteDoneScope,checkLineConflicts,checkPatchConflicts)
-- SingleTestTargetResolver.py | 14.6K 380L 12-26 | ✓test; cls:SingleTestTargetResolver(6m:discoverProjects,validateKeywordRegex,filterTestCaseNames,buildSiblingPythonpaths,buildPythonpathEnv,resolveTargets)
-- SprintArchetypeValidator.py | 18.5K 434L 12-15 | ✓test; cls:SprintArchetypeValidator(13m:normalize_kind,normalize_post_batch_hook,normalize_gear,normalize_tier,normalize_model,enrich_model_routing,normalize_autonomy_mode,normalize_max_discovery_turns,+5)
-- SprintAuditSeedBuilder.py | 11.4K 260L 12-26 | ✓test; cls:SprintAuditSeedBuilder(6m:build_audit_preset_def,version_tier_template,default_fallback_config,ensure_workflow_list,peek_delta_bundle,stage_delta_bundle)
-- SprintFeatureDigestCompiler.py | 24.1K 651L 12-26 | ✓test; cls:SprintFeatureDigestCompiler(7m:sanitizeText,parseChangelog,compileDigest,renderMarkdown,writeDigest,registerSubcommand,runCliCommand)
-- SprintGitSealer.py | 31.1K 708L 12-27 | ✓test; cls:SprintGitSealer(5m:collectSprintPaths,sealSprint,getStatus,listSeals,pushSprint)
-- SprintLedgerSuperseder.py | 15.0K 370L 12-06 | ✓test; cls:SprintLedgerSuperseder(4m:sync_index_statuses,resolve_parent_sprint_ids,supersede_for_registration,supersede_sprint)
-- SprintQueueScheduler.py | 35.8K 748L 12-26 | ✓test; cls:SprintQueueScheduler(13m:calibrationPath,loadCalibration,queuePath,expandLockScopes,estimatePayloadCost,enqueue,remove,clear,+5)
-- SprintStateLedger.py | 45.8K 878L 12-26 | ✓test; cls:SprintStateLedger(19m:utc_now_iso,sanitize_sprint_id,normalize_session_id,ledger_path,compute_file_sha256,load_active_index,save_active_index,load_ledger,+11)
-- SprintSteerQueue.py | 19.9K 468L 12-26 | ✓test; cls:SprintSteerQueue(12m:steerPath,dynamicPath,loadEntries,enqueue,drainDynamicFile,reconcileLedger,stageForBatch,clear,+4)
-- SprintUpdateMerger.py | 11.2K 246L 12-09 | ✓test; cls:SprintUpdateMerger(5m:dedupe_ledger_batches,compute_split_sizing_meta,apply_split_current,apply_queue_op,apply_to_ledger)
-- StaticCheckSpecBuilder.py | 15.8K 270L 12-26 | ✓test; cls:StaticCheckSpecBuilder(7m:supportsPresetsOnlyFlag,buildSpecs,foldOutcome,normalizeOriginProvenance,matchSprintScopePriority,resolveSprintTargetProjects,buildTestRunMeta)
-- StatusSnapshotCache.py | 7.3K 209L 12-17 | ✓test; cls:StatusSnapshotCache(10m:beginActivity,endActivity,hasActiveWork,activeSummary,getCached,store,invalidate,getOrRefresh,+2)
-- StreamTestResult.py | 12.6K 322L 12-26 | ✓test; cls:StreamTestResult(14m:startTestRun,stopTestRun,flush,startTest,addSuccess,addSkip,addExpectedFailure,addUnexpectedSuccess,+6)
+- KvPadBuilder.py | 5.2K 135L 11-30 | ✓test; cls:KvPadBuilder(6m)
+- LaunchdServiceManager.py | 28.1K 703L 12-26 | ✓test; cls:LaunchdServiceManager(10m)
+- LeaseRegistry.py | 14.5K 356L 12-26 | ✓test; cls:LeaseRegistry(8m)
+- LedgerApplier.py | 34.6K 730L 12-26 | ✓test; cls:LedgerApplier(9m)
+- LocalIpv4Forwarder.py | 11.7K 287L 12-26 | ✓test; cls:_Ipv4TcpServer(0m),LocalIpv4Forwarder(9m)
+- MarkdownSectionPatchApplier.py | 33.3K 724L 12-26 | ✓test; cls:MarkdownSectionPatchApplier(10m)
+- MemDirectiveApplier.py | 29.7K 731L 12-26 | ✓test; cls:MemDirectiveApplier(8m)
+- ModelCatalogDriftVerifier.py | 11.5K 286L 12-26 | ✓test; cls:ModelCatalogDriftVerifier(5m)
+- ModelTierResolver.py | 17.7K 423L 12-24 | ✓test; cls:ModelTierResolver(11m)
+- NetworkEgressDoctor.py | 15.2K 376L 12-17 | ✓test; cls:NetworkEgressDoctor(7m)
+- OoGranularityVerifier.py | 42.2K 728L 12-27 | ✓test; cli; cls:OoGranularityVerifier(7m); fn:build_parser,main
+- OoHeadroomTrailerFormatter.py | 11.5K 271L 12-26 | ✓test; cls:OoHeadroomTrailerFormatter(6m)
+- OperatorRunbookStore.py | 20.7K 512L 12-26 | ✓test; cls:OperatorRunbookStore(8m)
+- OrwStyleVerifier.py | 29.2K 749L 12-28 | ✓test; cli; cls:OrwStyleVerifier(11m); fn:build_parser,main
+- OsPlatformAdapter.py | 23.9K 611L 12-06 | ✓test; cls:OsPlatformAdapter(15m)
+- PackCodec.py | 19.9K 486L 12-26 | ✓test; cls:PackCodec(8m)
+- PackHeadroomGuard.py | 22.0K 560L 12-26 | ✓test; cls:PackHeadroomGuard(12m)
+- PatchFormatRegistry.py | 11.1K 235L 12-26 | ✓test; cls:PatchFormatRegistry(11m)
+- PreflightContractFormatter.py | 14.4K 263L 12-26 | ✓test; cls:PreflightContractFormatter(6m)
+- PreflightReleaseAndSymbolGuard.py | 17.8K 442L 12-26 | ✓test; cls:PreflightReleaseAndSymbolGuard(6m)
+- ProbeBlockLexer.py | 17.1K 435L 12-06 | ✓test; cls:ProbeBlockLexer(5m)
+- ProbeRunner.py | 55.5K 1397L 12-26 | ✓test; cls:ProbeRunner(16m)
+- ProbeSeatbeltExecutor.py | 31.0K 737L 12-26 | ✓test; cls:ProbeSeatbeltExecutor(12m)
+- ProcessWatchSupervisor.py | 14.4K 388L 12-26 | ✓test; cls:ProcessWatchSupervisor(10m)
+- ProjectBundler.py | 18.7K 523L 12-26 | ✓test; cls:ProjectBundler(6m)
+- ProjectLocalCapResolver.py | 26.4K 621L 12-26 | ✓test; cls:ProjectLocalCapResolver(13m)
+- ProjectSemverBumper.py | 20.0K 476L 12-26 | ✓test; cls:ProjectSemverBumper(11m)
+- ProjectSubpackageCapScanner.py | 14.0K 329L 12-26 | ✓test; cls:ProjectSubpackageCapScanner(3m)
+- ProjectTestShardRunner.py | 28.3K 590L 12-26 | ✓test; cli; cls:ProjectTestShardRunner(12m)
+- QuarantineBatchLedger.py | 19.7K 493L 12-29 | ✓test; cls:QuarantineBatchLedger(12m)
+- QuarantineManager.py | 48.4K 1091L 12-29 | ✓test; cls:QuarantineManager(6m)
+- QuarantineShardInspector.py | 33.8K 744L 12-29 | ✓test; cls:QuarantineShardInspector(6m)
+- ReadCollaboratorTrailer.py | 15.8K 394L 12-26 | ✓test; cls:ReadCollaboratorTrailer(8m)
+- ReadShorthandResolver.py | 14.7K 366L 12-26 | ✓test; cls:ReadShorthandResolver(7m)
+- ReadSliceExtractor.py | 18.5K 332L 12-18 | ✓test; cls:ReadSliceExtractor(10m)
+- ReloadTestGate.py | 6.9K 191L 12-26 | ✓test; cls:ReloadTestGate(4m)
+- RfqCaptureNormalizer.py | 10.8K 261L 11-25 | ✓test; cls:RfqCaptureNormalizer(5m)
+- RuntimeVersionInspector.py | 5.2K 125L 12-26 | ✓test; cls:RuntimeVersionInspector(5m)
+- SeatbeltTestRunner.py | 30.4K 537L 12-26 | ✓test; cls:SeatbeltTestRunner(5m)
+- ServerLogParser.py | 10.7K 297L 12-18 | ✓test; cls:ServerLogParser(6m)
+- ServiceDiagnosticReporter.py | 19.5K 491L 12-26 | ✓test; cls:ServiceDiagnosticReporter(10m)
+- ServiceSupervisor.py | 24.3K 564L 12-26 | ✓test; cls:ServiceSupervisor(11m)
+- ServiceUnitRenderer.py | 13.0K 325L 12-26 | ✓test; cls:ServiceUnitRenderer(9m)
+- SessionClaimLedger.py | 11.2K 263L 12-13 | ✓test; cls:SessionClaimLedger(7m)
+- SingleTestTargetResolver.py | 14.6K 380L 12-26 | ✓test; cls:SingleTestTargetResolver(6m)
+- SprintArchetypeValidator.py | 18.5K 434L 12-15 | ✓test; cls:SprintArchetypeValidator(13m)
+- SprintAuditSeedBuilder.py | 11.4K 260L 12-26 | ✓test; cls:SprintAuditSeedBuilder(6m)
+- SprintFeatureDigestCompiler.py | 24.1K 651L 12-26 | ✓test; cls:SprintFeatureDigestCompiler(7m)
+- SprintGitSealer.py | 31.1K 708L 12-27 | ✓test; cls:SprintGitSealer(5m)
+- SprintLedgerSuperseder.py | 15.0K 370L 12-06 | ✓test; cls:SprintLedgerSuperseder(4m)
+- SprintQueueScheduler.py | 35.8K 748L 12-26 | ✓test; cls:SprintQueueScheduler(13m)
+- SprintStateLedger.py | 45.8K 878L 12-26 | ✓test; cls:SprintStateLedger(19m)
+- SprintSteerQueue.py | 19.9K 468L 12-26 | ✓test; cls:SprintSteerQueue(12m)
+- SprintUpdateMerger.py | 11.2K 246L 12-09 | ✓test; cls:SprintUpdateMerger(5m)
+- StaticCheckSpecBuilder.py | 15.8K 270L 12-26 | ✓test; cls:StaticCheckSpecBuilder(7m)
+- StatusSnapshotCache.py | 7.3K 209L 12-17 | ✓test; cls:StatusSnapshotCache(10m)
+- StreamTestResult.py | 12.6K 322L 12-26 | ✓test; cls:StreamTestResult(14m)
 - SymbolPatchApplier.py | 52.8K 1077L 12-26 | ✓test; cls:SymbolSpan(0m),PatchHunk(0m),+2
-- TailscaleCoexistenceManager.py | 6.8K 182L 12-26 | ✓test; cls:TailscaleCoexistenceManager(5m:loadConfig,pacOutputPath,renderPacScript,writePacFile,renderSshTrampConfig)
+- TailscaleCoexistenceManager.py | 6.8K 182L 12-26 | ✓test; cls:TailscaleCoexistenceManager(5m)
 - TaskItem.py | 926B 30L 11-13 | ✓test; cls:TaskItem(0m)
-- TestClassScheduler.py | 19.4K 507L 12-26 | ✓test; cls:TestClassScheduler(11m:isConciseMode,computeWorkerBudget,discoverPythonClasses,cacheKeyForTarget,loadTimings,saveTimings,scheduleLptShards,scheduleJsShards,+3)
-- TestHealthLedger.py | 17.2K 419L 12-26 | ✓test; cls:TestHealthLedger(9m:historyPath,resolveGitSha,statusTone,recordRun,loadRecords,computeOnset,buildSparklineSeries,buildRepairPrompt,+1)
-- TestLineFormatter.py | 23.7K 618L 12-26 | ✓test; cls:TestLineFormatter(16m:is_verbose_enabled,middle_elide,normalize_class_name,normalize_method_name,split_test_id,format_test_id,format_test_row,format_captured_output,+8)
-- TestMethodAnchorVerifier.py | 20.6K 528L 12-26 | ✓test; cls:TestMethodAnchorVerifier(9m:is_test_file_path,is_single_sut_enabled,resolve_sut_mirror_path,extract_sut_method_names,has_meaningful_assertion,inspect_python_source,inspect_js_source,inspect_candidate_deltas,+1)
-- TestOutputStreamMux.py | 14.5K 351L 12-26 | ✓test; cls:TestOutputStreamMux(5m:emitChunk,renderSortedGroup,emitLine,drainSelector,multiplexSpecs)
-- TodoDagScheduler.py | 12.7K 303L 12-26 | ✓test; cls:TodoDagScheduler(6m:is_valid_id_token,parse_task_bullet,extract_explicit_task_id,get_existing_task_ids,parse_todos_file,compute_schedule)
-- TodoDashboardRenderer.py | 28.5K 631L 12-26 | ✓test; cls:TodoDashboardRenderer(5m:task_palette,build_svg_dag,build_svg_gantt,render_html_dashboard,write_html_dashboard)
-- TodoIcsWriter.py | 3.2K 84L 12-27 | ✓test; cls:TodoIcsWriter(3m:ics_escape,render_ics_calendar,write_ics_calendar)
-- TracebackSliceExtractor.py | 18.2K 437L 12-26 | ✓test; cls:TracebackSliceExtractor(5m:compute_log_memo_key,clear_memo_cache,parse_workspace_frames,extract_from_text,format_slices_markdown)
-- VcsConfigStore.py | 13.7K 336L 12-18 | ✓test; cls:VcsConfigStore(8m:loadConfig,resolveProvider,isAutoSealEnabled,isAutoFfMainEnabled,formatBranchName,scanContentOpsec,verifyStagedPaths,buildCommitMessage)
-- WorkspaceCliIndex.py | 16.1K 409L 12-26 | ✓test; cls:WorkspaceCliIndex(7m:fromText,fromRoot,cleanCommand,preferredInvocation,projectTargets,scriptEntry,matchCommands)
-- WorkspaceDocStitcher.py | 14.1K 368L 12-27 | ✓test; cls:WorkspaceDocStitcher(10m:discoverFormalProjects,sanitizeMarkdown,formatCompactBytes,writeIfChanged,readProjectDoc,renderWorkspaceInterface,stitchWorkspaceInterface,renderWorkspaceInventory,+2)
-- WorkspaceInterfaceCompactor.py | 28.0K 615L 12-26 | ✓test; cls:WorkspaceInterfaceCompactor(10m:sanitize_text,build_legend_lines,tighten_signature_defaults,extract_cli_version_and_summary,format_relative_lib_header_path,render_synced_copies_block,summarize_py_compact,summarize_js_compact,+2)
-- WorkspacePaths.py | 32.6K 723L 12-26 | ✓test; cls:WorkspacePaths(54m:sanitize_scope_id,resolve_test_scope_id,with_scope,discover_formal_projects,ensure_dirs,workspace_inventory_path,probe_allowlist_path,prompts_dir,+46)
-- WorkspaceSessionBroker.py | 35.6K 733L 12-26 | ✓test; cls:WorkspaceSessionBroker(16m:normalize_session_id,compute_sha256_text,expand_write_targets,refresh_file_symbols,sync_session,record_reads,cache_served_files,record_batch_checkpoint,+8)
-- WorkspaceTreeScanner.py | 24.5K 612L 12-27 | ✓test; cls:WorkspaceTreeScanner(17m:format_compact_bytes,format_compact_mtime,is_always_skipped_dir_name,should_skip_file,should_auto_collapse_data_subdir,detect_superseded_hints,check_wmc_test_parity,summarize_python_ast,+9)
+- TestClassScheduler.py | 19.4K 507L 12-26 | ✓test; cls:TestClassScheduler(11m)
+- TestHealthLedger.py | 17.2K 419L 12-26 | ✓test; cls:TestHealthLedger(9m)
+- TestLineFormatter.py | 23.7K 618L 12-26 | ✓test; cls:TestLineFormatter(16m)
+- TestMethodAnchorVerifier.py | 20.6K 528L 12-26 | ✓test; cls:TestMethodAnchorVerifier(9m)
+- TestOutputStreamMux.py | 14.5K 351L 12-26 | ✓test; cls:TestOutputStreamMux(5m)
+- TicklerLoader.py | 12.2K 308L 12-29 | ✓test; cls:TicklerLoader(6m)
+- TodoDagScheduler.py | 12.7K 303L 12-26 | ✓test; cls:TodoDagScheduler(6m)
+- TodoDashboardRenderer.py | 28.5K 631L 12-26 | ✓test; cls:TodoDashboardRenderer(5m)
+- TodoIcsWriter.py | 3.2K 84L 12-27 | ✓test; cls:TodoIcsWriter(3m)
+- TracebackSliceExtractor.py | 18.2K 437L 12-26 | ✓test; cls:TracebackSliceExtractor(5m)
+- VcsConfigStore.py | 13.7K 336L 12-18 | ✓test; cls:VcsConfigStore(8m)
+- WorkspaceCliIndex.py | 16.1K 409L 12-26 | ✓test; cls:WorkspaceCliIndex(7m)
+- WorkspaceDocStitcher.py | 14.1K 368L 12-27 | ✓test; cls:WorkspaceDocStitcher(10m)
+- WorkspaceInterfaceCompactor.py | 28.0K 615L 12-26 | ✓test; cls:WorkspaceInterfaceCompactor(10m)
+- WorkspacePaths.py | 32.6K 723L 12-26 | ✓test; cls:WorkspacePaths(54m)
+- WorkspaceSessionBroker.py | 35.6K 733L 12-26 | ✓test; cls:WorkspaceSessionBroker(16m)
+- WorkspaceTreeScanner.py | 24.5K 612L 12-27 | ✓test; cls:WorkspaceTreeScanner(17m)
 
 ## tasks/lib/python/mxy/tasks/web (4 files, 38.2K)
 - __init__.py | 428B 15L 12-26
-- HealthDashboardRenderer.py | 10.7K 273L 12-17 | ✓test; cls:HealthDashboardRenderer(5m:renderKpiBar,renderProjectGrid,renderCanaryMatrix,renderHtml,buildHtmlResponse)
-- HealthMatrixAssets.py | 12.0K 259L 12-17 | ✓test; cls:HealthMatrixAssets(8m:escape,openTag,closeTag,wrapTag,renderSparklineSvg,renderCss,renderJs,renderDocument)
-- HealthPortalServer.py | 15.0K 372L 12-26 | ✓test; cls:HealthPortalServer(7m:resolvePort,discoverCanaryDomains,buildSummary,listActions,executeAction,dispatchRequest,createHttpServer)
+- HealthDashboardRenderer.py | 10.7K 273L 12-17 | ✓test; cls:HealthDashboardRenderer(5m)
+- HealthMatrixAssets.py | 12.0K 259L 12-17 | ✓test; cls:HealthMatrixAssets(8m)
+- HealthPortalServer.py | 15.0K 372L 12-26 | ✓test; cls:HealthPortalServer(7m)
 
-## tasks/tests/python/mxy/tasks (156 files, 2.25M)
+## tasks/tests/python/mxy/tasks (157 files, 2.28M)
 - __init__.py | 1.0K 29L 12-26
 - TestAddendumNumberer.py | 1.6K 46L 12-26 | cli; cls:TestAddendumNumberer(2m)
 - TestAppendDirectiveApplier.py | 7.1K 167L 12-26 | cli; cls:TestAppendDirectiveApplier(8m)
@@ -3182,7 +5019,7 @@ Source: tasks/docs/INVENTORY.md
 - TestExecRunner.py | 18.3K 501L 12-26 | cli; cls:TestExecRunner(10m)
 - TestFileAttributionLedger.py | 13.5K 319L 12-26 | cli; cls:TestFileAttributionLedger(7m)
 - TestFormDirectiveParser.py | 6.3K 163L 12-27 | cli; cls:TestFormDirectiveParser(6m)
-- TestGcalSyncer.py | 844B 28L 12-26 | cli; cls:TestGcalSyncer(1m)
+- TestGcalSyncer.py | 16.2K 409L 12-29 | cli; cls:_FakeReq(1m),_FakeCalendarsApi(1m),+4
 - TestGcloudProbeConfigurator.py | 4.6K 120L 12-27 | cli; cls:_FakeSmokeRunner(1m),TestGcloudProbeConfigurator(1m)
 - TestGeminiChatArchiveService.py | 32.4K 747L 12-27 | cli; cls:TestGeminiChatArchiveService(15m)
 - TestGitignoreHygieneVerifier.py | 19.7K 438L 12-27 | cli; cls:TestGitignoreHygieneVerifier(12m)
@@ -3265,6 +5102,7 @@ Source: tasks/docs/INVENTORY.md
 - TestTestLineFormatter.py | 20.7K 480L 12-26 | cli; cls:TestTestLineFormatter(13m)
 - TestTestMethodAnchorVerifier.py | 12.4K 294L 12-26 | cli; cls:TestTestMethodAnchorVerifier(10m)
 - TestTestOutputStreamMux.py | 8.9K 209L 12-26 | cli; cls:TestTestOutputStreamMux(8m)
+- TestTicklerLoader.py | 6.6K 154L 12-29 | cli; cls:TestTicklerLoader(4m)
 - TestTodoDagScheduler.py | 1.7K 43L 12-26 | cli; cls:TestTodoDagScheduler(1m)
 - TestTodoDashboardRenderer.py | 2.0K 63L 12-26 | cli; cls:TestTodoDashboardRenderer(1m)
 - TestTodoIcsWriter.py | 1.6K 52L 12-27 | cli; cls:TestTodoIcsWriter(1m)
@@ -3282,12 +5120,6 @@ Source: tasks/docs/INVENTORY.md
 - TestHealthMatrixAssets.py | 3.3K 87L 12-26 | cli; cls:TestHealthMatrixAssets(4m)
 - TestHealthPortalServer.py | 7.2K 163L 12-27 | cli; cls:TestHealthPortalServer(5m)
 
----
-
-## Project: trawler
-
-Source: trawler/docs/INVENTORY.md
-
 ## trawler (5 files, 12.9K)
 - .gitignore | 727B 48L 12-27
 - LICENSE | 10.5K 190L 12-27
@@ -3304,31 +5136,31 @@ Source: trawler/docs/INVENTORY.md
 - CLI.md | 3.2K 62L 12-16
 - DECISIONS.md | 4.0K 71L 12-16
 - DESIGN.md | 4.5K 79L 12-26
-- INTERFACE.md | 19.9K 167L 12-27
+- INTERFACE.md | 19.9K 167L 12-30
 
 ## trawler/lib/python/mxy/trawler/core (4 files, 21.8K)
 - __init__.py | 360B 13L 12-26
-- Paths.py | 3.4K 93L 12-26 | ✓test; cls:Paths(11m:dataDir,stateDir,casDir,secretsDir,stagingDir,registryPath,poolsPath,stagingReceiptPath,+3)
-- UrlRegistry.py | 6.0K 175L 12-26 | ✓test; cls:UrlRegistry(8m:load,save,registerUrl,getUrl,listUrls,removeUrl,dueUrls,recordOutcome)
-- UrlSpec.py | 12.0K 293L 12-16 | ✓test; cls:UrlSpec(9m:extractDomain,normalizeCallback,normalizeWatermark,isActiveAt,isDueAt,isDueInWindow,withOutcome,toDict,+1)
+- Paths.py | 3.4K 93L 12-26 | ✓test; cls:Paths(11m)
+- UrlRegistry.py | 6.0K 175L 12-26 | ✓test; cls:UrlRegistry(8m)
+- UrlSpec.py | 12.0K 293L 12-16 | ✓test; cls:UrlSpec(9m)
 
 ## trawler/lib/python/mxy/trawler/exec (6 files, 40.0K)
 - __init__.py | 360B 13L 12-26
-- CallbackDispatcher.py | 9.9K 264L 12-26 | ✓test; cls:CallbackDispatcher(4m:deriveHttpVerdict,parseVerdictJson,buildCallbackPayload,dispatch)
-- CasFetchStager.py | 6.4K 171L 12-26 | ✓test; cls:CasFetchStager(4m:normalizeHeaders,stageFetch,readReceipt,listReceipts)
-- ChangeDetector.py | 3.6K 106L 12-26 | ✓test; cls:ChangeDetector(4m:buildConditionalHeaders,extractCacheValidators,computeSha256,evaluateResponse)
-- HttpFetchAdapter.py | 4.2K 115L 12-16 | ✓test; cls:HttpFetchAdapter(3m:normalizeHeaders,buildRequestHeaders,fetch)
-- TrawlerEngine.py | 15.5K 428L 12-26 | ✓test; cls:TrawlerEngine(6m:defaultHttpFetcher,planWindow,planHour,executeUrl,executeSpec,runOnce)
+- CallbackDispatcher.py | 9.9K 264L 12-26 | ✓test; cls:CallbackDispatcher(4m)
+- CasFetchStager.py | 6.4K 171L 12-26 | ✓test; cls:CasFetchStager(4m)
+- ChangeDetector.py | 3.6K 106L 12-26 | ✓test; cls:ChangeDetector(4m)
+- HttpFetchAdapter.py | 4.2K 115L 12-16 | ✓test; cls:HttpFetchAdapter(3m)
+- TrawlerEngine.py | 15.5K 428L 12-26 | ✓test; cls:TrawlerEngine(6m)
 
 ## trawler/lib/python/mxy/trawler/sched (4 files, 32.2K)
 - __init__.py | 361B 13L 12-26
-- BucketPlanner.py | 8.7K 240L 12-26 | ✓test; cls:BucketPlanner(8m:alignWindowStart,alignHourStart,computeJitterOffset,interleaveByDomain,resolveAdaptiveWindow,selectDueSpecs,planWindow,planHour)
-- CredentialPool.py | 13.5K 347L 12-26 | ✓test; cls:CredentialPool(8m:load,save,upsertAccount,leaseAccount,recordSignal,clearQuarantine,listPools,getPoolSnapshot)
-- RateGovernor.py | 9.6K 250L 12-16 | ✓test; cls:RateGovernor(6m:configureDomain,nextAvailableAt,allowFetch,consumeRequest,recordResponseBytes,snapshot)
+- BucketPlanner.py | 8.7K 240L 12-26 | ✓test; cls:BucketPlanner(8m)
+- CredentialPool.py | 13.5K 347L 12-26 | ✓test; cls:CredentialPool(8m)
+- RateGovernor.py | 9.6K 250L 12-16 | ✓test; cls:RateGovernor(6m)
 
 ## trawler/lib/python/mxy/trawler/web (2 files, 14.9K)
 - __init__.py | 359B 13L 12-26
-- TrawlerWebServer.py | 14.5K 360L 12-26 | ✓test; cls:TrawlerWebServer(5m:buildDashboardState,renderDashboardHtml,dispatchRequest,createHttpServer,serveForever)
+- TrawlerWebServer.py | 14.5K 360L 12-26 | ✓test; cls:TrawlerWebServer(5m)
 
 ## trawler/tests/python/mxy/trawler (1 files, 11.8K)
 - TestTrawlerCli.py | 11.8K 340L 12-26 | cli; cls:TestTrawlerCli(7m)

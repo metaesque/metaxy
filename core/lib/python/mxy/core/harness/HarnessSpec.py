@@ -225,6 +225,7 @@ class HarnessSpec:
             "mode": str(payload.get("mode") or "").strip() or None,
             "json_schema": payload.get("json_schema"),
             "sandbox": bool(payload.get("sandbox", False)),
+            "stream": bool(payload.get("stream", False)),
             "timeout_sec": timeout_sec,
             "verify": bool(payload.get("verify", False)),
             "changed_files": cls._cleanStrList(payload.get("changed_files")),

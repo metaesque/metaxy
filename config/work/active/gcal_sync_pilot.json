@@ -1,0 +1,22 @@
+{
+  "provider": "agy",
+  "transport": "print",
+  "mode": "auto",
+  "model": "gemini-4-neon-high",
+  "timeout_sec": 600.0,
+  "verify": true,
+  "prompt_file": "config/work/active/gcal_sync_pilot_prompt.txt",
+  "add_dirs": [
+    "tasks",
+    "hcip/data/tasks",
+    "core"
+  ],
+  "changed_files": [
+    "tasks/lib/python/mxy/tasks/TicklerLoader.py",
+    "tasks/tests/python/mxy/tasks/TestTicklerLoader.py",
+    "tasks/lib/python/mxy/tasks/GcalSyncer.py",
+    "tasks/tests/python/mxy/tasks/TestGcalSyncer.py",
+    "tasks/bin/sync_todos.py",
+    "tasks/Makefile"
+  ]
+}

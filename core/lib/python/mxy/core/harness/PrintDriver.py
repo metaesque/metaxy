@@ -1,8 +1,15 @@
 """Headless single-turn JSON print driver for unmodified CLI coding agents."""
 
+"""Headless single-turn JSON print driver for unmodified CLI coding agents."""
+
+import io
 import json
+import os
 from pathlib import Path
+import select
 import subprocess
+import sys
+import threading
 import time
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
@@ -22,11 +29,17 @@ class PrintDriver:
         cmd_runner: Optional[CmdRunner] = None,
         which_fn: Optional[WhichFn] = None,
         clock_fn: Optional[ClockFn] = None,
+        popen_fn: Optional[Callable[..., Any]] = None,
+        progress_fn: Optional[Callable[[str], None]] = None,
+        heartbeat_sec: float = 15.0,
     ) -> None:
-        """Bind injectable subprocess, binary lookup, and clock seams."""
+        """Bind injectable subprocess, streaming, lookup, and clock seams."""
         self._cmd_runner: CmdRunner = cmd_runner or self._defaultRun
         self._which_fn: Optional[WhichFn] = which_fn
         self._clock_fn: ClockFn = clock_fn or time.monotonic
+        self._popen_fn: Callable[..., Any] = popen_fn or subprocess.Popen
+        self._progress_fn: Optional[Callable[[str], None]] = progress_fn
+        self._heartbeat_sec: float = max(0.05, float(heartbeat_sec))
 
     @staticmethod
     def _defaultRun(
@@ -89,8 +102,9 @@ class PrintDriver:
     def _buildAgyCommand(
         cls, exe: str, request: Mapping[str, Any], prompt: str
     ) -> List[str]:
-        """Build agy --print=<prompt> argv keeping flags ahead of prompt."""
-        cmd: List[str] = [exe, "--output-format", "json"]
+        """Build agy --print=<prompt> argv using json or stream-json format."""
+        out_fmt = "stream-json" if request.get("stream") else "json"
+        cmd: List[str] = [exe, "--output-format", out_fmt]
         if request.get("effort"):
             cmd.extend(["--effort", str(request["effort"])])
         if request.get("mode"):
@@ -117,6 +131,167 @@ class PrintDriver:
             cmd.extend(["--model", str(request["model"])])
         cmd.append(prompt)
         return cmd
+
+    @staticmethod
+    def _defaultProgress(line: str) -> None:
+        """Write one live progress line to stderr and flush immediately."""
+        sys.stderr.write(f"{line}\n")
+        sys.stderr.flush()
+
+    def _emitProgress(self, provider: str, elapsed_sec: float, msg: str) -> None:
+        """Format and dispatch a timestamped single-line progress update."""
+        sink = self._progress_fn or self._defaultProgress
+        sink(f"[{provider} +{max(0, int(elapsed_sec))}s] {msg}")
+
+    @classmethod
+    def _summarizeToolTarget(cls, params: Any) -> str:
+        """Extract a short target path or command hint from tool parameters."""
+        if not isinstance(params, Mapping):
+            return ""
+        for key in ("path", "file_path", "target", "command", "cmd", "pattern"):
+            val = params.get(key)
+            if isinstance(val, str) and val.strip():
+                clean = " ".join(val.strip().split())
+                return clean[slice(0, 48)]
+        return ""
+
+    @classmethod
+    def formatStreamEvent(cls, event: Mapping[str, Any]) -> Optional[str]:
+        """Summarize one stream-json NDJSON event into a concise progress line."""
+        ev_type = str(event.get("type") or event.get("event") or "").strip().lower()
+        if ev_type == "init":
+            cid = str(event.get("conversation_id") or "").strip()
+            short_id = cid[slice(0, 8)]
+            return f"session started ({short_id})" if short_id else "session started"
+        if cls._isTerminalEvent(event):
+            status = str(event.get("status") or "done").strip()
+            usage = event.get("usage")
+            toks = usage.get("total_tokens") if isinstance(usage, Mapping) else None
+            return f"completed ({status}, tokens={toks})" if toks is not None else f"completed ({status})"
+        step = event.get("step") if isinstance(event.get("step"), Mapping) else event
+        t_info = step.get("tool_info") or event.get("tool_info")
+        if isinstance(t_info, Mapping):
+            t_name = str(t_info.get("name") or t_info.get("tool_name") or "tool").strip()
+            hint = cls._summarizeToolTarget(t_info.get("parameters") or t_info.get("args"))
+            st = str(step.get("status") or "").strip().lower()
+            prefix = f"tool {t_name}" + (f" ({st})" if st in ("active", "done", "error") else "")
+            return f"{prefix}: {hint}" if hint else prefix
+        if ev_type in ("tool_use", "tool_call", "command_execution"):
+            name = str(event.get("name") or event.get("tool") or ev_type).strip()
+            hint = cls._summarizeToolTarget(event.get("input") or event.get("arguments"))
+            return f"tool {name}: {hint}" if hint else f"tool {name}"
+        sub = step.get("subagent_info") or event.get("subagent_info")
+        if isinstance(sub, Mapping):
+            s_name = str(sub.get("name") or sub.get("agent") or "subagent").strip()
+            return f"subagent {s_name}"
+        if (
+            event.get("text_delta")
+            or step.get("text_delta")
+            or ev_type in ("text_delta", "content_block_delta", "assistant", "agent_response")
+        ):
+            return "generating response..."
+        return None
+
+    @staticmethod
+    def _pollStdoutLine(stream: Any, wait_sec: float) -> Optional[str]:
+        """Poll stream up to wait_sec; return line, '' on EOF, or None on idle."""
+        if os.name == "posix" and hasattr(stream, "fileno"):
+            try:
+                fd = stream.fileno()
+                ready, _w, _x = select.select([fd], [], [], max(0.01, wait_sec))
+                if not ready:
+                    return None
+            except (OSError, ValueError, io.UnsupportedOperation):
+                pass
+        return str(stream.readline() or "")
+
+    def _consumeStreamLines(
+        self, proc: Any, provider: str, t0: float, timeout_sec: float
+    ) -> Tuple[List[str], bool]:
+        """Drain child stdout NDJSON lines while emitting progress and heartbeats."""
+        lines: List[str] = []
+        last_msg = ""
+        last_beat = t0
+        events_seen = 0
+        while True:
+            now = self._clock_fn()
+            elapsed = now - t0
+            if elapsed >= timeout_sec:
+                return lines, True
+            if (now - last_beat) >= self._heartbeat_sec:
+                self._emitProgress(provider, elapsed, f"working... ({events_seen} events)")
+                last_beat = now
+            line = self._pollStdoutLine(proc.stdout, min(1.0, timeout_sec - elapsed))
+            if line is None:
+                continue
+            if line == "":
+                return lines, False
+            lines.append(line)
+            clean = line.strip()
+            if clean.startswith("{"):
+                try:
+                    obj = json.loads(clean)
+                except ValueError:
+                    obj = None
+                if isinstance(obj, Mapping):
+                    events_seen += 1
+                    summary = self.formatStreamEvent(obj)
+                    if summary and summary != last_msg:
+                        now_ev = self._clock_fn()
+                        self._emitProgress(provider, now_ev - t0, summary)
+                        last_msg = summary
+                        last_beat = now_ev
+
+    def _runStreaming(
+        self,
+        cmd: Sequence[str],
+        cwd: Path,
+        timeout_sec: float,
+        provider: str,
+        t0: float,
+    ) -> subprocess.CompletedProcess[str]:
+        """Execute command via Popen while streaming NDJSON progress updates."""
+        try:
+            proc = self._popen_fn(
+                list(cmd),
+                cwd=str(cwd),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                bufsize=1,
+            )
+        except (OSError, subprocess.SubprocessError) as exc:
+            return subprocess.CompletedProcess(list(cmd), 127, "", str(exc))
+        err_holder: List[str] = []
+
+        def _drainErr() -> None:
+            if getattr(proc, "stderr", None) is not None:
+                err_holder.append(str(proc.stderr.read() or ""))
+
+        err_thread = threading.Thread(target=_drainErr, daemon=True)
+        err_thread.start()
+        self._emitProgress(provider, 0.0, "starting headless stream...")
+        out_lines, timed_out = self._consumeStreamLines(proc, provider, t0, timeout_sec)
+        if timed_out and proc.poll() is None:
+            proc.kill()
+        rc = proc.wait()
+        err_thread.join(timeout=1.0)
+        stderr_txt = "".join(err_holder)
+        if timed_out:
+            msg = f"Command timed out after {timeout_sec}s"
+            stderr_txt = f"{stderr_txt}\n{msg}".strip()
+            rc = 124
+        return subprocess.CompletedProcess(list(cmd), int(rc), "".join(out_lines), stderr_txt)
+
+    @staticmethod
+    def _isTerminalEvent(obj: Any) -> bool:
+        """Return True when obj is a final summary envelope in a stream-json run."""
+        if not isinstance(obj, Mapping):
+            return False
+        ev_type = str(obj.get("type") or "").strip().lower()
+        if ev_type == "result":
+            return True
+        return "status" in obj and ("response" in obj or "usage" in obj or "denied_actions" in obj)
 
     @classmethod
     def _extractTextFromObj(cls, obj: Any) -> str:
@@ -166,7 +341,7 @@ class PrintDriver:
 
     @classmethod
     def parseJsonOutput(cls, stdout_text: str) -> Tuple[Optional[Any], str]:
-        """Parse single JSON or JSONL stdout into (parsed_obj, extracted_text)."""
+        """Parse single JSON or NDJSON stdout into (parsed_obj, extracted_text)."""
         raw = str(stdout_text or "").strip()
         if not raw:
             return None, ""
@@ -185,11 +360,15 @@ class PrintDriver:
             except ValueError:
                 continue
         if events:
+            last = events[-1]
+            if cls._isTerminalEvent(last):
+                txt = cls._extractTextFromObj(last) or cls._extractTextFromObj(events)
+                return last, txt or raw
             return events, cls._extractTextFromObj(events) or raw
         return None, raw
 
     def run(self, request: Mapping[str, Any]) -> Dict[str, Any]:
-        """Execute one headless JSON print task and return a canonical result."""
+        """Execute one headless JSON or stream-json print task and return result."""
         t0 = self._clock_fn()
         norm = HarnessSpec.normalizeRequest({**dict(request), "transport": "print"})
         provider = norm["provider"]
@@ -204,7 +383,10 @@ class PrintDriver:
             )
         cmd = self.buildCommand(norm, binary_path=bin_path)
         cwd_path = Path(norm["cwd"]).expanduser().resolve() if norm["cwd"] else Path.cwd()
-        proc = self._cmd_runner(cmd, cwd_path, float(norm["timeout_sec"]))
+        if norm.get("stream"):
+            proc = self._runStreaming(cmd, cwd_path, float(norm["timeout_sec"]), provider, t0)
+        else:
+            proc = self._cmd_runner(cmd, cwd_path, float(norm["timeout_sec"]))
         elapsed_ms = int((self._clock_fn() - t0) * 1000)
         parsed, text_out = self.parseJsonOutput(proc.stdout or "")
         denial_err = self._detectSoftDenial(parsed, proc.stderr or "")

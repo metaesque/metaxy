@@ -38,6 +38,11 @@
   against LiteLLM MESH_BIND_IP:4000/v1), mxy.agent.services.HarnessService +
   magent.py harness (doctor, list, run), and host-only mxy.chatx.server
   HarnessRoute (GET/POST /harness).
+- **RUNNER-MODELS** (bug | P1 ready direct patch | agent | modality:
+  direct_patch | card: config/work/active/agent/RUNNER-MODELS.md): Delegate
+  top-level agent/Makefile models & cluster-models through active
+  services/runner symlink across ollama/Makefile, vllm/Makefile, and
+  services/.Makefile.service with regression test in TestServiceProbe.py.
 - **GCAL-BENCH** (feature/benchmark | P1 held after HARNESS-BOOT | tasks |
   modality: benchmark_3lane | card: config/work/active/tasks/GCAL-BENCH.md):
   Phase 2 live 3-lane benchmark (agy CLI vs. LiteLLM local farm vs. hybrid)
