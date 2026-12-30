@@ -1,14 +1,16 @@
 """Unit tests for mxy.core.harness.LocalFarmDriver."""
 
+import contextlib
 import io
 import json
 from pathlib import Path
 import sys
+import tempfile
 import types
 import unittest
 import urllib.error
 import urllib.request
-from typing import Any, Dict, List
+from typing import Any, Dict, Iterator, List
 
 _CORE_LIB = Path(__file__).resolve().parents[5] / "lib" / "python"
 if _CORE_LIB.is_dir() and str(_CORE_LIB) not in sys.path:
@@ -34,7 +36,7 @@ class _FakeHttpResponse:
 
 
 class TestLocalFarmDriver(unittest.TestCase):
-    """Verify SDK seam, urllib fallback, Bearer auth, and error handling."""
+    """Verify async Agent SDK seam, auth relay, urllib fallback, and errors."""
 
     def test_describe_offline(self) -> None:
         """Report endpoint and boolean key state without leaking raw secrets."""
@@ -68,7 +70,9 @@ class TestLocalFarmDriver(unittest.TestCase):
         """Fallback to stdlib urllib POST with Bearer header when SDK is absent."""
         seen: List[Dict[str, Any]] = []
 
-        def fake_open(req: urllib.request.Request, timeout: float) -> _FakeHttpResponse:
+        def fake_open(
+            req: urllib.request.Request, timeout: float
+        ) -> _FakeHttpResponse:
             seen.append(
                 {
                     "url": req.full_url,
@@ -99,39 +103,188 @@ class TestLocalFarmDriver(unittest.TestCase):
         self.assertEqual(seen[0]["body"]["model"], "medium-model")
 
     def test_run_sdk(self) -> None:
-        """Use google.antigravity LocalOpenAIAgentConfig.lightweight when present."""
+        """Enter async Agent(LocalOpenAIAgentConfig.lightweight()) with policies."""
         recorded: Dict[str, Any] = {}
 
+        class _FakeResponse:
+            async def text(self) -> str:
+                return "sdk-async-answer"
+
         class _FakeAgent:
-            def run(self, prompt: str) -> str:
+            def __init__(self, cfg: Any) -> None:
+                recorded["agent_cfg"] = cfg
+                self.conversation = types.SimpleNamespace(
+                    total_usage={"input_tokens": 40, "output_tokens": 12}
+                )
+
+            async def __aenter__(self) -> "_FakeAgent":
+                recorded["entered"] = True
+                return self
+
+            async def __aexit__(self, *_exc: Any) -> bool:
+                recorded["exited"] = True
+                return False
+
+            async def chat(self, prompt: str) -> _FakeResponse:
                 recorded["prompt"] = prompt
-                return "sdk-answer"
+                return _FakeResponse()
 
         class _FakeConfig:
-            def __init__(self, base_url: str, api_key: str, model: str) -> None:
-                recorded["init"] = (base_url, api_key, model)
+            def __init__(self, **kwargs: Any) -> None:
+                recorded["kwargs"] = dict(kwargs)
+                self.is_lightweight = False
 
-            def lightweight(self) -> _FakeAgent:
-                return _FakeAgent()
+            def lightweight(self) -> "_FakeConfig":
+                self.is_lightweight = True
+                return self
 
-        fake_mod = types.SimpleNamespace(LocalOpenAIAgentConfig=_FakeConfig)
+        fake_policy = types.SimpleNamespace(
+            workspace_only=lambda ws: ("workspace_only", list(ws)),
+            allow_all=lambda: "allow_all",
+        )
+        fake_mod = types.SimpleNamespace(
+            Agent=_FakeAgent,
+            LocalOpenAIAgentConfig=_FakeConfig,
+            policy=fake_policy,
+        )
+        progress: List[str] = []
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            (root / "canary").mkdir()
+            drv = harness.LocalFarmDriver(
+                endpoint="http://100.64.0.10:4000/v1",
+                api_key="sk-sdk-key",
+                sdk_loader=lambda: fake_mod,
+                progress_fn=progress.append,
+            )
+            self.assertTrue(drv.isSdkAvailable())
+            res = drv.run(
+                {
+                    "prompt": "Patch canary",
+                    "model": "complex-model",
+                    "cwd": str(root),
+                    "add_dirs": ["canary"],
+                    "stream": True,
+                }
+            )
+
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["output"], "sdk-async-answer")
+        self.assertEqual(res["meta"]["backend"], "google_antigravity_sdk")
+        self.assertTrue(recorded["entered"] and recorded["exited"])
+        self.assertTrue(recorded["agent_cfg"].is_lightweight)
+        self.assertEqual(recorded["kwargs"]["api_key"], "sk-sdk-key")
+        self.assertEqual(
+            recorded["kwargs"]["workspaces"], [str(root), str(root / "canary")]
+        )
+        self.assertIn("allow_all", recorded["kwargs"]["policies"])
+        self.assertEqual(res["parsed_json"]["usage"]["output_tokens"], 12)
+        self.assertGreaterEqual(len(progress), 2)
+
+    def test_run_plan(self) -> None:
+        """Omit allow_all policy in plan mode and support async token iterators."""
+        recorded: Dict[str, Any] = {}
+
+        class _FakeStreamResp:
+            def __aiter__(self) -> "_FakeStreamResp":
+                self._items = iter(["plan-", "ok"])
+                return self
+
+            async def __anext__(self) -> str:
+                try:
+                    return next(self._items)
+                except StopIteration as exc:
+                    raise StopAsyncIteration from exc
+
+        class _FakeAgent:
+            def __init__(self, cfg: Any) -> None:
+                self.cfg = cfg
+
+            async def __aenter__(self) -> "_FakeAgent":
+                return self
+
+            async def __aexit__(self, *_exc: Any) -> bool:
+                return False
+
+            async def chat(self, _prompt: str) -> _FakeStreamResp:
+                return _FakeStreamResp()
+
+        class _FakeConfig:
+            def __init__(self, **kwargs: Any) -> None:
+                recorded["kwargs"] = dict(kwargs)
+
+            def lightweight(self) -> "_FakeConfig":
+                return self
+
+        fake_mod = types.SimpleNamespace(
+            Agent=_FakeAgent,
+            LocalOpenAIAgentConfig=_FakeConfig,
+            policy=types.SimpleNamespace(allow_all=lambda: "allow_all"),
+        )
         drv = harness.LocalFarmDriver(
             endpoint="http://100.64.0.10:4000/v1",
-            api_key="sk-sdk-key",
             sdk_loader=lambda: fake_mod,
         )
-        self.assertTrue(drv.isSdkAvailable())
-        res = drv.run({"prompt": "Use sdk", "model": "judge-model"})
+        res = drv.run({"prompt": "Inspect only", "mode": "plan"})
         self.assertTrue(res["ok"])
-        self.assertEqual(res["output"], "sdk-answer")
-        self.assertEqual(res["meta"]["backend"], "google_antigravity_sdk")
+        self.assertEqual(res["output"], "plan-ok")
+        self.assertNotIn("policies", recorded["kwargs"])
+
+    def test_run_relay(self) -> None:
+        """Use loopback auth relay when LocalOpenAIAgentConfig lacks auth fields."""
+        recorded: Dict[str, Any] = {}
+
+        @contextlib.contextmanager
+        def fake_relay(
+            endpoint: str, api_key: str, timeout: float
+        ) -> Iterator[str]:
+            recorded["relay"] = (endpoint, api_key, timeout)
+            yield "http://127.0.0.1:59123/v1"
+
+        class _StrictPydanticConfig:
+            model_fields = {"base_url": object(), "model": object()}
+
+            def __init__(self, base_url: str, model: str) -> None:
+                recorded["cfg"] = (base_url, model)
+
+            def lightweight(self) -> "_StrictPydanticConfig":
+                return self
+
+        class _FakeAgent:
+            def __init__(self, _cfg: Any) -> None:
+                pass
+
+            async def __aenter__(self) -> "_FakeAgent":
+                return self
+
+            async def __aexit__(self, *_exc: Any) -> bool:
+                return False
+
+            async def chat(self, _prompt: str) -> str:
+                return "relayed-ok"
+
+        fake_mod = types.SimpleNamespace(
+            Agent=_FakeAgent, LocalOpenAIAgentConfig=_StrictPydanticConfig
+        )
+        drv = harness.LocalFarmDriver(
+            endpoint="http://100.123.133.121:4000/v1",
+            api_key="sk-proxy-master",
+            sdk_loader=lambda: fake_mod,
+            relay_factory=fake_relay,
+        )
+        res = drv.run({"prompt": "Test relay", "model": "complex-model"})
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["output"], "relayed-ok")
         self.assertEqual(
-            recorded["init"],
-            ("http://100.64.0.10:4000/v1", "sk-sdk-key", "judge-model"),
+            recorded["relay"][:2],
+            ("http://100.123.133.121:4000/v1", "sk-proxy-master"),
+        )
+        self.assertEqual(
+            recorded["cfg"], ("http://127.0.0.1:59123/v1", "complex-model")
         )
 
     def test_run_errors(self) -> None:
-        """Report missing endpoint and HTTP errors cleanly without raising."""
+        """Catch missing endpoint, HTTP 401, and custom SDK Exception classes."""
         drv_empty = harness.LocalFarmDriver(endpoint="", sdk_loader=lambda: None)
         res_empty = drv_empty.run({"prompt": "hi"})
         self.assertFalse(res_empty["ok"])
@@ -151,6 +304,31 @@ class TestLocalFarmDriver(unittest.TestCase):
         self.assertFalse(res_401["ok"])
         self.assertEqual(res_401["exit_code"], 401)
         self.assertTrue("bad key" in res_401["error"])
+
+        class _AntigravityConnectionError(Exception):
+            pass
+
+        class _FailingAgent:
+            def __init__(self, _cfg: Any) -> None:
+                pass
+
+            async def __aenter__(self) -> "_FailingAgent":
+                raise _AntigravityConnectionError("upstream 403")
+
+            async def __aexit__(self, *_exc: Any) -> bool:
+                return False
+
+        bad_sdk = types.SimpleNamespace(
+            Agent=_FailingAgent,
+            LocalOpenAIAgentConfig=lambda **_kw: types.SimpleNamespace(),
+        )
+        drv_sdk_err = harness.LocalFarmDriver(
+            endpoint="http://127.0.0.1:4000/v1",
+            sdk_loader=lambda: bad_sdk,
+        )
+        res_sdk = drv_sdk_err.run({"prompt": "hi"})
+        self.assertFalse(res_sdk["ok"])
+        self.assertTrue("upstream 403" in res_sdk["error"])
 
 
 if __name__ == "__main__":

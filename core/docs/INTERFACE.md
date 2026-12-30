@@ -86,16 +86,16 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - normalizeRequest(cls, payload: Mapping[str, Any]) -> Dict[str, Any] - Validate and normalize a vendor-neutral harness task request dict.
   - buildResult(cls, provider: str, transport: str, ok: bool, output: str = '', exit_code: int = 0, duration_ms: int = 0, parsed_json: Optional[Any] = None, stderr: str = '', error: str = '', verification: Optional[Dict[str, Any]] = None, meta: Optional[Mapping[str, Any]] = None) -> Dict[str, Any] - Construct canonical JSON-serializable execution result payload.
 
-### core/lib/python/mxy/core/harness/LocalFarmDriver.py (233 lines, 9,434 bytes | Test: OK (core/tests/python/mxy/core/harness/TestLocalFarmDriver.py))
+### core/lib/python/mxy/core/harness/LocalFarmDriver.py (572 lines, 22,640 bytes | Test: OK (core/tests/python/mxy/core/harness/TestLocalFarmDriver.py))
 
-- Summary: Local-farm LiteLLM driver with optional SDK and stdlib urllib fallback.
-- Class LocalFarmDriver - Executes prompts against local litellm-proxy via SDK or OpenAI HTTP.
-  - __init__(self, endpoint: Optional[str] = None, api_key: Optional[str] = None, default_model: str = DEFAULT_MODEL, sdk_loader: Optional[SdkLoader] = None, http_opener: Optional[HttpOpener] = None, clock_fn: Optional[ClockFn] = None) -> None - Bind endpoint, secret key, and injectable SDK, HTTP, and clock seams.
+- Summary: Local-farm LiteLLM driver with agentic SDK and stdlib urllib fallback.
+- Class LocalFarmDriver - Executes tasks against local litellm-proxy via Agent SDK or OpenAI HTTP.
+  - __init__(self, endpoint: Optional[str] = None, api_key: Optional[str] = None, default_model: str = DEFAULT_MODEL, sdk_loader: Optional[SdkLoader] = None, http_opener: Optional[HttpOpener] = None, clock_fn: Optional[ClockFn] = None, progress_fn: Optional[Callable[[str], None]] = None, relay_factory: Optional[RelayFactory] = None, heartbeat_sec: float = 15.0) -> None - Bind endpoint, secret key, and injectable SDK, HTTP, and relay seams.
   - isSdkAvailable(self) -> bool - Return True when google.antigravity LocalOpenAIAgentConfig loads.
   - describe(self) -> Dict[str, Any] - Return secret-free readiness metadata for HarnessSpec detection.
   - buildChatUrl(self) -> str - Return full OpenAI-compatible /chat/completions endpoint URL.
   - buildChatPayload(self, request: Mapping[str, Any]) -> Dict[str, Any] - Build OpenAI /v1/chat/completions JSON body from normalized request.
-  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Run one local_farm prompt via SDK when available, else urllib HTTP.
+  - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Run one local_farm task via Agent SDK when available, else urllib HTTP.
 
 ### core/lib/python/mxy/core/harness/PostRunVerifier.py (249 lines, 10,024 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPostRunVerifier.py))
 
