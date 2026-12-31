@@ -1,5 +1,7 @@
 """Unit tests for mxy.core.harness.PrintDriver."""
 
+"""Unit tests for mxy.core.harness.PrintDriver."""
+
 import io
 import json
 from pathlib import Path
@@ -284,6 +286,64 @@ class TestPrintDriver(unittest.TestCase):
         gen_lines = [p for p in progress if "generating response..." in p]
         self.assertEqual(len(gen_lines), 1)
         self.assertTrue(any("tool Bash (active)" in p for p in progress))
+
+    def test_parseJsonOutput_nestedAgy(self) -> None:
+        """Unwrap agy 1.6.5 nested step_update and result NDJSON envelopes."""
+        step_ev = {
+            "event": "step_update",
+            "step_update": {
+                "state": "ACTIVE",
+                "tool_name": "run_command",
+                "tool_info": {
+                    "name": "run_command",
+                    "parameters": {"CommandLine": "make test"},
+                },
+            },
+        }
+        self.assertEqual(
+            harness.PrintDriver.formatStreamEvent(step_ev),
+            "tool run_command (active): make test",
+        )
+        res_ev = {
+            "event": "result",
+            "result": {
+                "conversation_id": "afd9bef6",
+                "status": "SUCCESS",
+                "response": "clean markdown summary",
+                "usage": {"total_tokens": 32543},
+            },
+        }
+        ndjson = json.dumps(step_ev) + "\n" + json.dumps(res_ev) + "\n"
+        parsed, text_out = harness.PrintDriver.parseJsonOutput(ndjson)
+        self.assertEqual(text_out, "clean markdown summary")
+        self.assertEqual(parsed["status"], "SUCCESS")
+        self.assertEqual(parsed["usage"]["total_tokens"], 32543)
+
+    def test_run_parentMakefileDir(self) -> None:
+        """Auto-append parent PROJECTS_ROOT --add-dir when ../.Makefile.inherit exists."""
+        seen: List[List[str]] = []
+
+        def fake_run(
+            cmd: Sequence[str], _cwd: Path, _timeout: float
+        ) -> subprocess.CompletedProcess[str]:
+            seen.append(list(cmd))
+            return subprocess.CompletedProcess(
+                list(cmd), 0, json.dumps({"response": "ok"}), ""
+            )
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            (root / ".Makefile.inherit").write_text("# root\n", encoding="utf-8")
+            proj = root / "canary"
+            proj.mkdir()
+            drv = harness.PrintDriver(
+                cmd_runner=fake_run,
+                which_fn=lambda _n: "/opt/homebrew/bin/agy",
+            )
+            res = drv.run({"provider": "agy", "prompt": "Test", "cwd": str(proj)})
+        self.assertTrue(res["ok"])
+        self.assertTrue("--add-dir" in seen[0])
+        self.assertTrue(str(root) in seen[0])
 
 
 if __name__ == "__main__":

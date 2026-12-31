@@ -1,0 +1,15 @@
+{
+  "id": "batch_journal",
+  "tier": "batch",
+  "project": "canary",
+  "title": "Six-file CanaryJournal JSONL ledger, Probe health, CLI, and 1:1 tests",
+  "timeout_sec": 360,
+  "changed_files": [
+    "canary/lib/python/mxy/canary/CanaryJournal.py",
+    "canary/lib/python/mxy/canary/__init__.py",
+    "canary/lib/python/mxy/canary/CanaryProbe.py",
+    "canary/bin/canary_cli.py",
+    "canary/tests/python/mxy/canary/TestCanaryJournal.py",
+    "canary/tests/python/mxy/canary/TestCanaryProbe.py"
+  ]
+}

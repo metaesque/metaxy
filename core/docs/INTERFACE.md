@@ -108,7 +108,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - runAffectedTests(self, rel_paths: Sequence[str], projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run scoped tasks/bin/run_tests.py --affected --no-log via cmd_runner.
   - verifyAll(self, rel_paths: Sequence[str], run_tests: bool = True, projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run syntax, optional workspace verifiers, and optional scoped tests.
 
-### core/lib/python/mxy/core/harness/PrintDriver.py (409 lines, 17,333 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
+### core/lib/python/mxy/core/harness/PrintDriver.py (518 lines, 20,389 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
 
 - Summary: Headless single-turn JSON print driver for unmodified CLI coding agents.
 - Class PrintDriver - Invokes agy, gemini, claude, and codex exec --json in single-turn mode.

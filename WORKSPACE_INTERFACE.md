@@ -7,7 +7,7 @@ Legend: Read-only synced common copies remain owned by common/; zero hashes.
 
 ## Table of Contents
 
-- agent: agent/docs/INTERFACE.md (187 lines, 23.1K)
+- agent: agent/docs/INTERFACE.md (236 lines, 29.8K)
 - audio: audio/docs/INTERFACE.md (1448 lines, 179.5K)
 - canary: canary/docs/INTERFACE.md (22 lines, 1.2K)
 - chatx: chatx/docs/INTERFACE.md (2694 lines, 315.6K)
@@ -34,23 +34,40 @@ Source: agent/docs/INTERFACE.md
 
 ## 2. Python Library Classes (lib/python/mxy/)
 
-### agent/lib/python/mxy/agent/core/ClusterSyncer.py (734 lines, 28,380 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestClusterSyncer.py))
+### agent/lib/python/mxy/agent/core/ClusterRepoPlan.py (277 lines, 10,672 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestClusterRepoPlan.py))
+
+- Summary: Zero-CWD cluster repository discovery, probe script, and OpenSSH builder.
+- WMC Imports: mxy.core (platform)
+- Class ClusterRepoPlan - Resolves multi-repo cluster sync targets and accept-new SSH commands.
+  - __init__(self, agent_root: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None) -> None - Bind agent root and environment mapping for repo plan resolution.
+  - loadRepoSpecs(self) -> List[Dict[str, str]] - Load sibling repo definitions from PROJECTS_ROOT/config/repos.json.
+  - repoIds(self, include_workspace: bool = True) -> List[str] - Return ordered repository labels starting with optional workspace.
+  - sshBaseCmd(cls, user: str, ip_addr: str, ssh_key: Optional[str] = None) -> List[str] - Build non-interactive OpenSSH argv using accept-new host key check.
+  - rsyncSshCmd(cls, ssh_key: Optional[str] = None) -> str - Build quoted OpenSSH transport string for rsync -e.
+  - buildRsyncCmd(cls, local_cfg: Path, user: str, ip_addr: str, ssh_key: Optional[str] = None) -> List[str] - Build rsync argv syncing local METACLAW_CONFIG to a remote host.
+  - localSpecs(self) -> List[Tuple[str, Path]] - Resolve deduplicated local (label, Path) tuples for all repos.
+  - remoteSpecs(self) -> List[Tuple[str, str]] - Build remote POSIX shell REPO_DIR assignments for all repos.
+  - buildGitProbeCmd(cls, label: str, dir_expr: str, mode: str = 'status', force_hard: bool = False, dry_run: bool = False, fetch_remote: bool = False) -> str - Build POSIX sh subshell inspecting or fast-forwarding one worktree.
+  - buildLocalScript(self, mode: str = 'status', force_hard: bool = False, dry_run: bool = False, fetch_remote: bool = False, probe_builder: Optional[Callable[..., str]] = None) -> str - Build combined local probe/sync shell script across all repos.
+  - buildRemoteScript(self, mode: str = 'status', force_hard: bool = False, dry_run: bool = False, fetch_remote: bool = False, probe_builder: Optional[Callable[..., str]] = None) -> str - Build combined remote probe/sync shell script across all repos.
+
+### agent/lib/python/mxy/agent/core/ClusterSyncer.py (536 lines, 22,364 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestClusterSyncer.py))
 
 - Summary: Zero-CWD distributed cluster Git fast-forward sync and SHA parity gate.
 - WMC Imports: mxy.core (log, platform)
 - Class ClusterSyncer - Synchronizes cluster Git worktrees and verifies cross-node SHA parity.
-  - __init__(self, agent_root: Optional[str | Path] = None, hostname: Optional[str] = None, home_dir: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None, runner: Optional[SubprocessRunner] = None, stream: Optional[TextIO] = None) -> None - Bind agent root, host identity, output stream, and subprocess seam.
+  - __init__(self, agent_root: Optional[str | Path] = None, hostname: Optional[str] = None, home_dir: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None, runner: Optional[SubprocessRunner] = None, stream: Optional[TextIO] = None, repo_plan: Optional[ClusterRepoPlan] = None) -> None - Bind agent root, host identity, output stream, and subprocess seam.
   - resolveSshKey(self) -> Optional[str] - Return optional deployment SSH private key path when present on disk.
   - loadProfile(self, profile_path: Optional[str | Path] = None) -> Dict[str, Any] - Read and validate cluster profile dictionary from state or legacy.
-  - buildGitProbeCmd(cls, label: str, dir_expr: str, mode: str = 'status', force_hard: bool = False, dry_run: bool = False, fetch_remote: bool = False) -> str - Build POSIX sh subshell inspecting or fast-forwarding one Git worktree.
+  - buildGitProbeCmd(cls, label: str, dir_expr: str, mode: str = 'status', force_hard: bool = False, dry_run: bool = False, fetch_remote: bool = False) -> str - Build POSIX sh subshell inspecting or fast-forwarding one worktree.
   - parseProbeOutput(cls, node_name: str, stdout_text: str) -> List[Dict[str, Any]] - Parse MXY_SYNC structured telemetry lines from node shell stdout.
   - probeNodeRepos(self, node: Mapping[str, Any], mode: str = 'status', ssh_key: Optional[str] = None, local_cfg: Optional[Path] = None, force_hard: bool = False, dry_run: bool = False, fetch_remote: bool = False, verbose: bool = False) -> Dict[str, Any] - Execute Git status or fast-forward pull across one local or remote node.
-  - checkShaParity(cls, node_results: Sequence[Mapping[str, Any]], mode: str = 'status') -> Dict[str, Any] - Evaluate cross-cluster HEAD SHA parity, SSH health, and pull outcomes.
+  - checkShaParity(cls, node_results: Sequence[Mapping[str, Any]], mode: str = 'status', repo_order: Optional[Sequence[str]] = None) -> Dict[str, Any] - Evaluate cross-cluster HEAD SHA parity, SSH health, and pull outcomes.
   - renderSummaryTable(cls, parity: Mapping[str, Any], title: str = 'Meta(Agent) Cluster Git Parity') -> str - Render aligned 80-column TextTable summarizing cluster repository parity.
   - syncCluster(self, profile_path: Optional[str | Path] = None, force_hard: bool = False, dry_run: bool = False, skip_config: bool = False, verbose: bool = False) -> Dict[str, Any] - Fast-forward cluster Git worktrees, rsync config, and enforce SHA parity.
   - statusCluster(self, profile_path: Optional[str | Path] = None, fetch_remote: bool = False, show_services: bool = False, verbose: bool = False) -> Dict[str, Any] - Verify cross-node Git SHA parity and optionally run service diagnostics.
 
-### agent/lib/python/mxy/agent/core/EnvInstantiator.py (303 lines, 11,280 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestEnvInstantiator.py))
+### agent/lib/python/mxy/agent/core/EnvInstantiator.py (304 lines, 11,245 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestEnvInstantiator.py))
 
 - Summary: Zero-CWD .env template renderer backed by isolated SecretStore.
 - WMC Imports: mxy.core (platform)
@@ -79,12 +96,12 @@ Source: agent/docs/INTERFACE.md
   - resolveProfilePath(cls, agent_root: Optional[str | Path] = None, profile_path: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None) -> Path - Resolve cluster profile.json in state/agent with legacy fallback.
   - resolveAutoPwd(cls, target_dir: str | Path, explicit_default: Optional[str] = None, agent_root: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None) -> Path - Resolve AUTO_PWD template placeholders relative to parent or service dir.
 
-### agent/lib/python/mxy/agent/core/NodeOrchestrator.py (712 lines, 29,802 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestNodeOrchestrator.py))
+### agent/lib/python/mxy/agent/core/NodeOrchestrator.py (440 lines, 18,011 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestNodeOrchestrator.py))
 
 - Summary: Zero-CWD node service symlink, provider secret, and cluster DNS enforcer.
 - WMC Imports: mxy.core (platform)
 - Class NodeOrchestrator - Reconciles node service symlinks, provider secrets, and cluster DNS.
-  - __init__(self, agent_root: Optional[str | Path] = None, secret_store: Optional[SecretStore] = None, instantiator: Optional[EnvInstantiator] = None, hostname: Optional[str] = None, environ: Optional[Mapping[str, str]] = None, teardown_runner: Optional[Callable[[Path], None]] = None, cpuinfo_path: str | Path = '/proc/cpuinfo') -> None - Bind agent root, SecretStore, EnvInstantiator, and OS seams.
+  - __init__(self, agent_root: Optional[str | Path] = None, secret_store: Optional[SecretStore] = None, instantiator: Optional[EnvInstantiator] = None, hostname: Optional[str] = None, environ: Optional[Mapping[str, str]] = None, teardown_runner: Optional[Callable[[Path], None]] = None, cpuinfo_path: str | Path = '/proc/cpuinfo', seeder: Optional[RunnerEnvSeeder] = None) -> None - Bind agent root, SecretStore, EnvInstantiator, and RunnerEnvSeeder.
   - tierWeight(cls, raw_tier: Any) -> int - Translate numeric or string cluster tier into integer weight.
   - isAmdApuLinux(cls, hw_dict: Mapping[str, Any], cpuinfo_text: Optional[str] = None, cpuinfo_path: str | Path = '/proc/cpuinfo') -> bool - Return True when Linux node hardware requires Ollama Vulkan iGPU.
   - loadServicesMap(self) -> Dict[str, Dict[str, Any]] - Load service UID metadata from services/*/.service.json files.
@@ -93,6 +110,22 @@ Source: agent/docs/INTERFACE.md
   - resolveMeshBindIp(cls, my_node: Mapping[str, Any], cluster_nodes: Sequence[Mapping[str, Any]]) -> str - Resolve host bind IP preferring Tailscale CGNAT/mesh IP over loopback.
   - writeClusterDns(self, profile: Mapping[str, Any], my_node: Mapping[str, Any]) -> Path - Render state/agent/.env.cluster ACTIVE_<SVC>_HOST and MESH_BIND_IP.
   - reconcile(self, profile_path: Optional[str | Path] = None) -> Dict[str, Any] - Reconcile symlinks, provider secrets, state .env files, and DNS.
+
+### agent/lib/python/mxy/agent/core/RunnerEnvSeeder.py (396 lines, 16,057 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestRunnerEnvSeeder.py))
+
+- Summary: Provider-specific secret seeding for runners, LiteLLM, media, and OpenClaw.
+- WMC Imports: mxy.core (platform)
+- Class RunnerEnvSeeder - Seeds 0600 SecretStore parameters for runners, proxy, media, and gateway.
+  - __init__(self, agent_root: Optional[str | Path] = None, secret_store: Optional[SecretStore] = None, environ: Optional[Mapping[str, str]] = None, cpuinfo_path: str | Path = '/proc/cpuinfo') -> None - Bind agent root, SecretStore, environment mapping, and cpuinfo path.
+  - isAmdApuLinux(cls, hw_dict: Mapping[str, Any], cpuinfo_text: Optional[str] = None, cpuinfo_path: str | Path = '/proc/cpuinfo') -> bool - Return True when Linux node hardware requires Ollama Vulkan iGPU.
+  - readDacIp(self, node: Mapping[str, Any]) -> str - Look up direct-attach ConnectX high-speed IP from node or config.
+  - resolveVllmModel(self) -> str - Return configured or default primary Dual-Spark vLLM model tag.
+  - seedOllama(self, env_data: Dict[str, Any], my_node: Mapping[str, Any], mesh_bind_ip: str, target_simple: str, target_medium: str, asymmetric_vllm: bool = False) -> None - Populate bare-metal Ollama bind IP, Vulkan flags, and hot models.
+  - seedVllm(self, env_data: Dict[str, Any], my_node: Mapping[str, Any], cluster_nodes: Sequence[Mapping[str, Any]], mesh_bind_ip: str, default_model: str) -> str - Populate single- or multi-node Dual-Spark RoCE vLLM parameters.
+  - seedLitellm(self, env_data: Dict[str, Any], tier_val: int, medium_urls: Sequence[str], complex_urls: Sequence[str], target_simple: str, target_medium: str, target_complex: str, local_bind_ip: str = '127.0.0.1') -> None - Populate Tier 0/1 cloud or Tier 2+ local runner URLs and cost-map flag.
+  - seedMedia(provider: str, env_data: Dict[str, Any], my_node: Mapping[str, Any]) -> bool - Configure hardware-specific compose overrides for ComfyUI or Audio.
+  - seedOpenclaw(self, env_data: Dict[str, Any]) -> bool - Mint dedicated OPENCLAW_GATEWAY_TOKEN distinct from ACTIVE_PROXY_KEY.
+  - seedProvider(self, provider: str, env_data: Dict[str, Any], ctx: Mapping[str, Any]) -> bool - Dispatch provider-specific secret seeding using orchestration context.
 
 ### agent/lib/python/mxy/agent/core/SecretStore.py (393 lines, 14,449 bytes | Test: OK (agent/tests/python/mxy/agent/core/TestSecretStore.py))
 
@@ -146,6 +179,22 @@ Source: agent/docs/INTERFACE.md
   - findNode(self, host_or_uid: str) -> Optional[Device] - Match a device by UID, name, or short hostname case-insensitively.
   - mapProfileNodes(self, profile_nodes: Sequence[Mapping[str, Any]]) -> Dict[str, Dict[str, Any]] - Cross-reference profile.json nodes against static hardware JSON records.
 
+### agent/lib/python/mxy/agent/services/HarnessComparator.py (646 lines, 26,055 bytes | Test: OK (agent/tests/python/mxy/agent/services/TestHarnessComparator.py))
+
+- Summary: Side-by-side multi-provider harness evaluator in isolated project clones.
+- WMC Imports: mxy.agent (core), mxy.core (log, platform)
+- Class HarnessComparator - Runs declarative eval cases across 2..N providers in cloned sandboxes.
+  - __init__(self, harness_service: Optional[HarnessService] = None, agent_root: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None, cmd_runner: Optional[CmdRunner] = None, python_exe: Optional[str] = None, now_fn: Optional[Callable[[], datetime.datetime]] = None) -> None - Bind HarnessService, workspace paths, and subprocess/clock seams.
+  - evalsRoot(self, project: str = 'canary') -> Path - Return declarative eval corpus directory inside project/data/evals.
+  - listCases(self, project: str = 'canary') -> List[Dict[str, Any]] - Discover sorted declarative benchmark cases under data/evals.
+  - loadCase(self, case_id: str, project: str = 'canary') -> Dict[str, Any] - Load case.json, prompt.md, and optional held-out contract path.
+  - parseContenderSpec(cls, raw_spec: str, index: int = 1) -> Dict[str, Any] - Parse [label=]provider[:model][@effort] into a contender config.
+  - stageSandbox(self, sandbox_root: Path, project: str = 'canary') -> Path - Materialize isolated sandbox_root with core link and project copy.
+  - evaluateClone(self, sandbox_root: Path, case: Mapping[str, Any], timeout_sec: float = 60.0) -> Dict[str, Any] - Grade one contender sandbox across AST, unit tests, and contract.
+  - runComparison(self, case_id: str = DEFAULT_CASE, contenders: Optional[Sequence[str]] = None, timeout_sec: Optional[float] = None, parallel: bool = False, cleanup: bool = False, stream: bool = True) -> Dict[str, Any] - Run case_id across 2..N contenders, score clones, and log JSONL.
+  - formatComparisonTable(cls, results: Sequence[Mapping[str, Any]], max_width: int = 80) -> str - Render <= 80-column side-by-side contender comparison TextTable.
+  - formatReportText(cls, report: Mapping[str, Any], max_width: int = 80) -> str - Format human-readable comparison header, table, and clone paths.
+
 ### agent/lib/python/mxy/agent/services/HarnessService.py (345 lines, 14,137 bytes | Test: OK (agent/tests/python/mxy/agent/services/TestHarnessService.py))
 
 - Summary: Agent-level execution harness service resolving farm endpoints and secrets.
@@ -161,7 +210,7 @@ Source: agent/docs/INTERFACE.md
   - formatProvidersTable(cls, rows: Sequence[Mapping[str, Any]], max_width: int = DEFAULT_TABLE_WIDTH) -> str - Render provider readiness rows as a <= 80-column TextTable string.
   - formatDoctorText(cls, report: Mapping[str, Any], max_width: int = DEFAULT_TABLE_WIDTH) -> str - Format doctor verdict, farm summary, and provider table at <= 80 cols.
 
-### agent/lib/python/mxy/agent/services/ServiceProbe.py (204 lines, 7,799 bytes | Test: OK (agent/tests/python/mxy/agent/services/TestServiceProbe.py))
+### agent/lib/python/mxy/agent/services/ServiceProbe.py (223 lines, 8,725 bytes | Test: OK (agent/tests/python/mxy/agent/services/TestServiceProbe.py))
 
 - Summary: Provider-agnostic operational status and log probe for cluster services.
 - WMC Imports: mxy.agent (core)
@@ -4491,7 +4540,7 @@ Source: core/docs/INTERFACE.md
   - runAffectedTests(self, rel_paths: Sequence[str], projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run scoped tasks/bin/run_tests.py --affected --no-log via cmd_runner.
   - verifyAll(self, rel_paths: Sequence[str], run_tests: bool = True, projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run syntax, optional workspace verifiers, and optional scoped tests.
 
-### core/lib/python/mxy/core/harness/PrintDriver.py (409 lines, 17,333 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
+### core/lib/python/mxy/core/harness/PrintDriver.py (518 lines, 20,389 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
 
 - Summary: Headless single-turn JSON print driver for unmodified CLI coding agents.
 - Class PrintDriver - Invokes agy, gemini, claude, and codex exec --json in single-turn mode.

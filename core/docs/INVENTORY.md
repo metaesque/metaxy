@@ -82,14 +82,14 @@ Scope: core | Listed Files: 253 (3.39M) | Collapsed Cache Dirs: 2 (8 files)
 - __init__.py | 4.7K 141L | cls:_CommonPackageModule(0m)
 - [cache/archive] archive/ | 4 files, 39.0K (collapsed)
 
-## core/lib/python/mxy/core/harness (7 files, 72.8K)
+## core/lib/python/mxy/core/harness (7 files, 75.8K)
 - __init__.py | 382B 13L
 - AcpDriver.py | 10.2K 277L | ✓test; cls:AcpDriver(4m:buildCommand,encodeRpc,parseRpcLine,run)
 - HarnessRunner.py | 3.5K 85L | ✓test; cls:HarnessRunner(3m:listProviders,doctor,runTask)
 - HarnessSpec.py | 9.9K 263L | ✓test; cls:HarnessSpec(6m:listProviders,getProvider,resolveBinary,detectProviders,normalizeRequest,buildResult)
 - LocalFarmDriver.py | 22.1K 572L | ✓test; cls:LocalFarmDriver(5m:isSdkAvailable,describe,buildChatUrl,buildChatPayload,run)
 - PostRunVerifier.py | 9.8K 249L | ✓test; cls:PostRunVerifier(5m:checkPythonSyntax,checkJsSyntax,checkWorkspaceVerifiers,runAffectedTests,verifyAll)
-- PrintDriver.py | 16.9K 409L | ✓test; cls:PrintDriver(4m:buildCommand,formatStreamEvent,parseJsonOutput,run)
+- PrintDriver.py | 19.9K 518L | ✓test; cls:PrintDriver(4m:buildCommand,formatStreamEvent,parseJsonOutput,run)
 
 ## core/lib/python/mxy/core/ledger (6 files, 55.1K)
 - __init__.py | 359B 13L
@@ -232,13 +232,13 @@ Scope: core | Listed Files: 253 (3.39M) | Collapsed Cache Dirs: 2 (8 files)
 - __init__.py | 510B 15L
 - [cache/archive] archive/ | 4 files, 20.2K (collapsed)
 
-## core/tests/python/mxy/core/harness (6 files, 47.2K)
+## core/tests/python/mxy/core/harness (6 files, 49.5K)
 - TestAcpDriver.py | 6.5K 177L | cli; cls:_FakeAcpProc(4m),TestAcpDriver(6m)
 - TestHarnessRunner.py | 5.1K 137L | cli; cls:_StubDriver(1m),_StubVerifier(1m),+1
 - TestHarnessSpec.py | 5.7K 136L | cli; cls:TestHarnessSpec(8m)
 - TestLocalFarmDriver.py | 11.8K 335L | cli; cls:_FakeHttpResponse(1m),TestLocalFarmDriver(7m)
 - TestPostRunVerifier.py | 7.3K 163L | cli; cls:TestPostRunVerifier(8m)
-- TestPrintDriver.py | 10.8K 290L | cli; cls:TestPrintDriver(11m)
+- TestPrintDriver.py | 13.1K 350L | cli; cls:TestPrintDriver(13m)
 
 ## core/tests/python/mxy/core/ledger (5 files, 26.1K)
 - TestByteWatermark.py | 4.6K 118L | cli; cls:TestByteWatermark(5m)

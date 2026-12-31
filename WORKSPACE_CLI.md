@@ -120,7 +120,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD CLI to render .env files and migrate .env.json secrets.
 - **Invoke:** python3 agent/bin/env_instantiate.py
-- **Flags:** --dir, --set KEY=VAL, --all, --teardown, --migrate-secrets, --delete-legacy, --keep-legacy, -v, --verbose
+- **Flags:** --dir, --set KEY=VAL, --set-stdin, --all, --teardown, --migrate-secrets, --delete-legacy, --keep-legacy, -v, --verbose
 
 ### agent/bin/fetch_arena.py
 
@@ -156,7 +156,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD Meta(Agent) CLI entrypoint for cluster sync, setup, and diagnostics.
 - **Invoke:** python3 agent/bin/magent.py
-- **Subcommands:** backup, restore, doctor, list, run
+- **Subcommands:** backup, restore, doctor, list, run, runcmp
 - **Flags:** --agent-root, subcommand, args, --json, -r, --recipient, -R, --recipients-file, -o, --archive, -i, --identity, -a, --archive, --no-overwrite, --runners, --routing-strategy
 
 ### agent/bin/newcode.py
@@ -221,10 +221,6 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Summary:** Zero-CWD cluster Git fast-forward, config rsync, and SHA parity CLI.
 - **Invoke:** python3 agent/bin/pull_sync.py
 - **Flags:** --profile, --hard, --dry-run, --skip-config, -v, --verbose
-
-### agent/bin/render_templates.py
-
-- **Invoke:** python3 agent/bin/render_templates.py
 
 ### agent/bin/sync_cluster.py
 
@@ -337,7 +333,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ## Project: canary (canary/docs/CLI.md)
 
-- **Project Make Targets:** probe, reset
+- **Project Make Targets:** probe, reset, eval-list, eval-micro, eval-batch, eval-%*
 
 ### canary/bin/canary_cli.py
 

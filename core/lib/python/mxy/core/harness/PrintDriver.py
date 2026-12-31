@@ -1,5 +1,20 @@
 """Headless single-turn JSON print driver for unmodified CLI coding agents."""
 
+import io
+import json
+import os
+from pathlib import Path
+import select
+import subprocess
+import sys
+import threading
+import time
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+
+from .HarnessSpec import HarnessSpec, WhichFn
+
+"""Headless single-turn JSON print driver for unmodified CLI coding agents."""
+
 """Headless single-turn JSON print driver for unmodified CLI coding agents."""
 
 import io
@@ -144,12 +159,37 @@ class PrintDriver:
         sink(f"[{provider} +{max(0, int(elapsed_sec))}s] {msg}")
 
     @classmethod
+    def _unwrapEnvelope(cls, event: Any) -> Any:
+        """Flatten agy 1.6.5 {'event': kind, kind: {...}} NDJSON envelopes."""
+        if not isinstance(event, Mapping):
+            return event
+        ev_name = event.get("event")
+        if isinstance(ev_name, str) and ev_name:
+            nested = event.get(ev_name)
+            if isinstance(nested, Mapping):
+                outer = {k: v for k, v in event.items() if k != ev_name}
+                merged = {**outer, **dict(nested)}
+                merged.setdefault("type", ev_name)
+                return merged
+        return event
+
+    @classmethod
     def _summarizeToolTarget(cls, params: Any) -> str:
         """Extract a short target path or command hint from tool parameters."""
         if not isinstance(params, Mapping):
             return ""
-        for key in ("path", "file_path", "target", "command", "cmd", "pattern"):
-            val = params.get(key)
+        lower_map = {str(k).lower(): v for k, v in params.items()}
+        for key in (
+            "path",
+            "file_path",
+            "target",
+            "command",
+            "commandline",
+            "cmd",
+            "directorypath",
+            "pattern",
+        ):
+            val = lower_map.get(key)
             if isinstance(val, str) and val.strip():
                 clean = " ".join(val.strip().split())
                 return clean[slice(0, 48)]
@@ -158,36 +198,63 @@ class PrintDriver:
     @classmethod
     def formatStreamEvent(cls, event: Mapping[str, Any]) -> Optional[str]:
         """Summarize one stream-json NDJSON event into a concise progress line."""
-        ev_type = str(event.get("type") or event.get("event") or "").strip().lower()
+        unwrapped = cls._unwrapEnvelope(event)
+        if not isinstance(unwrapped, Mapping):
+            return None
+        ev_type = str(
+            unwrapped.get("type") or unwrapped.get("event") or ""
+        ).strip().lower()
         if ev_type == "init":
-            cid = str(event.get("conversation_id") or "").strip()
+            cid = str(unwrapped.get("conversation_id") or "").strip()
             short_id = cid[slice(0, 8)]
             return f"session started ({short_id})" if short_id else "session started"
-        if cls._isTerminalEvent(event):
-            status = str(event.get("status") or "done").strip()
-            usage = event.get("usage")
+        if cls._isTerminalEvent(unwrapped):
+            status = str(unwrapped.get("status") or "done").strip()
+            usage = unwrapped.get("usage")
             toks = usage.get("total_tokens") if isinstance(usage, Mapping) else None
-            return f"completed ({status}, tokens={toks})" if toks is not None else f"completed ({status})"
-        step = event.get("step") if isinstance(event.get("step"), Mapping) else event
-        t_info = step.get("tool_info") or event.get("tool_info")
+            return (
+                f"completed ({status}, tokens={toks})"
+                if toks is not None
+                else f"completed ({status})"
+            )
+        step = (
+            unwrapped.get("step")
+            if isinstance(unwrapped.get("step"), Mapping)
+            else unwrapped
+        )
+        t_info = step.get("tool_info") or unwrapped.get("tool_info")
         if isinstance(t_info, Mapping):
-            t_name = str(t_info.get("name") or t_info.get("tool_name") or "tool").strip()
-            hint = cls._summarizeToolTarget(t_info.get("parameters") or t_info.get("args"))
-            st = str(step.get("status") or "").strip().lower()
-            prefix = f"tool {t_name}" + (f" ({st})" if st in ("active", "done", "error") else "")
+            t_name = str(
+                t_info.get("name")
+                or t_info.get("tool_name")
+                or step.get("tool_name")
+                or "tool"
+            ).strip()
+            hint = cls._summarizeToolTarget(
+                t_info.get("parameters") or t_info.get("args")
+            )
+            st = str(step.get("status") or step.get("state") or "").strip().lower()
+            prefix = f"tool {t_name}" + (
+                f" ({st})" if st in ("active", "done", "error") else ""
+            )
             return f"{prefix}: {hint}" if hint else prefix
         if ev_type in ("tool_use", "tool_call", "command_execution"):
-            name = str(event.get("name") or event.get("tool") or ev_type).strip()
-            hint = cls._summarizeToolTarget(event.get("input") or event.get("arguments"))
-            return f"tool {name}: {hint}" if hint else f"tool {name}"
-        sub = step.get("subagent_info") or event.get("subagent_info")
+            name = str(
+                unwrapped.get("name") or unwrapped.get("tool") or ev_type
+            ).strip()
+            hint = cls._summarizeToolTarget(
+                unwrapped.get("input") or unwrapped.get("arguments")
+            )
+            return f"{name}: {hint}" if hint else f"tool {name}"
+        sub = step.get("subagent_info") or unwrapped.get("subagent_info")
         if isinstance(sub, Mapping):
             s_name = str(sub.get("name") or sub.get("agent") or "subagent").strip()
             return f"subagent {s_name}"
         if (
-            event.get("text_delta")
+            unwrapped.get("text_delta")
             or step.get("text_delta")
-            or ev_type in ("text_delta", "content_block_delta", "assistant", "agent_response")
+            or ev_type
+            in ("text_delta", "content_block_delta", "assistant", "agent_response")
         ):
             return "generating response..."
         return None
@@ -283,15 +350,22 @@ class PrintDriver:
             rc = 124
         return subprocess.CompletedProcess(list(cmd), int(rc), "".join(out_lines), stderr_txt)
 
-    @staticmethod
-    def _isTerminalEvent(obj: Any) -> bool:
+    @classmethod
+    def _isTerminalEvent(cls, obj: Any) -> bool:
         """Return True when obj is a final summary envelope in a stream-json run."""
-        if not isinstance(obj, Mapping):
+        unwrapped = cls._unwrapEnvelope(obj)
+        if not isinstance(unwrapped, Mapping):
             return False
-        ev_type = str(obj.get("type") or "").strip().lower()
+        ev_type = str(
+            unwrapped.get("type") or unwrapped.get("event") or ""
+        ).strip().lower()
         if ev_type == "result":
             return True
-        return "status" in obj and ("response" in obj or "usage" in obj or "denied_actions" in obj)
+        return "status" in unwrapped and (
+            "response" in unwrapped
+            or "usage" in unwrapped
+            or "denied_actions" in unwrapped
+        )
 
     @classmethod
     def _extractTextFromObj(cls, obj: Any) -> str:
@@ -346,7 +420,7 @@ class PrintDriver:
         if not raw:
             return None, ""
         try:
-            parsed = json.loads(raw)
+            parsed = cls._unwrapEnvelope(json.loads(raw))
             return parsed, cls._extractTextFromObj(parsed) or raw
         except ValueError:
             pass
@@ -356,7 +430,7 @@ class PrintDriver:
             if not clean or not clean.startswith("{"):
                 continue
             try:
-                events.append(json.loads(clean))
+                events.append(cls._unwrapEnvelope(json.loads(clean)))
             except ValueError:
                 continue
         if events:
@@ -366,6 +440,28 @@ class PrintDriver:
                 return last, txt or raw
             return events, cls._extractTextFromObj(events) or raw
         return None, raw
+
+    @staticmethod
+    def _withParentWorkspaceDir(
+        norm: Mapping[str, Any], cwd_path: Path
+    ) -> Dict[str, Any]:
+        """Grant parent PROJECTS_ROOT read access when ../.Makefile.inherit exists."""
+        updated = dict(norm)
+        if updated.get("provider") not in ("agy", "claude"):
+            return updated
+        parent_dir = cwd_path.parent
+        if not (parent_dir / ".Makefile.inherit").is_file():
+            return updated
+        existing = list(updated.get("add_dirs") or ())
+        resolved_set = {str(cwd_path)}
+        for item in existing:
+            cand = Path(str(item)).expanduser()
+            resolved_set.add(
+                str(cand.resolve() if cand.is_absolute() else (cwd_path / cand).resolve())
+            )
+        if str(parent_dir) not in resolved_set:
+            updated["add_dirs"] = [*existing, str(parent_dir)]
+        return updated
 
     def run(self, request: Mapping[str, Any]) -> Dict[str, Any]:
         """Execute one headless JSON or stream-json print task and return result."""
@@ -381,20 +477,33 @@ class PrintDriver:
                 exit_code=127,
                 error=f"CLI binary not found on PATH for {provider}",
             )
-        cmd = self.buildCommand(norm, binary_path=bin_path)
-        cwd_path = Path(norm["cwd"]).expanduser().resolve() if norm["cwd"] else Path.cwd()
+        cwd_path = (
+            Path(norm["cwd"]).expanduser().resolve() if norm["cwd"] else Path.cwd()
+        )
+        cmd_req = self._withParentWorkspaceDir(norm, cwd_path)
+        cmd = self.buildCommand(cmd_req, binary_path=bin_path)
         if norm.get("stream"):
-            proc = self._runStreaming(cmd, cwd_path, float(norm["timeout_sec"]), provider, t0)
+            proc = self._runStreaming(
+                cmd, cwd_path, float(norm["timeout_sec"]), provider, t0
+            )
         else:
             proc = self._cmd_runner(cmd, cwd_path, float(norm["timeout_sec"]))
         elapsed_ms = int((self._clock_fn() - t0) * 1000)
         parsed, text_out = self.parseJsonOutput(proc.stdout or "")
         denial_err = self._detectSoftDenial(parsed, proc.stderr or "")
         ok = (proc.returncode == 0) and not denial_err
-        if denial_err and isinstance(parsed, Mapping) and not str(parsed.get("response") or "").strip():
+        if (
+            denial_err
+            and isinstance(parsed, Mapping)
+            and not str(parsed.get("response") or "").strip()
+        ):
             text_out = ""
         exit_code = proc.returncode if ok else (proc.returncode or 1)
-        err_msg = "" if ok else (denial_err or (proc.stderr or "").strip() or f"exit {proc.returncode}")
+        err_msg = (
+            ""
+            if ok
+            else (denial_err or (proc.stderr or "").strip() or f"exit {proc.returncode}")
+        )
         return HarnessSpec.buildResult(
             provider=provider,
             transport="print",
