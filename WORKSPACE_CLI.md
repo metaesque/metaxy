@@ -110,12 +110,6 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Invoke:** python3 agent/bin/customize.py
 - **Flags:** --profile
 
-### agent/bin/destruct.py
-
-- **Summary:** Zero-CWD CLI splitting monolithic structure.json into taxonomy fragments.
-- **Invoke:** python3 agent/bin/destruct.py
-- **Flags:** -i, --input
-
 ### agent/bin/env_instantiate.py
 
 - **Summary:** Zero-CWD CLI to render .env files and migrate .env.json secrets.
@@ -156,18 +150,6 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD Meta(Agent) CLI entrypoint for cluster sync, setup, and diagnostics.
 - **Invoke:** python3 agent/bin/magent.py
-- **Subcommands:** backup, restore, doctor, list, run, runcmp
-- **Flags:** --agent-root, subcommand, args, --json, -r, --recipient, -R, --recipients-file, -o, --archive, -i, --identity, -a, --archive, --no-overwrite, --runners, --routing-strategy
-
-### agent/bin/newcode.py
-
-- **Summary:** Zero-CWD legacy manifest packager and delimited file block applier.
-- **Invoke:** python3 agent/bin/newcode.py
-- **Flags:** input_file, -s, --setup, -b, --batch, -o, --output, -l, --lines
-
-### agent/bin/newpwd.py
-
-- **Invoke:** python3 agent/bin/newpwd.py
 
 ### agent/bin/node_setup.py
 
@@ -197,12 +179,6 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Summary:** Zero-CWD viewer for OpenClaw Gateway per-agent JSONL session transcripts.
 - **Invoke:** python3 agent/bin/parse_prompts_gem.py
 - **Flags:** AGENT_NAME
-
-### agent/bin/parse_prompts_oc.py
-
-- **Summary:** Parse OpenClaw prompts
-- **Invoke:** python3 agent/bin/parse_prompts_oc.py
-- **Flags:** agent_name, --raw
 
 ### agent/bin/postgres_analysis.py
 
@@ -625,5 +601,21 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### tasks/bin/mxy_release.py
 
+- **Summary:** Zero-CWD project version manifest, preflight delta, and release tag CLI.
+- **Invoke:** python3 tasks/bin/mxy_release.py
+- **Subcommands:** check, preflight, init, bump, tag
+- **Flags:** --projects-root, project, --version, --stage, --strict, --overwrite, version, --create-manifest, -m, --message, --confirm, --allow-dirty
+
+### tasks/bin/mxy_services.py
+
+- **Summary:** Zero-CWD CLI for MetaClaw macOS launchd bridge daemons and log inspection.
+- **Invoke:** python3 tasks/bin/mxy_services.py
+- **Subcommands:** diagnose, logs, supervise-audio
+- **Flags:** services, --json, -n, --lines, --no-checks, -n, --lines, --limit, -g, --grep REGEX, -i, --ignore-case, --full, --project, --host, --port, --audio-root
+
+### tasks/bin/net_doctor.py
+
+- **Summary:** Zero-CWD CLI for VPN/Tailscale coexistence diagnostics, PAC, and TRAMP config.
+- **Invoke:** python3 tasks/bin/net_doctor.py
 
 - **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.
