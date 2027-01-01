@@ -133,13 +133,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 ### agent/bin/verify_shutdown.py (92L) - Zero-CWD verifier confirming managed containers and runners have stopped
 - buildParser(): Build zero-CWD argument parser for local shutdown and halt verification
 - main(argv=None): Check running containers and bare-metal processes against shutdown mode
-### agent/bin/wizard_cluster.py (129L) - Zero-CWD distributed cluster wizard-batch deployment runner
+### agent/bin/wizard_cluster.py (189L) - Zero-CWD distributed cluster wizard-batch deployment runner
 - buildParser(): Build zero-CWD argument parser for distributed cluster wizard deployment
 - getRequiredSshKey(): Return deployment SSH private key path or raise FileNotFoundError
 - buildSshCmd(ssh_key,ssh_user,ip_addr,remote_sh): Build interactive OpenSSH argv with accept-new host key verification
+- orderWizardNodes(nodes): Order headless/worker vLLM nodes before rank-0 head while keeping others fixed
 - main(argv=None): Run make wizard-batch locally and over SSH across profile.json nodes
 ## 2. Python (agent/lib/python/mxy/agent/)
-### core/AgentCli.py (562L) - Orchestrates magent CLI subcommands without importlib or sys.argv drift
+### core/AgentCli.py (623L) - Orchestrates magent CLI subcommands without importlib or sys.argv drift
 - __init__(agent_root=None,environ=None,stream=None,err_stream=None,script_runner=None,python_exe=None): Bind agent root, environment, output streams, and subprocess seam
 - buildParser(): Build zero-CWD top-level argument parser for magent
 - collectDoctorReport(): Build zero-CWD HostPaths and local readiness dictionary
@@ -150,6 +151,8 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runTopology(argv): Update profile.json runner routing and recompute node providers
 - buildHarnessParser(): Build argument parser for magent harness doctor, list, run, and runcmp
 - runHarness(argv): Execute magent harness doctor, list, run, or runcmp subcommands
+- buildGuiParser(): Build argument parser for one-command SSH-tunneled OpenClaw UI launch
+- runGui(argv): Delegate dual-mode OpenClaw Control UI launch to GuiLauncher
 - dispatchScript(subcommand,forwarded): Execute a sibling agent/bin script via subprocess without sys.argv drift
 - run(argv=None): Parse argv, dispatch requested magent subcommand, and return exit code
 ### core/ClusterRepoPlan.py (412L) - Resolves multi-repo cluster sync targets and accept-new SSH commands
@@ -182,7 +185,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resolveEnvPath(target_dir=None): Return evacuated state/agent dotenv path for target_dir
 - instantiateDir(target_dir=None,teardown=False,verbose=False,interactive=None): Render or tear down state/agent dotenv from target_dir/.env.template
 - instantiateAll(teardown=False,verbose=False,interactive=None): Instantiate or tear down root and active service .env files
-### core/FarmEnvBootstrapper.py (417L) - Bootstraps uv, ~/.bashrc METAXY_ROOT init, and venvs across farm nodes
+### core/FarmEnvBootstrapper.py (428L) - Bootstraps uv, ~/.bashrc METAXY_ROOT init, and venvs across farm nodes
 - __init__(agent_root=None,hostname=None,home_dir=None,environ=None,runner=None,stream=None): Bind agent root, host identity, output stream, and subprocess seam
 - resolveSshKey(): Return optional deployment SSH private key path when present on disk
 - loadProfile(profile_path=None): Read and validate cluster profile dictionary from state or legacy
@@ -218,7 +221,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resolveMeshBindIp(my_node,cluster_nodes): Resolve host bind IP preferring Tailscale CGNAT/mesh IP over loopback
 - writeClusterDns(profile,my_node): Render state/agent/.env.cluster ACTIVE_<SVC>_HOST and MESH_BIND_IP
 - reconcile(profile_path=None): Reconcile symlinks, provider secrets, state .env files, and DNS
-### core/RunnerEnvSeeder.py (396L) - Seeds 0600 SecretStore parameters for runners, proxy, media, and gateway
+### core/RunnerEnvSeeder.py (404L) - Seeds 0600 SecretStore parameters for runners, proxy, media, and gateway
 - __init__(agent_root=None,secret_store=None,environ=None,cpuinfo_path='/proc/cpuinfo'): Bind agent root, SecretStore, environment mapping, and cpuinfo path
 - isAmdApuLinux(hw_dict,cpuinfo_text=None,cpuinfo_path='/proc/cpuinfo'): Return True when Linux node hardware requires Ollama Vulkan iGPU
 - readDacIp(node): Look up direct-attach ConnectX high-speed IP from node or config
@@ -242,7 +245,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - migrateTree(delete_legacy=False): Migrate all in-tree .env.json files into isolated 0600 storage
 - backupArchive(recipient=None,recipients_file=None,archive_path=None): Encrypt all 0600 secret scopes via age into METACLAW_CONFIG
 - restoreArchive(identity_file=None,archive_path=None,overwrite=True): Decrypt an age archive back into mode 0600 per-scope secret files
-### hardware/ClawDiskManager.py (567L) - Configures local mounts, /32-scoped NFS exports, and hard AutoFS maps
+### hardware/ClawDiskManager.py (572L) - Configures local mounts, /32-scoped NFS exports, and hard AutoFS maps
 - __init__(agent_root=None,environ=None,registry=None,runner=None,which_fn=None,os_name=None,stream=None,net_root='/sys/class/net',ismount_fn=None,stat_uid_fn=None): Bind agent root, hardware registry, and injectable host seams
 - loadProfileIps(profile_path=None): Load lowercase hostname-to-IPv4 mapping from cluster profile.json
 - detectDacIface(): Locate a Mellanox ConnectX or >=100Gbps point-to-point NIC
@@ -319,18 +322,25 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - discoverAgents(data,workspace_dir,plugin_dir,litellm_state_dir,scratch_dir,granularity='flat'): Populate agents.list, evacuated scratch dirs, routing_meta, and YAML
 - scrubLegacyPluginPaths(data,settings): Remove obsolete openclaw.config.js load paths from plugins.load
 - patch(config_dir=None): Patch evacuated OpenClaw config, state plugins, and scratch dirs
-### services/HarnessComparator.py (646L) - Runs declarative eval cases across 2..N providers in cloned sandboxes
-- __init__(harness_service=None,agent_root=None,environ=None,cmd_runner=None,python_exe=None,now_fn=None): Bind HarnessService, workspace paths, and subprocess/clock seams
+### services/GuiLauncher.py (338L) - Resolves local vs. farm control hosts, tokens, and SSH tunnels for GUI
+- __init__(agent_root=None,environ=None,secrets_dir=None,script_runner=None,port_probe=None,browser_opener=None,hostname_fn=None): Bind agent root, secret store, and injectable network/UI seams
+- isLoopbackOpen(port): Return True when 127.0.0.1:port accepts a TCP connection
+- resolveTarget(explicit_host=None,force_farm=False,force_local=False): Resolve (host_ip, is_local, source) honoring --farm, --local, and Tier-0
+- resolveToken(host_ip,is_local,ssh_user=DEFAULT_SSH_USER): Read OPENCLAW_GATEWAY_TOKEN locally or from remote control over SSH
+- ensureTunnel(host_ip,ssh_user=DEFAULT_SSH_USER,remote_port=DEFAULT_PORT): Ensure SSH loopback forward, falling back to 18790 when 18789 is busy
+- launch(explicit_host=None,ssh_user=DEFAULT_SSH_USER,port=DEFAULT_PORT,force_farm=False,force_local=False,no_open=False): Resolve host, fetch token, establish optional SSH tunnel, and open UI
+### services/HarnessComparator.py (695L) - Runs declarative eval cases across 2..N providers in cloned sandboxes
+- __init__(harness_service=None,agent_root=None,environ=None,cmd_runner=None,python_exe=None,now_fn=None,err_stream=None): Bind HarnessService, workspace paths, and subprocess/clock seams
 - evalsRoot(project='canary'): Return declarative eval corpus directory inside project/data/evals
 - listCases(project='canary'): Discover sorted declarative benchmark cases under data/evals
 - loadCase(case_id,project='canary'): Load case.json, prompt.md, and optional held-out contract path
 - parseContenderSpec(raw_spec,index=1): Parse [label=]provider[:model][@effort] into a contender config
-- stageSandbox(sandbox_root,project='canary'): Materialize isolated sandbox_root with core link and project copy
+- stageSandbox(sandbox_root,project='canary'): Materialize isolated sandbox_root with core/.venv links and project copy
 - evaluateClone(sandbox_root,case,timeout_sec=60.0): Grade one contender sandbox across AST, unit tests, and contract
-- runComparison(case_id=DEFAULT_CASE,contenders=None,timeout_sec=None,parallel=False,cleanup=False,stream=True): Run case_id across 2..N contenders, score clones, and log JSONL
+- runComparison(case_id=DEFAULT_CASE,contenders=None,timeout_sec=None,parallel=False,cleanup=False,stream=True,skip_missing=False): Run case_id across 2..N contenders, score clones, and log JSONL
 - formatComparisonTable(results,max_width=80): Render <= 80-column side-by-side contender comparison TextTable
 - formatReportText(report,max_width=80): Format human-readable comparison header, table, and clone paths
-### services/HarnessService.py (344L) - Wires mxy.core.harness to HostPaths state dotenvs and 0600 SecretStore
+### services/HarnessService.py (505L) - Wires mxy.core.harness to HostPaths state dotenvs and 0600 SecretStore
 - __init__(agent_root=None,secrets_dir=None,home_dir=None,environ=None,endpoint=None,api_key=None,which_fn=None,runner=None,sdk_loader=None,http_opener=None): Bind agent root, isolated secret store, and injectable harness seams
 - resolveFarmConfig(): Return secret-free LiteLLM farm endpoint and credential readiness
 - buildRunner(): Return cached or freshly constructed mxy.core.harness.HarnessRunner
@@ -375,7 +385,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - fetchHfManifest(repo_id,token=''): Fetch commit SHA and per-file byte sizes from Hugging Face Hub API
 - pullHfModel(repo_id,hf_root,token='',peer_roots=None,log_interval=3.0): Stage repo_id under hf_root/hub_local via local, peer, or WAN
 - stageAll(image_only=False,models_only=False,interval=3.0): Stage configured vLLM container image and Hugging Face shards
-### taxonomy/ClusterPlanner.py (299L) - Reconciles cluster node planes and assigns matrix or fallback providers
+### taxonomy/ClusterPlanner.py (305L) - Reconciles cluster node planes and assigns matrix or fallback providers
 - __init__(catalog=None,agent_root=None,environ=None): Bind ServiceCatalog instance used for plane and matrix lookups
 - isSparkGb10(hw): Return True when node hardware identifies an NVIDIA GB10/Blackwell host
 - reconcileProfile(profile,routing_strategy=None,semantic_granularity=None,service_routing=None,default_order=None): Re-evaluate providers across all existing profile nodes atomically
@@ -1204,7 +1214,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 ### chatx/bin/chatx_ctl.py (135L) - Zero-CWD cross-OS lifecycle CLI for ChelaX Server
 - build_parser(): Build argument parser for chatx_ctl.py lifecycle subcommands
 - main(argv=None,stdout=None,stderr=None): Dispatch chatx_ctl.py lifecycle subcommands
-### chatx/bin/chatx_server.py (299L) - Zero-CWD canonical CLI entrypoint for ChelaX Server on 127.0.0.1:8766
+### chatx/bin/chatx_server.py (304L) - Zero-CWD canonical CLI entrypoint for ChelaX Server on 127.0.0.1:8766
 - build_parser(): Build zero-CWD CLI parser for ChelaX Server
 - main(argv=None,stdout=None,stderr=None,**kwargs): Execute ChelaX Server CLI (--serve, --self-check, --diagnose, or logs)
 ### chatx/bin/check_chatx.js (912L) - Zero-CWD static verifier for the MetaClaw gemx Chrome MV3 extension
@@ -1221,8 +1231,8 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - formatReport(report): Formats a concise human-readable summary of a DomCanary audit report
 - main(argv=process.argv.slice(2),io={out: process.stdout,err: process.stderr}): Executes the dom_audit CLI and returns POSIX exit code 0 or 1
 ## 2. Python (chatx/lib/python/mxy/chatx/)
-### server/BridgeHandler.py (727L) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows
-- checkRequestAuth(headers,require_client=False): Validate Origin CORS header and optional ChelaX/Hodo client header
+### server/BridgeHandler.py (729L) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows
+- checkRequestAuth(headers,require_client=False): Validate Origin CORS header and optional X-Chatx-Client header
 - buildStatusPayload(paths,runner,todo_hook): Build lightweight lock-free GET /status response payload
 - listWorkspaceFiles(paths,limit=500): List safe workspace text files without touching secrets or build dirs
 - executeReadFiles(paths,body): Read 1..24 workspace-contained UTF-8 files for /read-file and /read-files
@@ -1369,7 +1379,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - async archiveMissingTurn(turnNum,opts={}): Archives a single missing turn by monotonic turn number and updates badge state
 - async runHarvestChat(opts={}): Starts an unconditional deep Harvest pass, or cancels immediately when already active
 - async observeLiveTurns(): Runs a non-overlapping passive live/aborted turn check when Archive: ON is enabled
-### AttachCardController.js (735L) - Coordinates Mode B [ATTACH] cards, companion file ingests, and new/current-tab staging
+### AttachCardController.js (736L) - Coordinates Mode B [ATTACH] cards, companion file ingests, and new/current-tab staging
 - constructor(opts={}): Initialize bridge, injector, relays, FIFO new-tab state, and history
 - syncPathScope(nextScope): Migrate /app -> /app/<id> evaluated IDs or reload on chat switch
 - hasAutoEvaluated(blockOrId,attachIndex=undefined): Return true when block or sub-card key was already auto-evaluated
@@ -1390,7 +1400,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - shouldAutoEvaluateBlock(turn,block,isLastTurn,bridgeOnline,compactedDetected,autoAttachMode="off"): Return true when sub-card qualifies for automatic [ATTACH] stage/send
 - async executeAttach(block,opts={},onNotify=null): Apply companion writes, guard duplicates, pack files, and relay ATTACH
 - async evaluateAutoAttach(block,opts={},onNotify=null): Evaluate an eligible [ATTACH] block under autoAttachMode
-### AttachSubCardHelper.js (606L) - Resolves blockId::attachIndex sub-card keys and expands multi-ATTACH fences
+### AttachSubCardHelper.js (559L) - Resolves blockId::attachIndex sub-card keys and expands multi-ATTACH fences
 - static normalizeAttachIndex(rawIndex,fallback=0): Normalize a raw 0-based attachIndex integer with non-negative fallback
 - static splitSubCardKey(rawId=""): Split an optional trailing ::index suffix from a block or sub-card ID
 - static formatSubCardKey(blockId="",attachIndex=undefined): Format canonical blockId::attachIndex sub-card key without double suffixes
@@ -1686,7 +1696,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - storeHarvest(chatId,entries=[],opts={}): Cache contiguous settled immutable turns 1..N-1 for chatId
 - clear(chatId=null): Clear cached harvest state for one chatId or all cached chats
 - async prepareIncrementalWalk(chatId,opts={}): Seed cached prefix 1..N-1 and seek minimally to the tail boundary
-### GemxConfig.js (718L) - Central configuration, protocol constants, and pure capture/telemetry parsers for gemx
+### GemxConfig.js (721L) - Central configuration, protocol constants, and pure capture/telemetry parsers for gemx
 - static get VERSION(): Returns the runtime Chrome manifest version when available, else FALLBACK_VERSION
 - static isCodeLikeFilename(filename=""): Returns true when filename represents code, structured config, or a multi-file bundle/pack
 - static isTestableWorkspacePath(relPath=""): Returns true when relPath targets code or build/manifest files covered by unit or static tests
@@ -2334,7 +2344,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static async launchDriver(ctrl,initialStep): Runs the sprint step loop inside a Web Lock while capturing uncaught errors into state.lastError
 - static formatHandoffPackName(sprintId="sprint",batchId="next"): Formats a deterministic <= 20-char safe handoff pack_name strictly from sprintId and batchId
 - static async spawnFreshChatAndContinue(ctrl): Packs pruned active-batch sprint context (<=240 KB, >300 KB guarded) and spawns a fresh tab
-### SprintController.js (3444L) - Orchestrates autonomous Stage-0 discovery, safe-branch batch execution, and disk reconciliation
+### SprintController.js (3431L) - Orchestrates autonomous Stage-0 discovery, safe-branch batch execution, and disk reconciliation
 - constructor(opts={}): Initializes sprint state machine, timeouts, and HUD callbacks
 - static createDefaultState(): Returns clean IDLE default sprint state with activeModel and ledger
 - static isBusyStatus(status): Returns true when status represents an actively executing sprint step
@@ -2829,6 +2839,16 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - markFirstChunk(ctx={}): Records monotonic first_chunk_at_ms (>= sent_at_ms) on initial stream delta
 - settleTurn(ctx={}): Finalizes completed_at_ms, scrapes live picker model/gear, and caches by chat/turn
 - getTurnTelemetry(chatId="",turnIndex=1): Retrieves cached settled turn telemetry for (chatId, turnIndex) or null when absent
+### WarmupHandshakeHelper.js (369L) - Coordinates opt-in Turn-1 warm-up checkbox UI, launch plans, and WARMING_TAB promotion
+- static resolveWarmupFlag(source=null,opts={},isNewSpawn=undefined): Resolve opt-in warmupTurn1 boolean (default false; always false when not new-chat)
+- static mountWarmupCheckbox(doc,block,state,onChange=null,opts={}): Render an unchecked-by-default Warm-up checkbox (data-attach-warmup) beside Auto-send
+- static extractKvPadTrailer(promptText=""): Extract any trailing Turn-1 WMC-KV-PAD (and optional WMC-KV t=1) lines from promptText
+- static stripKvPadTrailer(promptText=""): Strip a trailing Turn-1 WMC-KV-PAD trailer so Turn 2 stamps its own Turn-2 challenge
+- static buildWarmupTurn1Prompt(opts={}): Build zero-attachment '/neon low' Turn-1 READY prompt preserving Turn-1 WMC-KV-PAD
+- static buildWarmupLaunchPlan(msg={},opts={}): Build a 0-attachment Turn-1 launch plus WARMING_TAB seed carrying deferred Turn-2 payload
+- static isChatIdMounted(urlOrPath=""): Return true when urlOrPath has promoted from root /app to a mounted /app/<chat_id> URL
+- static initWarmingTabState(ctrl,seedPayload={},opts={}): Initialize SprintController into WARMING_TAB without decrementing maxDiscoveryTurns
+- static async handleWarmingTabSettledTurn(ctrl,poll=null,opts={}): Handle Turn-1 READY settlement in WARMING_TAB and dispatch deferred Turn-2 files + prompt
 ### WindowBoundsController.js (381L) - Manages Same-Window Tab vs. Right-Docked Window spawn mode and saved window bounds
 - constructor(opts={}): Initializes storage, messenger relay, notification callback, and cached bounds state
 - static normalizeSpawnMode(rawMode=""): Normalizes a raw spawn mode or target token into same_window_tab or right_docked_window
@@ -5749,6 +5769,39 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - normalizeDomain(raw_url_or_host): Extract lowercase domain stripped of leading www. and ports
 - extractSearch(raw_url,keyword_term=''): Extract genuine search query from keyword term or URL search params
 - scrubUrl(raw_url,keyword_term=''): Scrub credentials, sensitive params, and OAuth fragments from URL
+### streams/dmarc/DmarcAlignmentAuditor.py (262L) - Scores 7-to-14-day DMARC alignment health and staged DNS readiness
+- __init__(window_days=14,min_quarantine_days=MIN_QUARANTINE_DAYS,min_reject_days=MIN_REJECT_DAYS,pass_threshold=PASS_RATE_THRESHOLD,allowed_senders=None): Configure audit window, readiness day floors, and allowed senders
+- dnsChecklist(domain,verdict,current_policy='none'): Build human-gated Squarespace DNS and subdomain isolation checklist
+- auditDomain(domain,reports,now_epoch=None): Audit one domain's DMARC reports for spoofs and policy readiness
+- auditReports(reports,domains=None,now_epoch=None): Group reports by domain and return multi-domain audit summary
+### streams/dmarc/DmarcCli.py (390L) - CLI handler for ingesting DMARC reports, auditing spoofs, and stats
+- configureParser(sub): Register the dmarc subcommand and its ingest/audit/stats actions
+- formatIngest(payload): Render <=80-column DMARC ingest summary table with Output receipts
+- formatAudit(payload): Render <=80-column DMARC audit table, spoof alerts, and DNS checklist
+- formatStats(payload): Render <=80-column DMARC Tier-1 and Tier-2 telemetry summary
+- runCli(paths,args): Dispatch dmarc ingest, audit, or stats sub-action
+- main(argv=None): Run standalone DmarcCli parser for direct script invocation
+### streams/dmarc/DmarcReportArchiver.py (559L) - Archives raw DMARC attachments in CAS and deduplicated reports in Tier-1
+- __init__(stream_cas_dir,cas_store=None,parser=None,domains=None,account='',clock_fn=None): Bind Tier-1 shard root, CasArchiveStore, parser, and domain filter
+- extractMimeAttachments(msg,source_label=''): Extract supported DMARC attachment payloads from an email Message
+- extractPayloads(fp): Read raw DMARC attachment (name, bytes) pairs from a local file
+- ingestPayloads(payloads,*,source_kind='dmarc_local',rel_path='',domains=None,account='',dry_run=False,collect_records=False): Archive attachments in CAS, parse RFC 7489 XML, and store in Tier-1
+- ingestImap(imap_client=None,*,fetch_fn=None,imap_account='',imap_mailbox='',imap_query='',imap_days=DEFAULT_IMAP_DAYS,imap_factory=None,cred_path=None,home_dir=None,environ=None,domains=None,account='',dry_run=False,collect_records=False): Ingest DMARC attachments from live read-only IMAP or injected seam
+- loadReports(domain=None): Load all persisted Tier-1 DMARC reports, optionally by domain
+### streams/dmarc/DmarcStream.py (331L) - Ingests DMARC rua reports into CAS, Tier-1 shards, and Tier-2 ledgers
+- __init__(paths=None,account=DEFAULT_ACCOUNT,default_privacy_tier='private',*,defaultTier=None,domains=None,cas_store=None,clock_fn=None): Bind Paths, account scope, monitored domains, and optional CAS
+- archiver(domains=None): Build a DmarcReportArchiver bound to this stream's CAS and shards
+- getRaw(sources=None,imap_client=None,fetch_fn=None,imap_account='',imap_mailbox='',imap_query='',imap_days=DmarcReportArchiver.DEFAULT_IMAP_DAYS,imap_factory=None,cred_path=None,domains=None,force_rescan=False,dry_run=False,progress=None,**kwargs): Archive local and/or read-only IMAP DMARC attachments into CAS/T1
+- splitRaw(account=None,domains=None,day_format=DEFAULT_DAY_FORMAT,from_scratch=False,dry_run=False,**kwargs): Materialize Tier-1 DMARC reports into Tier-2 .pbl.gz daily ledgers
+- cleanRaw(days=14,domains=None,allowed_senders=None,now_epoch=None,**kwargs): Compute Tier-3 DMARC alignment and policy readiness rollups
+### streams/dmarc/DmarcXmlParser.py (368L) - Parses RFC 7489 DMARC rua reports with size caps and XXE rejection
+- __init__(max_bytes=MAX_XML_BYTES): Configure maximum uncompressed XML payload size in bytes
+- isSupportedName(filename): Return True if filename ends with a supported DMARC extension
+- dedupKey(org_name,report_id,domain): Build canonical lowercase (org_name, report_id, domain) key
+- unpackPayload(data,filename=''): Unpack raw .xml, .xml.gz/.gz, or .zip bytes into XML payloads
+- parseXml(xml_bytes,source_name=''): Validate and parse one uncompressed RFC 7489 XML feedback payload
+- parseBytes(data,filename=''): Unpack .xml/.xml.gz/.zip bytes and parse all DMARC reports
+- parseFile(file_path): Read a local .xml, .xml.gz, .gz, or .zip file and parse reports
 ### streams/emacs/BufferScrubber.py (463L) - Scrubs sensitive Emacs buffers/paths and classifies modes and projects
 - scrubBuffer(buffer_name): Scrub sensitive, temp-token, or secret-bearing Emacs buffer names
 - scrubPath(file_path): Scrub credential files, TRAMP passwords, and tokens from paths
@@ -7284,14 +7337,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - format_contract_markdown(preflight,paths=None): Hydrate zero-backtick Pre-Batch Contract with top steering banner
 - inspect_batch(raw_files,batch_id='',gear='',target_projects=None,sprint_id='',session_id=None,tab_id=None,chat_scope=None,consecutive_stream_drops=0,prior_batch_files=None,batch_prompt='',batch_title='',active_kv_files=None,remaining_batches=None): Inspect batch files, steering notes, entropy, cards, release guards, & contract
 - execute_request(paths,body): Validate and execute a POST /batch-preflight request body
-### BridgeComposerQueueService.py (700L) - Manages outbound Gemini composer items, tab claims, and <=78-col receipts
+### BridgeComposerQueueService.py (725L) - Manages outbound Gemini composer items, tab claims, and <=78-col receipts
 - __init__(paths,stdout=None,osascript_runner=None,os_adapter=None): Bind WorkspacePaths, optional stdout stream, and cross-OS browser focus seams
 - utc_now_iso(): Return current UTC timestamp formatted as YYYY-MM-DDTHH:MM:SSZ
 - queue_path(): Return canonical JSON queue path at tasks/data/.composer_queue/composer_queue.json
 - aliases_path(): Return persistent JSON path for .composer_queue/chat_aliases.json
 - manage_aliases(action='aliases',alias=None,chat_id=None,chat_scope=None,tab_id=None,selector=None): Set, delete, or list persistent symbolic chat aliases
 - format_banner_line(prefix,detail,max_cols=MAX_BANNER_COLS): Format a single single-line notice strictly capped at <= 78 columns
-- enqueue_item(prompt='',mode='stage',target='current',gear='NONE',files=None,file_specs=None,pack_name=None,chat_scope=None,tab_id=None,focus_browser=False,source_label='cli',emit_stdout=True,wave_pack_rel=None,model=None,allow_family_switch=False): Validate, persist, and log an outbound stage/send composer queue item
+- enqueue_item(prompt='',mode='stage',target='current',gear='NONE',files=None,file_specs=None,pack_name=None,chat_scope=None,tab_id=None,focus_browser=False,source_label='cli',emit_stdout=True,wave_pack_rel=None,model=None,allow_family_switch=False,extra_fields=None): Validate, persist, and log an outbound stage/send composer queue item
 - record_open_tabs(open_tabs,last_focused_tab_id=None): Persist observed open Gemini Chrome tabs from relay heartbeats and return indexed rows
 - list_tabs(): Return indexed open Gemini Chrome tabs (#1..#N) with active and focus markers
 - format_tabs_lines(max_cols=MAX_BANNER_COLS): Format <= 78-column human-readable lines listing open Gemini Chrome tabs
@@ -7436,14 +7489,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - get_active_operations(bridge_cls=None): Read ordered list of all currently active operations for GET /status
 - get_active_operation(bridge_cls=None,session_id=None,tab_id=None): Read caller-matched (or oldest) active_operation snapshot for GET /status
 - build_status_payload(handler,qs,active_ver=None): Assemble lock-free GET /status snapshot with multi-op telemetry
-### BridgeSecurityGateInspector.py (714L) - Inspects Mode B mutations for control-plane edits, risky primitives, & write conflicts
+### BridgeSecurityGateInspector.py (728L) - Inspects Mode B mutations for control-plane edits, risky primitives, & write conflicts
 - strip_mixed_generated_doc_blocks(paths,raw_text): Strip generated CLI/INTERFACE/INVENTORY blocks when other blocks exist
 - guard_generated_doc_writes(blocks,resolved_patch_files=()): Strip mixed generated-doc writes or reject standalone edits with 422
 - format_high_risk_hint(findings): Return a self-teaching remediation hint when high-risk findings match
 - is_protected_control_plane_path(norm_rel): Return True if norm_rel is a build, runner, bridge, secret, or allowlist path
 - is_exec_auth_token_path(raw_path): Return True when raw_path points to the host-only .exec_auth_token secret
-- extract_client_header(headers): Extract first matching ChelaX or legacy Hodo client header case-insensitively
-- validate_client_header(headers): Accept valid X-Chelax-Client or legacy X-WMC-Hodo-Client header prefixes
+- extract_client_header(headers): Extract first matching X-Chatx-Client or legacy client header
+- validate_client_header(headers): Accept valid X-Chatx-Client or legacy client header prefixes
 - evaluate_exec_queue_http_gate(paths,action,headers=None): Reject browser Origin/Sec-Fetch-Site or missing 0600 X-Wmc-Exec-Token on /exec-queue
 - normalize_authorized_control_plane_files(paths,raw_authorized): Normalize scoped pre-authorized paths while unconditionally excluding config/probe/*
 - scan_python_high_risk(code_text,allow_part_fallback=False): Inspect Python AST for destructive filesystem or arbitrary shell primitives
@@ -8693,7 +8746,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - scanContentOpsec(rel_path,text,scan_secrets=True,scan_pii=True): Scan UTF-8 file text for high-confidence secrets or sensitive PII
 - verifyStagedPaths(rel_paths,deleted_paths=(),content_by_rel=None,verifier=None): Run gitignore hygiene, path policy, size cap, and secret/PII scans
 - buildCommitMessage(sprint_id,ledger=None,staged_paths=(),deleted_paths=(),test_receipt=None): Synthesize structured commit message with scope, batches, and tests
-### WorkBacklogSplitter.py (533L) - Splits WORK_BACKLOG.md Sprint and Work Item sections into active cards
+### WorkBacklogSplitter.py (543L) - Splits WORK_BACKLOG.md Sprint and Work Item sections into active cards
 - __init__(projects_root=None,source_path=None,work_dir=None,environ=None): Bind zero-CWD workspace root, optional source backlog, and work dir
 - resolveSourcePath(source_path=None): Resolve config/local/WORK_BACKLOG.md falling back to config/
 - resolveWorkDir(work_dir=None): Resolve target work directory defaulting to config/local/work
@@ -8701,12 +8754,22 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - loadSplitState(work_dir): Load persisted split receipt state from .split_state.json
 - planSplit(source_path=None,work_dir=None,force=False): Parse backlog and compute transactional create/update/skip plan
 - split(mode='dry-run',force=False,source_path=None,work_dir=None): Execute backlog split in dry-run, stage, or commit mode
-### WorkCardCodec.py (347L) - Parses, serializes, routes, and hashes lossless Markdown work cards
+### WorkCardCatalog.py (331L) - Inspects work cards and creates validated active cards atomically
+- __init__(projects_root=None,work_dir=None,environ=None): Bind zero-CWD workspace root and optional work directory override
+- resolveWorkDir(work_dir=None): Resolve work portfolio root defaulting to config/local/work
+- findCard(work_id,work_dir=None): Locate a card by canonical ID across active and completed trees
+- showCard(work_id,work_dir=None): Load full metadata, locks, blockers, and body prose for work_id
+- addCard(work_id,title,*,target_projects=(),priority=WorkCardCodec.DEFAULT_PRIORITY,modality=WorkCardCodec.DEFAULT_MODALITY,status=WorkCardCodec.DEFAULT_STATUS,after=(),body='',goal='',overwrite=False,work_dir=None,recompile_index=True): Create a validated active work card and recompile WORK_INDEX.md
+- formatShowReport(detail): Render full card metadata, lock scopes, blockers, and body prose
+- formatAddReport(result): Render a concise ASCII receipt for a newly created work card
+### WorkCardCodec.py (621L) - Parses, serializes, routes, and hashes lossless Markdown work cards
 - normalizeLf(text): Convert CRLF and lone CR line endings to canonical LF
 - computeSha256(text): Return 64-char lowercase hex SHA-256 of LF-normalized UTF-8 text
 - normalizeId(raw_id): Validate and normalize a safe work-card identifier token
 - normalizeProject(raw_project): Normalize a project slug and map legacy aliases to canonical names
 - normalizeProjects(raw_projects): Normalize and deduplicate project slugs while preserving order
+- extractProjectsFromProse(raw_val): Extract canonical known project slugs from prose ignoring noise
+- canonicalIdKeys(raw_id): Return normalized match keys equating METAXY- and MXY- prefixes
 - normalizeDeps(raw_after): Normalize and deduplicate prerequisite work IDs in order
 - normalizeMeta(raw_meta): Normalize work card frontmatter fields into canonical types
 - resolveBucketRelPath(work_id,target_projects=()): Resolve canonical active/<project|general>/<ID>.md relative path
@@ -8714,7 +8777,26 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - computeCardHash(meta,body): Hash canonical frontmatter (excluding split_sha256) plus body
 - renderCard(meta,body,include_split_sha=False): Render YAML frontmatter plus verbatim LF-normalized body prose
 - parseCard(raw_text): Parse leading YAML frontmatter and return (meta, verbatim_body)
-### WorkIndexCompiler.py (481L) - Scans work cards, compiles WORK_INDEX.md, and solves N-slot waves
+- inferMeta(raw_meta,body,rel_path=None): Infer missing frontmatter fields from rel_path, heading, and bullets
+### WorkCardLauncher.py (419L) - Dispatches work cards to ChatX sprint composer-queue or magent harness
+- __init__(projects_root=None,work_dir=None,environ=None,http_post_fn=None,run_cmd_fn=None): Bind zero-CWD workspace root, catalog, and injectable I/O seams
+- buildMvipPack(card,max_bytes=MAX_MVIP_BYTES): Select <= max_bytes MVIP router files for card target_projects
+- buildSprintPayload(card,max_bytes=MAX_MVIP_BYTES): Build /composer-queue enqueue payload with Stage-0 seed state
+- buildHarnessArgv(card,via): Build zero-CWD magent harness run argv with --provider and --verify
+- launch(work_id,via='sprint',*,dry_run=False,bridge_url=DEFAULT_BRIDGE_URL,work_dir=None): Launch work_id via sprint, agy, or local_farm (or dry-run)
+- formatLaunchReport(result): Render a concise zero-backtick ASCII launch receipt or preview
+### WorkCardReconciler.py (461L) - Moves completed or superseded active work cards into completed/YYYY-MM/
+- __init__(projects_root=None,work_dir=None,sprints_dir=None,completed_doc=None,environ=None,clock_fn=None): Bind zero-CWD workspace paths, optional overrides, and clock seam
+- resolveWorkDir(work_dir=None): Resolve work portfolio root defaulting to config/local/work
+- resolveSprintsDir(sprints_dir=None): Resolve SprintStateLedger directory defaulting to tasks/data/sprints
+- resolveCompletedDoc(completed_doc=None): Resolve config/local/WORK_COMPLETED.md falling back to config/
+- extractMonth(raw_text,fallback_month): Extract leading YYYY-MM month token from raw_text or use fallback
+- collectLedgerEvidence(sprints_dir=None): Scan SprintStateLedger JSON files for COMPLETED and SUPERSEDED IDs
+- parseCompletedDoc(raw_text,fallback_month=''): Parse WORK_COMPLETED.md headings, checkboxes, and tables safely
+- collectEvidence(sprints_dir=None,completed_doc=None,complete_ids=()): Merge explicit --complete IDs, SprintStateLedger, and completed doc
+- planReconcile(work_dir=None,sprints_dir=None,completed_doc=None,complete_ids=()): Cross-check active cards against completion sources without writing
+- reconcile(mode='dry-run',work_dir=None,sprints_dir=None,completed_doc=None,complete_ids=()): Execute completed-card reconciliation in dry-run or commit mode
+### WorkIndexCompiler.py (508L) - Scans work cards, compiles WORK_INDEX.md, and solves N-slot waves
 - __init__(projects_root=None,work_dir=None,environ=None): Bind zero-CWD workspace paths and optional work directory override
 - resolveWorkDir(work_dir=None): Resolve work portfolio root defaulting to config/local/work
 - priorityWeight(raw_priority): Map priority token or positive integer string to numeric weight
@@ -8725,12 +8807,16 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - selectNextWave(slots=DEFAULT_SLOTS,work_dir=None,exclude_ids=()): Scan work_dir and solve the next N-slot mutually disjoint wave
 - renderIndexMarkdown(scan_result,wave_result=None): Render a concise, token-lean, zero-backtick WORK_INDEX.md overview
 - compileIndex(work_dir=None,output_path=None,write=True,slots=DEFAULT_SLOTS): Scan active cards, solve top wave, and compile WORK_INDEX.md
-### WorkPortfolioCli.py (344L) - Implements split, index, and next subcommands for mxy work
+### WorkPortfolioCli.py (682L) - Implements split, index, and next subcommands for mxy work
 - __init__(projects_root=None,environ=None): Bind zero-CWD workspace root and optional environment seam
 - buildParser(): Build backtick-free argparse parser for mxy work subcommands
 - formatSplitReport(result): Format a concise ASCII summary for split results
 - formatIndexReport(result): Format a concise ASCII receipt for index compilation
 - formatWaveReport(result): Format a single-screen ASCII table for selected wave slots
+- formatReconcileReport(result): Format a concise ASCII summary for completed-card reconciliation
+- formatShowReport(detail): Format full card inspection report without backticks
+- formatAddReport(result): Format concise ASCII receipt for a newly created work card
+- formatLaunchReport(result): Format concise ASCII receipt or dry-run preview for card launch
 - execute(args,stdout=None,stderr=None): Dispatch parsed subcommand and emit human or JSON output
 - runCli(argv=None,stdout=None,stderr=None,environ=None): Parse argv and execute mxy work CLI returning POSIX exit code
 ### WorkspaceCliIndex.py (409L) - Indexes WORKSPACE_CLI.md wrappers, scripts, and Make targets
