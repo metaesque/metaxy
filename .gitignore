@@ -122,6 +122,9 @@ tasks/data/sprints/
 /project_state.json
 /config/SPRINTS_BACKLOG.md
 /config/SPRINTS_COMPLETED.md
+/config/WORK_INDEX.md
+/config/work
+/config/work/
 
 # Stage-7B Standalone Public Sibling Repositories
 /agent/

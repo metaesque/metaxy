@@ -1,12 +1,12 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
+Scope: ALL | Listed Files: 2553 | Collapsed Cache Dirs: 23 (64692 files)
 
 ## / (7 files, 1.14M)
-- .gitignore | 2.7K 137L 12-31
+- .gitignore | 2.7K 140L 12-31
 - .Makefile.inherit | 4.3K 82L 12-31
 - AGENTS.md | 24.9K 380L 12-30
 - Makefile | 8.5K 166L 12-31
-- project_state.json | 41.0K 1129L 12-31 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- project_state.json | 41.2K 1129L 12-31 | json:dict(schema_version,projects_root,namespace_conventions,+4)
 - WORKSPACE_CLI.md | 34.2K 621L 12-31
 - WORKSPACE_INTERFACE.md | 1.03M 8965L 12-31
 
@@ -116,9 +116,6 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 - telemetry_and_effort_gate.md | 1.3K 1L 11-30
 - tier1_outbound_email_hygiene.md | 503B 7L 12-15
 
-## config/shell (1 files, 1.8K)
-- metaxy_env.sh | 1.8K 60L 12-26
-
 ## config/work/active (2 files, 2.6K)
 - gcal_sync_pilot.json | 563B 22L 12-29 | json:dict(provider,transport,mode,+6)
 - gcal_sync_pilot_prompt.txt | 2.0K 33L 12-29
@@ -148,8 +145,9 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 - BRIDGE-EXEC-LOG.md | 2.3K 47L 12-30
 - GCAL-BENCH.md | 2.3K 52L 12-29
 
-## config/work/handoffs (2 files, 8.7K)
+## config/work/handoffs (3 files, 22.8K)
 - agy_gcal_pilot_20261229.md | 4.5K 78L 12-29
+- handoff_20261231_stabilize.md | 14.1K 92L 12-31
 - mc_20261230_pm.md | 4.2K 74L 12-30
 
 ## agent (6 files, 43.3K)
@@ -3013,17 +3011,17 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 - setup_gcloud_probe_ro.py | 3.4K 95L | cli; fn:build_parser,main
 - sync_todos.py | 25.9K 627L | cli; fn:build_parser,read_clipboard_capture,main
 
-## tasks/data (7 files, 14.48M)
+## tasks/data (7 files, 14.52M)
 - .gitignore | 152B 11L
-- file_attributions.json | 1.25M 30087L
+- file_attributions.json | 1.26M 30197L
 - index_mtime_cache.json | 1.79M 241L
-- operator_runbook.json | 287.6K 6810L | json:dict(schema_version,updated_at,sprints)
-- OPERATOR_RUNBOOK.md | 194.4K 3419L
+- operator_runbook.json | 288.5K 6836L | json:dict(schema_version,updated_at,sprints)
+- OPERATOR_RUNBOOK.md | 194.9K 3430L
 - RECENT_FEATURES.md | 120.7K 2298L
-- symbol_index.json | 10.85M large
+- symbol_index.json | 10.88M large
 - [cache/archive] handoffs/ | 8 files, 88.1K (collapsed)
-- [cache/archive] logs/ | 10 files, 23.24M (collapsed)
-- [cache/archive] sprints/ | 355 files, 10.40M (collapsed)
+- [cache/archive] logs/ | 10 files, 23.58M (collapsed)
+- [cache/archive] sprints/ | 357 files, 10.43M (collapsed)
 - [cache/archive] ui_snapshots/ | 3 files, 44.0K (collapsed)
 
 ## tasks/data/health (1 files, 3.9K)
@@ -3032,17 +3030,17 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 ## tasks/data/network (1 files, 505B)
 - metaclaw_network.pac | 505B bin
 
-## tasks/docs (8 files, 450.5K)
+## tasks/docs (8 files, 453.4K)
 - AGENTS.md | 2.4K 37L
 - CHANGELOG.md | 38.4K 658L
 - CLI.md | 26.3K 453L
 - DECISIONS.md | 10.5K 167L
 - DESIGN.md | 7.8K 129L
 - IMPLEMENTATION.md | 1.8K 34L
-- INTERFACE.md | 362.0K 2403L
+- INTERFACE.md | 364.9K 2423L
 - ROADMAP.md | 1.2K 23L
 
-## tasks/lib/python/mxy/tasks (156 files, 3.16M)
+## tasks/lib/python/mxy/tasks (157 files, 3.19M)
 - __init__.py | 2.9K 92L | cls:_TodoPackageModule(0m)
 - AddendumNumberer.py | 4.4K 106L | ✓test; cls:AddendumNumberer(3m:get_counters,assign_ids,normalize_file_in_place)
 - AppendDirectiveApplier.py | 20.8K 465L | ✓test; cls:AppendDirectiveApplier(8m:supports_path,parse_append_tag_arg,validate_append_directive,normalize_for_dedup,compute_append_hash,is_already_in_tail,apply_append_entries,reconcile_parse_result)
@@ -3189,10 +3187,11 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 - TodoIcsWriter.py | 3.2K 84L | ✓test; cls:TodoIcsWriter(3m:ics_escape,render_ics_calendar,write_ics_calendar)
 - TracebackSliceExtractor.py | 18.2K 437L | ✓test; cls:TracebackSliceExtractor(5m:compute_log_memo_key,clear_memo_cache,parse_workspace_frames,extract_from_text,format_slices_markdown)
 - VcsConfigStore.py | 13.7K 336L | ✓test; cls:VcsConfigStore(8m:loadConfig,resolveProvider,isAutoSealEnabled,isAutoFfMainEnabled,formatBranchName,scanContentOpsec,verifyStagedPaths,buildCommitMessage)
-- WorkBacklogSplitter.py | 19.4K 533L | ✓test; cls:WorkBacklogSplitter(6m:resolveSourcePath,resolveWorkDir,parseBacklog,loadSplitState,planSplit,split)
-- WorkCardCodec.py | 12.4K 347L | ✓test; cls:WorkCardCodec(12m:normalizeLf,computeSha256,normalizeId,normalizeProject,normalizeProjects,normalizeDeps,normalizeMeta,resolveBucketRelPath,+4)
-- WorkIndexCompiler.py | 17.6K 481L | ✓test; cls:WorkIndexCompiler(9m:resolveWorkDir,priorityWeight,expandLockScopes,scanCards,evaluateReadiness,solveWave,selectNextWave,renderIndexMarkdown,+1)
-- WorkPortfolioCli.py | 12.4K 344L | ✓test; cls:WorkPortfolioCli(6m:buildParser,formatSplitReport,formatIndexReport,formatWaveReport,execute,runCli)
+- WorkBacklogSplitter.py | 20.4K 543L | ✓test; cls:WorkBacklogSplitter(6m:resolveSourcePath,resolveWorkDir,parseBacklog,loadSplitState,planSplit,split)
+- WorkCardCodec.py | 22.1K 621L | ✓test; cls:WorkCardCodec(15m:normalizeLf,computeSha256,normalizeId,normalizeProject,normalizeProjects,extractProjectsFromProse,canonicalIdKeys,normalizeDeps,+7)
+- WorkCardReconciler.py | 17.9K 461L | ✓test; cls:WorkCardReconciler(9m:resolveWorkDir,resolveSprintsDir,resolveCompletedDoc,extractMonth,collectLedgerEvidence,parseCompletedDoc,collectEvidence,planReconcile,+1)
+- WorkIndexCompiler.py | 17.8K 486L | ✓test; cls:WorkIndexCompiler(9m:resolveWorkDir,priorityWeight,expandLockScopes,scanCards,evaluateReadiness,solveWave,selectNextWave,renderIndexMarkdown,+1)
+- WorkPortfolioCli.py | 16.5K 452L | ✓test; cls:WorkPortfolioCli(7m:buildParser,formatSplitReport,formatIndexReport,formatWaveReport,formatReconcileReport,execute,runCli)
 - WorkspaceCliIndex.py | 16.1K 409L | ✓test; cls:WorkspaceCliIndex(7m:fromText,fromRoot,cleanCommand,preferredInvocation,projectTargets,scriptEntry,matchCommands)
 - WorkspaceDocStitcher.py | 14.1K 368L | ✓test; cls:WorkspaceDocStitcher(10m:discoverFormalProjects,sanitizeMarkdown,formatCompactBytes,writeIfChanged,readProjectDoc,renderWorkspaceInterface,stitchWorkspaceInterface,renderWorkspaceInventory,+2)
 - WorkspaceInterfaceCompactor.py | 28.1K 618L | ✓test; cls:WorkspaceInterfaceCompactor(10m:sanitize_text,build_legend_lines,tighten_signature_defaults,extract_cli_version_and_summary,format_relative_lib_header_path,render_synced_copies_block,summarize_py_compact,summarize_js_compact,+2)
@@ -3206,7 +3205,7 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 - HealthMatrixAssets.py | 12.0K 259L | ✓test; cls:HealthMatrixAssets(8m:escape,openTag,closeTag,wrapTag,renderSparklineSvg,renderCss,renderJs,renderDocument)
 - HealthPortalServer.py | 15.0K 372L | ✓test; cls:HealthPortalServer(7m:resolvePort,discoverCanaryDomains,buildSummary,listActions,executeAction,dispatchRequest,createHttpServer)
 
-## tasks/tests/python/mxy/tasks (161 files, 2.33M)
+## tasks/tests/python/mxy/tasks (162 files, 2.35M)
 - __init__.py | 1.0K 29L
 - TestAddendumNumberer.py | 1.6K 46L | cli; cls:TestAddendumNumberer(2m)
 - TestAppendDirectiveApplier.py | 9.2K 209L | cli; cls:TestAppendDirectiveApplier(9m)
@@ -3272,7 +3271,7 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 - TestGcalSyncer.py | 16.2K 409L | cli; cls:_FakeReq(1m),_FakeCalendarsApi(1m),+4
 - TestGcloudProbeConfigurator.py | 4.6K 120L | cli; cls:_FakeSmokeRunner(1m),TestGcloudProbeConfigurator(1m)
 - TestGeminiChatArchiveService.py | 32.4K 747L | cli; cls:TestGeminiChatArchiveService(15m)
-- TestGitignoreHygieneVerifier.py | 19.7K 440L | cli; cls:TestGitignoreHygieneVerifier(12m)
+- TestGitignoreHygieneVerifier.py | 20.4K 455L | cli; cls:TestGitignoreHygieneVerifier(13m)
 - TestGitThreeWayMerger.py | 8.2K 196L | cli; cls:TestGitThreeWayMerger(9m)
 - TestHodoBridgeHandler.py | 139.9K 3139L | cli; cls:TestHodoBridgeHandler(33m),TestHodoBridgeHandlerLazyBundleIngest(2m),+3
 - TestIncrementalIndexCache.py | 9.6K 200L | cli; cls:TestIncrementalIndexCache(7m)
@@ -3358,10 +3357,11 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 - TestTodoIcsWriter.py | 1.6K 52L | cli; cls:TestTodoIcsWriter(1m)
 - TestTracebackSliceExtractor.py | 17.9K 407L | cli; cls:TestTracebackSliceExtractor(10m)
 - TestVcsConfigStore.py | 6.0K 135L | cli; cls:TestVcsConfigStore(6m)
-- TestWorkBacklogSplitter.py | 8.6K 215L | cli; cls:TestWorkBacklogSplitter(11m)
-- TestWorkCardCodec.py | 7.2K 181L | cli; cls:TestWorkCardCodec(12m)
-- TestWorkIndexCompiler.py | 8.8K 248L | cli; cls:TestWorkIndexCompiler(10m)
-- TestWorkPortfolioCli.py | 7.0K 211L | cli; cls:TestWorkPortfolioCli(9m)
+- TestWorkBacklogSplitter.py | 11.1K 273L | cli; cls:TestWorkBacklogSplitter(13m)
+- TestWorkCardCodec.py | 9.8K 245L | cli; cls:TestWorkCardCodec(16m)
+- TestWorkCardReconciler.py | 8.4K 223L | cli; cls:TestWorkCardReconciler(7m)
+- TestWorkIndexCompiler.py | 9.8K 270L | cli; cls:TestWorkIndexCompiler(11m)
+- TestWorkPortfolioCli.py | 9.5K 282L | cli; cls:TestWorkPortfolioCli(10m)
 - TestWorkspaceCliIndex.py | 6.6K 163L | cli; cls:TestWorkspaceCliIndex(9m)
 - TestWorkspaceDocStitcher.py | 10.0K 217L | cli; cls:TestWorkspaceDocStitcher(8m)
 - TestWorkspaceInterfaceCompactor.py | 10.4K 223L | cli; cls:TestWorkspaceInterfaceCompactor(5m)
