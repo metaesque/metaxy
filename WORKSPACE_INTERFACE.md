@@ -311,6 +311,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - async sweepSubnet(subnet_prefix='10.0.0.'): Run bounded concurrent /24 unicast discovery for Kasa power strips
 - async discoverStrips(devices): Resolve Kasa strips via ARP cache, static IP, broadcast, and sweep
 - async exportMetrics(): Poll Kasa HS300 strips on control plane and emit Influx power lines
+### services/DiaryRouteGuard.py (227L) - Resolves local-farm litellm-proxy routes and blocks cloud endpoints/models
+- __init__(agent_root=None,*,environ=None): Bind zero-CWD HostPaths anchor and optional environment mapping
+- isLocalHost(host): Return True strictly for loopback, RFC1918 LAN, or Tailscale hosts
+- isCloudModel(model): Return True when model slug maps to a hosted cloud LLM provider
+- validateEndpoint(url,*,allow_cloud=False): Validate proxy URL and fail closed on non-LAN destinations
+- validateModel(model,*,allow_cloud=False): Validate model route and fail closed on cloud upstream prefixes
+- resolveLocalProxyUrl(explicit_url=None,*,allow_cloud=False): Resolve local-farm litellm-proxy /v1 URL via HostPaths and validate
+- guardRoute(model,*,explicit_url=None,allow_cloud=False): Resolve and validate both local proxy URL and model route atomically
 ### services/GatewayConfigPatcher.py (606L) - Patches OpenClaw state config, evacuated plugins, and agent scratch
 - __init__(agent_root=None,secret_store=None,environ=None,tailscale_runner=None): Bind agent root, SecretStore, environment, and subprocess seam
 - resolveAgentTools(raw_tools,enabled_plugins=('searxng')): Map YAML tools to callable OpenClaw IDs or minimal profile
@@ -443,7 +451,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runCli(argv=None): Execute timestamp repair, chunk cleanup, or shim/ext retirement
 - run_cli(argv=None): Compatibility wrapper for runCli
 - main(argv=None): CLI entrypoint exiting with runCli status code
-### audio/bin/export_corpus_queue.py (723L) - Zero-CWD CLI preparing chunks, exporting waves, and compiling HTML
+### audio/bin/export_corpus_queue.py (726L) - Zero-CWD CLI preparing chunks, exporting waves, and compiling HTML
 - buildParser(): Build Zero-CWD CLI argument parser for chunk and synthesis waves
 - build_parser(): Compatibility wrapper for buildParser
 - runCli(argv=None,http_post_fn=None): Execute readiness audit, chunk waves, speaker gate, or wave staging
@@ -479,10 +487,10 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runCli(argv=None): Parse CLI arguments and compile target conversation.html files
 - run_cli(argv=None): Compatibility wrapper for runCli
 - main(argv=None): CLI entrypoint exiting on non-zero runCli status
-### audio/bin/resolve_speakers.py (343L) - Zero-CWD CLI auditing, triaging, and resolving unknown speakers
+### audio/bin/resolve_speakers.py (421L) - Zero-CWD CLI auditing, triaging, and resolving unknown speakers
 - buildParser(): Build Zero-CWD CLI parser for speaker auditing, triage, and patching
 - build_parser(): Compatibility wrapper for buildParser
-- runCli(argv=None,input_fn=None,out_stream=None,is_tty=None): Execute --audit, triage export/apply, --auto-context, --map, or TTY
+- runCli(argv=None,input_fn=None,out_stream=None,is_tty=None,server_factory=None,open_browser_fn=None): Execute --ui, --audit, triage, --auto-context, --map, or TTY mode
 - run_cli(argv=None): Compatibility wrapper for runCli
 - main(argv=None): CLI entrypoint re-executing inside workspace venv when on system python3
 ### audio/bin/reversion_audio.py (146L) - Zero-CWD CLI renaming *_vFROM.* to *_vTO.* or purging summary_v*.md
@@ -853,6 +861,19 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runInteractive(project_name=SpeakerAuditor.DEFAULT_PROJECT,collections=None,audiox_root=None,input_fn=input,out_stream=None,dry_run=False): Interactively resolve unknown speakers across flagged meetings
 - evaluateWaveGate(project_name=SpeakerAuditor.DEFAULT_PROJECT,collections=None,queued_items=None,allow_unknown=False,dry_run=False): Evaluate unknown-speaker warning or synthesis wave blocking gate
 - stageWaveToBridge(projects_root,wave,bridge_url=DEFAULT_BRIDGE_URL,http_post_fn=None,mode='stage',target_selector='new'): Stage a synthesis or transcription wave onto /composer-queue
+### corpus/SpeakerSanitizerServer.py (742L) - Serves the loopback speaker sanitizer UI, Range audio, and patch APIs
+- __init__(paths=None,project_name=DEFAULT_PROJECT,collections=None,audiox_root=None,auditor=None,inferrer=None,patcher=None,host=DEFAULT_HOST,port=DEFAULT_PORT,out_stream=None): Bind workspace paths, speaker collaborators, and loopback endpoint
+- isLoopbackOrigin(origin): Return True when Origin is absent or targets a loopback host
+- parseTimestampSec(raw_ts): Parse [MM:SS] or [HH:MM:SS] text into non-negative integer seconds
+- discoverAudioSources(item_dir): Inspect item_dir for original.m4a or canonical chunk .m4a fallbacks
+- mapTurnAudio(timestamp_str,audio_info): Map a transcript timestamp to (audio_filename, offset_seconds)
+- resolveItemDir(collection,item_name): Resolve a contained meeting directory under audiox_root, or None
+- buildState(): Audit scoped collections and build the browser UI state payload
+- getSamples(collection,item_name,speaker,offset=0,limit=3): Return paginated dialogue exchanges with audio seek offsets
+- applySpeakers(collection,item_name,mappings,dry_run=False): Atomically apply confirmed speaker names to transcript and context
+- dispatchRequest(method,raw_target,headers=None,body=b''): Dispatch an HTTP request across UI, state, samples, audio, and apply
+- writeChunks(wfile,chunks): Stream response chunks to wfile, ignoring normal client disconnects
+- createHttpServer(host=None,port=None,bind_and_activate=True): Create a loopback ThreadingHTTPServer bound to dispatchRequest
 ### corpus/SpeakerTriage.py (536L) - Exports consolidated SPEAKER_TRIAGE.md/JSON dossiers and applies maps
 - __init__(paths=None,auditor=None,patcher=None): Bind AudioxWorkspacePaths, SpeakerAuditor, and SpeakerPatcher
 - isMetadataNoise(raw_name): Return True when raw_name is a non-person heading or placeholder
@@ -960,6 +981,15 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - annotateSectionRoots(roots,collapse_transcript=True): Classify root pillars and set default_open across the section tree
 - computeNodeMetrics(sec_node): Count nested subsections and transcript dialogue turns in sec_node
 - computeTreeMetrics(roots): Aggregate total root pillars, nested subsections, and turns
+### render/SpeakerSanitizerHtml.py (495L) - Renders the sanitizer-safe zero-CDN HTML5 speaker sanitizer page
+- escape(value): Escape arbitrary text safely for HTML body and attribute contexts
+- openTag(name,attrs=None): Build an opening HTML5 tag without raw angle brackets in source
+- closeTag(name): Build a closing HTML5 tag without raw angle brackets in source
+- wrapTag(name,body='',attrs=None): Wrap body content inside matching opening and closing HTML5 tags
+- renderCss(): Return complete zero-CDN CSS stylesheet for the speaker sanitizer
+- renderClientJs(api_base=''): Return complete zero-CDN client JS for audio playback and patching
+- renderBody(title=DEFAULT_TITLE,project='hcip'): Return the HTML5 body markup for the speaker sanitizer workbench
+- renderPage(title=DEFAULT_TITLE,project='hcip',api_base=''): Render the complete standalone zero-CDN HTML5 speaker sanitizer page
 ## 3. JS (audio/lib/javascript/mxy/audio/)
 ### Read-Only Synced Copies (32) - audio/lib/javascript/mxy/core/* -> core/ (core/bin/sync_vendor.py)
 - Modules: chromex/AlternatePickerAdapter.js, chromex/CdpTabKeepAwake.js, chromex/DomFileChipHelper.js, chromex/FlightEventRingBuffer.js, chromex/FsHandleStore.js, chromex/GemMenuPopoverAdapter.js, chromex/GeminiAccountIdentity.js, chromex/GeminiComposerUploader.js, chromex/GeminiMainWorldKernel.js, chromex/GeminiModalAndPickerRuntime.js, chromex/GeminiModelCatalogScraper.js, chromex/GeminiPageRuntime.js, chromex/GeminiPickerAndIdentity.js, chromex/GeminiSidebarController.js, chromex/GeminiStreamAndStopRuntime.js, chromex/GeminiUiAnomalySerializer.js, chromex/GeminiUsageScraper.js, chromex/HumanPaceClock.js, chromex/KvPossessionLedger.js, chromex/PeriodicTablePickerGuard.js, chromex/PickerClosedPillResolver.js, chromex/PickerSubmenuHelper.js, chromex/PromptAttachmentGuard.js, chromex/SafeTabSpawner.js, chromex/TabIpcBreaker.js, chromex/TabSidePanelRouter.js, chromex/ThinkingIdleGuard.js, chromex/UploadSpinnerTimeoutHelper.js, chromex/WebTurnReadinessMonitor.js, chromex/WorkerTimer.js, markdown/MarkdownFenceCodec.js, prompts/PromptCatalog.js
@@ -1425,7 +1455,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static normalizeMimeType(pathOrName="",explicitMime="",isBinary=false): Normalize MIME to text/plain for UTF-8 text and canonical binary MIMEs
 - static normalizeSpec(spec=null): Return a normalized copy of one fileSpec with text/plain or binary MIME
 - static normalizeFileSpecs(fileSpecs=[]): Normalize an array of outgoing fileSpecs while preserving filenames
-### BackgroundComposerRelay.js (651L) - Polls hodo-serve every 1,500ms to stage or send queued composer items and post receipts
+### BackgroundComposerRelay.js (634L) - Polls hodo-serve every 1,500ms to stage or send queued composer items and post receipts
 - constructor(opts={}): Initializes Chrome API handles, bridge client, callbacks, and poller
 - static isGeminiUrl(urlStr=""): Returns true when urlStr belongs to https://gemini.google.com
 - static extractChatScope(urlStr=""): Extracts the normalized pathname chat scope from a Gemini tab URL
@@ -2206,6 +2236,10 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static buildVerdict(tracker,turn,snapshot=null): Builds the classifyTurnFailure REFUSAL_STUB verdict for a zero-code refusal turn
 - static resolveState(turn,verdict,outsidePreText,tracker=null,restOpts={}): Resolves refusal-strike routing metadata for resolveTurnRecoverySpec
 - static formatRetryDraft(cleanPrompt="",emitTargetSentence="",opts={}): Formats a same-model refusal recovery prompt for discovery, corpus, or code turns
+### RelayAttachMapper.js (96L) - Resolves window geometry, model, and tier routing for new-chat relay items
+- static isNewChatTarget(item={}): Returns true when a claimed queue item spawns a new tab or right-docked window
+- static resolveWindowSpawn(item={}): Computes target, spawnMode, and optional windowBounds for new-chat launches
+- static buildAttachRequest(item={},prepared={},opts={}): Builds an EXECUTE_ATTACH_WORKFLOW payload forwarding window, model, and tier fields
 ### ResponseActionBarController.js (168L) - Injects reusable Copy Raw MD and Copy 4-Tick Fence turn action controls inside Gemini chats
 - constructor(opts={}): Binds DOM document, window/navigator clipboard seams, and HUD notification callback
 - static shouldDecorateTurn(turn): Returns true when turn is settled and exposes an appendable response container
@@ -5323,6 +5357,8 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - main(argv=None): Execute qs CLI command via QsCli
 ### qs/bin/qs_chrome.py (27L) - Zero-CWD CLI entrypoint for the mxy.qs.streams.chrome pipeline
 - main(argv=None): Invoke ChromeCli using zero-CWD qs.Paths resolution
+### qs/bin/qs_diary.py (28L) - Zero-CWD CLI and loopback web entrypoint for the local-farm QS diary
+- main(): Invoke mxy.qs.diary.DiaryCli.main with process arguments
 ### qs/bin/qs_food.py (25L) - Zero-CWD CLI entrypoint for the decoupled QS MetaFood stream
 - main(): Delegate process arguments to mxy.qs.streams.food.FoodCli.main
 ### qs/bin/qs_hostmon.py (30L) - Zero-CWD standalone CLI entrypoint for mxy.qs.streams.hostmon episodes
@@ -5343,7 +5379,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - plan(paths): Preview pending Tier-1 and Tier-2 directory migrations without mutating disk
 - autoMigrate(paths): Run migrate automatically once active Paths constants target new names
 - formatReport(result): Render <=80-column plain-text migration summary with Output receipts
-### Paths.py (430L) - Resolves qs directories, Takeout snapshots, CAS gateway, and Tier-2 paths
+### Paths.py (435L) - Resolves qs directories, Takeout snapshots, CAS gateway, and Tier-2 paths
 - __init__(projects_root=None,explicit_data_dir=None,archive_root=None,environ=None,*,projectsRoot=None,dataDir=None,archiveRoot=None): Anchor qs workspace and external CAS paths without Path.cwd()
 - lexicalRel(target): Format target relative to projects_root keeping leaf symlinks
 - dataDir(): Return active qs/data root directory
@@ -5442,24 +5478,62 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - allCliMap(): Return {slug: cli_cls} map for all discovered streams with CLIs
 - instantiate(slug,**kwargs): Instantiate the concrete Stream subclass for slug bound to paths
 - formatTable(entries,max_width=80): Render <=80-column TextTable listing dynamically discovered streams
-### daily/DailyHtmlRenderer.py (370L) - Renders standalone YYYY-MM-DD.html timelines and index.html navigation
+### daily/DailyHtmlRenderer.py (424L) - Renders standalone YYYY-MM-DD.html timelines and index.html navigation
 - streamColor(stream): Return deterministic CSS color for stream with HSL hash fallback
 - formatTime(epoch_ms,tz='America/Edmonton'): Format UTC epoch milliseconds as HH:MM:SS in the requested timezone
 - formatDuration(duration_sec): Format positive duration/dwell seconds as a compact badge string
-- renderDay(day_doc,*,tz='America/Edmonton',prev_date=None,next_date=None): Render a complete standalone HTML page for one YYYY-MM-DD timeline
-- renderIndex(range_doc,*,tz='America/Edmonton'): Render standalone index.html linking all generated daily timelines
-### daily/DailyTimelineCli.py (224L) - Implements qs daily [START [END]] with safe-by-default privacy gating
+- renderDay(day_doc,*,tz='America/Edmonton',prev_date=None,next_date=None,zero_tombstone=None): Render a complete standalone HTML page for one YYYY-MM-DD timeline
+- renderIndex(range_doc,*,tz='America/Edmonton',zero_tombstone=None): Render standalone index.html linking all generated daily timelines
+### daily/DailyTimelineCli.py (250L) - Implements qs daily [START [END]] with safe-by-default privacy gating
 - configureParser(sub): Register the qs daily subcommand parser with safe defaults
-- buildTimelines(paths=None,*,start_date=None,end_date=None,max_tier=DEFAULT_MAX_TIER,out_dir=None,streams_filter=None,scopes_filter=None,tz=DEFAULT_TZ,config_path=None): Load filtered daily events and write HTML pages and index atomically
+- buildTimelines(paths=None,*,start_date=None,end_date=None,max_tier=DEFAULT_MAX_TIER,audience=None,allowed_facets=None,out_dir=None,streams_filter=None,scopes_filter=None,tz=DEFAULT_TZ,config_path=None): Load filtered daily events and write HTML pages and index atomically
 - formatReport(result,max_width=80): Render <=80-column summary table and workspace-relative Output lines
 - runCli(paths,args): Execute qs daily CLI subcommand and emit TextTable or JSON output
-### daily/DayTimelineLoader.py (301L) - Loads, normalizes, and privacy-filters per-day events across streams
+### daily/DayTimelineLoader.py (353L) - Loads, normalizes, and privacy-filters per-day events across streams
 - __init__(paths=None,classifier=None,config_path=None): Bind qs.Paths and read-only SensitivityClassifier
 - discoverStreams(streams=None,scopes=None): Discover (stream, scope, days_dir) entries dynamically on disk
 - listDates(start_date=None,end_date=None,streams=None,scopes=None): Return sorted unique YYYY-MM-DD dates present across streams
 - normalizeEvent(raw,*,stream,scope,date_ymd): Normalize a QsEvent or legacy day record into a timeline item
-- loadDay(date_ymd,*,max_tier=privacy.SensitivityClassifier.TIER_PERSONAL,streams=None,scopes=None): Load, classify, and privacy-filter all events for one YYYY-MM-DD
-- loadRange(start_date=None,end_date=None,*,max_tier=privacy.SensitivityClassifier.TIER_PERSONAL,streams=None,scopes=None): Load filtered timelines across all discovered dates in [start, end]
+- loadDay(date_ymd,*,max_tier=privacy.SensitivityClassifier.TIER_PERSONAL,audience=None,allowed_facets=None,streams=None,scopes=None): Load, classify, and privacy-filter all events for one YYYY-MM-DD
+- loadRange(start_date=None,end_date=None,*,max_tier=privacy.SensitivityClassifier.TIER_PERSONAL,audience=None,allowed_facets=None,streams=None,scopes=None): Load filtered timelines across all discovered dates in [start, end]
+### diary/DiaryCli.py (280L) - Implements qs_diary.py turn, chat, personas, and loopback web commands
+- buildParser(): Build parser for local-farm private diary CLI and web companion
+- renderWebHtml(session): Render standalone zero-CDN HTML interface for local diary companion
+- makeWebServer(session,*,host=DEFAULT_WEB_HOST,port=0): Create loopback-only HTTPServer failing closed on non-loopback binds
+- runPersonas(args,*,environ=None): List built-in and local overlay persona slugs
+- runTurn(args,*,environ=None,http_fn=None): Send one diary turn and emit JSON or concise text output
+- runChat(args,*,environ=None,http_fn=None,input_fn=input): Run interactive local-farm diary REPL until /quit or EOF
+- main(argv=None,*,environ=None,http_fn=None,input_fn=input): Parse CLI arguments and dispatch local diary subcommands
+### diary/DiaryContextLoader.py (228L) - Loads longitudinal context and coaching personas from local qs overlays
+- __init__(paths=None,*,local_qs_dir=None,environ=None): Bind qs.Paths and optional explicit local overlay root
+- localQsDir(): Resolve METAXY_ROOT/local/qs with fallback to qs/data/local
+- personasDir(): Return directory for user-authored local diary persona prompts
+- listPersonas(): Return sorted available persona slugs (built-in plus custom files)
+- loadPersona(name='supportive'): Load one persona prompt preferring custom local overlay overrides
+- loadContext(*,max_chars=DEFAULT_MAX_CHARS,max_sessions=DEFAULT_MAX_SESSIONS): Assemble bounded longitudinal context strictly from local qs files
+- buildSystemPrompt(persona='supportive',*,max_chars=DEFAULT_MAX_CHARS,max_sessions=DEFAULT_MAX_SESSIONS): Combine selected persona prompt and local longitudinal context
+### diary/DiarySession.py (183L) - Runs fail-closed LAN-only LLM turns and persists them as SENSITIVE
+- __init__(paths=None,*,api_base=None,model=DEFAULT_MODEL,persona='supportive',facets=None,allow_cloud=False,local_qs_dir=None,environ=None,http_fn=None,clock_fn=None,session_id=None,api_key=None,timeout_sec=DEFAULT_TIMEOUT_SEC): Validate LAN route, load local persona/context, and bind DiaryStore
+- routeInfo(): Return validated LAN route, persona, and active session metadata
+- systemPrompt(): Return assembled Turn-1 system prompt with local longitudinal context
+- history(): Return shallow copy of active conversation messages
+- sendTurn(prompt,*,facets=None,title=None): Send one user turn to the local-farm LLM and persist as SENSITIVE
+### diary/DiaryStore.py (249L) - Persists local diary sessions and SENSITIVE Tier-2 daily ledger events
+- __init__(paths=None,*,local_qs_dir=None,environ=None,clock_fn=None): Bind qs.Paths, local overlay root, and optional deterministic clock
+- diaryDir(): Resolve private local diary root under METAXY_ROOT/local/qs/diary
+- sessionsDir(): Return directory storing per-session JSON transcripts
+- mintSessionId(seed='',*,date_ymd=None): Mint deterministic local session ID diary-YYYYMMDD-<hex8>
+- sessionPath(session_id): Return validated JSON path for one local diary session
+- loadSession(session_id): Load one persisted diary session JSON or return None if absent
+- listSessions(limit=20): Return newest-first summary dicts for local diary sessions
+- appendTurn(session_id,prompt,response,*,reasoning='',persona='supportive',model='complex-model',facets=None,title=None): Persist one diary turn atomically as privacy_tier=sensitive
+### diary/LanEndpointGuard.py (167L) - Blocks non-LAN/cloud endpoints and cloud model routes unless overridden
+- isLocalHost(host): Return True only when host is loopback, RFC1918 LAN, or Tailscale
+- isCloudModel(model): Return True when model slug targets a cloud provider or hosted family
+- validateEndpoint(url,*,allow_cloud=False): Validate endpoint URL scheme and fail closed on non-LAN hosts
+- validateModel(model,*,allow_cloud=False): Validate model slug and fail closed on cloud-routed models
+- validateRoute(url,model,*,allow_cloud=False): Validate both endpoint host and model slug atomically
+- resolveUrl(explicit_url=None,*,environ=None,allow_cloud=False): Resolve local-farm OpenAI-compatible base URL and enforce LAN guard
 ### memory/MemoryHarvester.py (566L) - Scans QS chat and AudioX summary trees and upserts MEM/STORY records
 - __init__(paths=None,store=None,clock_fn=None,*,clockFn=None): Bind Paths, target MemoryStore, and optional ISO-8601 UTC clock
 - discoverTargets(extra_roots=None,include_default_audiox=True): Discover QS chat summary files and external AudioX summary paths
@@ -5469,12 +5543,12 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - harvestCorpus(extra_roots=None,include_default_audiox=True,dry_run=False,compile_markdown=True,output_path=None): Scan QS and AudioX summaries, deduplicate rows, and update store
 - configureParser(sub): Register the zero-CWD harvest-memories subcommand on qs_takeout.py
 - runCli(paths,args): Execute harvest-memories CLI subcommand and emit Output receipts
-### memory/MemoryRenderer.py (573L) - Extracts RECORDS_JSONL rows and renders MEMORY.md and STORIES_INDEX.md
+### memory/MemoryRenderer.py (617L) - Extracts RECORDS_JSONL rows and renders MEMORY.md and STORIES_INDEX.md
 - cleanText(raw_text): Strip inline backticks, em/en-dashes, and normalize founder names
 - extractSummary(markdown_text,default_source_ref='',default_recorded_at='',validator_fn=None): Extract MEM and STORY lines from 9-Kind RECORDS_JSONL blocks
 - scanSummaries(paths,audiox_root=None,validator_fn=None): Read-only scan QS and AudioX analysis.md/summary.md trees for MEM/STORY
-- renderMemoryMd(records): Render zero-backtick MEMORY.md grouped by scope and category
-- renderStoriesMd(records): Render chronological STORIES_INDEX.md grouped by story_slug
+- renderMemoryMd(records,*,max_tier=privacy.SensitivityClassifier.TIER_CONFIDENTIAL,classifier=None): Render zero-backtick MEMORY.md grouped by scope and category
+- renderStoriesMd(records,*,max_tier=privacy.SensitivityClassifier.TIER_CONFIDENTIAL,classifier=None): Render chronological STORIES_INDEX.md grouped by story_slug
 - buildStoreParser(sub,store_cls): Register the zero-CWD memory subcommand on qs_takeout.py
 - runStoreCli(store_cls,paths,args): Execute qs_takeout.py memory subcommand and emit Output receipts
 ### memory/MemoryStore.py (542L) - Manages qs/data/memory/memories.jsonl, MEMORY.md, STORIES_INDEX.md, and corpus scans
@@ -5510,17 +5584,20 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - formatReport(result,max_width=80): Render <=80-col TextTable privacy audit summary and config hint
 - configureParser(sub): Register audit-privacy subcommand parser
 - runCli(paths,args): Execute audit-privacy CLI command and emit TextTable or JSON
-### privacy/SensitivityClassifier.py (408L) - Assigns PUBLIC < PERSONAL < CONFIDENTIAL < SENSITIVE tiers read-only
+### privacy/SensitivityClassifier.py (731L) - Assigns PUBLIC < PERSONAL < CONFIDENTIAL < SENSITIVE tiers read-only
 - __init__(config_path=None,rules=None): Load built-in scope defaults merged with optional git-isolated JSON
 - fromPaths(paths=None,config_path=None): Build a classifier anchored to Paths.privacyConfigPath()
 - normalizeTier(raw_tier): Normalize a tier or legacy privacy label to a canonical tier
 - normalizeFilter(raw_filter): Normalize a --max-tier CLI filter including 'all'
 - tierRank(tier): Return integer ordering rank for a canonical tier
-- isAllowed(tier,max_tier=TIER_PERSONAL): Return True when tier is at or below max_tier (or max_tier=='all')
-- templateConfig(): Return starter JSON template for ~/.config/wmc/qs/privacy.json
-- classify(event,*,stream='',scope=''): Classify one event read-only and return tier, rank, and reasons
+- isAllowed(tier,max_tier=TIER_PERSONAL,*,facets=None,allowed_facets=None): Return True when tier and facets satisfy max_tier and allowed_facets
+- resolveAudience(audience): Resolve a named audience preset into max_tier, facets, and tombstone
+- templateConfig(): Return starter JSON template for privacy.json rules
+- classify(event,*,stream='',scope=''): Classify one event read-only and return tier, rank, facets, and reasons
 - classifyTier(event,*,stream='',scope=''): Return canonical sensitivity tier string for one event read-only
-- filterEvents(events,*,max_tier=TIER_PERSONAL,stream='',scope=''): Partition events by max_tier without mutating source dictionaries
+- filterEvents(events,*,max_tier=TIER_PERSONAL,allowed_facets=None,audience=None,stream='',scope=''): Partition events by tier and facets without mutating source dicts
+- filterTurns(turns,*,max_tier=TIER_PERSONAL,allowed_facets=None,audience=None,stream='gemini',scope=''): Filter chat turns by tier/facets and compute upward taint rollup
+- classifyChat(chat,*,stream='gemini',scope=''): Classify a chat and propagate max turn tier and union facets upward
 - isScopeKnown(scope): Return True when scope has an explicit built-in or user tier rule
 - isDomainKnown(domain): Return True when domain matches a configured domain tier rule
 - isPathKnown(path_str): Return True when path_str matches a configured path prefix rule
@@ -6364,7 +6441,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - loadHeaders(paths,accounts,dedup_cross_account=False,progress=None): Return warm cached chat header dicts across accounts
 - patchTitle(paths,account,chat_id,new_title): Patch one chat's title and file signatures in catalog_headers.json in O(1)
 - buildStatsSummary(paths,account): Synthesize fast account stats summary with per-provider counts
-### takeout/gemini/catalog/IndexCompiler.py (558L) - Compiles WORKSPACE_CHATS.md (<=85 KB) and monthly turn shards
+### takeout/gemini/catalog/IndexCompiler.py (584L) - Compiles WORKSPACE_CHATS.md (<=85 KB) and monthly turn shards
 - cleanPlainLine(raw_text,max_chars=240): Sanitize text into one zero-backtick line with clean names
 - extractFirstSent(markdown_text,max_chars=160): Extract a concise 1-sentence plain summary from Markdown
 - parseSummaryMd(summary_md,section1_only=False): Extract 1-sentence summary, pivotal turns, and Section-1 rows
@@ -6373,7 +6450,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resolveMonthSlug(first_ymd,last_ymd): Resolve YYYY_MM shard suffix from last_ymd or first_ymd
 - renderRootMd(items,skipped_counts,max_bytes=MAX_ROOT_BYTES): Render zero-backtick WORKSPACE_CHATS.md bounded to <= max_bytes
 - renderShardMd(shard_slug,shard_items): Render a 1-sentence-per-turn monthly shard with zero inline backticks
-- compileIndexes(paths,account=None,root_out_path=None,docs_out_dir=None,max_root_bytes=MAX_ROOT_BYTES): Compile WORKSPACE_CHATS.md and monthly turn shards atomically
+- compileIndexes(paths,account=None,root_out_path=None,docs_out_dir=None,max_root_bytes=MAX_ROOT_BYTES,max_tier=privacy.SensitivityClassifier.TIER_CONFIDENTIAL): Compile WORKSPACE_CHATS.md and monthly turn shards atomically
 ### takeout/gemini/catalog/ProvenanceReporter.py (558L) - Computes T/H/L chat provenance aggregates and <=80-col turn tables
 - normSource(raw_source): Normalize a raw capture_source token to canonical T, H, or L slug
 - comboLabel(t_cnt,h_cnt,l_cnt): Return canonical 3-source overlap label for (T, H, L) counts
@@ -6467,14 +6544,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - archivePreV29(audiox_root,version=11,collections=None): Move pre-v2.9 AudioX artifacts lacking RECORDS_JSONL to archive
 - buildChatWaves(paths,manifest,version=11,wave_mode=None,dry_run=False): Write <=200 KB newest-first wave packs and SPRINT files for chats
 - buildAudioxWaves(projects_root,audiox_root,manifest,version=11,wave_mode=None,dry_run=False): Write <=200 KB AudioX wave packs and SPRINT files across modes
-### takeout/gemini/corpus/StrategyChatExporter.py (632L) - Exports tagged HCIP strategy chats into normalized 5-file folders
+### takeout/gemini/corpus/StrategyChatExporter.py (690L) - Exports tagged HCIP strategy chats into normalized 5-file folders
 - defaultOutDir(paths): Return default qs/data/hcip_chats root for normalized 5-file folders
 - manifestPath(paths): Return canonical qs/data/bundles/hcip_strategy_chats.json path
 - stripBoilerplate(prompt_md): Strip attached packs, discovery blocks, and code fences from prompt
 - buildFolderSlug(chat): Build deterministic YYYYMMDD-slug-id8 folder name for one Chat
-- classifyChat(chat,paths=None,sprint_ledgers=None,include_sprints=False): Classify whether chat is an eligible HCIP strategy/architecture chat
+- classifyChat(chat,paths=None,sprint_ledgers=None,include_sprints=False,max_tier=privacy.SensitivityClassifier.TIER_CONFIDENTIAL): Classify whether chat is an eligible HCIP strategy/architecture chat
 - exportChatFolder(chat,paths,match_info,output_dir=None,dry_run=False,force=False): Export one HCIP chat into its normalized 5-file transcript.md folder
-- exportChats(paths,account=None,chat_ids=None,since_ymd=None,until_ymd=None,include_sprints=False,output_dir=None,manifest_path=None,dry_run=False,progress=None,force=False): Filter HCIP strategy chats and incrementally export 5-file folders
+- exportChats(paths,account=None,chat_ids=None,since_ymd=None,until_ymd=None,include_sprints=False,output_dir=None,manifest_path=None,dry_run=False,progress=None,force=False,max_tier=privacy.SensitivityClassifier.TIER_CONFIDENTIAL): Filter HCIP strategy chats and incrementally export 5-file folders
 - configureParser(sub): Register zero-CWD export-hcip-chats subcommand on qs_takeout.py
 - runCli(paths,args): Execute export-hcip-chats CLI subcommand and emit Output receipts
 ### takeout/gemini/corpus/WavePreflight.py (643L) - Validates <=16-char wave schemas, expands Layer-B, and renders tables
@@ -7337,7 +7414,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - format_contract_markdown(preflight,paths=None): Hydrate zero-backtick Pre-Batch Contract with top steering banner
 - inspect_batch(raw_files,batch_id='',gear='',target_projects=None,sprint_id='',session_id=None,tab_id=None,chat_scope=None,consecutive_stream_drops=0,prior_batch_files=None,batch_prompt='',batch_title='',active_kv_files=None,remaining_batches=None): Inspect batch files, steering notes, entropy, cards, release guards, & contract
 - execute_request(paths,body): Validate and execute a POST /batch-preflight request body
-### BridgeComposerQueueService.py (725L) - Manages outbound Gemini composer items, tab claims, and <=78-col receipts
+### BridgeComposerQueueService.py (732L) - Manages outbound Gemini composer items, tab claims, and <=78-col receipts
 - __init__(paths,stdout=None,osascript_runner=None,os_adapter=None): Bind WorkspacePaths, optional stdout stream, and cross-OS browser focus seams
 - utc_now_iso(): Return current UTC timestamp formatted as YYYY-MM-DDTHH:MM:SSZ
 - queue_path(): Return canonical JSON queue path at tasks/data/.composer_queue/composer_queue.json
@@ -7511,7 +7588,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - execute_session_sync_request(paths,body,bridge_cls=None): Synchronize session Read/Write sets, compaction state, and file leases
 - execute_release_leases_request(paths,body,bridge_cls=None): Release completed file leases or reap all session state on tab close
 - handle_post_route(handler,route,body,origin): Dispatch POST /session-sync and /release-leases routes
-### BridgeSprintAndSessionRoutes.py (681L) - Serves /sprint-ledger, /reconcile-sprint, /claim-sprint-launch, /complete-sprint, & leases
+### BridgeSprintAndSessionRoutes.py (675L) - Serves /sprint-ledger, /reconcile-sprint, /claim-sprint-launch, /complete-sprint, & leases
 - register_corpus_hook(hook_slug,callback): Register an in-process POST /corpus-hook plugin callback by validated slug
 - clear_corpus_hooks(): Clear all registered POST /corpus-hook callbacks for isolated tests
 - execute_corpus_hook(paths,body,bridge_cls=None): Execute a POST /corpus-hook built-in or plugin via CorpusPostBatchHookDispatcher
@@ -7731,7 +7808,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - detect_import_cycles(target_files,batch_prompt='',active_kv_files=None): Warn when a same-package sibling already imports an active target at top level
 - format_markdown(cards,cycle_warnings=()): Render zero-backtick Markdown for collaborator AST cards and cycle warnings
 - inspect_collaborators(target_files,batch_prompt='',active_kv_files=None): Collect unhydrated collaborator AST cards, cycle warnings, and Markdown
-### ComposerSprintSeedNormalizer.py (541L) - Normalizes /composer-queue items and pre-seeded [SPRINT] wave manifests
+### ComposerSprintSeedNormalizer.py (543L) - Normalizes /composer-queue items and pre-seeded [SPRINT] wave manifests
 - extract_standalone_sprint_json(raw_prompt): Extract inner JSON text when raw_prompt is a standalone [SPRINT] block
 - resolve_file_specs(paths,files,file_specs,pack_name,pack_mode='auto'): Validate secret blocks and pack or resolve composer file_specs
 - normalize_enqueue_fields(prompt,mode,target,gear,resolved_specs,chat_scope,tab_id): Validate and normalize mode, target, gear, prompt, tab, and selector
@@ -8512,6 +8589,15 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - ensure_workflow_list(parsed_cfg,projects_root): Inject qs_sprint_audit into parsed_cfg workflows when qs exists
 - peek_delta_bundle(paths): Inspect cached sprint_audit_delta_pack.txt without rebuilding on GET
 - stage_delta_bundle(paths,overhead_bytes=0): Compile <=120 KB SprintAuditWaveExporter delta bundle for /seed-preset
+### SprintCompletionFinisher.py (495L) - Prunes .bak files, seals clean main commits, and reconciles work cards
+- __init__(paths,config_store=None,attr_ledger=None,sprint_ledger=None,sealer=None,reconciler=None,index_compiler=None,runbook_store=None,git_bin=None,run_cmd=None,clock_fn=None,work_dir=None,sprints_dir=None): Bind workspace paths, VCS/work collaborators, and injectable seams
+- pruneProjectBackups(projects=()): Remove .bak backup files under target project trees outside prompts
+- collectOwnedPaths(sprint_id,ledger=None,extra_paths=(),target_projects=()): Collect sprint-owned paths including SemVer bumps and Stage-4 docs
+- partitionDirtyWorktree(wt_dir,wt_prefix,owned_paths,nested_projects): Split worktree porcelain paths into sprint-owned vs foreign dirty sets
+- commitWorktreesOnMain(sprint_id,ledger=None,extra_paths=(),target_projects=(),auto_push=None): Commit sprint-owned paths on main when clean, optionally pushing
+- reconcileWorkCards(sprint_id): Archive active work card for sprint_id and recompile WORK_INDEX.md
+- buildManualCommitAction(sprint_id,reason,foreign_files=(),target_projects=()): Build a concrete fallback manual git commit action without backticks
+- finishSprint(sprint_id,title='',manual_actions=None,completed_batches=None,version_bumps=None,auto_seal=None,auto_push=None,autonomy_mode=None): Run Stage-4 .bak cleanup, work-card reconciliation, and main seal
 ### SprintFeatureDigestCompiler.py (651L) - Scans completed sprint ledgers, changelogs, and CLI indexes into a digest
 - __init__(paths,ledger_store=None,cli_index=None,today_fn=None): Bind WorkspacePaths, SprintStateLedger, WorkspaceCliIndex, and clock
 - sanitizeText(raw): Collapse whitespace and strip all backticks from prose text
@@ -8521,7 +8607,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - writeDigest(rendered,output_path=None): Atomically write rendered digest to output_path or RECENT_FEATURES.md
 - registerSubcommand(subparsers,shared_parent): Register the digest subcommand on chatx_sprint.py argparse subparsers
 - runCliCommand(ns,store,json_output,out,err,today_fn=None): Execute chatx_sprint.py digest subcommand and return POSIX exit code
-### SprintGitSealer.py (708L) - Seals and pushes path-scoped per-sprint branches safely under concurrency
+### SprintGitSealer.py (709L) - Seals and pushes path-scoped per-sprint branches safely under concurrency
 - __init__(paths,config_store=None,attr_ledger=None,sprint_ledger=None,git_bin=None,run_cmd=None,clock_fn=None): Bind workspace paths, ledgers, VCS config, and injectable seams
 - collectSprintPaths(sprint_id,extra_paths=()): Collect sprint-attributed (staged, deleted, skipped_foreign) paths
 - sealSprint(sprint_id,dry_run=False,ff_main=None,provider=None,remote=None,extra_paths=()): Seal sprint-attributed paths onto sprint/<id> via scratch index
@@ -8736,12 +8822,13 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - parse_workspace_frames(raw_log_text): Parse and prioritize failing workspace frames from Python and Node logs
 - extract_from_text(raw_log_text,log_sha12=None,log_bytes=None): Extract or return memoized workspace code slices from raw_log_text
 - format_slices_markdown(slices): Format extracted traceback slices with exact surgical PATCH target selectors
-### VcsConfigStore.py (336L) - Loads config/vcs.json, runs OPSEC preflight, and builds commit messages
+### VcsConfigStore.py (342L) - Loads config/vcs.json, runs OPSEC preflight, and builds commit messages
 - __init__(paths,config_path=None): Bind WorkspacePaths and optional explicit config/vcs.json override
 - loadConfig(): Load config/vcs.json merged over safe defaults
 - resolveProvider(provider_name=None,remote_override=None): Resolve active VCS provider configuration and remote name
 - isAutoSealEnabled(): Return True when Stage-4 completion auto-sealing is enabled
 - isAutoFfMainEnabled(): Return True when clean main fast-forward is enabled by default
+- isAutoPushEnabled(): Return True when Stage-4 auto-push to remote is enabled
 - formatBranchName(sprint_id): Format canonical per-sprint branch name such as sprint/<sprint_id>
 - scanContentOpsec(rel_path,text,scan_secrets=True,scan_pii=True): Scan UTF-8 file text for high-confidence secrets or sensitive PII
 - verifyStagedPaths(rel_paths,deleted_paths=(),content_by_rel=None,verifier=None): Run gitignore hygiene, path policy, size cap, and secret/PII scans
@@ -8778,12 +8865,12 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - renderCard(meta,body,include_split_sha=False): Render YAML frontmatter plus verbatim LF-normalized body prose
 - parseCard(raw_text): Parse leading YAML frontmatter and return (meta, verbatim_body)
 - inferMeta(raw_meta,body,rel_path=None): Infer missing frontmatter fields from rel_path, heading, and bullets
-### WorkCardLauncher.py (419L) - Dispatches work cards to ChatX sprint composer-queue or magent harness
+### WorkCardLauncher.py (470L) - Dispatches work cards to ChatX sprint composer-queue or magent harness
 - __init__(projects_root=None,work_dir=None,environ=None,http_post_fn=None,run_cmd_fn=None): Bind zero-CWD workspace root, catalog, and injectable I/O seams
 - buildMvipPack(card,max_bytes=MAX_MVIP_BYTES): Select <= max_bytes MVIP router files for card target_projects
-- buildSprintPayload(card,max_bytes=MAX_MVIP_BYTES): Build /composer-queue enqueue payload with Stage-0 seed state
+- buildSprintPayload(card,max_bytes=MAX_MVIP_BYTES,*,same_window=False): Build /composer-queue enqueue payload with 4 Neon MED Recon seed
 - buildHarnessArgv(card,via): Build zero-CWD magent harness run argv with --provider and --verify
-- launch(work_id,via='sprint',*,dry_run=False,bridge_url=DEFAULT_BRIDGE_URL,work_dir=None): Launch work_id via sprint, agy, or local_farm (or dry-run)
+- launch(work_id,via='sprint',*,dry_run=False,same_window=False,bridge_url=DEFAULT_BRIDGE_URL,work_dir=None): Launch work_id via sprint, agy, or local_farm (or dry-run)
 - formatLaunchReport(result): Render a concise zero-backtick ASCII launch receipt or preview
 ### WorkCardReconciler.py (461L) - Moves completed or superseded active work cards into completed/YYYY-MM/
 - __init__(projects_root=None,work_dir=None,sprints_dir=None,completed_doc=None,environ=None,clock_fn=None): Bind zero-CWD workspace paths, optional overrides, and clock seam
@@ -8807,7 +8894,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - selectNextWave(slots=DEFAULT_SLOTS,work_dir=None,exclude_ids=()): Scan work_dir and solve the next N-slot mutually disjoint wave
 - renderIndexMarkdown(scan_result,wave_result=None): Render a concise, token-lean, zero-backtick WORK_INDEX.md overview
 - compileIndex(work_dir=None,output_path=None,write=True,slots=DEFAULT_SLOTS): Scan active cards, solve top wave, and compile WORK_INDEX.md
-### WorkPortfolioCli.py (682L) - Implements split, index, and next subcommands for mxy work
+### WorkPortfolioCli.py (690L) - Implements split, index, and next subcommands for mxy work
 - __init__(projects_root=None,environ=None): Bind zero-CWD workspace root and optional environment seam
 - buildParser(): Build backtick-free argparse parser for mxy work subcommands
 - formatSplitReport(result): Format a concise ASCII summary for split results

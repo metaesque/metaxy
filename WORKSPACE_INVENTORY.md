@@ -1,14 +1,14 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
+Scope: ALL | Listed Files: 2576 | Collapsed Cache Dirs: 24 (65329 files)
 
-## / (7 files, 1.15M)
+## / (7 files, 1.16M)
 - .gitignore | 2.7K 140L 2026-12
 - .Makefile.inherit | 4.3K 82L 2026-12
 - AGENTS.md | 24.9K 380L 2026-12
 - Makefile | 8.5K 166L 2026-12
-- project_state.json | 41.4K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
-- WORKSPACE_CLI.md | 34.2K 620L 01-01
-- WORKSPACE_INTERFACE.md | 1.04M 9051L 01-01
+- project_state.json | 41.2K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- WORKSPACE_CLI.md | 34.1K 621L 01-01
+- WORKSPACE_INTERFACE.md | 1.05M 9138L 01-01
 
 ## config (7 files, 30.0K)
 - .gitignore | 10B 1L 2026-12
@@ -30,8 +30,8 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 ## config/network (1 files, 1.2K)
 - network_coexistence.json | 1.2K 53L 2026-12 | json:dict(schema_version,egress_probes,loopback,+4)
 
-## config/presets (1 files, 25.6K)
-- chat_presets.json | 25.6K 493L 2026-12 | json:dict(schema_version,default_profile,tiers,+3)
+## config/presets (1 files, 25.7K)
+- chat_presets.json | 25.7K 497L 01-01 | json:dict(schema_version,default_profile,tiers,+3)
 
 ## config/probe (1 files, 3.8K)
 - allowlist.json | 3.8K 225L 2026-12 | json:dict(_doc,schema_version,sandbox_jailed_local,+8)
@@ -163,7 +163,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 ## agent/bin/demos (1 files, 5.9K)
 - competitor_research.py | 5.9K 141L | cli; fn:demo_searcher,demo_fetcher,demo_browser
 
-## agent/docs (10 files, 146.9K)
+## agent/docs (10 files, 148.3K)
 - AGENTS.md | 4.8K 71L
 - AUDIT_ARGON_P0.md | 7.7K 119L
 - CHANGELOG.md | 15.1K 323L
@@ -172,7 +172,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - DECISIONS.md | 20.7K 357L
 - DESIGN.md | 13.5K 204L
 - IMPLEMENTATION.md | 13.2K 226L
-- INTERFACE.md | 55.0K 412L
+- INTERFACE.md | 56.4K 425L
 - Makefile | 260B 12L
 
 ## agent/features (2 files, 4.1K)
@@ -239,8 +239,9 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - HardwareRegistry.py | 5.7K 154L | ✓test; cls:HardwareRegistry(7m:hardwareDir,loadRaw,saveDevice,buildDevice,loadDevices,findNode,mapProfileNodes)
 - KasaTelemetry.py | 12.2K 303L | ✓test; cls:_FallbackDeviceType(0m),_FallbackModule(0m),+2
 
-## agent/lib/python/mxy/agent/services (8 files, 141.0K)
-- __init__.py | 274B 7L
+## agent/lib/python/mxy/agent/services (9 files, 148.8K)
+- __init__.py | 281B 7L
+- DiaryRouteGuard.py | 7.8K 227L | ✓test; cls:DiaryRouteGuard(6m:isLocalHost,isCloudModel,validateEndpoint,validateModel,resolveLocalProxyUrl,guardRoute)
 - GatewayConfigPatcher.py | 23.1K 606L | ✓test; cls:GatewayConfigPatcher(9m:resolveAgentTools,resolveGatewayToken,loadRuntimeSettings,resolveRoutingProfile,provisionPlugin,applyBaselineConfig,discoverAgents,scrubLegacyPluginPaths,+1)
 - GuiLauncher.py | 13.1K 338L | ✓test; cls:GuiLauncher(5m:isLoopbackOpen,resolveTarget,resolveToken,ensureTunnel,launch)
 - HarnessComparator.py | 27.5K 695L | ✓test; cls:HarnessComparator(9m:evalsRoot,listCases,loadCase,parseContenderSpec,stageSandbox,evaluateClone,runComparison,formatComparisonTable,+1)
@@ -817,7 +818,8 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestHardwareRegistry.py | 6.8K 144L | cli; cls:TestHardwareRegistry(7m)
 - TestKasaTelemetry.py | 8.3K 233L | cli; cls:_FakeEnergy(0m),_FakePlug(0m),+5
 
-## agent/tests/python/mxy/agent/services (7 files, 97.2K)
+## agent/tests/python/mxy/agent/services (8 files, 101.6K)
+- TestDiaryRouteGuard.py | 4.4K 106L | cli; cls:TestDiaryRouteGuard(5m)
 - TestGatewayConfigPatcher.py | 15.0K 348L | cli; cls:TestGatewayConfigPatcher(11m)
 - TestGuiLauncher.py | 10.5K 261L | cli; cls:TestGuiLauncher(6m)
 - TestHarnessComparator.py | 14.8K 346L | cli; cls:_FakeEvalHarnessService(2m),TestHarnessComparator(7m)
@@ -831,25 +833,25 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestDocCompiler.py | 7.7K 190L | cli; cls:TestDocCompiler(7m)
 - TestServiceCatalog.py | 7.8K 185L | cli; cls:TestServiceCatalog(8m)
 
-## audio (5 files, 20.1K)
+## audio (5 files, 20.3K)
 - .gitignore | 1.3K 79L
 - LICENSE | 10.5K 190L
-- Makefile | 7.6K 138L
+- Makefile | 7.8K 141L
 - project.json | 207B 13L | json:dict(name,port,style,+1)
 - README.md | 549B 21L
 
-## audio/bin (13 files, 107.7K)
+## audio/bin (13 files, 110.2K)
 - audio_live.py | 9.4K 278L | cli; fn:buildParser,build_parser,buildPortal,+4
 - bundle_analysis.py | 5.7K 184L | cli; fn:buildParser,build_parser,runCli,+2
 - bundle_meeting_metas.py | 6.1K 206L | cli; fn:inferCollectionFromPaths,infer_collection_from_paths,buildParser,+4
 - bundle_summaries.py | 1.7K 54L | cli; fn:buildParser,build_parser,runCli,+2
 - clean_interview_audio.py | 7.5K 218L | cli; fn:buildParser,build_parser,runCli,+2
-- export_corpus_queue.py | 26.2K 723L | cli; fn:buildParser,build_parser,runCli,+2
+- export_corpus_queue.py | 26.3K 726L | cli; fn:buildParser,build_parser,runCli,+2
 - import_recordings.py | 6.6K 210L | cli; fn:resolveTargetSlug,resolve_target_slug,buildParser,+4
 - migrate_audio_layout.py | 3.6K 119L | cli; fn:buildParser,build_parser,runCli,+2
 - prep_interview_audio.py | 6.7K 212L | cli; fn:buildParser,build_parser,formatWorkspaceReceiptPath,+6
 - render_conversation_html.py | 5.3K 173L | cli; fn:buildParser,build_parser,runCli,+2
-- resolve_speakers.py | 11.5K 343L | cli; fn:buildParser,build_parser,runCli,+2
+- resolve_speakers.py | 13.9K 421L | cli; fn:buildParser,build_parser,runCli,+2
 - reversion_audio.py | 4.4K 146L | cli; fn:purgeVersionedSummaries,purge_versioned_summaries,buildParser,+4
 - run_meetings_pipeline.py | 13.0K 379L | cli; fn:resolveWorkspacePython,resolve_workspace_python,buildParser,+4
 
@@ -859,14 +861,14 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - chunk_prompt_templates.md | 2.3K 35L
 - prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 
-## audio/docs (8 files, 229.3K)
+## audio/docs (8 files, 233.6K)
 - AGENTS.md | 3.4K 52L
 - CHANGELOG.md | 17.4K 296L
-- CLI.md | 13.6K 258L
+- CLI.md | 14.0K 263L
 - DECISIONS.md | 3.6K 63L
 - DESIGN.md | 9.2K 144L
 - IMPLEMENTATION.md | 1.4K 25L
-- INTERFACE.md | 179.5K 1448L
+- INTERFACE.md | 183.4K 1479L
 - ROADMAP.md | 1.1K 23L
 
 ## audio/lib/javascript/mxy/audio (18 files, 368.1K)
@@ -954,7 +956,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - RecorderMediaProber.py | 14.6K 374L | ✓test; cls:RecorderMediaProber(5m:computeFileSha256,slugifyTitle,probeMediaMeta,deriveEdmontonTimestamp,discoverSources)
 - SymlinkMaintainer.py | 14.8K 403L | ✓test; cls:SymlinkMaintainer(8m:parseLayerBVersion,listConversationVersions,resolveLayerBPath,resolveActiveLayerBPath,findHighestCompleteVersion,syncItemSymlink,syncRollupSymlinks,syncTree)
 
-## audio/lib/python/mxy/audio/corpus (22 files, 336.7K)
+## audio/lib/python/mxy/audio/corpus (23 files, 366.6K)
 - __init__.py | 994B 23L
 - AnalysisRollupBundler.py | 19.1K 513L | ✓test; cls:AnalysisRollupBundler(11m:resolveBundleKind,normalizeYmdBound,extractItemDateYmd,formatIsoDate,isLegacyLayerASummary,extractAnalysisSection1,resolveExplicitItemPath,discoverCandidates,+3)
 - BridgeWaveClient.py | 8.5K 226L | ✓test; cls:BridgeWaveClient(6m:buildHeaders,isLoopbackUrl,buildOpener,resolvePackName,postJson,stageWave)
@@ -975,6 +977,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - SpeakerContextInferrer.py | 21.3K 503L | ✓test; cls:SpeakerContextInferrer(9m:isCandidatePerson,extractSlugCandidates,extractMarkdownCandidates,loadProjectRoster,extractCandidateHints,samePerson,inferTwoUnknownOrder,inferAutoContextItem,+1)
 - SpeakerInteractivePrompt.py | 5.7K 153L | ✓test; cls:SpeakerInteractivePrompt(4m:formatItemHeader,formatSampleLines,promptSingleUnknown,runInteractive)
 - SpeakerPatcher.py | 22.6K 594L | ✓test; cls:SpeakerPatcher(10m:parseMapSpecs,resolveItemMappings,rewriteTranscriptMarkdown,upsertContextSpeakers,patchItem,applyMappings,applyTriage,runInteractive,+2)
+- SpeakerSanitizerServer.py | 29.9K 742L | ✓test; cls:SpeakerSanitizerServer(11m:isLoopbackOrigin,parseTimestampSec,discoverAudioSources,mapTurnAudio,resolveItemDir,buildState,getSamples,applySpeakers,+3)
 - SpeakerTriage.py | 20.1K 536L | ✓test; cls:SpeakerTriage(6m:isMetadataNoise,filterCandidateNames,extractContextCandidates,exportTriage,loadResolutionMap,applyTriage)
 - SummaryRollupBundler.py | 2.7K 77L | ✓test; cls:SummaryRollupBundler(2m:discoverCandidates,bundleToFile)
 
@@ -986,13 +989,14 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - MetaudioWebPortal.py | 23.1K 643L | ✓test; cls:MetaudioWebPortal(7m:buildDefaultPolicy,issueTriggerToken,rewriteBorgAlias,authenticateLiveRequest,dispatchLiveApi,dispatchRequest,createHttpServer)
 - WarmKvVoiceCopilot.py | 20.0K 527L | ✓test; cls:WarmKvVoiceCopilot(9m:computePrefixHash,scrubSpokenText,mockTtsWav,mockChatAdapter,discoverProjectContextFiles,loadPinnedPrefix,buildMessages,synthesizeSpeech,+1)
 
-## audio/lib/python/mxy/audio/render (6 files, 89.4K)
+## audio/lib/python/mxy/audio/render (7 files, 114.7K)
 - __init__.py | 538B 16L
 - ConversationDomBuilder.py | 23.1K 612L | ✓test; cls:ConversationDomBuilder(9m:renderInline,buildSectionTree,computeSectionMetrics,speakerColorClass,renderListGroups,renderLeafBlock,renderSectionNode,renderTocNodes,+1)
 - ConversationHtmlRenderer.py | 14.8K 402L | ✓test; cls:ConversationHtmlRenderer(11m:parseTimestampSeconds,resolveNearestTurnSecond,stripSingleMatchedBackticks,renderInline,splitTableRow,parseMarkdownBlocks,buildSectionTree,renderMarkdownToHtml,+3)
 - ConversationHtmlTheme.py | 23.3K 452L | ✓test; cls:ConversationHtmlTheme(8m:buildElement,expandTags,renderThemeVariablesCss,renderLayoutChromeCss,renderSectionCardCss,renderContentCss,renderClientScript,buildShellTemplate)
 - ConversationMarkdownParser.py | 18.8K 514L | ✓test; cls:ConversationMarkdownParser(5m:parseTimestampSeconds,resolveNearestTurnSecond,stripSingleMatchedBackticks,splitTableRow,parseMarkdownBlocks)
 - ConversationSectionLayout.py | 8.8K 222L | ✓test; cls:ConversationSectionLayout(5m:classifyPillar,shouldExpandSection,annotateSectionRoots,computeNodeMetrics,computeTreeMetrics)
+- SpeakerSanitizerHtml.py | 25.3K 495L | ✓test; cls:SpeakerSanitizerHtml(8m:escape,openTag,closeTag,wrapTag,renderCss,renderClientJs,renderBody,renderPage)
 
 ## audio/tests/javascript/mxy/audio (18 files, 167.4K)
 - TestAudioxBridgeClient.js | 3.3K 105L
@@ -1036,7 +1040,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestRecorderMediaProber.py | 5.1K 135L | cli; cls:TestRecorderMediaProber(3m)
 - TestSymlinkMaintainer.py | 5.0K 123L | cli; cls:TestSymlinkMaintainer(4m)
 
-## audio/tests/python/mxy/audio/corpus (21 files, 264.3K)
+## audio/tests/python/mxy/audio/corpus (22 files, 282.4K)
 - TestAnalysisRollupBundler.py | 8.5K 200L | cli; cls:TestAnalysisRollupBundler(4m)
 - TestBridgeWaveClient.py | 10.8K 282L | cli; cls:_FakeHttpResponse(3m),TestBridgeWaveClient(7m)
 - TestChainLockRecoverer.py | 17.8K 430L | cli; cls:TestChainLockRecoverer(13m)
@@ -1056,6 +1060,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestSpeakerContextInferrer.py | 7.5K 186L | cli; cls:TestSpeakerContextInferrer(10m)
 - TestSpeakerInteractivePrompt.py | 6.0K 154L | cli; cls:TestSpeakerInteractivePrompt(4m)
 - TestSpeakerPatcher.py | 15.2K 394L | cli; cls:TestSpeakerPatcher(10m)
+- TestSpeakerSanitizerServer.py | 18.1K 444L | cli; cls:TestSpeakerSanitizerServer(21m)
 - TestSpeakerTriage.py | 10.9K 258L | cli; cls:TestSpeakerTriage(7m)
 - TestSummaryRollupBundler.py | 7.8K 188L | cli; cls:TestSummaryRollupBundler(3m)
 
@@ -1066,12 +1071,13 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestMetaudioWebPortal.py | 19.6K 537L | cli; cls:_StepClock(0m),TestMetaudioWebPortal(10m)
 - TestWarmKvVoiceCopilot.py | 16.6K 435L | cli; cls:_StepClock(0m),TestWarmKvVoiceCopilot(9m)
 
-## audio/tests/python/mxy/audio/render (5 files, 32.8K)
+## audio/tests/python/mxy/audio/render (6 files, 36.7K)
 - TestConversationDomBuilder.py | 5.5K 146L | cli; cls:TestConversationDomBuilder(4m)
 - TestConversationHtmlRenderer.py | 13.3K 329L | cli; cls:TestConversationHtmlRenderer(6m)
 - TestConversationHtmlTheme.py | 4.3K 119L | cli; cls:TestConversationHtmlTheme(4m)
 - TestConversationMarkdownParser.py | 5.0K 142L | cli; cls:TestConversationMarkdownParser(4m)
 - TestConversationSectionLayout.py | 4.7K 128L | cli; cls:TestConversationSectionLayout(3m)
+- TestSpeakerSanitizerHtml.py | 3.9K 96L | cli; cls:TestSpeakerSanitizerHtml(8m)
 
 ## audio/web (4 files, 20.7K)
 - app.js | 12.3K 394L | fn:el,hydrateAuthFromLocation,buildAuthHeaders,+17
@@ -1138,7 +1144,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
-## chatx/docs (9 files, 435.0K)
+## chatx/docs (9 files, 435.7K)
 - AGENTS.md | 4.3K 67L
 - CHANGELOG.md | 92.9K 1542L
 - CLI.md | 3.6K 79L
@@ -1146,7 +1152,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - DESIGN.md | 3.4K 54L
 - IMPLEMENTATION.md | 2.2K 34L
 - INSTALL_FRIENDS.md | 3.2K 87L
-- INTERFACE.md | 317.3K 2708L
+- INTERFACE.md | 318.0K 2716L
 - ROADMAP.md | 1.4K 26L
 
 ## chatx/ext (5 files, 119.5K)
@@ -1156,12 +1162,12 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - portal_grant.html | 1.4K 18L
 - portal_grant.js | 3.2K 79L | fn:initPortalGrantPage
 
-## chatx/lib/javascript/mxy/chatx (114 files, 2.67M)
+## chatx/lib/javascript/mxy/chatx (115 files, 2.68M)
 - ArchiveHudController.js | 17.9K 419L | ✓test; cls:ArchiveHudController(15m:getStyles,formatToggleLabel,formatHarvestLabel,mountRailControls,syncRailState,loadPersistentSetting,setArchiveEnabled,toggleArchiveEnabled,+7)
 - AttachCardController.js | 43.9K 736L | ✓test; cls:AttachCardController(19m:syncPathScope,hasAutoEvaluated,markEvaluated,setChainCount,resetChainCount,formatCompanionSummary,parseBlockAttachInfo,formatPrimaryButtonLabel,+11)
 - AttachmentMimeNormalizer.js | 5.7K 160L | ✓test; cls:AttachmentMimeNormalizer(7m:binaryMimeForPath,isBinaryPath,isTextPath,isBinarySpec,normalizeMimeType,normalizeSpec,normalizeFileSpecs)
 - AttachSubCardHelper.js | 22.9K 559L | ✓test; cls:AttachSubCardHelper(16m:normalizeAttachIndex,splitSubCardKey,formatSubCardKey,resolveCardKey,resolveRootBlockId,lookupCardState,formatCompanionSummary,parseBlockAttachInfo,+8)
-- BackgroundComposerRelay.js | 25.1K 651L | ✓test; cls:BackgroundComposerRelay(14m:isGeminiUrl,extractChatScope,bindChromeApi,recordTabActivity,recordTabTelemetry,handleRuntimeMessage,focusTab,collectOpenGeminiTabs,+6)
+- BackgroundComposerRelay.js | 24.6K 634L | ✓test; cls:BackgroundComposerRelay(14m:isGeminiUrl,extractChatScope,bindChromeApi,recordTabActivity,recordTabTelemetry,handleRuntimeMessage,focusTab,collectOpenGeminiTabs,+6)
 - BackgroundMediaHydrator.js | 19.0K 434L | ✓test; cls:BackgroundMediaHydrator(12m:clearProjectsRootCache,hasRawSource,isStrippedTextSpec,isSafeRelPath,extractRelPath,resolveWorkspaceLocalPath,stripNonSerializableFields,resolveBridge,+4)
 - BinaryMediaSpecHydrator.js | 16.6K 431L | ✓test; cls:BinaryMediaSpecHydrator(15m:bindHostCallable,inferMediaMimeType,isBinaryMediaPath,isStreamingBinarySpec,normalizeRawFileRoute,toLightweightDescriptor,sanitizeSpecsForIpc,bytesToBase64,+7)
 - BlockDispositionTracker.js | 24.2K 511L | ✓test; cls:BlockDispositionTracker(11m:isReceiptLine,stripBlockReceipts,syncPathScope,recordDisposition,getDisposition,toggleSkip,evaluatePreSend,showPreSendWarningModal,+3)
@@ -1219,6 +1225,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - QuotaMonitorService.js | 29.8K 735L | ✓test; cls:QuotaMonitorService(16m:formatRolloverAlarmName,parseRolloverAlarmName,bindChromeApi,initialize,recordTabSlot,getSnapshot,getStatusPayload,loadCachedSnapshots,+8)
 - ReadCardController.js | 32.3K 707L | ✓test; cls:ReadCardController(16m:buildStagedPackKey,setActiveSprintScope,getStagedTurnSpecs,markStagedTurnSpecsCommitted,syncPathScope,hasAutoEvaluated,markEvaluated,parseBlockReadInfo,+8)
 - RefusalStrikeLedger.js | 14.1K 307L | ✓test; cls:RefusalStrikeLedger(16m:getRetryDelayMs,getStrike1Routing,computeJitteredBackoffMs,isRefusalText,isWipedH1Stub,isStage0Discovery,isCorpusContext,isRefusalTurn,+8)
+- RelayAttachMapper.js | 3.9K 96L | ✓test; cls:RelayAttachMapper(3m:isNewChatTarget,resolveWindowSpawn,buildAttachRequest)
 - ResponseActionBarController.js | 6.6K 168L | ✓test; cls:ResponseActionBarController(5m:shouldDecorateTurn,resolveBarHost,copyTurnAction,decorateTurn,decorateTurns)
 - RetryDraftFormatter.js | 7.1K 168L | ✓test; cls:RetryDraftFormatter(7m:isCannedErrorText,stripCannedErrorLines,hasUnclosedModeBTag,isShortWipedStub,formatFailureReason,formatPhaseTarget,buildRetryDraft)
 - RetryFileSpecRelay.js | 9.2K 245L | ✓test; cls:RetryFileSpecRelay(5m:normalizeFileSpecs,collectCandidateSpecs,buildAbortedRetryForwardOpts,resolveForController,forwardToStep)
@@ -1333,7 +1340,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TodoPluginHook.py | 19.2K 462L | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
 - WorkspacePaths.py | 5.9K 143L | ✓test; cls:WorkspacePaths(11m:sanitizeScopeId,withScope,normalizeRelPath,resolveSafePath,formatRel,serverDataDir,partialFilesDir,packsDir,+3)
 
-## chatx/tests/javascript/mxy/chatx (131 files, 2.29M)
+## chatx/tests/javascript/mxy/chatx (132 files, 2.30M)
 - GemxHudViewTestHarness.js | 4.3K 160L | fn:makeDomNode,collectNodes
 - SprintControllerTestHarness.js | 9.0K 261L | cls:MemSessionStorage; fn:unwrapCaptureFenceForMockBridge,makeTurnFromRawBlock,buildSampleManifest,+2
 - TestArchiveHudController.js | 18.8K 549L | cls:MiniRailEl
@@ -1406,6 +1413,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestQuotaMonitorService.js | 24.8K 731L
 - TestReadCardController.js | 28.2K 743L | cls:MemSessionStore
 - TestRefusalStrikeLedger.js | 10.0K 227L
+- TestRelayAttachMapper.js | 6.2K 172L
 - TestResponseActionBarController.js | 3.6K 99L
 - TestRetryDraftFormatter.js | 7.1K 171L
 - TestRetryFileSpecRelay.js | 5.6K 137L
@@ -2341,17 +2349,18 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestUsbcFormatter.py | 4.9K 132L | cli; cls:TestUsbcFormatter(5m)
 - TestUsbcWatch.py | 6.8K 196L | cli; cls:TestUsbcWatch(8m)
 
-## qs (6 files, 30.9K)
-- .gitignore | 1.7K 79L
+## qs (6 files, 31.3K)
+- .gitignore | 1.8K 81L
 - LICENSE | 10.5K 190L
-- Makefile | 18.0K 354L
+- Makefile | 18.3K 360L
 - project.json | 133B 9L | json:dict(name,port,style)
 - README.md | 520B 21L
 - requirements.txt | 93B 2L
 
-## qs/bin (8 files, 6.6K)
+## qs/bin (9 files, 7.3K)
 - qs.py | 877B 35L | cli; fn:build_parser,main
 - qs_chrome.py | 795B 27L | cli; fn:main
+- qs_diary.py | 789B 28L | cli; fn:main
 - qs_food.py | 645B 25L | cli; fn:main
 - qs_hostmon.py | 860B 30L | cli; fn:main
 - qs_journal.py | 665B 25L | cli; fn:main
@@ -2364,24 +2373,24 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - quota_calibration.json | 30.8K 1003L | json:dict(schema_version,generated_at,accounts,+15)
 - [cache/archive] account/ | 5545 files, 3260.75M (collapsed)
 - [cache/archive] analysis/ | 1108 files, 75.18M (collapsed)
-- [cache/archive] bundles/ | 1742 files, 241.74M (collapsed)
+- [cache/archive] bundles/ | 1749 files, 242.51M (collapsed)
 - [cache/archive] hcip_chats/ | 244 files, 18.34M (collapsed)
 - [cache/archive] memory/ | 28 files, 41.2K (collapsed)
 - [cache/archive] portal_bundle/ | 23 files, 32.7K (collapsed)
 - [cache/archive] raw/ | 1 files, 664B (collapsed)
 - [cache/archive] sprints/ | 1 files, 516B (collapsed)
-- [cache/archive] stream/ | 55405 files, 3724.79M (collapsed)
+- [cache/archive] stream/ | 55727 files, 3733.62M (collapsed)
 - [cache/archive] stream_cas/ | 244 files, 1221.42M (collapsed)
 
-## qs/docs (12 files, 593.8K)
+## qs/docs (12 files, 602.8K)
 - AGENTS.md | 5.5K 83L
 - CHANGELOG.md | 51.1K 820L
 - CHROME.md | 7.8K 151L
-- CLI.md | 12.9K 160L
+- CLI.md | 13.2K 167L
 - DECISIONS.md | 45.1K 837L
 - DESIGN.md | 53.8K 851L
 - IMPLEMENTATION.md | 5.7K 106L
-- INTERFACE.md | 357.0K 2821L
+- INTERFACE.md | 365.6K 2882L
 - ROADMAP.md | 2.1K 37L
 - STREAMS.md | 38.0K 675L
 - TKO_CHROME.md | 6.1K 117L
@@ -2394,10 +2403,10 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - metaqs.el | 12.8K 305L
 - metaqs.elc | 12.2K bin
 
-## qs/lib/python/mxy/qs (7 files, 52.1K)
+## qs/lib/python/mxy/qs (7 files, 52.3K)
 - __init__.py | 3.0K 83L | cls:_ExportModule(0m)
 - PathMigrator.py | 6.6K 175L | ✓test; cls:PathMigrator(4m:migrate,plan,autoMigrate,formatReport)
-- Paths.py | 16.8K 430L | ✓test; cls:Paths(15m:lexicalRel,dataDir,docsDir,binDir,casRoot,accountDir,accounts,snapshotDir,+7)
+- Paths.py | 17.0K 435L | ✓test; cls:Paths(15m:lexicalRel,dataDir,docsDir,binDir,casRoot,accountDir,accounts,snapshotDir,+7)
 - ProviderSpec.py | 8.7K 224L | ✓test; cls:ProviderSpec(8m:normalize,normFilter,normModelSlug,isLocalFarmModel,inferModelFromText,inferFromUrl,defaultChatUrl,shortCode)
 - ShimCleaner.py | 8.8K 219L | ✓test; cls:ShimCleaner(6m:isShimFile,scanExternalImports,findTargets,clean,configureParser,runCli)
 - Stream.py | 8.1K 207L | ✓test; cls:Stream(13m:validateTier,streamName,resolveAccount,resolveScope,streamDir,rawHostDir,interDir,dayLedger,+5)
@@ -2412,23 +2421,31 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - StreamCmd.py | 26.3K 684L | ✓test; cls:StreamCmd(9m:configureParser,buildStreams,collectStats,searchStreams,listStreams,formatBuild,formatStats,formatSearch,+1)
 - StreamRegistry.py | 10.9K 279L | ✓test; cls:StreamRegistry(9m:discover,errors,listStreams,get,require,hostCliMap,allCliMap,instantiate,+1)
 
-## qs/lib/python/mxy/qs/daily (4 files, 38.8K)
+## qs/lib/python/mxy/qs/daily (4 files, 43.8K)
 - __init__.py | 2.7K 77L | cls:_ExportModule(0m)
-- DailyHtmlRenderer.py | 16.1K 370L | ✓test; cls:DailyHtmlRenderer(5m:streamColor,formatTime,formatDuration,renderDay,renderIndex)
-- DailyTimelineCli.py | 8.4K 224L | ✓test; cls:DailyTimelineCli(4m:configureParser,buildTimelines,formatReport,runCli)
-- DayTimelineLoader.py | 11.6K 301L | ✓test; cls:DayTimelineLoader(5m:discoverStreams,listDates,normalizeEvent,loadDay,loadRange)
+- DailyHtmlRenderer.py | 18.1K 424L | ✓test; cls:DailyHtmlRenderer(5m:streamColor,formatTime,formatDuration,renderDay,renderIndex)
+- DailyTimelineCli.py | 9.4K 250L | ✓test; cls:DailyTimelineCli(4m:configureParser,buildTimelines,formatReport,runCli)
+- DayTimelineLoader.py | 13.6K 353L | ✓test; cls:DayTimelineLoader(5m:discoverStreams,listDates,normalizeEvent,loadDay,loadRange)
 
-## qs/lib/python/mxy/qs/memory (5 files, 87.6K)
+## qs/lib/python/mxy/qs/diary (6 files, 44.2K)
+- __init__.py | 961B 30L | cls:_DiaryPackage(0m)
+- DiaryCli.py | 11.8K 280L | ✓test; cls:DiaryCli(7m:buildParser,renderWebHtml,makeWebServer,runPersonas,runTurn,runChat,main)
+- DiaryContextLoader.py | 9.0K 228L | ✓test; cls:DiaryContextLoader(6m:localQsDir,personasDir,listPersonas,loadPersona,loadContext,buildSystemPrompt)
+- DiarySession.py | 7.3K 183L | ✓test; cls:DiarySession(4m:routeInfo,systemPrompt,history,sendTurn)
+- DiaryStore.py | 9.4K 249L | ✓test; cls:DiaryStore(7m:diaryDir,sessionsDir,mintSessionId,sessionPath,loadSession,listSessions,appendTurn)
+- LanEndpointGuard.py | 5.8K 167L | ✓test; cls:LanEndpointGuard(6m:isLocalHost,isCloudModel,validateEndpoint,validateModel,validateRoute,resolveUrl)
+
+## qs/lib/python/mxy/qs/memory (5 files, 89.3K)
 - __init__.py | 310B 11L
 - MemoryHarvester.py | 21.7K 566L | ✓test; cls:MemoryHarvester(7m:discoverTargets,inferProvenance,harvestMd,dedupRecords,harvestCorpus,configureParser,runCli)
-- MemoryRenderer.py | 22.2K 573L | ✓test; cls:MemoryRenderer(7m:cleanText,extractSummary,scanSummaries,renderMemoryMd,renderStoriesMd,buildStoreParser,runStoreCli)
+- MemoryRenderer.py | 23.8K 617L | ✓test; cls:MemoryRenderer(7m:cleanText,extractSummary,scanSummaries,renderMemoryMd,renderStoriesMd,buildStoreParser,runStoreCli)
 - MemoryStore.py | 20.5K 542L | ✓test; cls:MemoryStore(12m:cleanText,validateRecord,parsePayload,loadRecords,upsertRecords,archiveRecord,renderMemoryMd,renderStoriesMd,+4)
 - TwinCompiler.py | 22.9K 596L | ✓test; cls:TwinCompiler(10m:projectTier,renderTimelineMd,renderValuesMd,renderModelsMd,renderStyleMd,renderPersonaMd,compileTier,compileAll,+2)
 
-## qs/lib/python/mxy/qs/privacy (3 files, 31.0K)
+## qs/lib/python/mxy/qs/privacy (3 files, 43.2K)
 - __init__.py | 2.7K 77L | cls:_ExportModule(0m)
 - PrivacyAuditor.py | 12.4K 298L | ✓test; cls:PrivacyAuditor(5m:fromPaths,audit,formatReport,configureParser,runCli)
-- SensitivityClassifier.py | 16.0K 408L | ✓test; cls:SensitivityClassifier(12m:fromPaths,normalizeTier,normalizeFilter,tierRank,isAllowed,templateConfig,classify,classifyTier,+4)
+- SensitivityClassifier.py | 28.2K 731L | ✓test; cls:SensitivityClassifier(15m:fromPaths,normalizeTier,normalizeFilter,tierRank,isAllowed,resolveAudience,templateConfig,classify,+7)
 
 ## qs/lib/python/mxy/qs/proto (8 files, 89.0K)
 - __init__.py | 1.3K 46L | cls:_ProtoPackage(0m)
@@ -2576,27 +2593,27 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - GeminiChatMirrorStore.py | 280B 7L | ✓test; cls:GeminiChatMirrorStore(0m)
 - Prompt.py | 252B 7L | ✓test
 
-## qs/lib/python/mxy/qs/takeout/gemini/catalog (11 files, 216.1K)
+## qs/lib/python/mxy/qs/takeout/gemini/catalog (11 files, 217.3K)
 - __init__.py | 803B 26L
 - ArchetypeClassifier.py | 8.9K 230L | ✓test; cls:ArchetypeClassifier(3m:classifyChat,classifyArchetype,summarizeCatalog)
 - ChatCatalog.py | 30.5K 647L | ✓test; cls:ChatCatalog(9m:discoverAccounts,normSelector,resolveChat,canonicalDigestRel,listChats,loadSprintIndex,formatListTable,bundleChats,+1)
 - ChatSearcher.py | 25.8K 583L | ✓test; cls:ChatSearcher(10m:compileQuery,matchesHeader,matchesChat,extractSnippet,scanTranscriptFile,scanChatFallback,scanSidecars,search,+2)
 - ChatSelector.py | 15.5K 392L | ✓test; cls:ChatSelector(9m:discoverAccounts,normSelector,extractScopeId,parseSelectors,headerRankKey,groupHeaders,loadSprintMap,resolveChat,+1)
 - HeaderCache.py | 23.8K 611L | ✓test; cls:HeaderCache(11m:cachePath,sourceFlag,assignAccountCodes,scanArtifactMaps,buildHeaderFromRaw,buildHeaderChat,hydrateChat,loadHeadersStats,+3)
-- IndexCompiler.py | 24.3K 558L | ✓test; cls:IndexCompiler(9m:cleanPlainLine,extractFirstSent,parseSummaryMd,readChatSynthesis,buildFallbackRows,resolveMonthSlug,renderRootMd,renderShardMd,+1)
+- IndexCompiler.py | 25.5K 584L | ✓test; cls:IndexCompiler(9m:cleanPlainLine,extractFirstSent,parseSummaryMd,readChatSynthesis,buildFallbackRows,resolveMonthSlug,renderRootMd,renderShardMd,+1)
 - ProvenanceReporter.py | 24.5K 558L | ✓test; cls:ProvenanceReporter(8m:normSource,comboLabel,inspectGroup,summarizeRows,analyzeCatalog,analyzeWindow,formatReport,runQuotaCli)
 - RawHeaderExtractor.py | 23.0K 480L | ✓test; cls:RawHeaderExtractor(11m:matchSprintBlobs,inferSprintId,resolveArtifacts,readJsonMapping,extractRawProvider,loadRawPayload,inferRawTitle,classifyRawArch,+3)
 - TitleAuditor.py | 30.1K 653L | ✓test; cls:TitleAuditor(9m:loadSprintLedgers,readSummarySignals,inferScopeSprint,buildCompactTitle,auditChat,auditCatalog,formatReport,configureParser,+1)
 - TitleNormalizer.py | 9.0K 224L | ✓test; cls:TitleNormalizer(7m:isCanonicalScope,normScope,mapSprintPrefix,extractSprint,splitSeries,formatDateLabel,fitTitle)
 
-## qs/lib/python/mxy/qs/takeout/gemini/corpus (8 files, 176.3K)
+## qs/lib/python/mxy/qs/takeout/gemini/corpus (8 files, 178.8K)
 - __init__.py | 310B 11L
 - EpochArchiver.py | 23.5K 559L | ✓test; cls:EpochArchiver(16m:normEpoch,normReanalyzeMin,promptSha12,promptSha12File,parseSummaryEpoch,parseDetailsEpoch,formatEpochLines,formatEpochPrompt,+8)
 - LegacyMigrator.py | 15.8K 416L | ✓test; cls:LegacyMigrator(12m:parseLayerA,parseLayerB,isLegacyText,isLegacySummary,nextFreeDest,formatRelPair,promoteSummary,promoteTree,+4)
 - ManifestBuilder.py | 33.1K 626L | ✓test; cls:ManifestBuilder(8m:normWaveMode,loadTemplate,renderTemplate,resolveHcipFiles,classifySizing,buildChatManifest,buildAudioxQueue,renderFamilyDigest)
 - MegaChatSplitter.py | 19.5K 426L | ✓test; cls:MegaChatSplitter(6m:splitParts,hasPartSummaries,expandSession,expandAudioxItem,buildPartBatch,buildAudioxBatch)
 - SprintPacker.py | 26.5K 591L | ✓test; cls:SprintPacker(6m:validateSchema,resolveWaveCtx,renderCaptureText,archivePreV29,buildChatWaves,buildAudioxWaves)
-- StrategyChatExporter.py | 26.9K 632L | ✓test; cls:StrategyChatExporter(9m:defaultOutDir,manifestPath,stripBoilerplate,buildFolderSlug,classifyChat,exportChatFolder,exportChats,configureParser,+1)
+- StrategyChatExporter.py | 29.4K 690L | ✓test; cls:StrategyChatExporter(9m:defaultOutDir,manifestPath,stripBoilerplate,buildFolderSlug,classifyChat,exportChatFolder,exportChats,configureParser,+1)
 - WavePreflight.py | 30.8K 643L | ✓test; cls:WavePreflight(11m:formatKb,isSafeRelPath,validateSchema,formatWaveNaming,expandDetails,expandDrySession,measureStaticCtx,summarizeWaves,+3)
 
 ## qs/lib/python/mxy/qs/takeout/gemini/digest (12 files, 330.1K)
@@ -2693,10 +2710,10 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - family.vcf | 125B bin
 - tree_manifest.json | 1.3K 52L | json:dict(schema_version,snapshot_id,account,+2)
 
-## qs/tests/python/mxy/qs (8 files, 66.6K)
+## qs/tests/python/mxy/qs (8 files, 67.0K)
 - __init__.py | 498B 15L
 - TestPathMigrator.py | 8.3K 198L | cli; cls:_V1Paths(0m),_V2Paths(0m),+1
-- TestPaths.py | 11.1K 255L | cli; cls:TestPaths(12m)
+- TestPaths.py | 11.6K 267L | cli; cls:TestPaths(12m)
 - TestProviderSpec.py | 6.6K 164L | cli; cls:TestProviderSpec(6m)
 - TestQsStyleAudit.py | 18.7K 431L | cli; cls:TestQsStyleAudit(8m)
 - TestShimCleaner.py | 7.2K 145L | cli; cls:TestShimCleaner(6m)
@@ -2711,20 +2728,27 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestStreamCmd.py | 11.8K 288L | cli; cls:TestStreamCmd(11m)
 - TestStreamRegistry.py | 9.5K 218L | cli; cls:TestStreamRegistry(10m)
 
-## qs/tests/python/mxy/qs/daily (3 files, 21.3K)
-- TestDailyHtmlRenderer.py | 6.0K 145L | cli; cls:TestDailyHtmlRenderer(7m)
-- TestDailyTimelineCli.py | 7.6K 186L | cli; cls:TestDailyTimelineCli(7m)
-- TestDayTimelineLoader.py | 7.7K 199L | cli; cls:TestDayTimelineLoader(6m)
+## qs/tests/python/mxy/qs/daily (3 files, 26.7K)
+- TestDailyHtmlRenderer.py | 8.4K 201L | cli; cls:TestDailyHtmlRenderer(9m)
+- TestDailyTimelineCli.py | 8.6K 204L | cli; cls:TestDailyTimelineCli(8m)
+- TestDayTimelineLoader.py | 9.7K 244L | cli; cls:TestDayTimelineLoader(7m)
 
-## qs/tests/python/mxy/qs/memory (4 files, 49.7K)
+## qs/tests/python/mxy/qs/diary (5 files, 22.7K)
+- TestDiaryCli.py | 5.6K 143L | cli; cls:TestDiaryCli(3m)
+- TestDiaryContextLoader.py | 5.7K 131L | cli; cls:TestDiaryContextLoader(5m)
+- TestDiarySession.py | 3.7K 99L | cli; cls:TestDiarySession(2m)
+- TestDiaryStore.py | 3.6K 92L | cli; cls:TestDiaryStore(2m)
+- TestLanEndpointGuard.py | 4.1K 117L | cli; cls:TestLanEndpointGuard(6m)
+
+## qs/tests/python/mxy/qs/memory (4 files, 51.9K)
 - TestMemoryHarvester.py | 13.5K 306L | cli; cls:TestMemoryHarvester(7m)
-- TestMemoryRenderer.py | 9.4K 228L | cli; cls:TestMemoryRenderer(5m)
+- TestMemoryRenderer.py | 11.6K 283L | cli; cls:TestMemoryRenderer(6m)
 - TestMemoryStore.py | 17.5K 436L | cli; cls:TestMemoryStore(8m)
 - TestTwinCompiler.py | 9.3K 243L | cli; cls:TestTwinCompiler(4m)
 
-## qs/tests/python/mxy/qs/privacy (2 files, 16.1K)
+## qs/tests/python/mxy/qs/privacy (2 files, 19.7K)
 - TestPrivacyAuditor.py | 6.3K 160L | cli; cls:TestPrivacyAuditor(4m)
-- TestSensitivityClassifier.py | 9.8K 212L | cli; cls:TestSensitivityClassifier(14m)
+- TestSensitivityClassifier.py | 13.5K 302L | cli; cls:TestSensitivityClassifier(16m)
 
 ## qs/tests/python/mxy/qs/proto (7 files, 55.4K)
 - TestDayLedgerAdapter.py | 6.1K 148L | cli; cls:TestDayLedgerAdapter(8m)
@@ -2859,25 +2883,25 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestGeminiChatMirrorStore.py | 24.4K 544L | cli; cls:TestGeminiChatMirrorStore(13m)
 - TestPrompt.py | 4.5K 119L | cli; cls:TestPrompt(5m)
 
-## qs/tests/python/mxy/qs/takeout/gemini/catalog (10 files, 107.7K)
+## qs/tests/python/mxy/qs/takeout/gemini/catalog (10 files, 111.2K)
 - TestArchetypeClassifier.py | 6.3K 159L | cli; cls:TestArchetypeClassifier(2m)
 - TestChatCatalog.py | 12.7K 291L | cli; cls:TestChatCatalog(7m)
 - TestChatSearcher.py | 11.1K 255L | cli; cls:TestChatSearcher(4m)
 - TestChatSelector.py | 8.9K 214L | cli; cls:TestChatSelector(4m)
 - TestHeaderCache.py | 13.7K 327L | cli; cls:TestHeaderCache(6m)
-- TestIndexCompiler.py | 12.3K 279L | cli; cls:TestIndexCompiler(4m)
+- TestIndexCompiler.py | 15.8K 354L | cli; cls:TestIndexCompiler(5m)
 - TestProvenanceReporter.py | 12.8K 307L | cli; cls:TestProvenanceReporter(4m)
 - TestRawHeaderExtractor.py | 7.9K 197L | cli; cls:TestRawHeaderExtractor(4m)
 - TestTitleAuditor.py | 15.3K 344L | cli; cls:TestTitleAuditor(6m)
 - TestTitleNormalizer.py | 6.7K 181L | cli; cls:TestTitleNormalizer(5m)
 
-## qs/tests/python/mxy/qs/takeout/gemini/corpus (7 files, 100.0K)
+## qs/tests/python/mxy/qs/takeout/gemini/corpus (7 files, 100.6K)
 - TestEpochArchiver.py | 11.6K 247L | cli; cls:TestEpochArchiver(8m)
 - TestLegacyMigrator.py | 8.5K 183L | cli; cls:TestLegacyMigrator(6m)
 - TestManifestBuilder.py | 14.0K 355L | cli; cls:TestManifestBuilder(9m)
 - TestMegaChatSplitter.py | 7.6K 186L | cli; cls:TestMegaChatSplitter(4m)
 - TestSprintPacker.py | 20.9K 503L | cli; cls:TestSprintPacker(10m)
-- TestStrategyChatExporter.py | 14.1K 340L | cli; cls:TestStrategyChatExporter(6m)
+- TestStrategyChatExporter.py | 14.7K 355L | cli; cls:TestStrategyChatExporter(7m)
 - TestWavePreflight.py | 23.3K 581L | cli; cls:TestWavePreflight(16m)
 
 ## qs/tests/python/mxy/qs/takeout/gemini/digest (12 files, 194.2K)
@@ -2997,17 +3021,17 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - setup_gcloud_probe_ro.py | 3.4K 95L | cli; fn:build_parser,main
 - sync_todos.py | 25.9K 627L | cli; fn:build_parser,read_clipboard_capture,main
 
-## tasks/data (7 files, 14.72M)
+## tasks/data (7 files, 14.82M)
 - .gitignore | 152B 11L
-- file_attributions.json | 1.28M 30727L
+- file_attributions.json | 1.30M 31257L
 - index_mtime_cache.json | 1.79M 241L
-- operator_runbook.json | 293.8K 6973L | json:dict(schema_version,updated_at,sprints)
-- OPERATOR_RUNBOOK.md | 198.3K 3500L
+- operator_runbook.json | 295.4K 7017L | json:dict(schema_version,updated_at,sprints)
+- OPERATOR_RUNBOOK.md | 199.3K 3524L
 - RECENT_FEATURES.md | 120.7K 2298L
-- symbol_index.json | 11.05M large
+- symbol_index.json | 11.13M large
 - [cache/archive] handoffs/ | 8 files, 88.1K (collapsed)
-- [cache/archive] logs/ | 10 files, 24.70M (collapsed)
-- [cache/archive] sprints/ | 362 files, 10.49M (collapsed)
+- [cache/archive] logs/ | 10 files, 25.63M (collapsed)
+- [cache/archive] sprints/ | 365 files, 10.54M (collapsed)
 - [cache/archive] ui_snapshots/ | 3 files, 44.0K (collapsed)
 
 ## tasks/data/health (1 files, 3.9K)
@@ -3016,7 +3040,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 ## tasks/data/network (1 files, 505B)
 - metaclaw_network.pac | 505B bin
 
-## tasks/docs (8 files, 459.7K)
+## tasks/docs (8 files, 459.8K)
 - AGENTS.md | 2.4K 37L
 - CHANGELOG.md | 38.4K 658L
 - CLI.md | 26.3K 453L
@@ -3026,7 +3050,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - INTERFACE.md | 371.3K 2465L
 - ROADMAP.md | 1.2K 23L
 
-## tasks/lib/python/mxy/tasks (160 files, 3.25M)
+## tasks/lib/python/mxy/tasks (160 files, 3.26M)
 - __init__.py | 2.9K 92L | cls:_TodoPackageModule(0m)
 - AddendumNumberer.py | 4.4K 106L | ✓test; cls:AddendumNumberer(3m:get_counters,assign_ids,normalize_file_in_place)
 - AppendDirectiveApplier.py | 20.8K 465L | ✓test; cls:AppendDirectiveApplier(8m:supports_path,parse_append_tag_arg,validate_append_directive,normalize_for_dedup,compute_append_hash,is_already_in_tail,apply_append_entries,reconcile_parse_result)
@@ -3038,7 +3062,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - BatchPromptSlicePlanner.py | 11.4K 272L | ✓test; cls:BatchPromptSlicePlanner(4m:extract_prompt_tokens,select_monolith_slices,extract_readonly_paths,plan_batch_hydration)
 - BatchTailCoalescer.py | 8.7K 225L | ✓test; cls:BatchTailCoalescer(8m:isTrivialMetadataFile,isSubstantiveBatch,computeFileCap,estimateFileOutputBytes,estimateBatchOutputBytes,canCoalesceTail,mergeBatches,coalesceTailBatches)
 - BridgeBatchPreflightInspector.py | 37.2K 630L | ✓test; cls:BridgeBatchPreflightInspector(5m:infer_target_projects,inspect_file,format_contract_markdown,inspect_batch,execute_request)
-- BridgeComposerQueueService.py | 38.3K 725L | ✓test; cls:BridgeComposerQueueService(16m:utc_now_iso,queue_path,aliases_path,manage_aliases,format_banner_line,enqueue_item,record_open_tabs,list_tabs,+8)
+- BridgeComposerQueueService.py | 38.8K 732L | ✓test; cls:BridgeComposerQueueService(16m:utc_now_iso,queue_path,aliases_path,manage_aliases,format_banner_line,enqueue_item,record_open_tabs,list_tabs,+8)
 - BridgeConcurrencyCoordinator.py | 27.1K 689L | ✓test; cls:BridgeConcurrencyCoordinator(14m:reset_state,index_lock,expand_write_scopes,infer_quarantine_write_scopes,infer_ingest_write_scopes,acquire_locks,release_locks,set_operation,+6)
 - BridgeDiagnosticsAndProbeRoutes.py | 30.5K 566L | ✓test; cls:BridgeDiagnosticsAndProbeRoutes(10m:normalize_file_pad_id,read_last_test_status,run_tests_for_projects,execute_run_tests_request,execute_ack_test_run,execute_ui_snapshot_request,execute_report_issue_request,execute_probe_request,+2)
 - BridgeEmailService.py | 21.8K 558L | ✓test; cls:BridgeEmailService(7m:email_drafts_dir,check_ingest_noop,execute_email_accounts,execute_email_read,execute_email_draft,handle_get_route,handle_post_route)
@@ -3075,7 +3099,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - CliTestPlanner.py | 7.8K 197L | ✓test; cls:CliTestPlanner(6m:parseAffectedPaths,validateSlowestLimit,discoverFormalProjects,inferAffectedProjects,planAffectedSpecs,formatSlowestReport)
 - CodeValidator.py | 32.1K 743L | ✓test; cls:CodeValidator(16m:clear_js_syntax_cache,clean_zero_width,unescape_brackets,normalize_pipe_escapes,unwrap_stream_links,unwrap_inline_code_stream_links,count_leading_backticks,strip_outer_fence,+8)
 - CollaboratorAstCardBuilder.py | 18.6K 440L | ✓test; cls:CollaboratorAstCardBuilder(7m:clear_cache,summarize_file_card,discover_unhydrated_collaborators,collect_cards,detect_import_cycles,format_markdown,inspect_collaborators)
-- ComposerSprintSeedNormalizer.py | 21.3K 541L | ✓test; cls:ComposerSprintSeedNormalizer(5m:extract_standalone_sprint_json,resolve_file_specs,normalize_enqueue_fields,build_runtime_plan_and_seed_state,normalize_enqueue_request)
+- ComposerSprintSeedNormalizer.py | 21.3K 543L | ✓test; cls:ComposerSprintSeedNormalizer(5m:extract_standalone_sprint_json,resolve_file_specs,normalize_enqueue_fields,build_runtime_plan_and_seed_state,normalize_enqueue_request)
 - ContinuousTestScheduler.py | 11.5K 319L | ✓test; cls:ContinuousTestScheduler(5m:discoverProjects,runProjectTests,runCanaries,runOnce,runLoop)
 - CorpusPostBatchHookDispatcher.py | 26.4K 593L | ✓test; cls:CorpusPostBatchHookDispatcher(9m:register_hook,clear_hooks,is_builtin_hook,load_audiox_module,verify_summary_zero_jsonl,run_transcribe_chunk,run_corpus_layer_a,run_corpus_layer_b,+1)
 - DaemonCodeWatchdog.py | 23.3K 577L | ✓test; cls:DaemonCodeWatchdog(16m:buildSelfCheckArgv,runSelfCheck,snapshot,latestMtimeNs,diffSnapshot,noteIngestActivity,beginInFlight,endInFlight,+8)
@@ -3177,10 +3201,10 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - WorkBacklogSplitter.py | 20.4K 543L | ✓test; cls:WorkBacklogSplitter(6m:resolveSourcePath,resolveWorkDir,parseBacklog,loadSplitState,planSplit,split)
 - WorkCardCatalog.py | 12.6K 331L | ✓test; cls:WorkCardCatalog(6m:resolveWorkDir,findCard,showCard,addCard,formatShowReport,formatAddReport)
 - WorkCardCodec.py | 22.1K 621L | ✓test; cls:WorkCardCodec(15m:normalizeLf,computeSha256,normalizeId,normalizeProject,normalizeProjects,extractProjectsFromProse,canonicalIdKeys,normalizeDeps,+7)
-- WorkCardLauncher.py | 15.4K 419L | ✓test; cls:WorkCardLauncher(5m:buildMvipPack,buildSprintPayload,buildHarnessArgv,launch,formatLaunchReport)
+- WorkCardLauncher.py | 17.6K 470L | ✓test; cls:WorkCardLauncher(5m:buildMvipPack,buildSprintPayload,buildHarnessArgv,launch,formatLaunchReport)
 - WorkCardReconciler.py | 17.9K 461L | ✓test; cls:WorkCardReconciler(9m:resolveWorkDir,resolveSprintsDir,resolveCompletedDoc,extractMonth,collectLedgerEvidence,parseCompletedDoc,collectEvidence,planReconcile,+1)
 - WorkIndexCompiler.py | 18.5K 508L | ✓test; cls:WorkIndexCompiler(9m:resolveWorkDir,priorityWeight,expandLockScopes,scanCards,evaluateReadiness,solveWave,selectNextWave,renderIndexMarkdown,+1)
-- WorkPortfolioCli.py | 24.6K 682L | ✓test; cls:WorkPortfolioCli(10m:buildParser,formatSplitReport,formatIndexReport,formatWaveReport,formatReconcileReport,formatShowReport,formatAddReport,formatLaunchReport,+2)
+- WorkPortfolioCli.py | 24.9K 690L | ✓test; cls:WorkPortfolioCli(10m:buildParser,formatSplitReport,formatIndexReport,formatWaveReport,formatReconcileReport,formatShowReport,formatAddReport,formatLaunchReport,+2)
 - WorkspaceCliIndex.py | 16.1K 409L | ✓test; cls:WorkspaceCliIndex(7m:fromText,fromRoot,cleanCommand,preferredInvocation,projectTargets,scriptEntry,matchCommands)
 - WorkspaceDocStitcher.py | 14.1K 368L | ✓test; cls:WorkspaceDocStitcher(10m:discoverFormalProjects,sanitizeMarkdown,formatCompactBytes,writeIfChanged,readProjectDoc,renderWorkspaceInterface,stitchWorkspaceInterface,renderWorkspaceInventory,+2)
 - WorkspaceInterfaceCompactor.py | 28.1K 618L | ✓test; cls:WorkspaceInterfaceCompactor(10m:sanitize_text,build_legend_lines,tighten_signature_defaults,extract_cli_version_and_summary,format_relative_lib_header_path,render_synced_copies_block,summarize_py_compact,summarize_js_compact,+2)
@@ -3237,7 +3261,7 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestCaptureLaunchAndDownloadHelper.py | 11.0K 280L | cli; cls:TestCaptureLaunchAndDownloadHelper(8m)
 - TestCaptureParser.py | 39.8K 841L | cli; cls:TestCaptureParser(18m),TestCaptureParserRfqDirective(1m)
 - TestChatAliasStore.py | 2.9K 74L | cli; cls:TestChatAliasStore(4m)
-- TestChatPresetCatalog.py | 37.4K 727L | cli; cls:TestChatPresetCatalog(16m)
+- TestChatPresetCatalog.py | 37.9K 736L | cli; cls:TestChatPresetCatalog(16m)
 - TestChatxSprintCli.py | 30.0K 734L | cls:TestChatxSprintCli(17m)
 - TestClassConstantAndImportIndexer.py | 10.5K 241L | cli; cls:TestClassConstantAndImportIndexer(8m)
 - TestCliEntrypointsSmoke.py | 23.2K 525L | cli; cls:TestCliEntrypointsSmoke(11m)
@@ -3350,10 +3374,10 @@ Scope: ALL | Listed Files: 2556 | Collapsed Cache Dirs: 24 (64997 files)
 - TestWorkBacklogSplitter.py | 11.1K 273L | cli; cls:TestWorkBacklogSplitter(13m)
 - TestWorkCardCatalog.py | 8.5K 225L | cli; cls:TestWorkCardCatalog(13m)
 - TestWorkCardCodec.py | 9.8K 245L | cli; cls:TestWorkCardCodec(16m)
-- TestWorkCardLauncher.py | 14.8K 382L | cli; cls:TestWorkCardLauncher(15m)
+- TestWorkCardLauncher.py | 17.6K 443L | cli; cls:TestWorkCardLauncher(16m)
 - TestWorkCardReconciler.py | 8.4K 223L | cli; cls:TestWorkCardReconciler(7m)
 - TestWorkIndexCompiler.py | 11.9K 325L | cli; cls:TestWorkIndexCompiler(12m)
-- TestWorkPortfolioCli.py | 18.0K 528L | cli; cls:TestWorkPortfolioCli(16m)
+- TestWorkPortfolioCli.py | 18.3K 534L | cli; cls:TestWorkPortfolioCli(16m)
 - TestWorkspaceCliIndex.py | 6.6K 163L | cli; cls:TestWorkspaceCliIndex(9m)
 - TestWorkspaceDocStitcher.py | 10.0K 217L | cli; cls:TestWorkspaceDocStitcher(8m)
 - TestWorkspaceInterfaceCompactor.py | 10.4K 223L | cli; cls:TestWorkspaceInterfaceCompactor(5m)
