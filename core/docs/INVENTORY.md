@@ -6,7 +6,7 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - Makefile | 712B 15L
 - package.json | 173B 7L | json:dict(name,version,private,+2)
 - project.json | 265B 13L | json:dict(schema_version,name,version,+5)
-- requirements.txt | 47B 2L
+- requirements.txt | 98B 3L
 
 ## core/bin (8 files, 78.2K)
 - codemod_style.py | 24.4K 716L | cli; fn:isClassToken,rewriteDirectImports,loadRenameMap,+6
@@ -307,7 +307,7 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - TestPortalBundlePublisher.py | 8.6K 216L | cli; cls:TestPortalBundlePublisher(6m)
 - TestRolePolicyEngine.py | 7.0K 176L | cli; cls:TestRolePolicyEngine(7m)
 
-## core/tests/python/mxy/core/workspace (24 files, 308.6K)
+## core/tests/python/mxy/core/workspace (24 files, 309.6K)
 - __init__.py | 1003B 27L
 - TestAtomicFileWriter.py | 4.1K 115L | cli; cls:TestAtomicFileWriter(3m)
 - TestBacktickPolicy.py | 5.9K 152L | cli; cls:TestBacktickPolicy(7m)
@@ -330,5 +330,5 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - TestStage6Cutover.py | 18.0K 416L | cli; cls:TestStage6Cutover(10m)
 - TestVendorSyncEngine.py | 19.1K 469L | cli; cls:TestVendorSyncEngine(9m)
 - TestVenvSyncEngine.py | 10.5K 284L | cli; cls:TestVenvSyncEngine(11m)
-- TestWorkspaceEnvInstaller.py | 31.5K 713L | cli; cls:TestWorkspaceEnvInstaller(14m)
+- TestWorkspaceEnvInstaller.py | 32.6K 737L | cli; cls:TestWorkspaceEnvInstaller(14m)
 - TestWorkspaceStagingCleaner.py | 6.2K 150L | cli; cls:TestWorkspaceStagingCleaner(6m)

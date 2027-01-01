@@ -1,18 +1,18 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64368 files)
+Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64690 files)
 
 ## / (7 files, 1.14M)
 - .gitignore | 2.7K 137L 12-31
 - .Makefile.inherit | 4.3K 82L 12-31
 - AGENTS.md | 24.9K 380L 12-30
 - Makefile | 8.5K 166L 12-31
-- project_state.json | 41.2K 1129L 12-31 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- project_state.json | 41.0K 1129L 12-31 | json:dict(schema_version,projects_root,namespace_conventions,+4)
 - WORKSPACE_CLI.md | 34.2K 621L 12-31
 - WORKSPACE_INTERFACE.md | 1.03M 8965L 12-31
 
-## config (9 files, 68.7K)
+## config (9 files, 69.9K)
 - .gitignore | 10B 1L 12-15
-- init.sh | 2.6K 84L 12-31
+- init.sh | 3.9K 125L 12-31
 - LOOKAT.md | 11.4K 179L 11-25
 - model_tiers.json | 4.5K 211L 12-24 | json:dict(schema_version,provider,default_tier,+13)
 - OPERATOR_ACTIONS.md | 2.7K 70L 12-26
@@ -152,13 +152,13 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64368 files)
 - agy_gcal_pilot_20261229.md | 4.5K 78L 12-29
 - mc_20261230_pm.md | 4.2K 74L 12-30
 
-## agent (6 files, 43.2K)
+## agent (6 files, 43.3K)
 - .gitignore | 775B 59L
 - LICENSE | 10.5K 190L
 - Makefile | 27.5K 606L
 - project.json | 253B 13L | json:dict(schema_version,name,version,+5)
 - README.md | 4.2K 89L
-- requirements.txt | 77B 4L
+- requirements.txt | 118B 5L
 
 ## agent/bin (35 files, 161.4K)
 - .gitignore | 13B 1L
@@ -1517,7 +1517,7 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64368 files)
 - Makefile | 712B 15L
 - package.json | 173B 7L | json:dict(name,version,private,+2)
 - project.json | 265B 13L | json:dict(schema_version,name,version,+5)
-- requirements.txt | 47B 2L
+- requirements.txt | 98B 3L
 
 ## core/bin (8 files, 78.2K)
 - codemod_style.py | 24.4K 716L | cli; fn:isClassToken,rewriteDirectImports,loadRenameMap,+6
@@ -1818,7 +1818,7 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64368 files)
 - TestPortalBundlePublisher.py | 8.6K 216L | cli; cls:TestPortalBundlePublisher(6m)
 - TestRolePolicyEngine.py | 7.0K 176L | cli; cls:TestRolePolicyEngine(7m)
 
-## core/tests/python/mxy/core/workspace (24 files, 308.6K)
+## core/tests/python/mxy/core/workspace (24 files, 309.6K)
 - __init__.py | 1003B 27L
 - TestAtomicFileWriter.py | 4.1K 115L | cli; cls:TestAtomicFileWriter(3m)
 - TestBacktickPolicy.py | 5.9K 152L | cli; cls:TestBacktickPolicy(7m)
@@ -1841,7 +1841,7 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64368 files)
 - TestStage6Cutover.py | 18.0K 416L | cli; cls:TestStage6Cutover(10m)
 - TestVendorSyncEngine.py | 19.1K 469L | cli; cls:TestVendorSyncEngine(9m)
 - TestVenvSyncEngine.py | 10.5K 284L | cli; cls:TestVenvSyncEngine(11m)
-- TestWorkspaceEnvInstaller.py | 31.5K 713L | cli; cls:TestWorkspaceEnvInstaller(14m)
+- TestWorkspaceEnvInstaller.py | 32.6K 737L | cli; cls:TestWorkspaceEnvInstaller(14m)
 - TestWorkspaceStagingCleaner.py | 6.2K 150L | cli; cls:TestWorkspaceStagingCleaner(6m)
 
 ## finance (5 files, 13.3K)
@@ -2373,13 +2373,13 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64368 files)
 - TestUsbcFormatter.py | 4.9K 132L | cli; cls:TestUsbcFormatter(5m)
 - TestUsbcWatch.py | 6.8K 196L | cli; cls:TestUsbcWatch(8m)
 
-## qs (6 files, 30.4K)
+## qs (6 files, 30.5K)
 - .gitignore | 1.7K 76L
 - LICENSE | 10.5K 190L
 - Makefile | 17.6K 344L
 - project.json | 133B 9L | json:dict(name,port,style)
 - README.md | 520B 21L
-- requirements.txt | 83B 1L
+- requirements.txt | 93B 2L
 
 ## qs/bin (8 files, 6.6K)
 - qs.py | 877B 35L | cli; fn:build_parser,main
@@ -2396,12 +2396,12 @@ Scope: ALL | Listed Files: 2551 | Collapsed Cache Dirs: 23 (64368 files)
 - quota_calibration.json | 30.8K 1003L | json:dict(schema_version,generated_at,accounts,+15)
 - [cache/archive] account/ | 5545 files, 3260.75M (collapsed)
 - [cache/archive] analysis/ | 1108 files, 75.18M (collapsed)
-- [cache/archive] bundles/ | 1727 files, 240.08M (collapsed)
+- [cache/archive] bundles/ | 1735 files, 240.85M (collapsed)
 - [cache/archive] hcip_chats/ | 244 files, 18.34M (collapsed)
 - [cache/archive] memory/ | 28 files, 41.2K (collapsed)
 - [cache/archive] portal_bundle/ | 23 files, 32.7K (collapsed)
 - [cache/archive] sprints/ | 1 files, 516B (collapsed)
-- [cache/archive] stream/ | 54802 files, 3708.71M (collapsed)
+- [cache/archive] stream/ | 55116 files, 3715.34M (collapsed)
 - [cache/archive] stream_cas/ | 241 files, 1221.42M (collapsed)
 
 ## qs/docs (12 files, 579.9K)

@@ -1,2 +1,3 @@
-# Core library runtime dependencies
+# Core library runtime and agentic harness SDK dependencies
+google-antigravity>=0.1.24
 pypdf>=4.0

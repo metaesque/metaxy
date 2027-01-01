@@ -449,49 +449,73 @@ class TestWorkspaceEnvInstaller(unittest.TestCase):
             self.assertTrue("cli-dispatch-ok ['list']" in disp_res.stdout)
 
     def test_metaclawEnvSh_idempotentPath(self) -> None:
-        """Verify shell init script prepends venv/bin/metaxy once."""
+        """Verify config/init.sh splits CLI PATH from opt-in venv activation."""
         repo_root = Path(__file__).resolve().parents[6]
-        mxy_sh = repo_root / "config" / "shell" / "metaxy_env.sh"
-        env_sh = (
-            mxy_sh
-            if mxy_sh.is_file()
-            else repo_root / "config" / "shell" / "metaclaw_env.sh"
-        )
-        self.assertTrue(env_sh.is_file())
+        init_sh = repo_root / "config" / "init.sh"
+        self.assertTrue(init_sh.is_file())
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             ws_root = self._scaffoldWorkspace(root)
-            venv_dir = self._scaffoldVenv(root)
+            venv_dir = ws_root / ".venv"
             (venv_dir / "bin" / "metaxy").mkdir(parents=True, exist_ok=True)
             (ws_root / "bin").mkdir(parents=True, exist_ok=True)
-            copied_sh = ws_root / "config" / "shell" / env_sh.name
+            (venv_dir / "bin" / "activate").write_text(
+                f'VIRTUAL_ENV="{venv_dir}"; export VIRTUAL_ENV; '
+                f'PATH="{venv_dir}/bin:$PATH"; export PATH\n',
+                encoding="utf-8",
+            )
+            copied_sh = ws_root / "config" / "init.sh"
             copied_sh.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(env_sh, copied_sh)
+            shutil.copy2(init_sh, copied_sh)
 
             sh_cmd = (
                 f'. "{copied_sh}" && . "{copied_sh}" && '
-                'printf "%s\\n%s\\n" "$METACLAW_WORKSPACE_ROOT" "$PATH"'
+                'printf "%s\\n%s\\n%s\\n" "$PROJECTS_ROOT" "$PATH" "${VIRTUAL_ENV:-}"'
             )
-            proc = subprocess.run(
+            base_env = {
+                "METAXY_ROOT": str(ws_root),
+                "PATH": "/usr/bin:/bin",
+            }
+            p_off = subprocess.run(
                 ["/bin/sh", "-c", sh_cmd],
                 cwd=root,
-                env={
-                    "METACLAW_WORKSPACE_ROOT": str(ws_root),
-                    "VIRTUAL_ENV": str(venv_dir),
-                    "PATH": "/usr/bin:/bin",
-                },
+                env=base_env,
                 capture_output=True, text=True, check=False,
             )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            out_lines = proc.stdout.strip().splitlines()
-            self.assertEqual(out_lines[0], str(ws_root))
-            path_parts = out_lines[1].split(":")
-            expected_venv_mxy = str(venv_dir / "bin" / "metaxy")
-            expected_ws_bin = str(ws_root / "bin")
-            self.assertEqual(path_parts[0], expected_venv_mxy)
-            self.assertEqual(path_parts.count(expected_venv_mxy), 1)
-            self.assertEqual(path_parts.count(expected_ws_bin), 1)
+            self.assertEqual(p_off.returncode, 0, p_off.stderr)
+            out_off = p_off.stdout.splitlines()
+            self.assertEqual(out_off[0], str(ws_root))
+            parts_off = out_off[1].split(":")
+            self.assertEqual(parts_off[0], str(venv_dir / "bin" / "metaxy"))
+            self.assertEqual(parts_off.count(str(venv_dir / "bin" / "metaxy")), 1)
+            self.assertEqual(parts_off.count(str(ws_root / "bin")), 1)
+            self.assertNotIn(str(venv_dir / "bin"), parts_off)
+
+            p_on = subprocess.run(
+                ["/bin/sh", "-c", sh_cmd],
+                cwd=root,
+                env={**base_env, "MXY_AUTO_ACTIVATE": "1"},
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_on.returncode, 0, p_on.stderr)
+            parts_on = p_on.stdout.splitlines()[1].split(":")
+            self.assertEqual(parts_on[0], str(venv_dir / "bin" / "metaxy"))
+            self.assertIn(str(venv_dir / "bin"), parts_on)
+
+            p_act = subprocess.run(
+                [
+                    "/bin/sh", "-c",
+                    f'. "{copied_sh}" && mxy_activate && printf "%s\\n%s\\n" "$VIRTUAL_ENV" "$PATH"',
+                ],
+                cwd=root,
+                env=base_env,
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_act.returncode, 0, p_act.stderr)
+            act_lines = p_act.stdout.splitlines()
+            self.assertEqual(act_lines[0], str(venv_dir))
+            self.assertIn(str(venv_dir / "bin"), act_lines[1].split(":"))
 
     def test_gitignore_anchorsRootBinOnly(self) -> None:
         """Ensure root .gitignore ignores /bin/ without masking <project>/bin/."""
