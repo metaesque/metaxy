@@ -167,24 +167,28 @@ class LocalFarmDriver:
 
     @staticmethod
     def _resolveWorkspaces(norm: Mapping[str, Any]) -> List[str]:
-        """Resolve deduplicated absolute workspace paths from cwd and add_dirs."""
+        """Resolve deduplicated workspace, parent Makefile, and core paths."""
         paths: List[str] = []
+
+        def _add(cand_path: Path) -> None:
+            txt = str(cand_path.resolve())
+            if txt not in paths:
+                paths.append(txt)
+
         raw_cwd = str(norm.get("cwd") or "").strip()
         base_dir = Path(raw_cwd).expanduser().resolve() if raw_cwd else None
         if base_dir is not None:
-            paths.append(str(base_dir))
+            _add(base_dir)
+            parent_dir = base_dir.parent
+            if (parent_dir / ".Makefile.inherit").is_file():
+                _add(parent_dir)
+                if (parent_dir / "core").exists():
+                    _add(parent_dir / "core")
         for item in norm.get("add_dirs") or ():
             raw_dir = str(item or "").strip()
-            if not raw_dir:
-                continue
-            cand = Path(raw_dir).expanduser()
-            resolved = (
-                cand.resolve()
-                if cand.is_absolute() or base_dir is None
-                else (base_dir / cand).resolve()
-            )
-            if str(resolved) not in paths:
-                paths.append(str(resolved))
+            if raw_dir:
+                cand = Path(raw_dir).expanduser()
+                _add(cand if cand.is_absolute() or base_dir is None else (base_dir / cand))
         return paths
 
     @staticmethod
@@ -203,41 +207,102 @@ class LocalFarmDriver:
         return {k for k in sig.parameters if k != "self"}
 
     @staticmethod
+    def _summarizeToolArgs(args_obj: Any, workspaces: List[str]) -> str:
+        """Extract a short relative path or command hint from tool arguments."""
+        if isinstance(args_obj, str):
+            try:
+                args_obj = json.loads(args_obj)
+            except ValueError:
+                args_obj = {"cmd": args_obj}
+        if not isinstance(args_obj, Mapping):
+            return ""
+        lower_map = {str(k).lower(): v for k, v in args_obj.items()}
+        for key in ("path", "file_path", "targetfile", "commandline", "command", "cmd", "query", "pattern"):
+            val = lower_map.get(key)
+            if isinstance(val, str) and val.strip():
+                clean = " ".join(val.strip().split())
+                for root in workspaces:
+                    pref = root.rstrip("/") + "/"
+                    if clean.startswith(pref):
+                        clean = clean[len(pref) :]
+                        break
+                return clean[:72]
+        return ""
+
+    @staticmethod
+    def _summarizeRelayResponse(resp_bytes: bytes, status: int, step_sec: float) -> str:
+        """Summarize one proxied /chat/completions JSON or SSE turn response."""
+        if status >= 400:
+            snip = resp_bytes.decode("utf-8", errors="replace").strip()[:80]
+            return f"HTTP {status} ({step_sec:.1f}s): {snip}"
+        tools: List[str] = []
+        tok_total = 0
+        for raw_ln in resp_bytes.decode("utf-8", errors="replace").splitlines():
+            ln = raw_ln.strip()
+            pay = ln[5:].strip() if ln.startswith("data:") else (ln if ln.startswith("{") else "")
+            if not pay or pay == "[DONE]":
+                continue
+            try:
+                obj = json.loads(pay)
+            except ValueError:
+                continue
+            if not isinstance(obj, Mapping):
+                continue
+            usage = obj.get("usage")
+            if isinstance(usage, Mapping) and usage.get("total_tokens"):
+                tok_total = int(usage["total_tokens"])
+            for ch in obj.get("choices") or ():
+                msg = (ch.get("message") or ch.get("delta") or {}) if isinstance(ch, Mapping) else {}
+                for tc in (msg.get("tool_calls") or ()) if isinstance(msg, Mapping) else ():
+                    fn = tc.get("function") if isinstance(tc, Mapping) else None
+                    name = fn.get("name") if isinstance(fn, Mapping) else None
+                    if isinstance(name, str) and name and name not in tools:
+                        tools.append(name)
+        tok_part = f", tok={tok_total}" if tok_total else ""
+        if tools:
+            return f"200 OK ({step_sec:.1f}s{tok_part}) -> call {', '.join(tools)}"
+        return f"200 OK ({step_sec:.1f}s{tok_part}) -> assistant response"
+
+    @classmethod
     def _proxyRelayRequest(
+        cls,
         handler: http.server.BaseHTTPRequestHandler,
         scheme: str,
         netloc: str,
         api_key: str,
         timeout_sec: float,
+        turn_cb: Optional[Callable[[str], None]] = None,
+        counter: Optional[List[int]] = None,
     ) -> None:
-        """Forward one localharness HTTP/SSE request with Bearer authorization."""
+        """Forward one localharness HTTP/SSE request with Bearer auth and logs."""
         length = int(handler.headers.get("Content-Length") or "0")
         body = handler.rfile.read(length) if length > 0 else None
+        is_chat = handler.command == "POST" and "chat/completions" in handler.path
+        turn_no = 0
+        if is_chat and counter is not None:
+            counter[0] += 1
+            turn_no = counter[0]
+            if turn_cb is not None and body:
+                try:
+                    msgs = json.loads(body.decode("utf-8", errors="replace")).get("messages") or ()
+                    role = msgs[-1].get("role", "user") if msgs and isinstance(msgs[-1], Mapping) else "user"
+                    turn_cb(f"llm turn #{turn_no}: requesting ({len(msgs)} msgs, last={role})...")
+                except ValueError:
+                    turn_cb(f"llm turn #{turn_no}: requesting...")
+
         hop_by_hop = {
-            "authorization",
-            "connection",
-            "host",
-            "keep-alive",
-            "proxy-authenticate",
-            "proxy-authorization",
-            "te",
-            "trailers",
-            "transfer-encoding",
-            "upgrade",
+            "authorization", "connection", "host", "keep-alive", "proxy-authenticate",
+            "proxy-authorization", "te", "trailers", "transfer-encoding", "upgrade",
         }
-        fwd_headers = {
-            k: v for k, v in handler.headers.items() if k.lower() not in hop_by_hop
-        }
+        fwd_headers = {k: v for k, v in handler.headers.items() if k.lower() not in hop_by_hop}
         fwd_headers["Host"] = netloc
         fwd_headers["Connection"] = "close"
         if api_key:
             fwd_headers["Authorization"] = f"Bearer {api_key}"
 
-        conn_cls = (
-            http.client.HTTPSConnection
-            if scheme == "https"
-            else http.client.HTTPConnection
-        )
+        conn_cls = http.client.HTTPSConnection if scheme == "https" else http.client.HTTPConnection
+        t_req = time.monotonic()
+        captured = bytearray()
         conn = conn_cls(netloc, timeout=max(5.0, timeout_sec))
         try:
             conn.request(handler.command, handler.path, body=body, headers=fwd_headers)
@@ -248,9 +313,8 @@ class LocalFarmDriver:
             handler.send_response(up_resp.status, up_resp.reason)
             for r_key, r_val in raw_hdrs:
                 low = r_key.lower()
-                if low in hop_by_hop or (is_chunked and low == "content-length"):
-                    continue
-                handler.send_header(r_key, r_val)
+                if low not in hop_by_hop and not (is_chunked and low == "content-length"):
+                    handler.send_header(r_key, r_val)
             handler.send_header("Connection", "close")
             handler.end_headers()
             read_fn = getattr(up_resp, "read1", up_resp.read)
@@ -258,8 +322,15 @@ class LocalFarmDriver:
                 chunk = read_fn(4096)
                 if not chunk:
                     break
+                if is_chat and len(captured) < 262144:
+                    captured.extend(chunk[: 262144 - len(captured)])
                 handler.wfile.write(chunk)
                 handler.wfile.flush()
+            if is_chat and turn_cb is not None:
+                summary = cls._summarizeRelayResponse(bytes(captured), up_resp.status, time.monotonic() - t_req)
+                turn_cb(f"llm turn #{turn_no}: {summary}")
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            return
         finally:
             conn.close()
 
@@ -273,9 +344,20 @@ class LocalFarmDriver:
         netloc = parsed.netloc
         base_path = parsed.path.rstrip("/")
         driver = self
+        t_relay = self._clock_fn()
+        turn_counter = [0]
+        lock = threading.Lock()
+
+        def _onTurn(msg: str) -> None:
+            if getattr(driver, "_active_stream", False):
+                with lock:
+                    driver._emitProgress(driver._clock_fn() - t_relay, msg)
 
         def _handle(handler: http.server.BaseHTTPRequestHandler) -> None:
-            driver._proxyRelayRequest(handler, scheme, netloc, api_key, timeout_sec)
+            driver._proxyRelayRequest(
+                handler, scheme, netloc, api_key, timeout_sec,
+                turn_cb=_onTurn, counter=turn_counter,
+            )
 
         handler_cls = type(
             "_AuthRelayHandler",
@@ -301,6 +383,32 @@ class LocalFarmDriver:
             server.server_close()
             thread.join(timeout=1.0)
 
+    def _buildProgressHooks(
+        self, sdk_mod: Any, workspaces: List[str], t_start: float
+    ) -> List[Any]:
+        """Build read-only SDK post_tool_call and on_tool_error progress hooks."""
+        hooks_mod = getattr(sdk_mod, "hooks", None)
+        post_tool = getattr(hooks_mod, "post_tool_call", None)
+        on_err = getattr(hooks_mod, "on_tool_error", None)
+        built: List[Any] = []
+        if callable(post_tool):
+            @post_tool
+            def _onToolDone(res: Any) -> None:
+                name = str(getattr(res, "name", None) or getattr(res, "tool_name", None) or "tool")
+                hint = self._summarizeToolArgs(getattr(res, "args", None) or getattr(res, "arguments", None), workspaces)
+                err = getattr(res, "error", None)
+                sfx = f" [err: {str(err)[:60]}]" if err else ""
+                self._emitProgress(self._clock_fn() - t_start, f"tool {name}: {hint}{sfx}" if hint else f"tool {name}{sfx}")
+
+            built.append(_onToolDone)
+        if callable(on_err):
+            @on_err
+            def _onToolErr(exc: Exception) -> None:
+                self._emitProgress(self._clock_fn() - t_start, f"tool error: {str(exc)[:96]}")
+
+            built.append(_onToolErr)
+        return built
+
     def _buildSdkConfig(
         self,
         sdk_mod: Any,
@@ -308,7 +416,7 @@ class LocalFarmDriver:
         target_url: str,
         accepted: Optional[Set[str]],
     ) -> Any:
-        """Build LocalOpenAIAgentConfig with workspaces, policies, and lightweight."""
+        """Build LocalOpenAIAgentConfig with workspaces, hooks, and policies."""
         cfg_cls = sdk_mod.LocalOpenAIAgentConfig
         model = str(norm.get("model") or self.default_model).strip()
         workspaces = self._resolveWorkspaces(norm)
@@ -320,6 +428,11 @@ class LocalFarmDriver:
                 kwargs["http_headers"] = {"Authorization": f"Bearer {self._api_key}"}
         if workspaces and (accepted is None or "workspaces" in accepted):
             kwargs["workspaces"] = workspaces
+        if accepted is not None and "system_instructions" in accepted:
+            kwargs["system_instructions"] = (
+                "Use only declared built-in tools (view_file, create_file, edit_file, "
+                "run_command, grep_search, find_by_name, list_dir); do not invent tool names."
+            )
 
         policy_mod = getattr(sdk_mod, "policy", None) or getattr(
             getattr(sdk_mod, "hooks", None), "policy", None
@@ -336,6 +449,11 @@ class LocalFarmDriver:
                 policies.append(policy_mod.workspace_only(workspaces))
             policies.append(policy_mod.allow_all())
             kwargs["policies"] = policies
+
+        if norm.get("stream") and (accepted is None or "hooks" in accepted):
+            hooks_list = self._buildProgressHooks(sdk_mod, workspaces, self._clock_fn())
+            if hooks_list:
+                kwargs["hooks"] = hooks_list
 
         schema = norm.get("json_schema")
         if isinstance(schema, Mapping) and (
@@ -462,27 +580,30 @@ class LocalFarmDriver:
             and "api_key" not in accepted
             and "http_headers" not in accepted
         )
+        self._active_stream = bool(norm.get("stream"))
         relay_cm = (
             self._relay_factory(self.endpoint, self._api_key, timeout_sec)
             if needs_relay
             else contextlib.nullcontext(self.endpoint)
         )
-        with relay_cm as target_url:
-            cfg = self._buildSdkConfig(sdk_mod, norm, target_url, accepted)
-            agent_cls = getattr(sdk_mod, "Agent", None)
-            if agent_cls is not None:
-                return self._executeAsyncAgent(agent_cls, cfg, norm)
-            for attr in ("run", "invoke"):
-                fn = getattr(cfg, attr, None)
-                if callable(fn):
-                    raw = fn(norm["prompt"])
-                    if isinstance(raw, Mapping):
-                        txt = self._extractCompletionText(raw) or json.dumps(raw)
-                        return txt, dict(raw)
-                    return str(raw), None
-            if callable(cfg):
-                return str(cfg(norm["prompt"])), None
-            raise RuntimeError("google.antigravity exposes no Agent class.")
+        try:
+            with relay_cm as target_url:
+                cfg = self._buildSdkConfig(sdk_mod, norm, target_url, accepted)
+                agent_cls = getattr(sdk_mod, "Agent", None)
+                if agent_cls is not None:
+                    return self._executeAsyncAgent(agent_cls, cfg, norm)
+                for attr in ("run", "invoke"):
+                    fn = getattr(cfg, attr, None)
+                    if callable(fn):
+                        raw = fn(norm["prompt"])
+                        if isinstance(raw, Mapping):
+                            return self._extractCompletionText(raw) or json.dumps(raw), dict(raw)
+                        return str(raw), None
+                if callable(cfg):
+                    return str(cfg(norm["prompt"])), None
+                raise RuntimeError("google.antigravity exposes no Agent class.")
+        finally:
+            self._active_stream = False
 
     def _runViaHttp(self, norm: Mapping[str, Any]) -> Tuple[str, Any]:
         """Execute prompt via stdlib urllib POST to /chat/completions."""
@@ -561,12 +682,13 @@ class LocalFarmDriver:
             )
         except Exception as exc:
             elapsed_ms = int((self._clock_fn() - t0) * 1000)
+            err_txt = str(exc).strip() or f"{type(exc).__name__} after {norm['timeout_sec']}s"
             return HarnessSpec.buildResult(
                 provider="local_farm",
                 transport="openai_http",
                 ok=False,
                 exit_code=1,
                 duration_ms=elapsed_ms,
-                error=str(exc),
+                error=err_txt,
                 meta={"backend": backend, "endpoint": self.endpoint},
             )

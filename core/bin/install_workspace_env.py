@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-CWD CLI to install or verify metaclaw_workspace.pth and PATH binaries."""
+"""Zero-CWD CLI to install or verify metaxy_workspace.pth, .venv, and CLIs."""
 
 import argparse
 import json
@@ -19,19 +19,19 @@ def buildParser() -> argparse.ArgumentParser:
     """Build zero-CWD argument parser with backtick-free help descriptions."""
     parser = argparse.ArgumentParser(
         description=(
-            "Install or verify MetaClaw PEP 420 virtualenv .pth bootstrap "
-            "and isolated zero-CWD named PATH CLI wrappers."
+            "Install or verify Metaxy unified .venv, uv requirements sync, "
+            "PEP 420 .pth bootstrap, CLI wrappers, and local overlay symlinks."
         )
     )
     parser.add_argument(
         "--install",
         action="store_true",
-        help="Write metaclaw_workspace.pth and install isolated CLI wrappers.",
+        help="Ensure .venv, sync requirements, write .pth, wrappers, and overlays.",
     )
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Verify metaclaw_workspace.pth and isolated CLI wrappers without writes.",
+        help="Verify .pth, wrappers, requirements.stamp, Node >= 22, and overlays.",
     )
     parser.add_argument(
         "--dispatch",
@@ -60,6 +60,16 @@ def buildParser() -> argparse.ArgumentParser:
         help="Skip installing or checking wrappers under PROJECTS_ROOT/bin.",
     )
     parser.add_argument(
+        "--no-sync",
+        action="store_true",
+        help="Skip .venv creation/requirements sync on --install or stamp check on --check.",
+    )
+    parser.add_argument(
+        "--no-node-check",
+        action="store_true",
+        help="Skip Node >= 22 and stray node_modules verification on --check.",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emit machine-readable JSON status output.",
@@ -84,12 +94,26 @@ def formatReport(mode: str, payload: Dict[str, Any]) -> str:
         f"  venv_bin_dir  : {venv_bin or '(skipped - no venv)'}",
         f"  root_bin_dir  : {payload.get('root_bin_dir') or '(disabled)'}",
     ]
+    overlay = payload.get("overlay_links") or {}
     if mode == "install":
         wrappers = payload.get("written_wrappers") or []
         pruned = payload.get("pruned_legacy_wrappers") or []
         lines.append(f"  wrappers      : {len(wrappers)} written")
         if pruned:
             lines.append(f"  pruned_legacy : {len(pruned)} removed from venv bin")
+        sync_res = payload.get("venv_sync")
+        if isinstance(sync_res, dict):
+            req_n = len(sync_res.get("requirements_files") or [])
+            state = "skipped" if sync_res.get("skipped") else ("synced" if sync_res.get("synced") else "ready")
+            lines.append(
+                f"  venv_sync     : {state} via {sync_res.get('backend')} ({req_n} requirements.txt)"
+            )
+        if overlay.get("overlay_present"):
+            lines.append(
+                f"  overlay_links : {len(overlay.get('created') or [])} created, "
+                f"{len(overlay.get('existing') or [])} existing, "
+                f"{len(overlay.get('skipped_real_dirs') or [])} real-dir skipped"
+            )
     else:
         installed = payload.get("installed_binaries") or []
         missing = payload.get("missing_binaries") or []
@@ -99,13 +123,32 @@ def formatReport(mode: str, payload: Dict[str, Any]) -> str:
         )
         if legacy:
             lines.append(f"  legacy_bin    : {len(legacy)} stale in venv bin")
+        stamp = payload.get("venv_stamp")
+        if isinstance(stamp, dict):
+            st_lbl = "in-sync" if stamp.get("in_sync") else "stale/missing"
+            lines.append(f"  venv_stamp    : {st_lbl} ({stamp.get('stamp_path')})")
+        node_chk = payload.get("node_check")
+        if isinstance(node_chk, dict):
+            n_lbl = "OK" if node_chk.get("ok") else "FAIL"
+            stray_n = len(payload.get("stray_node_modules") or [])
+            lines.append(
+                f"  node_hygiene  : {n_lbl} "
+                f"(runtime={node_chk.get('runtime_version') or 'none'}, "
+                f"stray_node_modules={stray_n})"
+            )
+        if overlay.get("overlay_present"):
+            lines.append(
+                f"  overlay_links : {len(overlay.get('verified') or [])} verified, "
+                f"{len(overlay.get('missing') or [])} missing, "
+                f"{len(overlay.get('mismatched') or [])} mismatched"
+            )
         for err in payload.get("errors") or []:
             lines.append(f"  error         : {err}")
     return "\n".join(lines)
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    """Execute install, check, or dispatch workflow for MetaClaw CLI environment."""
+    """Execute install, check, or dispatch workflow for Metaxy CLI environment."""
     parser = buildParser()
     args = parser.parse_args(argv)
     resolved_root = (
@@ -127,17 +170,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return installer.dispatchCli(args.dispatch, forwarded)
 
     include_root_bin = not bool(args.no_root_bin)
+    enable_sync = not bool(args.no_sync)
+    enable_node = not bool(args.no_node_check)
     try:
         if args.check and not args.install:
             result = installer.checkEnv(
                 require_venv=bool(args.require_venv),
                 include_root_bin=include_root_bin,
+                check_deps=enable_sync,
+                check_node=enable_node,
             )
             mode = "check"
         else:
             result = installer.installEnv(
                 require_venv=bool(args.require_venv),
                 include_root_bin=include_root_bin,
+                sync_deps=enable_sync,
             )
             mode = "install"
     except (OSError, RuntimeError, ValueError) as exc:

@@ -173,9 +173,23 @@ class PrintDriver:
                 return merged
         return event
 
+    @staticmethod
+    def _relativizeHint(raw_val: str, cwd: Optional[Path] = None) -> str:
+        """Shorten sandbox or workspace prefixes before slicing progress text."""
+        clean = " ".join(str(raw_val or "").strip().split())
+        if cwd is not None:
+            for base in (cwd, cwd.parent):
+                prefix = str(base).rstrip("/") + "/"
+                if clean.startswith(prefix):
+                    clean = clean[len(prefix) :]
+                    break
+        return clean[:72]
+
     @classmethod
-    def _summarizeToolTarget(cls, params: Any) -> str:
-        """Extract a short target path or command hint from tool parameters."""
+    def _summarizeToolTarget(
+        cls, params: Any, cwd: Optional[Path] = None
+    ) -> str:
+        """Extract a short relative path or command hint from tool parameters."""
         if not isinstance(params, Mapping):
             return ""
         lower_map = {str(k).lower(): v for k, v in params.items()}
@@ -191,12 +205,13 @@ class PrintDriver:
         ):
             val = lower_map.get(key)
             if isinstance(val, str) and val.strip():
-                clean = " ".join(val.strip().split())
-                return clean[slice(0, 48)]
+                return cls._relativizeHint(val, cwd=cwd)
         return ""
 
     @classmethod
-    def formatStreamEvent(cls, event: Mapping[str, Any]) -> Optional[str]:
+    def formatStreamEvent(
+        cls, event: Mapping[str, Any], cwd: Optional[Path] = None
+    ) -> Optional[str]:
         """Summarize one stream-json NDJSON event into a concise progress line."""
         unwrapped = cls._unwrapEnvelope(event)
         if not isinstance(unwrapped, Mapping):
@@ -206,7 +221,7 @@ class PrintDriver:
         ).strip().lower()
         if ev_type == "init":
             cid = str(unwrapped.get("conversation_id") or "").strip()
-            short_id = cid[slice(0, 8)]
+            short_id = cid[:8]
             return f"session started ({short_id})" if short_id else "session started"
         if cls._isTerminalEvent(unwrapped):
             status = str(unwrapped.get("status") or "done").strip()
@@ -222,6 +237,26 @@ class PrintDriver:
             if isinstance(unwrapped.get("step"), Mapping)
             else unwrapped
         )
+        st = str(step.get("status") or step.get("state") or "").strip().lower()
+        s_type = str(step.get("step_type") or ev_type).strip().lower()
+        dur = step.get("duration_seconds")
+        dur_lbl = f", {float(dur):.1f}s" if isinstance(dur, (int, float)) else ""
+
+        if (
+            s_type == "agent_response"
+            and st == "done"
+            and not unwrapped.get("text_delta")
+            and not step.get("text_delta")
+            and isinstance(step.get("usage"), Mapping)
+        ):
+            u_map = step["usage"]
+            idx = step.get("step_index", "?")
+            in_t = u_map.get("input_tokens", 0)
+            out_t = u_map.get("output_tokens", 0)
+            th_t = u_map.get("thinking_tokens", 0)
+            d_txt = f"{float(dur):.1f}s" if isinstance(dur, (int, float)) else "done"
+            return f"step {idx} llm ({d_txt}): in={in_t} out={out_t} think={th_t}"
+
         t_info = step.get("tool_info") or unwrapped.get("tool_info")
         if isinstance(t_info, Mapping):
             t_name = str(
@@ -231,21 +266,21 @@ class PrintDriver:
                 or "tool"
             ).strip()
             hint = cls._summarizeToolTarget(
-                t_info.get("parameters") or t_info.get("args")
+                t_info.get("parameters") or t_info.get("args"), cwd=cwd
             )
-            st = str(step.get("status") or step.get("state") or "").strip().lower()
-            prefix = f"tool {t_name}" + (
-                f" ({st})" if st in ("active", "done", "error") else ""
+            state_tag = (
+                f" ({st}{dur_lbl})" if st in ("active", "done", "error") else ""
             )
+            prefix = f"tool {t_name}{state_tag}"
             return f"{prefix}: {hint}" if hint else prefix
         if ev_type in ("tool_use", "tool_call", "command_execution"):
             name = str(
                 unwrapped.get("name") or unwrapped.get("tool") or ev_type
             ).strip()
             hint = cls._summarizeToolTarget(
-                unwrapped.get("input") or unwrapped.get("arguments")
+                unwrapped.get("input") or unwrapped.get("arguments"), cwd=cwd
             )
-            return f"{name}: {hint}" if hint else f"tool {name}"
+            return f"tool {name}: {hint}" if hint else f"tool {name}"
         sub = step.get("subagent_info") or unwrapped.get("subagent_info")
         if isinstance(sub, Mapping):
             s_name = str(sub.get("name") or sub.get("agent") or "subagent").strip()
@@ -253,7 +288,7 @@ class PrintDriver:
         if (
             unwrapped.get("text_delta")
             or step.get("text_delta")
-            or ev_type
+            or s_type
             in ("text_delta", "content_block_delta", "assistant", "agent_response")
         ):
             return "generating response..."
@@ -273,7 +308,12 @@ class PrintDriver:
         return str(stream.readline() or "")
 
     def _consumeStreamLines(
-        self, proc: Any, provider: str, t0: float, timeout_sec: float
+        self,
+        proc: Any,
+        provider: str,
+        t0: float,
+        timeout_sec: float,
+        cwd: Optional[Path] = None,
     ) -> Tuple[List[str], bool]:
         """Drain child stdout NDJSON lines while emitting progress and heartbeats."""
         lines: List[str] = []
@@ -286,7 +326,9 @@ class PrintDriver:
             if elapsed >= timeout_sec:
                 return lines, True
             if (now - last_beat) >= self._heartbeat_sec:
-                self._emitProgress(provider, elapsed, f"working... ({events_seen} events)")
+                self._emitProgress(
+                    provider, elapsed, f"working... ({events_seen} events)"
+                )
                 last_beat = now
             line = self._pollStdoutLine(proc.stdout, min(1.0, timeout_sec - elapsed))
             if line is None:
@@ -302,7 +344,7 @@ class PrintDriver:
                     obj = None
                 if isinstance(obj, Mapping):
                     events_seen += 1
-                    summary = self.formatStreamEvent(obj)
+                    summary = self.formatStreamEvent(obj, cwd=cwd)
                     if summary and summary != last_msg:
                         now_ev = self._clock_fn()
                         self._emitProgress(provider, now_ev - t0, summary)
@@ -338,7 +380,9 @@ class PrintDriver:
         err_thread = threading.Thread(target=_drainErr, daemon=True)
         err_thread.start()
         self._emitProgress(provider, 0.0, "starting headless stream...")
-        out_lines, timed_out = self._consumeStreamLines(proc, provider, t0, timeout_sec)
+        out_lines, timed_out = self._consumeStreamLines(
+            proc, provider, t0, timeout_sec, cwd=cwd
+        )
         if timed_out and proc.poll() is None:
             proc.kill()
         rc = proc.wait()
@@ -348,7 +392,9 @@ class PrintDriver:
             msg = f"Command timed out after {timeout_sec}s"
             stderr_txt = f"{stderr_txt}\n{msg}".strip()
             rc = 124
-        return subprocess.CompletedProcess(list(cmd), int(rc), "".join(out_lines), stderr_txt)
+        return subprocess.CompletedProcess(
+            list(cmd), int(rc), "".join(out_lines), stderr_txt
+        )
 
     @classmethod
     def _isTerminalEvent(cls, obj: Any) -> bool:
@@ -445,7 +491,7 @@ class PrintDriver:
     def _withParentWorkspaceDir(
         norm: Mapping[str, Any], cwd_path: Path
     ) -> Dict[str, Any]:
-        """Grant parent PROJECTS_ROOT read access when ../.Makefile.inherit exists."""
+        """Grant parent Makefile and symlinked core read access under Seatbelt."""
         updated = dict(norm)
         if updated.get("provider") not in ("agy", "claude"):
             return updated
@@ -459,8 +505,14 @@ class PrintDriver:
             resolved_set.add(
                 str(cand.resolve() if cand.is_absolute() else (cwd_path / cand).resolve())
             )
-        if str(parent_dir) not in resolved_set:
-            updated["add_dirs"] = [*existing, str(parent_dir)]
+        extras = [parent_dir]
+        if (parent_dir / "core").exists():
+            extras.append((parent_dir / "core").resolve())
+        for extra_dir in extras:
+            if str(extra_dir) not in resolved_set:
+                existing.append(str(extra_dir))
+                resolved_set.add(str(extra_dir))
+        updated["add_dirs"] = existing
         return updated
 
     def run(self, request: Mapping[str, Any]) -> Dict[str, Any]:

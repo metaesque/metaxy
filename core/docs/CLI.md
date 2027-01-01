@@ -81,16 +81,18 @@ Auto-generated Zero-CWD CLI and Make target index for core.
 
 ### core/bin/install_workspace_env.py
 
-- **Summary:** Zero-CWD CLI to install or verify metaclaw_workspace.pth and PATH binaries.
+- **Summary:** Zero-CWD CLI to install or verify metaxy_workspace.pth, .venv, and CLIs.
 - **Invoke:** python3 core/bin/install_workspace_env.py
 - **Options:**
-  - --install - Write metaclaw_workspace.pth and install isolated CLI wrappers.
-  - --check - Verify metaclaw_workspace.pth and isolated CLI wrappers without writes.
+  - --install - Ensure .venv, sync requirements, write .pth, wrappers, and overlays.
+  - --check - Verify .pth, wrappers, requirements.stamp, Node = 22, and overlays.
   - --dispatch BINARY - Dispatch named CLI wrapper BINARY with trailing arguments.
   - --projects-root - Explicit PROJECTS_ROOT directory override.
   - --venv - Explicit Python virtualenv root directory override.
   - --require-venv - Fail closed when no active Python virtualenv is detected.
   - --no-root-bin - Skip installing or checking wrappers under PROJECTS_ROOT/bin.
+  - --no-sync - Skip .venv creation/requirements sync on --install or stamp check on --check.
+  - --no-node-check - Skip Node = 22 and stray node_modules verification on --check.
   - --json - Emit machine-readable JSON status output.
   - dispatch_args - Arguments forwarded when --dispatch BINARY is specified.
 

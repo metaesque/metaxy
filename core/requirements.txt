@@ -1,0 +1,2 @@
+# Core library runtime dependencies
+pypdf>=4.0

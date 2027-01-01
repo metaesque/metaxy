@@ -28,6 +28,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 node_modules/
+/.venv/
+/.node-version-check
 
 # Regenerable Bundles, Packs, Named CLI Shims, & Scratch Exports
 *_bundle.txt

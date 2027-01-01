@@ -1,9 +1,13 @@
 """Zero-CWD workspace root anchor, project discovery, and root policy helpers."""
 
+"""Zero-CWD workspace root anchor, project discovery, and root policy helpers."""
+
 import json
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Tuple
+
+from .LocalOverlayResolver import LocalOverlayResolver
 
 
 class BaseWorkspacePaths:
@@ -106,6 +110,9 @@ class BaseWorkspacePaths:
         environ: Optional[Mapping[str, str]] = None,
     ) -> None:
         """Resolve PROJECTS_ROOT and project_root via anchor, env, or explicit root."""
+        self._environ: Optional[Dict[str, str]] = (
+            dict(environ) if environ is not None else None
+        )
         self.projects_root: Path = self.resolveWorkspaceRoot(
             anchor_file=anchor_file,
             projects_root=projects_root,
@@ -347,10 +354,23 @@ class BaseWorkspacePaths:
         """Return <project>/data engine directory."""
         return self.project_root / "data"
 
-    def localConfigDir(self, rel: str = "") -> Path:
+    def localConfigDir(
+        self, rel: str = "", require_overlay: bool = False
+    ) -> Path:
         """Return workspace config/local directory or contained child path."""
-        base = (self.projects_root / "config" / "local").resolve()
         clean = str(rel or "").strip().lstrip("/")
+        if require_overlay:
+            rel_full = f"config/local/{clean}" if clean else "config/local"
+            cand, _root, err = LocalOverlayResolver.resolveAllowedTarget(
+                self.projects_root,
+                rel_full,
+                environ=self._environ,
+                allow_dir_root=not bool(clean),
+            )
+            if err is not None or cand is None:
+                raise ValueError(err or f"Path escapes config/local: {rel!r}")
+            return cand
+        base = (self.projects_root / "config" / "local").resolve()
         if not clean:
             return base
         resolved = self.resolveContainedPath(base, clean)
@@ -359,14 +379,30 @@ class BaseWorkspacePaths:
         return resolved
 
     def localDataDir(
-        self, rel: str = "", project_name: Optional[str] = None
+        self,
+        rel: str = "",
+        project_name: Optional[str] = None,
+        require_overlay: bool = False,
     ) -> Path:
         """Return project data/local directory or contained child path."""
         proj = str(project_name or self.project_name).strip()
         if not proj or "/" in proj or "\\" in proj or proj in (".", ".."):
             raise ValueError(f"Invalid project_name: {project_name!r}")
-        base = (self.projects_root / proj / "data" / "local").resolve()
         clean = str(rel or "").strip().lstrip("/")
+        if require_overlay:
+            rel_full = (
+                f"{proj}/data/local/{clean}" if clean else f"{proj}/data/local"
+            )
+            cand, _root, err = LocalOverlayResolver.resolveAllowedTarget(
+                self.projects_root,
+                rel_full,
+                environ=self._environ,
+                allow_dir_root=not bool(clean),
+            )
+            if err is not None or cand is None:
+                raise ValueError(err or f"Path escapes data/local: {rel!r}")
+            return cand
+        base = (self.projects_root / proj / "data" / "local").resolve()
         if not clean:
             return base
         resolved = self.resolveContainedPath(base, clean)
@@ -374,15 +410,21 @@ class BaseWorkspacePaths:
             raise ValueError(f"Path escapes data/local: {rel!r}")
         return resolved
 
+    def resolveOverlayRoot(self) -> Path:
+        """Resolve the private local overlay root for this workspace."""
+        return LocalOverlayResolver.resolveOverlayRoot(
+            self.projects_root, environ=self._environ
+        )
+
     local_config_dir = localConfigDir
     local_data_dir = localDataDir
 
     def formatRel(self, path: Path) -> str:
-        """Format path relative to projects_root when contained inside it."""
-        try:
-            return Path(path).resolve().relative_to(self.projects_root).as_posix()
-        except ValueError:
-            return str(path)
+        """Format path relative to projects_root or active local overlay."""
+        rel = LocalOverlayResolver.formatRel(
+            self.projects_root, path, environ=self._environ
+        )
+        return rel if rel is not None else str(path)
 
     @staticmethod
     def resolveContainedPath(base_root: Path, rel_str: str) -> Optional[Path]:

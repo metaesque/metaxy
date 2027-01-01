@@ -16,12 +16,15 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - renderConduitTable(rows,details=False): Delegate TextTable rendering to hardware.ConduitAuditor
 - buildParser(): Build zero-CWD CLI parser for farm cable, switch, WAN, and SSD audits
 - main(argv=None): Execute local or cluster-wide conduit audit via hardware.ConduitAuditor
+### agent/bin/bootstrap_farm_env.py (84L) - Zero-CWD transactional farm uv, ~/.bashrc, and venv bootstrap CLI
+- buildParser(): Build zero-CWD argument parser for transactional farm env bootstrap
+- main(argv=None): Execute dry-run or apply transactional bootstrap across farm nodes
 ### agent/bin/browser.py (177L)
 - is_browser_running(): Return True when the local Playwright CDP debugging port responds
 - kill_browser_on_port(port): Forcefully kill any zombie listener holding the CDP debugging port
 - get_system_chrome(): Locate an installed Chrome/Chromium/Edge/Brave binary if available
 - main(): Open or close the controlled documentation popup browser over CDP
-### agent/bin/cluster_exec.py (106L) - Zero-CWD CLI to execute a Make target across all configured cluster nodes
+### agent/bin/cluster_exec.py (108L) - Zero-CWD CLI to execute a Make target across all configured cluster nodes
 - isDumbTerminal(environ=None): Return True inside Emacs subshells, TRAMP pipes, or TERM=dumb
 - buildParser(): Build zero-CWD argument parser for distributed Make target execution
 - main(argv=None): Run requested Make target locally and over SSH across profile.json nodes
@@ -44,8 +47,10 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - buildParser(): Build zero-CWD CLI parser for Markdown AST and HTML compilation
 - resolveInputPath(raw_input,agent_root): Resolve input Markdown path directly or relative to agent_root
 - main(argv=None): Compile taxonomy Markdown catalogs or render one file to HTML
-### agent/bin/create_modelfile.py (81L)
-- main()
+### agent/bin/create_modelfile.py (149L) - Zero-CWD CLI to build and register custom Ollama Modelfile wrappers
+- buildParser(): Build zero-CWD argument parser for custom Ollama Modelfile creation
+- buildModelfile(args): Assemble Ollama Modelfile text from parsed CLI options
+- main(argv=None): Generate an ephemeral Modelfile in temp storage and invoke ollama create
 ### agent/bin/customize.py (144L) - Zero-CWD interactive CLI to customize routing strategy and host paths
 - promptRoutingStrategy(profile,input_fn=input): Prompt operator for OpenClaw prompt routing strategy and granularity
 - promptHostPaths(agent_root,input_fn=input): Prompt operator for persistent workspace and METACLAW_CONFIG paths
@@ -84,23 +89,27 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - main(): CLI entrypoint returning POSIX exit status
 ### agent/bin/node_setup.py (60L) - Zero-CWD local node hardware profile matcher and ClawDisk mesh launcher
 - main(argv=None): Match current host in HardwareRegistry and run ClawDisk when applicable
-### agent/bin/openclaw_releases.py (241L)
-- clean_bullet_text(text): Strips verbose GitHub PR attribution links and commit hashes to minimize
-- is_relevant_change(item): Determines if a standard changelog bullet affects MetaClaw's core architecture
-- extract_sections_from_markdown(body_md,seen_bullets,breaking_only=False): Parses raw GitHub release Markdown body to extract Breaking and Changes bullets,
-- is_official_stable_release(rel): Returns True only if the release is an official stable release matching
-- main()
-### agent/bin/openclaw_test.py (169L) - Zero-CWD OpenClaw Gateway routing tester backed by HostPaths and SecretStore
-- loadLocalEnv(agent_root): Populate environment defaults from SecretStore and evacuated state .env
+### agent/bin/openclaw_releases.py (294L) - Zero-CWD OpenClaw GitHub releases analyzer writing into state/agent
+- cleanBulletText(text): Strip GitHub PR attribution links and commit hashes from a bullet
+- isRelevantChange(item): Return True when a changelog bullet affects MetaClaw architecture
+- extractSections(body_md,seen_bullets,breaking_only=False): Extract deduplicated Breaking and Changes bullets from release Markdown
+- isOfficialStableRelease(rel): Return True only for official stable vYYYY.M.D releases
+- buildParser(): Build zero-CWD CLI parser for OpenClaw GitHub release extraction
+- fetchReleases(term,until,include_betas,breaking_only,headers): Paginate GitHub releases API and return filtered release blocks
+- renderReleasesMarkdown(blocks): Render collected OpenClaw release blocks into Markdown text
+- main(argv=None): Fetch OpenClaw GitHub releases and write Markdown under state/agent
+### agent/bin/openclaw_test.py (176L) - Zero-CWD OpenClaw Gateway routing tester backed by HostPaths and SecretStore
+- loadLocalEnv(agent_root): Populate gateway defaults from SecretStore and evacuated state .env
 - resolveTestPrompt(agent_root,agent_arg,prompt_type): Resolve agent-specific YAML test prompt from METACLAW_WORKSPACE
 - buildParser(): Build zero-CWD CLI argument parser for openclaw_test.py
 - main(argv=None): Send one test completion request to OpenClaw Gateway and print route
 ### agent/bin/orchestrate.py (58L) - Zero-CWD CLI entrypoint for Meta(Agent) node service orchestration
 - buildParser(): Build zero-CWD CLI argument parser for orchestrate.py
 - main(argv=None): Run NodeOrchestrator reconciliation against profile.json
-### agent/bin/parse_prompts_gem.py (132L) - Zero-CWD viewer for OpenClaw Gateway per-agent JSONL session transcripts
+### agent/bin/parse_prompts_gem.py (178L) - Zero-CWD viewer for OpenClaw Gateway per-agent JSONL session transcripts
 - buildParser(): Build zero-CWD argument parser for OpenClaw session transcript viewing
 - formatTimestamp(ts_str): Convert ISO-8601 UTC timestamp strings into concise YYYY-MM-DD HH:MM:SS
+- resolveSessionDir(agent_name,agent_root,state_dir=None): Resolve OpenClaw session directory under state/agent with legacy fallback
 - main(argv=None): Locate OpenClaw session JSONL logs for agent_name and print transcripts
 ### agent/bin/postgres_analysis.py (194L) - Zero-CWD LiteLLM PostgreSQL spend-log query and summary CLI
 - buildParser(): Build zero-CWD argument parser for LiteLLM PostgreSQL spend analysis
@@ -109,10 +118,10 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - buildParser(): Build zero-CWD argument parser for SSD directory tree size profiling
 - buildTree(cluster_path,min_mb=250): Aggregate and print directory sizes >= min_mb across each SSD section
 - main(argv=None): Parse CLI arguments and print rolled-up SSD directory trees
-### agent/bin/pull_sync.py (73L) - Zero-CWD cluster Git fast-forward, config rsync, and SHA parity CLI
+### agent/bin/pull_sync.py (94L) - Zero-CWD cluster Git fast-forward, config rsync, and SHA parity CLI
 - buildParser(): Build zero-CWD argument parser for distributed pull synchronization
 - main(argv=None): Execute distributed cluster Git pull, config rsync, and SHA parity gate
-### agent/bin/sync_cluster.py (134L) - Zero-CWD CLI synchronizing state/agent/profile.json across cluster nodes
+### agent/bin/sync_cluster.py (140L) - Zero-CWD CLI synchronizing state/agent/profile.json across cluster nodes
 - getLocalIp(): Return primary outbound IPv4 address or 127.0.0.1 fallback
 - buildParser(): Build zero-CWD CLI argument parser for sync_cluster.py
 - main(argv=None): Rsync evacuated profile.json to ~/state/agent/ across remote nodes
@@ -143,42 +152,54 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runHarness(argv): Execute magent harness doctor, list, run, or runcmp subcommands
 - dispatchScript(subcommand,forwarded): Execute a sibling agent/bin script via subprocess without sys.argv drift
 - run(argv=None): Parse argv, dispatch requested magent subcommand, and return exit code
-### core/ClusterRepoPlan.py (277L) - Resolves multi-repo cluster sync targets and accept-new SSH commands
+### core/ClusterRepoPlan.py (412L) - Resolves multi-repo cluster sync targets and accept-new SSH commands
 - __init__(agent_root=None,environ=None): Bind agent root and environment mapping for repo plan resolution
 - loadRepoSpecs(): Load sibling repo definitions from PROJECTS_ROOT/config/repos.json
-- repoIds(include_workspace=True): Return ordered repository labels starting with optional workspace
+- repoIds(include_workspace=True,include_local=True): Return ordered repository labels with optional workspace and local
 - sshBaseCmd(user,ip_addr,ssh_key=None): Build non-interactive OpenSSH argv using accept-new host key check
 - rsyncSshCmd(ssh_key=None): Build quoted OpenSSH transport string for rsync -e
 - buildRsyncCmd(local_cfg,user,ip_addr,ssh_key=None): Build rsync argv syncing local METACLAW_CONFIG to a remote host
-- localSpecs(): Resolve deduplicated local (label, Path) tuples for all repos
-- remoteSpecs(): Build remote POSIX shell REPO_DIR assignments for all repos
+- localSpecs(include_local=True): Resolve deduplicated local (label, Path) tuples for all repos
+- remoteSpecs(include_local=True): Build remote POSIX shell REPO_DIR assignments for all repos
 - buildGitProbeCmd(label,dir_expr,mode='status',force_hard=False,dry_run=False,fetch_remote=False): Build POSIX sh subshell inspecting or fast-forwarding one worktree
-- buildLocalScript(mode='status',force_hard=False,dry_run=False,fetch_remote=False,probe_builder=None): Build combined local probe/sync shell script across all repos
-- buildRemoteScript(mode='status',force_hard=False,dry_run=False,fetch_remote=False,probe_builder=None): Build combined remote probe/sync shell script across all repos
-### core/ClusterSyncer.py (536L) - Synchronizes cluster Git worktrees and verifies cross-node SHA parity
+- buildLocalOverlayCmd(dir_expr,mode='status',force_hard=False,dry_run=False,fetch_remote=False,local_url=None,sparse_dirs=DEFAULT_SPARSE_DIRS): Build POSIX sh subshell cloning (sparse) or syncing the local overlay
+- buildLocalScript(mode='status',force_hard=False,dry_run=False,fetch_remote=False,probe_builder=None,include_local=True,local_url=None,sparse_dirs=DEFAULT_SPARSE_DIRS): Build combined local probe/sync shell script across all repos
+- buildRemoteScript(mode='status',force_hard=False,dry_run=False,fetch_remote=False,probe_builder=None,include_local=True,local_url=None,sparse_dirs=DEFAULT_SPARSE_DIRS): Build combined remote probe/sync shell script across all repos
+### core/ClusterSyncer.py (573L) - Synchronizes cluster Git worktrees and verifies cross-node SHA parity
 - __init__(agent_root=None,hostname=None,home_dir=None,environ=None,runner=None,stream=None,repo_plan=None): Bind agent root, host identity, output stream, and subprocess seam
 - resolveSshKey(): Return optional deployment SSH private key path when present on disk
 - loadProfile(profile_path=None): Read and validate cluster profile dictionary from state or legacy
 - buildGitProbeCmd(label,dir_expr,mode='status',force_hard=False,dry_run=False,fetch_remote=False): Build POSIX sh subshell inspecting or fast-forwarding one worktree
 - parseProbeOutput(node_name,stdout_text): Parse MXY_SYNC structured telemetry lines from node shell stdout
-- probeNodeRepos(node,mode='status',ssh_key=None,local_cfg=None,force_hard=False,dry_run=False,fetch_remote=False,verbose=False): Execute Git status or fast-forward pull across one local or remote node
+- probeNodeRepos(node,mode='status',ssh_key=None,local_cfg=None,force_hard=False,dry_run=False,fetch_remote=False,verbose=False,include_local=True,local_url=None,sparse_dirs=ClusterRepoPlan.DEFAULT_SPARSE_DIRS): Execute Git status or fast-forward pull across one local or remote node
 - checkShaParity(node_results,mode='status',repo_order=None): Evaluate cross-cluster HEAD SHA parity, SSH health, and pull outcomes
 - renderSummaryTable(parity,title='Meta(Agent) Cluster Git Parity'): Render aligned 80-column TextTable summarizing cluster repository parity
-- syncCluster(profile_path=None,force_hard=False,dry_run=False,skip_config=False,verbose=False): Fast-forward cluster Git worktrees, rsync config, and enforce SHA parity
-- statusCluster(profile_path=None,fetch_remote=False,show_services=False,verbose=False): Verify cross-node Git SHA parity and optionally run service diagnostics
+- syncCluster(profile_path=None,force_hard=False,dry_run=False,skip_config=False,verbose=False,local_url=None,sparse_dirs=ClusterRepoPlan.DEFAULT_SPARSE_DIRS,skip_local=False): Fast-forward cluster Git worktrees, rsync config, and enforce SHA parity
+- statusCluster(profile_path=None,fetch_remote=False,show_services=False,verbose=False,skip_local=False): Verify cross-node Git SHA parity and optionally run service diagnostics
 ### core/EnvInstantiator.py (304L) - Renders .env files from .env.template and isolated 0600 secrets
 - __init__(agent_root=None,secret_store=None,environ=None,input_fn=None,keep_legacy_json=False): Bind agent root, SecretStore, environment mapping, and prompt seam
 - generatePassword(length=24,prefix=''): Generate cryptographic alphanumeric token with optional prefix
 - resolveEnvPath(target_dir=None): Return evacuated state/agent dotenv path for target_dir
 - instantiateDir(target_dir=None,teardown=False,verbose=False,interactive=None): Render or tear down state/agent dotenv from target_dir/.env.template
 - instantiateAll(teardown=False,verbose=False,interactive=None): Instantiate or tear down root and active service .env files
-### core/HostPaths.py (318L) - Resolves zero-CWD MetaClaw umbrella, workspace, config, and state paths
+### core/FarmEnvBootstrapper.py (417L) - Bootstraps uv, ~/.bashrc METAXY_ROOT init, and venvs across farm nodes
+- __init__(agent_root=None,hostname=None,home_dir=None,environ=None,runner=None,stream=None): Bind agent root, host identity, output stream, and subprocess seam
+- resolveSshKey(): Return optional deployment SSH private key path when present on disk
+- loadProfile(profile_path=None): Read and validate cluster profile dictionary from state or legacy
+- filterNodes(nodes,selected=None): Filter cluster nodes by optional case-insensitive short hostname
+- buildRemoteScript(node_name,apply=False,metaxy_root_expr=None): Build self-contained POSIX sh bootstrap script emitting MXY_BOOT
+- parseTelemetry(node_name,stdout_text): Parse trailing MXY_BOOT telemetry record from remote shell stdout
+- bootstrapNode(node,apply=False,ssh_key=None,metaxy_root_expr=None,verbose=False): Execute dry-run audit or transactional bootstrap on one cluster node
+- renderSummaryTable(report,title='Meta(Agent) Farm Environment Bootstrap'): Render aligned 80-column TextTable summarizing bootstrap outcomes
+- bootstrapCluster(profile_path=None,apply=False,nodes_filter=None,metaxy_root_expr=None,verbose=False): Run dry-run audit or transactional bootstrap across cluster nodes
+### core/HostPaths.py (376L) - Resolves zero-CWD MetaClaw umbrella, workspace, config, and state paths
 - isNestedInProjects(agent_root): Return True when agent_root sits under workspace/src/projects/<slug>
 - inferAgentRoot(anchor_file=None,environ=None): Resolve the agent repository root from anchor_file, env, or module
 - resolveParentDir(agent_root=None,environ=None): Resolve METACLAW_PARENT directory across legacy and nested layouts
 - resolveProjectsDir(agent_root=None,environ=None): Resolve PROJECTS_ROOT containing metaxy core and sibling repositories
 - resolveWorkspace(agent_root=None,environ=None): Resolve METACLAW_WORKSPACE directory without symlink parent drift
 - resolveConfigDir(agent_root=None,environ=None): Resolve METACLAW_CONFIG directory preferring local overlays over config
+- resolveLocalOverlayDir(agent_root=None,environ=None): Resolve private local overlay repo preferring METAXY_ROOT/local
 - resolveExternalDir(agent_root=None,environ=None): Resolve EXTERNAL_DRIVE_PATH storage directory under METACLAW_PARENT
 - resolveSecretsDir(home_dir=None,environ=None): Resolve isolated 0700 host secrets directory outside workspace mounts
 - resolveStateDir(agent_root=None,environ=None): Resolve mutable runtime state directory outside git worktrees
@@ -186,6 +207,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resolveTargetStateDir(target_dir=None,agent_root=None,environ=None): Map agent root or provider directory to its state/agent mirror path
 - resolveProfilePath(agent_root=None,profile_path=None,environ=None): Resolve cluster profile.json in state/agent with legacy fallback
 - resolveAutoPwd(target_dir,explicit_default=None,agent_root=None,environ=None): Resolve AUTO_PWD template placeholders relative to parent or service dir
+- resolveTsdbUrl(agent_root=None,environ=None): Resolve VictoriaMetrics base URL from env or state dotenv files
 ### core/NodeOrchestrator.py (440L) - Reconciles node service symlinks, provider secrets, and cluster DNS
 - __init__(agent_root=None,secret_store=None,instantiator=None,hostname=None,environ=None,teardown_runner=None,cpuinfo_path='/proc/cpuinfo',seeder=None): Bind agent root, SecretStore, EnvInstantiator, and RunnerEnvSeeder
 - tierWeight(raw_tier): Translate numeric or string cluster tier into integer weight
@@ -286,7 +308,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - async sweepSubnet(subnet_prefix='10.0.0.'): Run bounded concurrent /24 unicast discovery for Kasa power strips
 - async discoverStrips(devices): Resolve Kasa strips via ARP cache, static IP, broadcast, and sweep
 - async exportMetrics(): Poll Kasa HS300 strips on control plane and emit Influx power lines
-### services/GatewayConfigPatcher.py (551L) - Patches OpenClaw state config, evacuated plugins, and agent scratch
+### services/GatewayConfigPatcher.py (606L) - Patches OpenClaw state config, evacuated plugins, and agent scratch
 - __init__(agent_root=None,secret_store=None,environ=None,tailscale_runner=None): Bind agent root, SecretStore, environment, and subprocess seam
 - resolveAgentTools(raw_tools,enabled_plugins=('searxng')): Map YAML tools to callable OpenClaw IDs or minimal profile
 - resolveGatewayToken(settings): Validate dedicated OPENCLAW_GATEWAY_TOKEN or raise ValueError
@@ -339,6 +361,20 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - status(): Return operational status string across Docker or bare-metal runners
 - isRunning(): Return True when the underlying container or process is running
 - logs(tail=50): Retrieve the trailing N log lines from Docker or bare-metal log file
+### services/VllmPuller.py (613L) - Stages vLLM Docker images and Hugging Face shards with peer sync
+- __init__(agent_root=None,environ=None,stream=None): Initialize puller anchored to agent_root with optional env/stream
+- formatBytes(num_bytes): Format a raw byte count into human-readable KB, MB, or GB units
+- formatEta(seconds): Format remaining seconds into compact h/m/s ETA notation
+- parseImageRef(image_ref): Split a Docker image reference into repository and tag components
+- loadConfig(): Merge process env, state/agent dotenvs, and vLLM SecretStore
+- formatShellEnv(cfg): Emit POSIX sh export statements with shell-quoted values
+- parseDockerEvent(evt,layers,now): Update per-layer byte state from a Docker JSON event
+- pullDockerImage(image_ref,sock_path='/var/run/docker.sock',log_interval=3.0): Pull image_ref via Docker socket API with per-layer throughput logs
+- discoverPeerRoots(cluster_root=Path('/mnt/cluster')): Discover peer hub_local shard roots under /mnt/cluster/ext first
+- copyFromPeerCache(repo_id,dest_dir,peer_roots,log_interval=2.0): Mirror a completed peer snapshot over ClawDisk with MB/s logs
+- fetchHfManifest(repo_id,token=''): Fetch commit SHA and per-file byte sizes from Hugging Face Hub API
+- pullHfModel(repo_id,hf_root,token='',peer_roots=None,log_interval=3.0): Stage repo_id under hf_root/hub_local via local, peer, or WAN
+- stageAll(image_only=False,models_only=False,interval=3.0): Stage configured vLLM container image and Hugging Face shards
 ### taxonomy/ClusterPlanner.py (299L) - Reconciles cluster node planes and assigns matrix or fallback providers
 - __init__(catalog=None,agent_root=None,environ=None): Bind ServiceCatalog instance used for plane and matrix lookups
 - isSparkGb10(hw): Return True when node hardware identifies an NVIDIA GB10/Blackwell host
@@ -1185,7 +1221,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - formatReport(report): Formats a concise human-readable summary of a DomCanary audit report
 - main(argv=process.argv.slice(2),io={out: process.stdout,err: process.stderr}): Executes the dom_audit CLI and returns POSIX exit code 0 or 1
 ## 2. Python (chatx/lib/python/mxy/chatx/)
-### server/BridgeHandler.py (747L) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows
+### server/BridgeHandler.py (727L) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows
 - checkRequestAuth(headers,require_client=False): Validate Origin CORS header and optional ChelaX/Hodo client header
 - buildStatusPayload(paths,runner,todo_hook): Build lightweight lock-free GET /status response payload
 - listWorkspaceFiles(paths,limit=500): List safe workspace text files without touching secrets or build dirs
@@ -1247,7 +1283,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - renderServiceArtifact(): Render native macOS launchd plist, Linux systemd unit, or Win batch
 - installService(activate=True): Install user-scope OS auto-start service artifact and optionally activate
 - uninstallService(deactivate=True): Deactivate and remove user-scope OS auto-start service artifact
-### server/TodoPluginHook.py (385L) - Lazily detects optional mxy.tasks and dispatches [TODO] blocks and routes
+### server/TodoPluginHook.py (462L) - Lazily detects optional mxy.tasks and dispatches [TODO] blocks and routes
 - __init__(paths,domain_project='hcip',module_loader=None): Bind WorkspacePaths, default domain slug, and optional import seam
 - isAvailable(): Return True when optional sibling mxy.tasks bridge plugin is importable
 - loadTodoHandlerClass(): Return HodoBridgeHandler class from optional mxy.tasks, else None
@@ -1258,7 +1294,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - extractIngestOpts(body): Extract tri-state quarantine and provenance options for mxy.tasks
 - dispatchCaptureBlocks(raw_text,source_label='chelax-server',extra_opts=None,force_dispatch=False): Dispatch todo/MEM/quarantine capture text to mxy.tasks if installed
 - dispatchExtendedGet(route,query_params=None): Delegate supported extended GET routes to mxy.tasks when installed
-- dispatchExtendedPost(route,body): Delegate supported extended POST routes to mxy.tasks when installed
+- dispatchExtendedPost(route,body,headers=None): Delegate supported extended POST routes to mxy.tasks when installed
 ### server/WorkspacePaths.py (143L) - Normalizes PurePosixPath inputs to native Paths contained in workspace root
 - __init__(projects_root=None,scope_id=None): Anchor workspace root via __file__ or explicit override
 - sanitizeScopeId(raw_scope): Normalize a session or tab scope ID into a safe shard folder name
@@ -2850,11 +2886,11 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - buildParser(): Build zero-CWD CLI parser for mail_credentials.json management
 - runCli(argv=None,stdin=None,stdout=None,stderr=None,environ=None,getpass_fn=None,imap_factory=None): Execute mail credentials CLI and return a POSIX exit code
 - main(): Invoke runCli with process arguments
-### core/bin/install_workspace_env.py (159L) - Zero-CWD CLI to install or verify metaclaw_workspace.pth and PATH binaries
+### core/bin/install_workspace_env.py (207L) - Zero-CWD CLI to install or verify metaxy_workspace.pth, .venv, and CLIs
 - buildParser(): Build zero-CWD argument parser with backtick-free help descriptions
 - formatReport(mode,payload): Format human-readable single-screen summary for install or check runs
-- main(argv=None): Execute install, check, or dispatch workflow for MetaClaw CLI environment
-### core/bin/mxy_repos.py (319L) - Zero-CWD CLI for split repository manifests, Git status, and OPSEC leak audits
+- main(argv=None): Execute install, check, or dispatch workflow for Metaxy CLI environment
+### core/bin/mxy_repos.py (324L) - Zero-CWD CLI for split repository manifests, Git status, and OPSEC leak audits
 - buildParser(): Build CLI parser for list, status, register, unregister, verify, and audit
 - runCli(argv=None): Parse argv, execute requested subcommand, and return POSIX exit code
 - main(): CLI entrypoint raising SystemExit with runCli return status
@@ -2921,7 +2957,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - detectProviders(which_fn=None,farm_config=None): Probe host binaries and farm config offline and return readiness rows
 - normalizeRequest(payload): Validate and normalize a vendor-neutral harness task request dict
 - buildResult(provider,transport,ok,output='',exit_code=0,duration_ms=0,parsed_json=None,stderr='',error='',verification=None,meta=None): Construct canonical JSON-serializable execution result payload
-### harness/LocalFarmDriver.py (572L) - Executes tasks against local litellm-proxy via Agent SDK or OpenAI HTTP
+### harness/LocalFarmDriver.py (694L) - Executes tasks against local litellm-proxy via Agent SDK or OpenAI HTTP
 - __init__(endpoint=None,api_key=None,default_model=DEFAULT_MODEL,sdk_loader=None,http_opener=None,clock_fn=None,progress_fn=None,relay_factory=None,heartbeat_sec=15.0): Bind endpoint, secret key, and injectable SDK, HTTP, and relay seams
 - isSdkAvailable(): Return True when google.antigravity LocalOpenAIAgentConfig loads
 - describe(): Return secret-free readiness metadata for HarnessSpec detection
@@ -2935,10 +2971,10 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - checkWorkspaceVerifiers(rel_paths): Run discovered OrwStyle and OoGranularity verifiers on changed files
 - runAffectedTests(rel_paths,projects=None): Run scoped tasks/bin/run_tests.py --affected --no-log via cmd_runner
 - verifyAll(rel_paths,run_tests=True,projects=None): Run syntax, optional workspace verifiers, and optional scoped tests
-### harness/PrintDriver.py (518L) - Invokes agy, gemini, claude, and codex exec --json in single-turn mode
+### harness/PrintDriver.py (570L) - Invokes agy, gemini, claude, and codex exec --json in single-turn mode
 - __init__(cmd_runner=None,which_fn=None,clock_fn=None,popen_fn=None,progress_fn=None,heartbeat_sec=15.0): Bind injectable subprocess, streaming, lookup, and clock seams
 - buildCommand(request,binary_path=None): Construct provider-accurate headless print argv without vendor drift
-- formatStreamEvent(event): Summarize one stream-json NDJSON event into a concise progress line
+- formatStreamEvent(event,cwd=None): Summarize one stream-json NDJSON event into a concise progress line
 - parseJsonOutput(stdout_text): Parse single JSON or NDJSON stdout into (parsed_obj, extracted_text)
 - run(request): Execute one headless JSON or stream-json print task and return result
 ### ledger/ByteWatermark.py (222L) - Tracks per-file byte offsets atomically with rotation detection
@@ -3362,7 +3398,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - inspectLine(rel_path,line_no,line): Validate inline backtick spans on a single non-fence Markdown line
 - inspectMarkdown(rel_path,content): Validate Option B inline backtick rules and <=3% density on Markdown
 - formatErrors(rel_path,content): Format Mode B ingest error strings for disallowed inline backticks
-### workspace/BaseWorkspacePaths.py (416L) - Shared zero-CWD workspace path utilities across MetaClaw projects
+### workspace/BaseWorkspacePaths.py (458L) - Shared zero-CWD workspace path utilities across MetaClaw projects
 - __init__(anchor_file=None,projects_root=None,project_name=None,environ=None): Resolve PROJECTS_ROOT and project_root via anchor, env, or explicit root
 - inferProjectsRoot(anchor_file): Walk upward from anchor_file inside <proj>/{bin,lib,tests} to root
 - resolveWorkspaceRoot(anchor_file=None,projects_root=None,environ=None): Resolve PROJECTS_ROOT honoring explicit root, in-tree anchor, and env
@@ -3373,17 +3409,30 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - rootGovernanceFiles(projects_root=None): Return ordered root governance and build filenames for inventories
 - rootCatalogFiles(category=None,projects_root=None): Return ordered (filename, category) pairs for root catalog entries
 - engineDataDir(): Return <project>/data engine directory
-- localConfigDir(rel=''): Return workspace config/local directory or contained child path
-- localDataDir(rel='',project_name=None): Return project data/local directory or contained child path
-- formatRel(path): Format path relative to projects_root when contained inside it
+- localConfigDir(rel='',require_overlay=False): Return workspace config/local directory or contained child path
+- localDataDir(rel='',project_name=None,require_overlay=False): Return project data/local directory or contained child path
+- resolveOverlayRoot(): Resolve the private local overlay root for this workspace
+- formatRel(path): Format path relative to projects_root or active local overlay
 - resolveContainedPath(base_root,rel_str): Resolve rel_str inside base_root; return None on empty or escape
-### workspace/CliWrapperCatalog.py (293L) - Defines metaxy_workspace.pth constants, 19 CLI wrappers, and targets
+### workspace/CliWrapperCatalog.py (295L) - Defines metaxy_workspace.pth constants, 19 CLI wrappers, and targets
 - primaryTarget(binary_name): Return primary relative entrypoint for binary_name, or None
 - subcommandTargets(binary_name): Return subcommand-to-script mapping for binary_name
 - prependArgs(binary_name,subcommand): Return prepended CLI arguments for (binary_name, subcommand)
 - projectDirForSuite(binary_name): Resolve underlying project directory slug for a suite CLI
 - allPrunableNames(): Return union of active and retired CLI wrapper names for pruning
 - isGeneratedWrapper(candidate): Return True only when candidate carries a generated wrapper marker
+### workspace/DependencyHygieneVerifier.py (455L) - Verifies AST imports against requirements.txt, Node >= 22, and node_modules
+- __init__(projects_root=None,dist_map_fn=None,which_fn=None,run_cmd=None,min_node_major=MIN_NODE_MAJOR,allowed_cross_imports=None): Bind workspace root and injectable metadata, lookup, and runner seams
+- normalizeDistName(raw_name): Normalize a Python distribution or package name per PEP 503
+- parseRequirements(req_path): Parse normalized distribution names from a requirements.txt file
+- inspectPythonFile(project_name,file_path,declared_dists,pkg_dists): Inspect one Python file in <project>/{lib,bin} for undeclared imports
+- verifyProject(project_name,only_files=None): Verify AST imports across <project>/{lib,bin} Python modules
+- checkNodeVersion(): Verify .node-version and active node --version are >= min_node_major
+- findStrayNodeModules(): Return sorted relative paths of any stray node_modules directories
+- verifyWorkspace(project_names=None,only_files=None,check_node=False): Run AST import hygiene and optional Node/node_modules checks
+- formatReport(result): Render a concise zero-backtick CLI report for dependency hygiene
+- buildParser(): Build zero-CWD CLI argument parser for DependencyHygieneVerifier
+- runCli(argv=None): Execute DependencyHygieneVerifier CLI and return POSIX exit code
 ### workspace/GeminiTokenCounter.py (458L) - Counts Gemini tokens via standalone Rust tokenizers.Tokenizer or byte estimates
 - __init__(projects_root=None,tokenizer_path=None,home_dir=None,environ=None,tokenizer_loader=None,http_post_fn=None): Bind candidate paths, lazy Rust tokenizer loader, and injectable REST seam
 - getDefault(projects_root=None,tokenizer_path=None,environ=None): Return thread-safe singleton counter (or custom override instance)
@@ -3396,6 +3445,17 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - countTokens(text,is_code=False): Return integer Gemini token count for text
 - countTurnParts(prompt_text='',thinking_text=None,response_text='',prefer_online=False,api_key=None,model=DEFAULT_REST_MODEL): Count prompt, thinking, response, and total tokens with provenance
 - countBatch(texts,is_code=False,prefer_online=False,api_key=None,model=DEFAULT_REST_MODEL): Count a sequence of texts and return per-item counts and total
+### workspace/LocalOverlayLinker.py (157L) - Wires config/local and <project>/data/local symlinks to overlay root
+- __init__(projects_root,overlay_root=None,environ=None): Bind workspace root, resolved overlay root, and optional env
+- discoverLinkSpecs(): Return (rel_link, link_path, target_dir) pairs matching overlay
+- installLinks(): Idempotently wire overlay symlinks without overwriting real dirs
+- checkLinks(): Verify overlay symlinks without mutating disk or real directories
+### workspace/LocalOverlayResolver.py (150L) - Resolves private local overlay roots and validates overlay symlinks
+- resolveOverlayRoot(projects_root,environ=None): Resolve overlay root via METAXY_ROOT, METACLAW_PARENT, or fallback
+- normalizeRelPath(raw_rel_path): Normalize a workspace-relative POSIX path or return None if unsafe
+- isOverlayRelPath(raw_rel_path,allow_dir_root=False): Return True for config/local/** or <project>/data/local/** paths
+- resolveAllowedTarget(projects_root,raw_rel_path,environ=None,overlay_root=None,allow_dir_root=False): Validate target inside projects_root or allowed overlay root
+- formatRel(projects_root,path,environ=None,overlay_root=None): Map a projects_root or active overlay path to relative POSIX form
 ### workspace/NamespaceCodemod.py (504L) - Plans, validates, applies, and rolls back wmc-to-mxy package renames
 - __init__(projects_root=None,old_ns=DEFAULT_OLD_NS,new_ns=DEFAULT_NEW_NS,extra_projects=()): Bind workspace root, source/target namespaces, and compiled regexes
 - discoverNamespaceMoves(): Discover sorted (old_rel, new_rel) package directory rename pairs
@@ -3483,13 +3543,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - auditRepo(identifier_or_entry,strict=False): Audit one public repository entry and return Tier A and Tier B findings
 - auditRepos(repo_ids=None,strict=False,present_only=True): Audit all or selected public repositories across the workspace
 - formatReport(result): Render a concise zero-backtick OPSEC audit summary
-### workspace/RepoManifest.py (436L) - Loads, merges, validates, and updates split public and local repo manifests
+### workspace/RepoManifest.py (474L) - Loads, merges, validates, and updates split public and local repo manifests
 - __init__(projects_root=None,public_path=None,local_path=None): Bind workspace root and public/local manifest file paths
 - loadPublic(): Load tracked public config/repos.json manifest
 - loadLocal(): Load gitignored private config/local/repos.json manifest if present
 - loadLeakPolicy(): Return merged local leak_policy rules and private repository slugs
+- resolveRepoDir(entry): Resolve existing workspace, symlinked, or overlay repo directory
 - isRepoPresent(entry): Return True when the repo directory or bundled core exists on disk
-- listRepos(visibility=None,present_only=False): Return merged public and local repo entries with optional filters
+- listRepos(visibility=None,present_only=False): Return public and local repo entries merged by repo id
 - getRepo(identifier): Resolve one repo by id, dir, target_dir, or root bundled dir
 - registerRepo(entry,local=None): Register or update a repo entry in public or local repos.json
 - unregisterRepo(identifier,local=None): Remove a repository entry matching identifier from public or local
@@ -3511,16 +3572,27 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - renderRootPolicyModule(): Render deterministic WorkspaceRootPolicy.js with SHA-256 header
 - syncTargets(only_projects=None,dry_run=False,prune_stale=False): Generate policy JS and sync upstream common JS modules into targets
 - checkTargets(only_projects=None,allow_pinned=True): Verify generated and vendored copies match headers and upstream
-### workspace/WorkspaceEnvInstaller.py (748L) - Installs metaclaw_workspace.pth and zero-CWD named CLI wrappers
-- __init__(projects_root=None,venv_root=None,default_venv=None,site_packages_dir=None,python_executable=None,environ=None,sys_prefix=None,sys_base_prefix=None,runner=None): Configure workspace root, virtualenv seams, and subprocess runner
+### workspace/VenvSyncEngine.py (363L) - Manages PROJECTS_ROOT/.venv creation, uv/pip sync, and SHA-256 stamps
+- __init__(projects_root=None,venv_root=None,prompt=DEFAULT_PROMPT,which_fn=None,run_cmd=None,python_executable=None,environ=None): Bind workspace root, target .venv, prompt, and injectable seams
+- venvPythonPath(): Return target Python executable path inside self.venv_root
+- lockPath(): Return path to compiled .venv/requirements.lock.txt
+- stampPath(): Return path to .venv/requirements.stamp SHA-256 digest file
+- discoverRequirements(): Discover sorted <project>/requirements.txt files across siblings
+- computeRequirementsSha256(req_files=None): Compute deterministic SHA-256 over discovered requirements.txt
+- ensureVenv(): Create PROJECTS_ROOT/.venv with '--prompt mxy' if absent
+- checkStamp(): Compare live requirements SHA-256 against .venv/requirements.stamp
+- syncRequirements(force=False): Ensure .venv, compile/sync sibling requirements, and write stamp
+- ensureSynced(create_if_missing=False): Re-sync requirements automatically when requirements.stamp drifts
+### workspace/WorkspaceEnvInstaller.py (746L) - Installs metaclaw_workspace.pth and zero-CWD named CLI wrappers
+- __init__(projects_root=None,venv_root=None,default_venv=None,site_packages_dir=None,python_executable=None,environ=None,sys_prefix=None,sys_base_prefix=None,runner=None,venv_sync=None,dep_verifier=None): Configure workspace root, virtualenv seams, and subprocess runner
 - discoverPythonLibDirs(): Return ordered <project>/lib/python paths with core/common first
-- resolveVenvRoot(): Resolve active virtualenv root from explicit path, env, or prefix
+- resolveVenvRoot(): Resolve virtualenv root preferring explicit arg or unified .venv
 - resolveSitePackagesDir(venv_root=None): Locate site-packages inside the resolved virtualenv root
 - resolvePythonExecutable(venv_root=None): Return target Python executable preferring the active virtualenv
 - renderPthContent(): Render PEP 420 .pth content ordering core/common lib/python first
 - renderWrapperScript(binary_name,python_exe=None,venv_root=None): Render zero-CWD executable Python CLI wrapper for binary_name
-- installEnv(require_venv=False,include_root_bin=True): Write active .pth file, install CLI wrappers, and prune retired shims
-- checkEnv(require_venv=False,include_root_bin=True): Verify .pth, isolated Metaxy CLI wrappers, and absence of retired shims
+- installEnv(require_venv=False,include_root_bin=True,sync_deps=False): Write .pth, sync .venv deps, install CLI wrappers, and wire overlays
+- checkEnv(require_venv=False,include_root_bin=True,check_deps=False,check_node=False): Verify .pth, CLI wrappers, stamps, Node >= 22, and overlay symlinks
 - resolveDispatchTarget(binary_name,argv=()): Resolve (script_path, forwarded_args, message) for binary_name
 - dispatchCli(binary_name,argv=()): Dispatch binary_name with argv to its Zero-CWD target script
 ### workspace/WorkspaceStagingCleaner.py (233L) - Validates project/data depth >= 3 paths and rotates into data/.trash
@@ -7061,7 +7133,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - run_self_check(paths): Import full HodoBridgeHandler route graph and dry-run /status snapshot
 - build_parser(): Build zero-CWD CLI parser for gemx-bridge / gemclaw-serve
 - main(argv=None,stdout=None,stderr=None,reexec_fn=None,server_hook_fn=None,force_reload_for_test=False,self_check_fn=None,test_gate_fn=None): Execute gemx_bridge CLI and return POSIX exit code
-### tasks/bin/chatx_exec.py (273L) - Zero-CWD CLI for human-only @@EXEC spans and [EXEC] queue inspection/execution
+### tasks/bin/chatx_exec.py (294L) - Zero-CWD CLI for human-only @@EXEC spans and [EXEC] queue inspection/execution
 - build_parser(): Build the CLI argument parser for human-triggered @@EXEC and [EXEC] queue control
 - main(argv=None,stdout=None,stderr=None): Execute the zero-CWD gemx_exec CLI and return POSIX exit status
 ### tasks/bin/chatx_git.py (46L) - Zero-CWD ChelaX CLI entrypoint delegating git seal/status/log/push to wmc_git
@@ -7109,15 +7181,18 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 ### tasks/bin/mxy_services.py (400L) - Zero-CWD CLI for MetaClaw macOS launchd bridge daemons and log inspection
 - buildParser(): Construct zero-CWD argument parser for mxy_services.py subcommands
 - main(argv=None,stdout=None,stderr=None,manager_factory=None,reporter_factory=None): Execute wmc_services CLI and return POSIX exit status
+### tasks/bin/mxy_work.py (23L) - Zero-CWD CLI for work backlog splitting, WORK_INDEX.md, and wave solving
+- main(argv=None): Execute mxy work CLI and return POSIX exit status
 ### tasks/bin/net_doctor.py (109L) - Zero-CWD CLI for VPN/Tailscale coexistence diagnostics, PAC, and TRAMP config
 - build_parser(): Build argument parser for net_doctor.py
 - main(argv=None): Run network coexistence diagnostics and optional PAC/SSH generation
-### tasks/bin/run_tests.py (386L) - Zero-CWD streaming unit test runner for MetaClaw Python and Node projects
+### tasks/bin/run_tests.py (413L) - Zero-CWD streaming unit test runner for MetaClaw Python and Node projects
 - run_python_suite(proj,proj_root,projects_root,quiet,log_parts,base_env=None,verbose=None,only_test_files=None,keyword=None,sort_classes=False): Run project Python suite in Concise AI Mode (or Verbose Mode with -v)
 - run_js_suite(proj,proj_root,log_parts,base_env=None,verbose=None,only_test_files=None,keyword=None,sort_classes=False): Run project Node.js suite in Concise AI Mode (or Verbose Mode with -v)
 - persist_test_run_artifacts(paths,overall_ok,ran_projects,failed_projects,duration_sec,log_parts): Atomically write ANSI-stripped last_test_output.txt and JSON metadata
 - buildArgumentParser(): Build CLI argument parser for project, file, TestClass, -k, --affected, and --slowest
 - executeProjectSpecs(project_specs,projects_root,quiet,verbose,keyword_str,log_parts,sort_classes=False,timing_collector=None): Execute resolved full-project or single-test specs sequentially
+- ensureWorkspaceEnvSynced(projects_root,skip_sync=False): Re-sync .venv when requirements.stamp mismatches outside Seatbelt
 - main(argv=None): Parse CLI flags, resolve targets, run test suites, and save logs
 ### tasks/bin/scan_workspace.py (288L, v1.5) - Token-concise workspace scanner, packer, and verifier
 - build_parser(): Build CLI argument parser for workspace scanning, packing, and unpacking
@@ -7209,7 +7284,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - format_contract_markdown(preflight,paths=None): Hydrate zero-backtick Pre-Batch Contract with top steering banner
 - inspect_batch(raw_files,batch_id='',gear='',target_projects=None,sprint_id='',session_id=None,tab_id=None,chat_scope=None,consecutive_stream_drops=0,prior_batch_files=None,batch_prompt='',batch_title='',active_kv_files=None,remaining_batches=None): Inspect batch files, steering notes, entropy, cards, release guards, & contract
 - execute_request(paths,body): Validate and execute a POST /batch-preflight request body
-### BridgeComposerQueueService.py (683L) - Manages outbound Gemini composer items, tab claims, and <=78-col receipts
+### BridgeComposerQueueService.py (700L) - Manages outbound Gemini composer items, tab claims, and <=78-col receipts
 - __init__(paths,stdout=None,osascript_runner=None,os_adapter=None): Bind WorkspacePaths, optional stdout stream, and cross-OS browser focus seams
 - utc_now_iso(): Return current UTC timestamp formatted as YYYY-MM-DDTHH:MM:SSZ
 - queue_path(): Return canonical JSON queue path at tasks/data/.composer_queue/composer_queue.json
@@ -7325,13 +7400,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - extract_probe_and_read_blocks(paths,raw_text): Extract [PROBE] body and sibling [READ] specs from raw_text
 - coalesce_discovery_probe_response(paths,probe_res,read_specs,gear_tag='[HIGH]',probe_round=None,turn_number=None,scope_hint=None,threshold_bytes=None,bridge_cls=None,file_pad_id=None): Coalesce sibling [READ] + [PROBE] into one discovery pack
 - execute_read_files_request(paths,raw_files=None,raw_text=None,verbose=None,bridge_cls=None,is_text_file_fn=None,turn_number=None,chat_scope=None,session_id=None,pack_result=True,file_pad_id=None): Validate 1..24 workspace paths or slices and return results
-### BridgeRequestLogFormatter.py (334L) - Multiplexes bridge, REPL, probe, exec, and test stdout with a..Z| tags
+### BridgeRequestLogFormatter.py (356L) - Multiplexes bridge, REPL, probe, exec, and test stdout with a..Z| tags
 - __init__(target_stream=None): Bind underlying unwrapped text stream and per-thread line buffers
 - slot_for_seq(seq): Map 1-based request number seq onto cycling 52-slot letter a..Z
 - allocate_slot(): Atomically allocate and return the next monotonic (seq, letter) pair
 - reset_state(start_seq=0,restore_stdout=False): Reset sequence counter, active context, and optional stdout wrapper
 - get_active_context(): Return active request logging context dict for current flow, or None
 - format_banner(phase,seq,letter,action,detail='',duration_sec=None): Format a single-line '[gemclaw-req #N {letter} PHASE ...]' banner
+- is_idle_queue_request(route,body=None,status_code=None,payload=None): Return True when a queue route request is an idle peek or empty claim
 - install_stdout(stream=None): Idempotently wrap sys.stdout (or explicit stream) for multiplexing
 - begin_scope(action,detail='',stream=None,emit_banners=True,inherit_existing=True,bind_context=True): Start or inherit a request logging scope and emit optional START
 - end_scope(ctx,status='',detail=''): Flush buffered lines, restore context, and emit idempotent DONE
@@ -8296,8 +8372,8 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - read_disk_project_version(project): Read the current on-disk version string from <project>/project.json
 - read_disk_gemx_version(): Read the current on-disk GemX version string from gemx/manifest.json
 - inspect_versions(running_bridge_version): Return running bridge version alongside live todo, bridge, and GemX disk versions
-### SeatbeltTestRunner.py (537L) - Runs tasks/bin/run_tests.py and fast static verifiers inside a read-only Seatbelt jail
-- __init__(paths,sandbox_bin=None,allow_unsandboxed_fallback=None,run_cmd=None,os_adapter=None): Bind WorkspacePaths, sandbox binary, subprocess seam, and OsPlatformAdapter
+### SeatbeltTestRunner.py (570L) - Runs tasks/bin/run_tests.py and fast static verifiers inside a read-only Seatbelt jail
+- __init__(paths,sandbox_bin=None,allow_unsandboxed_fallback=None,run_cmd=None,os_adapter=None,venv_sync=None): Bind WorkspacePaths, sandbox binary, subprocess seam, and OsPlatformAdapter
 - resolve_target_projects(target_projects=None,all_projects=False): Resolve ordered formal testable project names under projects_root
 - build_test_env(tmp_dir,seatbelt_active=True,extra_pythonpaths=None,os_adapter=None): Construct clean test environment isolated to tmp_dir for TMPDIR and caches
 - build_static_check_specs(projects_scope,all_projects=False,env_path=None,changed_files=None,skip_oo_granularity=False): Build ordered static-verifier specs for touched projects
@@ -8460,7 +8536,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - apply_split_current(batches,cur_idx,update_payload,normalize_rel_list_fn,normalize_batch_fn,ensure_baseline_fn,paths=None): Merge split_current rescope and novel insert_batches idempotently by case-insensitive ID
 - apply_queue_op(op,batches,cur_idx,raw_insert,normalize_batch_fn,ensure_baseline_fn): Apply insert_next, append, or replace_remaining without duplicating batch IDs
 - apply_to_ledger(ledger_mgr,ledger,update_payload): Mutate ledger batches and manual_actions in place for update_payload and return ledger
-### StaticCheckSpecBuilder.py (270L) - Builds ordered static-verifier specs, folds outcomes, & resolves scopes
+### StaticCheckSpecBuilder.py (289L) - Builds ordered static-verifier specs, folds outcomes, & resolves scopes
 - supportsPresetsOnlyFlag(script_path): Return True if sync_configs.js exists and advertises --presets-only
 - buildSpecs(projects_root,projects_scope,all_projects=False,env_path=None,changed_files=None,skip_oo_granularity=False): Build ordered static-verifier specs for touched projects
 - foldOutcome(outcome,projs,verbose,failed_projects,project_results,static_results,failing_harnesses,log_parts,print_fail_fn): Fold one ordered static verifier outcome into suite logs, metadata, and stdout
@@ -8617,6 +8693,46 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - scanContentOpsec(rel_path,text,scan_secrets=True,scan_pii=True): Scan UTF-8 file text for high-confidence secrets or sensitive PII
 - verifyStagedPaths(rel_paths,deleted_paths=(),content_by_rel=None,verifier=None): Run gitignore hygiene, path policy, size cap, and secret/PII scans
 - buildCommitMessage(sprint_id,ledger=None,staged_paths=(),deleted_paths=(),test_receipt=None): Synthesize structured commit message with scope, batches, and tests
+### WorkBacklogSplitter.py (533L) - Splits WORK_BACKLOG.md Sprint and Work Item sections into active cards
+- __init__(projects_root=None,source_path=None,work_dir=None,environ=None): Bind zero-CWD workspace root, optional source backlog, and work dir
+- resolveSourcePath(source_path=None): Resolve config/local/WORK_BACKLOG.md falling back to config/
+- resolveWorkDir(work_dir=None): Resolve target work directory defaulting to config/local/work
+- parseBacklog(raw_text): Parse Sprint and Work Item sections preserving 100% of body prose
+- loadSplitState(work_dir): Load persisted split receipt state from .split_state.json
+- planSplit(source_path=None,work_dir=None,force=False): Parse backlog and compute transactional create/update/skip plan
+- split(mode='dry-run',force=False,source_path=None,work_dir=None): Execute backlog split in dry-run, stage, or commit mode
+### WorkCardCodec.py (347L) - Parses, serializes, routes, and hashes lossless Markdown work cards
+- normalizeLf(text): Convert CRLF and lone CR line endings to canonical LF
+- computeSha256(text): Return 64-char lowercase hex SHA-256 of LF-normalized UTF-8 text
+- normalizeId(raw_id): Validate and normalize a safe work-card identifier token
+- normalizeProject(raw_project): Normalize a project slug and map legacy aliases to canonical names
+- normalizeProjects(raw_projects): Normalize and deduplicate project slugs while preserving order
+- normalizeDeps(raw_after): Normalize and deduplicate prerequisite work IDs in order
+- normalizeMeta(raw_meta): Normalize work card frontmatter fields into canonical types
+- resolveBucketRelPath(work_id,target_projects=()): Resolve canonical active/<project|general>/<ID>.md relative path
+- renderFrontmatter(meta): Serialize normalized metadata dictionary into YAML frontmatter
+- computeCardHash(meta,body): Hash canonical frontmatter (excluding split_sha256) plus body
+- renderCard(meta,body,include_split_sha=False): Render YAML frontmatter plus verbatim LF-normalized body prose
+- parseCard(raw_text): Parse leading YAML frontmatter and return (meta, verbatim_body)
+### WorkIndexCompiler.py (481L) - Scans work cards, compiles WORK_INDEX.md, and solves N-slot waves
+- __init__(projects_root=None,work_dir=None,environ=None): Bind zero-CWD workspace paths and optional work directory override
+- resolveWorkDir(work_dir=None): Resolve work portfolio root defaulting to config/local/work
+- priorityWeight(raw_priority): Map priority token or positive integer string to numeric weight
+- expandLockScopes(target_projects): Expand target projects into sorted mutex lock scopes
+- scanCards(work_dir=None): Scan active/, completed/, and done/ card trees under work_dir
+- evaluateReadiness(active_cards,completed_ids=()): Annotate active cards with readiness state and missing blockers
+- solveWave(ready_cards,slots=DEFAULT_SLOTS,exclude_ids=()): Compute up to slots mutually lock-disjoint ready cards
+- selectNextWave(slots=DEFAULT_SLOTS,work_dir=None,exclude_ids=()): Scan work_dir and solve the next N-slot mutually disjoint wave
+- renderIndexMarkdown(scan_result,wave_result=None): Render a concise, token-lean, zero-backtick WORK_INDEX.md overview
+- compileIndex(work_dir=None,output_path=None,write=True,slots=DEFAULT_SLOTS): Scan active cards, solve top wave, and compile WORK_INDEX.md
+### WorkPortfolioCli.py (344L) - Implements split, index, and next subcommands for mxy work
+- __init__(projects_root=None,environ=None): Bind zero-CWD workspace root and optional environment seam
+- buildParser(): Build backtick-free argparse parser for mxy work subcommands
+- formatSplitReport(result): Format a concise ASCII summary for split results
+- formatIndexReport(result): Format a concise ASCII receipt for index compilation
+- formatWaveReport(result): Format a single-screen ASCII table for selected wave slots
+- execute(args,stdout=None,stderr=None): Dispatch parsed subcommand and emit human or JSON output
+- runCli(argv=None,stdout=None,stderr=None,environ=None): Parse argv and execute mxy work CLI returning POSIX exit code
 ### WorkspaceCliIndex.py (409L) - Indexes WORKSPACE_CLI.md wrappers, scripts, and Make targets
 - __init__(wrappers,root_make,shared_make,project_make,scripts,source_path=None): Store parsed wrapper, Make target, and script index tables
 - fromText(text,source_path=None): Parse WORKSPACE_CLI.md Markdown text into a WorkspaceCliIndex
@@ -8650,7 +8766,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - summarize_js_compact(js_path,is_lib,proj_root,is_ext=False,is_cli=False): Render cached compact Markdown contract lines for one JS module
 - render_project_section(project_name): Render compact zero-elision interface lines for one formal project
 - render_workspace_interface(project_names): Render the complete compacted WORKSPACE_INTERFACE.md router
-### WorkspacePaths.py (724L) - Resolves engine state dirs (tasks/data, mail/data, config/) and domain data dirs
+### WorkspacePaths.py (723L) - Resolves engine state dirs (tasks/data, mail/data, config/) and domain data dirs
 - props: workspace_inventory_path, probe_allowlist_path, prompts_dir, partial_files_root_dir, partial_files_dir, packs_dir, quarantine_root_dir, quarantine_dir, quarantine_prev_root_dir, quarantine_prev_dir, quarantine_files_dir, quarantine_channels_path, quarantine_errors_path, quarantine_raw_capture_path, sync_state_path, last_test_output_path, last_test_run_path, pending_sprint_launch_path, last_sprint_actions_path, sprints_dir, active_sprint_path, issues_dir, latest_issue_bundle_path, ui_snapshots_dir, symbol_index_path, quarantine_latest_pointer_path, partial_latest_pointer_path, legacy_sync_state_paths
 - __init__(projects_root=None,domain_project='hcip',explicit_data_dir=None,scope_id=None): Initialize workspace roots anchored via __file__ unless overridden
 - sanitize_scope_id(raw_scope): Normalize a session or tab scope_id into a safe shard directory name
@@ -8677,8 +8793,8 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - expand_attach_shorthand(raw_token): Expand @bundle:proj, @bundle_all:proj, @data:proj, @issue:latest, or @chat:id
 - sanitize_pack_filename(raw_name,default_name='attach_pack.txt'): Validate and normalize a leaf pack filename for tasks/data/.packs/
 - remap_legacy_rel_path(rel_clean): Remap deprecated pre-migration and versioned sim_*_v[N] relative paths
-- resolve_safe_file_target(raw_rel_path): Validate and resolve [FILE:rel/path] inside root or metaxy/bin
-- format_rel(path): Format path relative to projects_root or metaxy/bin mount
+- resolve_safe_file_target(raw_rel_path): Validate and resolve [FILE:rel/path] inside root, overlay, or metaxy/bin
+- format_rel(path): Format path relative to projects_root, local overlay, or metaxy/bin
 ### WorkspaceSessionBroker.py (733L) - Tracks headless per-session Read/Write sets, symbol SHA-256s, and compaction gates
 - __init__(paths): Bind paths, lock, patch registry, merger, claims, and symbol index
 - normalize_session_id(session_id=None,tab_id=None,default_session='cli:local'): Normalize transport-agnostic session_id across gemx, openclaw, farm, and cli

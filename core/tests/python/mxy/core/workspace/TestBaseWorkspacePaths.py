@@ -232,6 +232,61 @@ class TestBaseWorkspacePaths(unittest.TestCase):
             with self.assertRaises(ValueError):
                 paths.localDataDir(project_name="../bad")
 
+    def test_localConfigDir_overlay(self) -> None:
+        """Enforce overlay containment and reverse formatRel for config/local."""
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td).resolve()
+            root = base / "ws"
+            ov_root = base / "vault" / "local"
+            outside = base / "outside"
+            (ov_root / "config").mkdir(parents=True)
+            outside.mkdir(parents=True)
+            (root / "config").mkdir(parents=True)
+            (root / "config" / "local").symlink_to(
+                ov_root / "config", target_is_directory=True
+            )
+            env = {"METAXY_ROOT": str(base / "vault")}
+            paths = workspace.BaseWorkspacePaths(
+                projects_root=root, project_name="core", environ=env
+            )
+            self.assertEqual(paths.resolveOverlayRoot(), ov_root)
+            resolved = paths.localConfigDir("repos.json", require_overlay=True)
+            self.assertEqual(resolved, ov_root / "config" / "repos.json")
+            self.assertEqual(paths.formatRel(resolved), "config/local/repos.json")
+
+            (ov_root / "config" / "bad.json").symlink_to(outside / "leak.json")
+            with self.assertRaises(ValueError):
+                paths.localConfigDir("bad.json", require_overlay=True)
+
+    def test_localDataDir_overlay(self) -> None:
+        """Enforce overlay containment and reverse formatRel for data/local."""
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td).resolve()
+            root = base / "ws"
+            ov_root = base / "vault" / "local"
+            outside = base / "outside"
+            (ov_root / "tasks" / "data").mkdir(parents=True)
+            outside.mkdir(parents=True)
+            (root / "tasks" / "data").mkdir(parents=True)
+            (root / "tasks" / "data" / "local").symlink_to(
+                ov_root / "tasks" / "data", target_is_directory=True
+            )
+            env = {"METAXY_ROOT": str(base / "vault")}
+            paths = workspace.BaseWorkspacePaths(
+                projects_root=root, project_name="tasks", environ=env
+            )
+            resolved = paths.localDataDir("notes.md", require_overlay=True)
+            self.assertEqual(resolved, ov_root / "tasks" / "data" / "notes.md")
+            self.assertEqual(
+                paths.formatRel(resolved), "tasks/data/local/notes.md"
+            )
+
+            (ov_root / "tasks" / "data" / "bad.md").symlink_to(
+                outside / "leak.md"
+            )
+            with self.assertRaises(ValueError):
+                paths.localDataDir("bad.md", require_overlay=True)
+
     def test_resolveContainedPath(self) -> None:
         """Allow contained POSIX subpaths and reject traversal or backslashes."""
         cls_p = workspace.BaseWorkspacePaths

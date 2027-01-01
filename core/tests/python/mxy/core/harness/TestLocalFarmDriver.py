@@ -283,6 +283,30 @@ class TestLocalFarmDriver(unittest.TestCase):
             recorded["cfg"], ("http://127.0.0.1:59123/v1", "complex-model")
         )
 
+    def test_run_workspaces(self) -> None:
+        """Auto-authorize parent .Makefile.inherit and core symlink targets."""
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td).resolve()
+            real_core = base / "real_core"
+            real_core.mkdir()
+            sb = base / "sandbox"
+            sb.mkdir()
+            (sb / ".Makefile.inherit").write_text("# mk\n", encoding="utf-8")
+            (sb / "core").symlink_to(real_core)
+            clone = sb / "canary"
+            clone.mkdir()
+
+            ws = harness.LocalFarmDriver._resolveWorkspaces({"cwd": str(clone)})
+            self.assertEqual(ws, [str(clone), str(sb), str(real_core)])
+
+        summary = harness.LocalFarmDriver._summarizeRelayResponse(
+            b'data: {"choices":[{"delta":{"tool_calls":[{"function":{"name":"view_file"}}]}}]}\n'
+            b'data: {"usage":{"total_tokens":512}}\n',
+            200,
+            3.4,
+        )
+        self.assertTrue("call view_file" in summary and "tok=512" in summary)
+
     def test_run_errors(self) -> None:
         """Catch missing endpoint, HTTP 401, and custom SDK Exception classes."""
         drv_empty = harness.LocalFarmDriver(endpoint="", sdk_loader=lambda: None)

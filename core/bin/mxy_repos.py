@@ -120,13 +120,18 @@ def _inspectRepoGit(
 ) -> Dict[str, Any]:
     """Collect branch, HEAD, dirty count, author, and ahead/behind for one repo."""
     rel_dir = str(entry["dir"])
-    cand = manifest.projects_root if rel_dir == "." else (manifest.projects_root / rel_dir)
-    repo_dir = cand if cand.is_dir() else (manifest.projects_root / str(entry["target_dir"]))
+    resolved = manifest.resolveRepoDir(entry)
+    if resolved is not None:
+        repo_dir = resolved
+    else:
+        cand = manifest.projects_root if rel_dir == "." else (manifest.projects_root / rel_dir)
+        repo_dir = cand if cand.is_dir() else (manifest.projects_root / str(entry["target_dir"]))
     has_git = (repo_dir / ".git").exists()
     base: Dict[str, Any] = {
         "id": entry["id"],
         "dir": rel_dir,
         "visibility": entry["visibility"],
+        "source": entry.get("source", "public"),
         "owner": entry["owner"],
         "remote_url": entry["remote_url"],
         "git": has_git,

@@ -1,5 +1,7 @@
 """Split public and private repository manifest loader and registry."""
 
+"""Split public and private repository manifest loader and registry."""
+
 import json
 import re
 from pathlib import Path
@@ -7,6 +9,7 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from .AtomicFileWriter import AtomicFileWriter
 from .BaseWorkspacePaths import BaseWorkspacePaths
+from .LocalOverlayResolver import LocalOverlayResolver
 
 
 class RepoManifest:
@@ -55,6 +58,19 @@ class RepoManifest:
         return val
 
     @classmethod
+    def _validateRepoDir(cls, raw: Any, field: str) -> str:
+        """Validate a repo dir slug or safe relative POSIX subpath."""
+        val = str(raw or "").strip()
+        if val == ".":
+            return "."
+        if not val or "\\" in val or val.startswith(("/", "~")):
+            raise ValueError(f"Invalid {field} slug: {raw!r}")
+        parts = [p for p in val.strip("/").split("/")]
+        if not parts or any(p in ("", ".", "..") for p in parts):
+            raise ValueError(f"Invalid {field} slug: {raw!r}")
+        return "/".join(cls._validateSlug(p, field) for p in parts)
+
+    @classmethod
     def _validateStrList(
         cls, raw: Any, field: str, slugs_only: bool = False
     ) -> List[str]:
@@ -82,13 +98,13 @@ class RepoManifest:
         if not isinstance(raw, Mapping):
             raise ValueError("Repository entry must be a JSON object")
         repo_id = cls._validateSlug(raw.get("id"), "id")
-        cur_dir = cls._validateSlug(
+        cur_dir = cls._validateRepoDir(
             raw.get("dir", "." if repo_id == "metaxy" else repo_id),
             "dir",
-            allow_dot=True,
         )
-        tgt_dir = cls._validateSlug(
-            raw.get("target_dir", cur_dir), "target_dir", allow_dot=True
+        tgt_dir = cls._validateRepoDir(
+            raw.get("target_dir", cur_dir),
+            "target_dir",
         )
         vis = str(raw.get("visibility") or "public").strip().lower()
         if vis not in cls.VALID_VISIBILITIES:
@@ -241,8 +257,8 @@ class RepoManifest:
             ),
         }
 
-    def isRepoPresent(self, entry: Mapping[str, Any]) -> bool:
-        """Return True when the repo directory or bundled core exists on disk."""
+    def resolveRepoDir(self, entry: Mapping[str, Any]) -> Optional[Path]:
+        """Resolve existing workspace, symlinked, or overlay repo directory."""
         cur_dir = str(entry.get("dir") or "").strip()
         tgt_dir = str(entry.get("target_dir") or cur_dir).strip()
         if cur_dir == ".":
@@ -250,32 +266,54 @@ class RepoManifest:
                 *(entry.get("bundled_dirs") or ()),
                 *(entry.get("target_bundled_dirs") or ()),
             ] or ["common", "core"]
-            return any((self.projects_root / sub).is_dir() for sub in cands)
-        return (self.projects_root / cur_dir).is_dir() or (
-            bool(tgt_dir) and (self.projects_root / tgt_dir).is_dir()
-        )
+            if any((self.projects_root / sub).is_dir() for sub in cands):
+                return self.projects_root
+            return None
+        rel_cands = [cur_dir] if cur_dir else []
+        if tgt_dir and tgt_dir not in rel_cands:
+            rel_cands.append(tgt_dir)
+        for rel in rel_cands:
+            cand = self.projects_root / rel
+            if cand.is_dir():
+                return cand.resolve()
+        ov_root = LocalOverlayResolver.resolveOverlayRoot(self.projects_root)
+        if ov_root.is_dir():
+            for rel in rel_cands:
+                ov_cand = ov_root / rel
+                if ov_cand.is_dir():
+                    return ov_cand.resolve()
+        return None
+
+    def isRepoPresent(self, entry: Mapping[str, Any]) -> bool:
+        """Return True when the repo directory or bundled core exists on disk."""
+        return self.resolveRepoDir(entry) is not None
 
     def listRepos(
         self,
         visibility: Optional[str] = None,
         present_only: bool = False,
     ) -> List[Dict[str, Any]]:
-        """Return merged public and local repo entries with optional filters."""
+        """Return public and local repo entries merged by repo id."""
         if visibility is not None and visibility not in self.VALID_VISIBILITIES:
             raise ValueError(f"Unsupported visibility filter: {visibility!r}")
+        by_id: Dict[str, Dict[str, Any]] = {}
+        order: List[str] = []
+        for entry in self.loadPublic()["repos"]:
+            by_id[entry["id"]] = dict(entry)
+            order.append(entry["id"])
+        for entry in self.loadLocal()["repos"]:
+            repo_id = entry["id"]
+            if repo_id not in by_id:
+                order.append(repo_id)
+            by_id[repo_id] = dict(entry)
         merged: List[Dict[str, Any]] = []
-        seen_ids: set[str] = set()
         seen_dirs: set[str] = set()
-        for entry in [*self.loadPublic()["repos"], *self.loadLocal()["repos"]]:
-            if entry["id"] in seen_ids:
-                raise ValueError(
-                    f"Duplicate repo id across public/local: {entry['id']}"
-                )
+        for repo_id in order:
+            entry = by_id[repo_id]
             if entry["dir"] != "." and entry["dir"] in seen_dirs:
                 raise ValueError(
                     f"Duplicate repo dir across public/local: {entry['dir']}"
                 )
-            seen_ids.add(entry["id"])
             if entry["dir"] != ".":
                 seen_dirs.add(entry["dir"])
             if visibility is not None and entry["visibility"] != visibility:

@@ -345,6 +345,45 @@ class TestPrintDriver(unittest.TestCase):
         self.assertTrue("--add-dir" in seen[0])
         self.assertTrue(str(root) in seen[0])
 
+    def test_formatStreamEvent_tokens(self) -> None:
+        """Relativize sandbox paths and emit per-turn LLM token usage lines."""
+        cwd = Path("/tmp/evals/run1/02_agy/canary")
+        read_done = {
+            "event": "step_update",
+            "step_update": {
+                "state": "DONE",
+                "duration_seconds": 0.85,
+                "tool_info": {
+                    "name": "read_file",
+                    "parameters": {
+                        "Path": "/tmp/evals/run1/02_agy/canary/lib/python/mxy/canary/CanaryProbe.py"
+                    },
+                },
+            },
+        }
+        self.assertEqual(
+            harness.PrintDriver.formatStreamEvent(read_done, cwd=cwd),
+            "tool read_file (done, 0.8s): lib/python/mxy/canary/CanaryProbe.py",
+        )
+        llm_done = {
+            "event": "step_update",
+            "step_update": {
+                "step_index": 5,
+                "state": "DONE",
+                "step_type": "agent_response",
+                "duration_seconds": 11.55,
+                "usage": {
+                    "input_tokens": 3970,
+                    "output_tokens": 1054,
+                    "thinking_tokens": 480,
+                },
+            },
+        }
+        self.assertEqual(
+            harness.PrintDriver.formatStreamEvent(llm_done, cwd=cwd),
+            "step 5 llm (11.6s): in=3970 out=1054 think=480",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

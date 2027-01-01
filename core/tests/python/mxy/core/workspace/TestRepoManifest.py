@@ -173,6 +173,82 @@ class TestRepoManifest(unittest.TestCase):
             pres_ids = [r["id"] for r in manifest.listRepos(present_only=True)]
             self.assertEqual(pres_ids, ["metaxy", "tasks"])
 
+    def test_listRepos_override(self) -> None:
+        """Override matching public repo ids in place and append local repos."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            self._seedCore(root, ("core", "tasks"))
+            pub_p = root / "config" / "repos.json"
+            loc_p = root / "config" / "local" / "repos.json"
+            pub_p.parent.mkdir(parents=True, exist_ok=True)
+            loc_p.parent.mkdir(parents=True, exist_ok=True)
+            pub_p.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "public_owner": "metaesque",
+                        "repos": [
+                            {"id": "metaxy", "dir": ".", "visibility": "public"},
+                            {"id": "tasks", "dir": "tasks", "visibility": "public"},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            loc_p.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "repos": [
+                            {
+                                "id": "tasks",
+                                "dir": "tasks",
+                                "owner": "privowner",
+                                "visibility": "private",
+                            },
+                            {
+                                "id": "local-cfg",
+                                "dir": "config/local",
+                                "owner": "privowner",
+                                "visibility": "private",
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            manifest = workspace.RepoManifest(projects_root=root)
+            merged = manifest.listRepos()
+            self.assertEqual([r["id"] for r in merged], ["metaxy", "tasks", "local-cfg"])
+            by_id = {r["id"]: r for r in merged}
+            self.assertEqual(by_id["tasks"]["source"], "local")
+            self.assertEqual(by_id["tasks"]["owner"], "privowner")
+            self.assertEqual(by_id["local-cfg"]["dir"], "config/local")
+            self.assertTrue(manifest.isRepoPresent(by_id["local-cfg"]))
+
+    def test_resolveRepoDir_overlay(self) -> None:
+        """Resolve symlinked config/local and overlay-root private repo dirs."""
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td).resolve()
+            root = base / "ws"
+            ov_root = base / "vault" / "local"
+            (ov_root / "config").mkdir(parents=True)
+            (ov_root / "priv_vault").mkdir(parents=True)
+            (root / "config").mkdir(parents=True)
+            (root / "config" / "local").symlink_to(
+                ov_root / "config", target_is_directory=True
+            )
+            manifest = workspace.RepoManifest(projects_root=root)
+            with patch.dict("os.environ", {"METAXY_ROOT": str(base / "vault")}, clear=False):
+                cfg_dir = manifest.resolveRepoDir({"id": "local-cfg", "dir": "config/local"})
+                self.assertEqual(cfg_dir, ov_root / "config")
+                ov_dir = manifest.resolveRepoDir({"id": "priv-vault", "dir": "priv_vault"})
+                self.assertEqual(ov_dir, ov_root / "priv_vault")
+                self.assertTrue(manifest.isRepoPresent({"id": "priv-vault", "dir": "priv_vault"}))
+                self.assertIsNone(manifest.resolveRepoDir({"id": "missing", "dir": "missing"}))
+
     def test_getRepo(self) -> None:
         """Resolve repositories by id, current dir, target_dir, and bundled core."""
         with tempfile.TemporaryDirectory() as td:
@@ -471,6 +547,91 @@ class TestRepoManifest(unittest.TestCase):
             self.assertTrue(by_id["tasks"]["git"])
             self.assertEqual(by_id["tasks"]["branch"], "main")
             self.assertEqual(by_id["tasks"]["dirty"], 0)
+
+    def test_flow_status_overlay(self) -> None:
+        """Cover public and private overlay repos in mxy_repos list and status."""
+        import shutil
+        import subprocess
+        from unittest.mock import patch
+
+        if shutil.which("git") is None:
+            self.skipTest("git binary unavailable")
+        cli_path = Path(__file__).resolve().parents[5] / "bin" / "mxy_repos.py"
+        spec = importlib.util.spec_from_file_location("mxy_repos_ov", cli_path)
+        assert spec is not None and spec.loader is not None
+        cli_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli_mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td).resolve()
+            root = base / "ws"
+            ov_root = base / "vault" / "local"
+            self._seedCore(root, ("core", "tasks"))
+            (ov_root / "config").mkdir(parents=True)
+            (root / "config").mkdir(parents=True, exist_ok=True)
+            (root / "config" / "local").symlink_to(
+                ov_root / "config", target_is_directory=True
+            )
+            manifest = workspace.RepoManifest(projects_root=root)
+            manifest.registerRepo({"id": "metaxy", "dir": ".", "visibility": "public"})
+            manifest.registerRepo({"id": "tasks", "dir": "tasks", "visibility": "public"})
+            (ov_root / "config" / "repos.json").write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "repos": [
+                            {
+                                "id": "local-vault",
+                                "dir": "config/local",
+                                "owner": "privowner",
+                                "visibility": "private",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            git_env = {
+                "PATH": "/usr/bin:/bin:/opt/homebrew/bin:/usr/local/bin",
+                "HOME": str(base),
+                "GIT_AUTHOR_NAME": "Tester",
+                "GIT_AUTHOR_EMAIL": "tester@example.com",
+                "GIT_COMMITTER_NAME": "Tester",
+                "GIT_COMMITTER_EMAIL": "tester@example.com",
+            }
+            for repo_p in (root / "tasks", ov_root / "config"):
+                subprocess.run(
+                    ["git", "-C", str(repo_p), "init", "-b", "main"],
+                    env=git_env, check=True, capture_output=True,
+                )
+                (repo_p / "README.md").write_text("# repo\n", encoding="utf-8")
+                subprocess.run(
+                    ["git", "-C", str(repo_p), "add", "README.md"],
+                    env=git_env, check=True, capture_output=True,
+                )
+                subprocess.run(
+                    ["git", "-C", str(repo_p), "commit", "-m", "init"],
+                    env=git_env, check=True, capture_output=True,
+                )
+
+            with patch.dict("os.environ", {"METAXY_ROOT": str(base / "vault")}, clear=False):
+                list_buf = io.StringIO()
+                with contextlib.redirect_stdout(list_buf):
+                    rc_list = cli_mod.runCli(["list", "--json", "--projects-root", str(root)])
+                self.assertEqual(rc_list, 0)
+                listed = json.loads(list_buf.getvalue())
+                self.assertEqual([r["id"] for r in listed["repos"]], ["metaxy", "tasks", "local-vault"])
+
+                st_buf = io.StringIO()
+                with contextlib.redirect_stdout(st_buf):
+                    rc_st = cli_mod.runCli(["status", "--json", "--projects-root", str(root)])
+                self.assertEqual(rc_st, 0)
+                payload = json.loads(st_buf.getvalue())
+                by_id = {r["id"]: r for r in payload["repos"]}
+                self.assertTrue(by_id["tasks"]["git"])
+                self.assertTrue(by_id["local-vault"]["git"])
+                self.assertEqual(by_id["local-vault"]["branch"], "main")
+                self.assertEqual(by_id["local-vault"]["source"], "local")
 
 
 if __name__ == "__main__":

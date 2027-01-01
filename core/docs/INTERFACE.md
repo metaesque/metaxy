@@ -86,7 +86,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - normalizeRequest(cls, payload: Mapping[str, Any]) -> Dict[str, Any] - Validate and normalize a vendor-neutral harness task request dict.
   - buildResult(cls, provider: str, transport: str, ok: bool, output: str = '', exit_code: int = 0, duration_ms: int = 0, parsed_json: Optional[Any] = None, stderr: str = '', error: str = '', verification: Optional[Dict[str, Any]] = None, meta: Optional[Mapping[str, Any]] = None) -> Dict[str, Any] - Construct canonical JSON-serializable execution result payload.
 
-### core/lib/python/mxy/core/harness/LocalFarmDriver.py (572 lines, 22,640 bytes | Test: OK (core/tests/python/mxy/core/harness/TestLocalFarmDriver.py))
+### core/lib/python/mxy/core/harness/LocalFarmDriver.py (694 lines, 29,160 bytes | Test: OK (core/tests/python/mxy/core/harness/TestLocalFarmDriver.py))
 
 - Summary: Local-farm LiteLLM driver with agentic SDK and stdlib urllib fallback.
 - Class LocalFarmDriver - Executes tasks against local litellm-proxy via Agent SDK or OpenAI HTTP.
@@ -108,13 +108,13 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - runAffectedTests(self, rel_paths: Sequence[str], projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run scoped tasks/bin/run_tests.py --affected --no-log via cmd_runner.
   - verifyAll(self, rel_paths: Sequence[str], run_tests: bool = True, projects: Optional[Sequence[str]] = None) -> Dict[str, Any] - Run syntax, optional workspace verifiers, and optional scoped tests.
 
-### core/lib/python/mxy/core/harness/PrintDriver.py (518 lines, 20,389 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
+### core/lib/python/mxy/core/harness/PrintDriver.py (570 lines, 22,232 bytes | Test: OK (core/tests/python/mxy/core/harness/TestPrintDriver.py))
 
 - Summary: Headless single-turn JSON print driver for unmodified CLI coding agents.
 - Class PrintDriver - Invokes agy, gemini, claude, and codex exec --json in single-turn mode.
   - __init__(self, cmd_runner: Optional[CmdRunner] = None, which_fn: Optional[WhichFn] = None, clock_fn: Optional[ClockFn] = None, popen_fn: Optional[Callable[..., Any]] = None, progress_fn: Optional[Callable[[str], None]] = None, heartbeat_sec: float = 15.0) -> None - Bind injectable subprocess, streaming, lookup, and clock seams.
   - buildCommand(self, request: Mapping[str, Any], binary_path: Optional[str] = None) -> List[str] - Construct provider-accurate headless print argv without vendor drift.
-  - formatStreamEvent(cls, event: Mapping[str, Any]) -> Optional[str] - Summarize one stream-json NDJSON event into a concise progress line.
+  - formatStreamEvent(cls, event: Mapping[str, Any], cwd: Optional[Path] = None) -> Optional[str] - Summarize one stream-json NDJSON event into a concise progress line.
   - parseJsonOutput(cls, stdout_text: str) -> Tuple[Optional[Any], str] - Parse single JSON or NDJSON stdout into (parsed_obj, extracted_text).
   - run(self, request: Mapping[str, Any]) -> Dict[str, Any] - Execute one headless JSON or stream-json print task and return result.
 
@@ -738,7 +738,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - inspectMarkdown(cls, rel_path: str, content: str) -> List[Dict[str, Any]] - Validate Option B inline backtick rules and <=3% density on Markdown.
   - formatErrors(cls, rel_path: str, content: str) -> List[str] - Format Mode B ingest error strings for disallowed inline backticks.
 
-### core/lib/python/mxy/core/workspace/BaseWorkspacePaths.py (416 lines, 16,457 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestBaseWorkspacePaths.py))
+### core/lib/python/mxy/core/workspace/BaseWorkspacePaths.py (458 lines, 18,095 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestBaseWorkspacePaths.py))
 
 - Summary: Zero-CWD workspace root anchor, project discovery, and root policy helpers.
 - Class BaseWorkspacePaths - Shared zero-CWD workspace path utilities across MetaClaw projects.
@@ -752,12 +752,13 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - rootGovernanceFiles(cls, projects_root: Optional[Path] = None) -> Tuple[str, ...] - Return ordered root governance and build filenames for inventories.
   - rootCatalogFiles(cls, category: Optional[str] = None, projects_root: Optional[Path] = None) -> Tuple[Tuple[str, str], ...] - Return ordered (filename, category) pairs for root catalog entries.
   - engineDataDir(self) -> Path - Return <project>/data engine directory.
-  - localConfigDir(self, rel: str = '') -> Path - Return workspace config/local directory or contained child path.
-  - localDataDir(self, rel: str = '', project_name: Optional[str] = None) -> Path - Return project data/local directory or contained child path.
-  - formatRel(self, path: Path) -> str - Format path relative to projects_root when contained inside it.
+  - localConfigDir(self, rel: str = '', require_overlay: bool = False) -> Path - Return workspace config/local directory or contained child path.
+  - localDataDir(self, rel: str = '', project_name: Optional[str] = None, require_overlay: bool = False) -> Path - Return project data/local directory or contained child path.
+  - resolveOverlayRoot(self) -> Path - Resolve the private local overlay root for this workspace.
+  - formatRel(self, path: Path) -> str - Format path relative to projects_root or active local overlay.
   - resolveContainedPath(base_root: Path, rel_str: str) -> Optional[Path] - Resolve rel_str inside base_root; return None on empty or escape.
 
-### core/lib/python/mxy/core/workspace/CliWrapperCatalog.py (293 lines, 11,205 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestCliWrapperCatalog.py))
+### core/lib/python/mxy/core/workspace/CliWrapperCatalog.py (295 lines, 11,295 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestCliWrapperCatalog.py))
 
 - Summary: Declarative Stage-6 Metaxy PATH CLI wrapper roster and route catalog.
 - Class CliWrapperCatalog - Defines metaxy_workspace.pth constants, 19 CLI wrappers, and targets.
@@ -767,6 +768,23 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - projectDirForSuite(cls, binary_name: str) -> str - Resolve underlying project directory slug for a suite CLI.
   - allPrunableNames(cls) -> Tuple[str, ...] - Return union of active and retired CLI wrapper names for pruning.
   - isGeneratedWrapper(cls, candidate: Path) -> bool - Return True only when candidate carries a generated wrapper marker.
+
+### core/lib/python/mxy/core/workspace/DependencyHygieneVerifier.py (455 lines, 18,681 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestDependencyHygieneVerifier.py))
+
+- Summary: AST import hygiene, Node >= 22, and stray node_modules verifier.
+- WMC Imports: mxy.core (workspace)
+- Class DependencyHygieneVerifier - Verifies AST imports against requirements.txt, Node >= 22, and node_modules.
+  - __init__(self, projects_root: Optional[str | Path] = None, dist_map_fn: Optional[DistMapFn] = None, which_fn: Optional[WhichFn] = None, run_cmd: Optional[CmdRunner] = None, min_node_major: int = MIN_NODE_MAJOR, allowed_cross_imports: Optional[Mapping[str, Sequence[str]]] = None) -> None - Bind workspace root and injectable metadata, lookup, and runner seams.
+  - normalizeDistName(raw_name: str) -> str - Normalize a Python distribution or package name per PEP 503.
+  - parseRequirements(cls, req_path: Path) -> Set[str] - Parse normalized distribution names from a requirements.txt file.
+  - inspectPythonFile(self, project_name: str, file_path: Path, declared_dists: Set[str], pkg_dists: Mapping[str, Sequence[str]]) -> List[Dict[str, Any]] - Inspect one Python file in <project>/{lib,bin} for undeclared imports.
+  - verifyProject(self, project_name: str, only_files: Optional[Sequence[str]] = None) -> List[Dict[str, Any]] - Verify AST imports across <project>/{lib,bin} Python modules.
+  - checkNodeVersion(self) -> Dict[str, Any] - Verify .node-version and active node --version are >= min_node_major.
+  - findStrayNodeModules(self) -> List[str] - Return sorted relative paths of any stray node_modules directories.
+  - verifyWorkspace(self, project_names: Optional[Sequence[str]] = None, only_files: Optional[Sequence[str]] = None, check_node: bool = False) -> Dict[str, Any] - Run AST import hygiene and optional Node/node_modules checks.
+  - formatReport(cls, result: Mapping[str, Any]) -> str - Render a concise zero-backtick CLI report for dependency hygiene.
+  - buildParser() -> argparse.ArgumentParser - Build zero-CWD CLI argument parser for DependencyHygieneVerifier.
+  - runCli(cls, argv: Optional[Sequence[str]] = None) -> int - Execute DependencyHygieneVerifier CLI and return POSIX exit code.
 
 ### core/lib/python/mxy/core/workspace/GeminiTokenCounter.py (458 lines, 16,812 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestGeminiTokenCounter.py))
 
@@ -783,6 +801,25 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - countTokens(self, text: str, is_code: bool = False) -> int - Return integer Gemini token count for text.
   - countTurnParts(self, prompt_text: str = '', thinking_text: Optional[str] = None, response_text: str = '', prefer_online: bool = False, api_key: Optional[str] = None, model: str = DEFAULT_REST_MODEL) -> Dict[str, Any] - Count prompt, thinking, response, and total tokens with provenance.
   - countBatch(self, texts: Sequence[str], is_code: bool = False, prefer_online: bool = False, api_key: Optional[str] = None, model: str = DEFAULT_REST_MODEL) -> Dict[str, Any] - Count a sequence of texts and return per-item counts and total.
+
+### core/lib/python/mxy/core/workspace/LocalOverlayLinker.py (157 lines, 5,860 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestLocalOverlayLinker.py))
+
+- Summary: Idempotent symlink manager for private local overlay directories.
+- Class LocalOverlayLinker - Wires config/local and <project>/data/local symlinks to overlay root.
+  - __init__(self, projects_root: Path | str, overlay_root: Optional[Path | str] = None, environ: Optional[Mapping[str, str]] = None) -> None - Bind workspace root, resolved overlay root, and optional env.
+  - discoverLinkSpecs(self) -> List[Tuple[str, Path, Path]] - Return (rel_link, link_path, target_dir) pairs matching overlay.
+  - installLinks(self) -> Dict[str, Any] - Idempotently wire overlay symlinks without overwriting real dirs.
+  - checkLinks(self) -> Dict[str, Any] - Verify overlay symlinks without mutating disk or real directories.
+
+### core/lib/python/mxy/core/workspace/LocalOverlayResolver.py (150 lines, 5,941 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestLocalOverlayResolver.py))
+
+- Summary: Private local overlay root resolver and symlink containment helper.
+- Class LocalOverlayResolver - Resolves private local overlay roots and validates overlay symlinks.
+  - resolveOverlayRoot(cls, projects_root: Path | str, environ: Optional[Mapping[str, str]] = None) -> Path - Resolve overlay root via METAXY_ROOT, METACLAW_PARENT, or fallback.
+  - normalizeRelPath(cls, raw_rel_path: str) -> Optional[str] - Normalize a workspace-relative POSIX path or return None if unsafe.
+  - isOverlayRelPath(cls, raw_rel_path: str, allow_dir_root: bool = False) -> bool - Return True for config/local/** or <project>/data/local/** paths.
+  - resolveAllowedTarget(cls, projects_root: Path | str, raw_rel_path: str, environ: Optional[Mapping[str, str]] = None, overlay_root: Optional[Path | str] = None, allow_dir_root: bool = False) -> Tuple[Optional[Path], Optional[Path], Optional[str]] - Validate target inside projects_root or allowed overlay root.
+  - formatRel(cls, projects_root: Path | str, path: Path | str, environ: Optional[Mapping[str, str]] = None, overlay_root: Optional[Path | str] = None) -> Optional[str] - Map a projects_root or active overlay path to relative POSIX form.
 
 ### core/lib/python/mxy/core/workspace/NamespaceCodemod.py (504 lines, 21,265 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestNamespaceCodemod.py))
 
@@ -905,7 +942,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - auditRepos(self, repo_ids: Optional[Sequence[str]] = None, strict: bool = False, present_only: bool = True) -> Dict[str, Any] - Audit all or selected public repositories across the workspace.
   - formatReport(cls, result: Mapping[str, Any]) -> str - Render a concise zero-backtick OPSEC audit summary.
 
-### core/lib/python/mxy/core/workspace/RepoManifest.py (436 lines, 18,076 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestRepoManifest.py))
+### core/lib/python/mxy/core/workspace/RepoManifest.py (474 lines, 19,623 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestRepoManifest.py))
 
 - Summary: Split public and private repository manifest loader and registry.
 - Class RepoManifest - Loads, merges, validates, and updates split public and local repo manifests.
@@ -913,8 +950,9 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - loadPublic(self) -> Dict[str, Any] - Load tracked public config/repos.json manifest.
   - loadLocal(self) -> Dict[str, Any] - Load gitignored private config/local/repos.json manifest if present.
   - loadLeakPolicy(self) -> Dict[str, Any] - Return merged local leak_policy rules and private repository slugs.
+  - resolveRepoDir(self, entry: Mapping[str, Any]) -> Optional[Path] - Resolve existing workspace, symlinked, or overlay repo directory.
   - isRepoPresent(self, entry: Mapping[str, Any]) -> bool - Return True when the repo directory or bundled core exists on disk.
-  - listRepos(self, visibility: Optional[str] = None, present_only: bool = False) -> List[Dict[str, Any]] - Return merged public and local repo entries with optional filters.
+  - listRepos(self, visibility: Optional[str] = None, present_only: bool = False) -> List[Dict[str, Any]] - Return public and local repo entries merged by repo id.
   - getRepo(self, identifier: str) -> Optional[Dict[str, Any]] - Resolve one repo by id, dir, target_dir, or root bundled dir.
   - registerRepo(self, entry: Mapping[str, Any], local: Optional[bool] = None) -> Dict[str, Any] - Register or update a repo entry in public or local repos.json.
   - unregisterRepo(self, identifier: str, local: Optional[bool] = None) -> Dict[str, Any] - Remove a repository entry matching identifier from public or local.
@@ -945,19 +983,33 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - syncTargets(self, only_projects: Optional[List[str]] = None, dry_run: bool = False, prune_stale: bool = False) -> Dict[str, Any] - Generate policy JS and sync upstream common JS modules into targets.
   - checkTargets(self, only_projects: Optional[List[str]] = None, allow_pinned: bool = True) -> Dict[str, Any] - Verify generated and vendored copies match headers and upstream.
 
-### core/lib/python/mxy/core/workspace/WorkspaceEnvInstaller.py (748 lines, 31,653 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestWorkspaceEnvInstaller.py))
+### core/lib/python/mxy/core/workspace/VenvSyncEngine.py (363 lines, 13,739 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestVenvSyncEngine.py))
 
-- Summary: PEP 420 virtualenv .pth bootstrapper and zero-CWD named PATH CLI installer.
+- Summary: Unified .venv bootstrapper, uv compile/sync engine, and stamp gate.
+- Class VenvSyncEngine - Manages PROJECTS_ROOT/.venv creation, uv/pip sync, and SHA-256 stamps.
+  - __init__(self, projects_root: Optional[str | Path] = None, venv_root: Optional[str | Path] = None, prompt: str = DEFAULT_PROMPT, which_fn: Optional[WhichFn] = None, run_cmd: Optional[CmdRunner] = None, python_executable: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None) -> None - Bind workspace root, target .venv, prompt, and injectable seams.
+  - venvPythonPath(self) -> Path - Return target Python executable path inside self.venv_root.
+  - lockPath(self) -> Path - Return path to compiled .venv/requirements.lock.txt.
+  - stampPath(self) -> Path - Return path to .venv/requirements.stamp SHA-256 digest file.
+  - discoverRequirements(self) -> List[Path] - Discover sorted <project>/requirements.txt files across siblings.
+  - computeRequirementsSha256(self, req_files: Optional[Sequence[Path]] = None) -> str - Compute deterministic SHA-256 over discovered requirements.txt.
+  - ensureVenv(self) -> Dict[str, Any] - Create PROJECTS_ROOT/.venv with '--prompt mxy' if absent.
+  - checkStamp(self) -> Dict[str, Any] - Compare live requirements SHA-256 against .venv/requirements.stamp.
+  - syncRequirements(self, force: bool = False) -> Dict[str, Any] - Ensure .venv, compile/sync sibling requirements, and write stamp.
+  - ensureSynced(self, create_if_missing: bool = False) -> Dict[str, Any] - Re-sync requirements automatically when requirements.stamp drifts.
+
+### core/lib/python/mxy/core/workspace/WorkspaceEnvInstaller.py (746 lines, 33,762 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestWorkspaceEnvInstaller.py))
+
 - Class WorkspaceEnvInstaller - Installs metaclaw_workspace.pth and zero-CWD named CLI wrappers.
-  - __init__(self, projects_root: Optional[str | Path] = None, venv_root: Optional[str | Path] = None, default_venv: Optional[str | Path] = None, site_packages_dir: Optional[str | Path] = None, python_executable: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None, sys_prefix: Optional[str | Path] = None, sys_base_prefix: Optional[str | Path] = None, runner: Optional[Callable[[List[str], Dict[str, str]], int]] = None) -> None - Configure workspace root, virtualenv seams, and subprocess runner.
+  - __init__(self, projects_root: Optional[str | Path] = None, venv_root: Optional[str | Path] = None, default_venv: Optional[str | Path] = None, site_packages_dir: Optional[str | Path] = None, python_executable: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None, sys_prefix: Optional[str | Path] = None, sys_base_prefix: Optional[str | Path] = None, runner: Optional[Callable[[List[str], Dict[str, str]], int]] = None, venv_sync: Optional[VenvSyncEngine] = None, dep_verifier: Optional[DependencyHygieneVerifier] = None) -> None - Configure workspace root, virtualenv seams, and subprocess runner.
   - discoverPythonLibDirs(self) -> List[Path] - Return ordered <project>/lib/python paths with core/common first.
-  - resolveVenvRoot(self) -> Optional[Path] - Resolve active virtualenv root from explicit path, env, or prefix.
+  - resolveVenvRoot(self) -> Optional[Path] - Resolve virtualenv root preferring explicit arg or unified .venv.
   - resolveSitePackagesDir(self, venv_root: Optional[Path] = None) -> Optional[Path] - Locate site-packages inside the resolved virtualenv root.
   - resolvePythonExecutable(self, venv_root: Optional[Path] = None) -> Path - Return target Python executable preferring the active virtualenv.
   - renderPthContent(self) -> str - Render PEP 420 .pth content ordering core/common lib/python first.
   - renderWrapperScript(self, binary_name: str, python_exe: Optional[Path] = None, venv_root: Optional[Path] = None) -> str - Render zero-CWD executable Python CLI wrapper for binary_name.
-  - installEnv(self, require_venv: bool = False, include_root_bin: bool = True) -> Dict[str, Any] - Write active .pth file, install CLI wrappers, and prune retired shims.
-  - checkEnv(self, require_venv: bool = False, include_root_bin: bool = True) -> Dict[str, Any] - Verify .pth, isolated Metaxy CLI wrappers, and absence of retired shims.
+  - installEnv(self, require_venv: bool = False, include_root_bin: bool = True, sync_deps: bool = False) -> Dict[str, Any] - Write .pth, sync .venv deps, install CLI wrappers, and wire overlays.
+  - checkEnv(self, require_venv: bool = False, include_root_bin: bool = True, check_deps: bool = False, check_node: bool = False) -> Dict[str, Any] - Verify .pth, CLI wrappers, stamps, Node >= 22, and overlay symlinks.
   - resolveDispatchTarget(self, binary_name: str, argv: Sequence[str] = ()) -> Tuple[Optional[Path], List[str], Optional[str]] - Resolve (script_path, forwarded_args, message) for binary_name.
   - dispatchCli(self, binary_name: str, argv: Sequence[str] = ()) -> int - Dispatch binary_name with argv to its Zero-CWD target script.
 

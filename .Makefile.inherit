@@ -5,7 +5,12 @@ PROJECT_DIR := $(abspath $(CURDIR))
 PROJECT_NAME ?= $(notdir $(PROJECT_DIR))
 PROJECTS_ROOT := $(abspath $(PROJECT_DIR)/..)
 
+VENV_PYTHON := $(PROJECTS_ROOT)/.venv/bin/python3
+ifeq ($(shell test -x "$(VENV_PYTHON)" && echo yes),yes)
+PYTHON ?= $(VENV_PYTHON)
+else
 PYTHON ?= python3
+endif
 NODE ?= node
 ARGS ?=
 
@@ -27,23 +32,25 @@ test: ## Run Python (unittest) and JavaScript (node --test) unit tests
 	@set -e; \
 	if [ -f "$(PROJECTS_ROOT)/tasks/bin/run_tests.py" ]; then \
 		$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/run_tests.py" "$(PROJECT_NAME)" $(ARGS); \
-	elif [ -f "$(PROJECTS_ROOT)/tasks/bin/run_tests.py" ]; then \
-		$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/run_tests.py" "$(PROJECT_NAME)" $(ARGS); \
 	else \
 		if [ -d "$(PROJECT_DIR)/tests/python" ]; then \
-			PYTHONPATH="$(PROJECT_DIR)/lib/python:$(PROJECTS_ROOT)/core/lib/python:$(PROJECTS_ROOT)/core/lib/python$${PYTHONPATH:+:$$PYTHONPATH}" \
+			PYTHONPATH="$(PROJECT_DIR)/lib/python:$(PROJECTS_ROOT)/core/lib/python$${PYTHONPATH:+:$$PYTHONPATH}" \
 				$(PYTHON) -c 'import importlib.util,pathlib,sys,unittest; root=pathlib.Path(sys.argv[1]).resolve(); sys.path.insert(0,str(root)); files=sorted(root.rglob("Test*.py")); loader=unittest.TestLoader(); suite=unittest.TestSuite(); [suite.addTests(loader.loadTestsFromModule(m)) for i,p in enumerate(files) for n in [f"_t_{i}_{p.stem}"] for s in [importlib.util.spec_from_file_location(n,p)] if s and s.loader for m in [importlib.util.module_from_spec(s)] if not sys.modules.__setitem__(n,m) and not s.loader.exec_module(m)]; res=unittest.TextTestRunner(verbosity=1).run(suite) if files else None; sys.exit(0 if (not files or (suite.countTestCases()>0 and res.wasSuccessful())) else 1)' "$(PROJECT_DIR)/tests/python"; \
 		fi; \
 		if [ -d "$(PROJECT_DIR)/tests/javascript" ]; then \
 			js_files=$$(find "$(PROJECT_DIR)/tests/javascript" -type f \( -name "*.test.js" -o -name "*.test.mjs" -o -name "Test*.js" -o -name "Test*.mjs" \) | sort); \
-			if [ -n "$$js_files" ]; then $(NODE) --test $$js_files; fi; \
+			if [ -n "$$js_files" ]; then \
+				if command -v "$(NODE)" >/dev/null 2>&1; then \
+					$(NODE) --test $$js_files; \
+				else \
+					printf "[SKIP] %s not on PATH; skipping JS tests for %s.\n" "$(NODE)" "$(PROJECT_NAME)"; \
+				fi; \
+			fi; \
 		fi; \
 	fi
 
 index: ## Regenerate $(PROJECT_NAME)/docs/INTERFACE.md and WORKSPACE_INTERFACE.md
 	@if [ -f "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" ]; then \
-		$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" --interface-only "$(PROJECT_NAME)"; \
-	elif [ -f "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" ]; then \
 		$(PYTHON) "$(PROJECTS_ROOT)/tasks/bin/bundle_project.py" --interface-only "$(PROJECT_NAME)"; \
 	else \
 		printf "[SKIP] tasks/bin/bundle_project.py absent; skipping index for %s.\n" "$(PROJECT_NAME)"; \

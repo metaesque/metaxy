@@ -45,6 +45,10 @@ class TestCliWrapperCatalog(unittest.TestCase):
         self.assertEqual(mxy_subs["release"], "tasks/bin/mxy_release.py")
         self.assertEqual(mxy_subs["services"], "tasks/bin/mxy_services.py")
         self.assertEqual(mxy_subs["sprint"], "tasks/bin/chatx_sprint.py")
+        self.assertEqual(mxy_subs["work"], "tasks/bin/mxy_work.py")
+        self.assertEqual(
+            cat.subcommandTargets("mtasks")["work"], "tasks/bin/mxy_work.py"
+        )
 
         chatx_subs = cat.subcommandTargets("chatx")
         self.assertEqual(chatx_subs, cat.subcommandTargets("mchatx"))

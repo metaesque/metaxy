@@ -4,8 +4,8 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ## 1. Installed CLI Wrappers (env/bin/metaxy & bin/)
 
-- **mxy:** subcommands: bridge=tasks/bin/chatx_bridge.py, bump-version=tasks/bin/bump_version.py, bundle=tasks/bin/bundle_project.py, codemod=core/bin/codemod_style.py, env=core/bin/install_workspace_env.py, exec=tasks/bin/chatx_exec.py, fill-pdf=core/bin/fill_pdf.py, git=tasks/bin/mxy_git.py, health=tasks/bin/mxy_health.py, ingest=tasks/bin/sync_todos.py, mail-creds=core/bin/init_mail_credentials.py, prompt=tasks/bin/chatx_prompt.py, release=tasks/bin/mxy_release.py, repos=core/bin/mxy_repos.py, scan=tasks/bin/scan_workspace.py, services=tasks/bin/mxy_services.py, sprint=tasks/bin/chatx_sprint.py, status=tasks/bin/mxy_services.py (prepends: diagnose), sync-prompts=core/bin/sync_prompts.py, sync-vendor=core/bin/sync_vendor.py, tabs=tasks/bin/chatx_tabs.py, test=tasks/bin/run_tests.py, tests=tasks/bin/run_tests.py, tokens=core/bin/count_tokens.py
-- **mtasks:** default: tasks/bin/sync_todos.py | subcommands: bridge=tasks/bin/chatx_bridge.py, bump-version=tasks/bin/bump_version.py, bundle=tasks/bin/bundle_project.py, chrome=tasks/bin/launch_chrome.py, exec=tasks/bin/chatx_exec.py, git=tasks/bin/mxy_git.py, health=tasks/bin/mxy_health.py, ingest=tasks/bin/sync_todos.py, net-doctor=tasks/bin/net_doctor.py, prompt=tasks/bin/chatx_prompt.py, release=tasks/bin/mxy_release.py, scan=tasks/bin/scan_workspace.py, services=tasks/bin/mxy_services.py, sprint=tasks/bin/chatx_sprint.py, status=tasks/bin/mxy_services.py (prepends: diagnose), tabs=tasks/bin/chatx_tabs.py, test=tasks/bin/run_tests.py, tests=tasks/bin/run_tests.py
+- **mxy:** subcommands: bridge=tasks/bin/chatx_bridge.py, bump-version=tasks/bin/bump_version.py, bundle=tasks/bin/bundle_project.py, codemod=core/bin/codemod_style.py, env=core/bin/install_workspace_env.py, exec=tasks/bin/chatx_exec.py, fill-pdf=core/bin/fill_pdf.py, git=tasks/bin/mxy_git.py, health=tasks/bin/mxy_health.py, ingest=tasks/bin/sync_todos.py, mail-creds=core/bin/init_mail_credentials.py, prompt=tasks/bin/chatx_prompt.py, release=tasks/bin/mxy_release.py, repos=core/bin/mxy_repos.py, scan=tasks/bin/scan_workspace.py, services=tasks/bin/mxy_services.py, sprint=tasks/bin/chatx_sprint.py, status=tasks/bin/mxy_services.py (prepends: diagnose), sync-prompts=core/bin/sync_prompts.py, sync-vendor=core/bin/sync_vendor.py, tabs=tasks/bin/chatx_tabs.py, test=tasks/bin/run_tests.py, tests=tasks/bin/run_tests.py, tokens=core/bin/count_tokens.py, work=tasks/bin/mxy_work.py
+- **mtasks:** default: tasks/bin/sync_todos.py | subcommands: bridge=tasks/bin/chatx_bridge.py, bump-version=tasks/bin/bump_version.py, bundle=tasks/bin/bundle_project.py, chrome=tasks/bin/launch_chrome.py, exec=tasks/bin/chatx_exec.py, git=tasks/bin/mxy_git.py, health=tasks/bin/mxy_health.py, ingest=tasks/bin/sync_todos.py, net-doctor=tasks/bin/net_doctor.py, prompt=tasks/bin/chatx_prompt.py, release=tasks/bin/mxy_release.py, scan=tasks/bin/scan_workspace.py, services=tasks/bin/mxy_services.py, sprint=tasks/bin/chatx_sprint.py, status=tasks/bin/mxy_services.py (prepends: diagnose), tabs=tasks/bin/chatx_tabs.py, test=tasks/bin/run_tests.py, tests=tasks/bin/run_tests.py, work=tasks/bin/mxy_work.py
 - **mchatx:** subcommands: bridge=tasks/bin/chatx_bridge.py, bundle=tasks/bin/bundle_project.py, check=chatx/bin/check_chatx.js, ctl=chatx/bin/chatx_ctl.py, dom-audit=chatx/bin/dom_audit.js, exec=tasks/bin/chatx_exec.py, ingest=tasks/bin/sync_todos.py, prompt=tasks/bin/chatx_prompt.py, scan=tasks/bin/scan_workspace.py, serve=chatx/bin/chatx_server.py, server=chatx/bin/chatx_server.py, services=tasks/bin/mxy_services.py, sprint=tasks/bin/chatx_sprint.py, status=tasks/bin/mxy_services.py (prepends: diagnose), tabs=tasks/bin/chatx_tabs.py, test=tasks/bin/run_tests.py
 - **chatx:** subcommands: bridge=tasks/bin/chatx_bridge.py, bundle=tasks/bin/bundle_project.py, check=chatx/bin/check_chatx.js, ctl=chatx/bin/chatx_ctl.py, dom-audit=chatx/bin/dom_audit.js, exec=tasks/bin/chatx_exec.py, ingest=tasks/bin/sync_todos.py, prompt=tasks/bin/chatx_prompt.py, scan=tasks/bin/scan_workspace.py, serve=chatx/bin/chatx_server.py, server=chatx/bin/chatx_server.py, services=tasks/bin/mxy_services.py, sprint=tasks/bin/chatx_sprint.py, status=tasks/bin/mxy_services.py (prepends: diagnose), tabs=tasks/bin/chatx_tabs.py, test=tasks/bin/run_tests.py
 - **maudio:** subcommands: bundle=audio/bin/bundle_analysis.py, clean=audio/bin/clean_interview_audio.py, corpus=audio/bin/export_corpus_queue.py, html=audio/bin/render_conversation_html.py, import=audio/bin/import_recordings.py, live=audio/bin/audio_live.py, meetings=audio/bin/run_meetings_pipeline.py, migrate=audio/bin/migrate_audio_layout.py, pipeline=audio/bin/run_meetings_pipeline.py, prep=audio/bin/prep_interview_audio.py, reversion=audio/bin/reversion_audio.py, serve=audio/bin/prep_interview_audio.py, speakers=audio/bin/resolve_speakers.py, summaries=audio/bin/bundle_summaries.py
@@ -64,13 +64,19 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ## Project: agent (agent/docs/CLI.md)
 
-- **Project Make Targets:** no_default, mc-update, customize, install-docker, setup, setup-local, wizard-cluster, symlinks, sync-cluster, pushcfg-%*, pull, pullcfg, bootstrap, network, clean-network, __undock, __undock_halt, apply, status, status-local, models, sudo-nopasswd, gui, tui, logurl, logs, wizard, wizard-batch, docs, wizard-run, clean-state, clean-state-halt, factory-reset, halt, factory-reset-soft, factory-reset-hard, cluster-apply, cluster-models, cluster-sudo-nopasswd, cluster-halt, cluster-down, verify-shutdown, verify-halt, cluster-verify-shutdown, cluster-verify-halt, manifest, zip, txt, core, cw, wksp, wksplist, cfg, newcode, spend-%*, jspend-%*, todo, meta-push, meta-cmp, meta-pull, meta-down, FORCE, tst
+- **Project Make Targets:** no_default, test, mc-update, customize, install-docker, setup, setup-local, wizard-cluster, symlinks, sync-cluster, pushcfg-%*, pull, pullcfg, bootstrap, network, clean-network, __undock, __undock_halt, apply, status, status-local, models, sudo-nopasswd, gui, tui, logurl, logs, wizard, wizard-batch, docs, wizard-run, clean-state, clean-state-halt, factory-reset, halt, factory-reset-soft, factory-reset-hard, cluster-apply, cluster-models, cluster-sudo-nopasswd, cluster-halt, cluster-down, verify-shutdown, verify-halt, cluster-verify-shutdown, cluster-verify-halt, manifest, zip, wksplist, spend-%*, jspend-%*, todo, meta-push, meta-cmp, meta-pull, meta-down, FORCE, tst
 
 ### agent/bin/audit_conduits.py
 
 - **Summary:** Zero-CWD 3-segment cable, switch, router, WAN, USB hub, and SSD auditor.
 - **Invoke:** python3 agent/bin/audit_conduits.py
 - **Flags:** --sample-mb, --wan-mbps, --details, --no-progress, --skip-disk, --skip-net, --skip-wan, --local-only, --json, --json-local
+
+### agent/bin/bootstrap_farm_env.py
+
+- **Summary:** Zero-CWD transactional farm uv, ~/.bashrc, and venv bootstrap CLI.
+- **Invoke:** python3 agent/bin/bootstrap_farm_env.py
+- **Flags:** --dry-run, --apply, --profile, --nodes, --metaxy-root, -v, --verbose
 
 ### agent/bin/browser.py
 
@@ -100,9 +106,9 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### agent/bin/create_modelfile.py
 
-- **Summary:** Create a custom Ollama Modelfile wrapper for MetaClaw models.
+- **Summary:** Zero-CWD CLI to build and register custom Ollama Modelfile wrappers.
 - **Invoke:** python3 agent/bin/create_modelfile.py
-- **Flags:** -b, --base-model BASE_MODEL, -n, --new-model NEW_MODEL, -s, --system SYSTEM, -t, --temperature TEMPERATURE, -c, --num-ctx NUM_CTX, --stop STOP, --template TEMPLATE
+- **Flags:** -b, --base-model, -n, --new-model, -s, --system, -t, --temperature, -c, --num-ctx, --stop, --template, --agent-root
 
 ### agent/bin/customize.py
 
@@ -158,9 +164,9 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### agent/bin/openclaw_releases.py
 
-- **Summary:** Parse OpenClaw GitHub releases via the GitHub REST API.
+- **Summary:** Zero-CWD OpenClaw GitHub releases analyzer writing into state/agent.
 - **Invoke:** python3 agent/bin/openclaw_releases.py
-- **Flags:** -t, --term TERM, -u, --until UNTIL, --include-betas, -b, --breaking
+- **Flags:** -t, --term, -u, --until, --include-betas, -b, --breaking, -o, --output, --agent-root
 
 ### agent/bin/openclaw_test.py
 
@@ -178,7 +184,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD viewer for OpenClaw Gateway per-agent JSONL session transcripts.
 - **Invoke:** python3 agent/bin/parse_prompts_gem.py
-- **Flags:** AGENT_NAME
+- **Flags:** agent_name, --agent-root, --state-dir
 
 ### agent/bin/postgres_analysis.py
 
@@ -196,7 +202,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Summary:** Zero-CWD cluster Git fast-forward, config rsync, and SHA parity CLI.
 - **Invoke:** python3 agent/bin/pull_sync.py
-- **Flags:** --profile, --hard, --dry-run, --skip-config, -v, --verbose
+- **Flags:** --profile, --hard, --dry-run, --skip-config, --local-url, --sparse-dirs, --skip-local, -v, --verbose
 
 ### agent/bin/sync_cluster.py
 
@@ -376,9 +382,9 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### core/bin/install_workspace_env.py
 
-- **Summary:** Zero-CWD CLI to install or verify metaclaw_workspace.pth and PATH binaries.
+- **Summary:** Zero-CWD CLI to install or verify metaxy_workspace.pth, .venv, and CLIs.
 - **Invoke:** python3 core/bin/install_workspace_env.py
-- **Flags:** --install, --check, --dispatch BINARY, --projects-root, --venv, --require-venv, --no-root-bin, --json, dispatch_args
+- **Flags:** --install, --check, --dispatch BINARY, --projects-root, --venv, --require-venv, --no-root-bin, --no-sync, --no-node-check, --json, dispatch_args
 
 ### core/bin/mxy_repos.py
 
@@ -522,7 +528,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ## Project: tasks (tasks/docs/CLI.md)
 
-- **Project Make Targets:** ingest, ingest-clip, ingest-file, ingest-draft, chatx-serve, serve, status, services-install, services-uninstall, services-status, services-restart, services-logs, health-run, health-serve, net-doctor, chrome, sprint-digest, dashboard, open, gcal, gcal-dry, normalize-addendum
+- **Project Make Targets:** ingest, ingest-clip, ingest-file, ingest-draft, chatx-serve, serve, status, services-install, services-uninstall, services-status, services-restart, services-logs, health-run, health-serve, net-doctor, chrome, sprint-digest, dashboard, open, gcal, gcal-dry, normalize-addendum, work-split-dry, work-index, work-next
 
 ### tasks/bin/bump_version.py
 
@@ -611,11 +617,5 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Summary:** Zero-CWD CLI for MetaClaw macOS launchd bridge daemons and log inspection.
 - **Invoke:** python3 tasks/bin/mxy_services.py
 - **Subcommands:** diagnose, logs, supervise-audio
-- **Flags:** services, --json, -n, --lines, --no-checks, -n, --lines, --limit, -g, --grep REGEX, -i, --ignore-case, --full, --project, --host, --port, --audio-root
-
-### tasks/bin/net_doctor.py
-
-- **Summary:** Zero-CWD CLI for VPN/Tailscale coexistence diagnostics, PAC, and TRAMP config.
-- **Invoke:** python3 tasks/bin/net_doctor.py
 
 - **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.

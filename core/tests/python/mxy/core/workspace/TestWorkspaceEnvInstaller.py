@@ -114,6 +114,33 @@ class TestWorkspaceEnvInstaller(unittest.TestCase):
                     projects_root=ws_root, venv_root=root / "missing_venv"
                 ).resolveVenvRoot()
 
+    def test_resolveVenvRoot_unified(self) -> None:
+        """Prefer PROJECTS_ROOT/.venv over stale VIRTUAL_ENV unless --venv set."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            ws_root = self._scaffoldWorkspace(root)
+            stale_venv = self._scaffoldVenv(root)
+            unified_venv = ws_root / ".venv"
+            (unified_venv / "bin").mkdir(parents=True, exist_ok=True)
+            (unified_venv / "pyvenv.cfg").write_text(
+                "home = /usr/bin\n", encoding="utf-8"
+            )
+
+            inst = workspace.WorkspaceEnvInstaller(
+                projects_root=ws_root,
+                environ={"VIRTUAL_ENV": str(stale_venv)},
+                sys_prefix="/usr",
+                sys_base_prefix="/usr",
+            )
+            self.assertEqual(inst.resolveVenvRoot(), unified_venv.resolve())
+
+            explicit_inst = workspace.WorkspaceEnvInstaller(
+                projects_root=ws_root,
+                venv_root=stale_venv,
+                environ={"VIRTUAL_ENV": str(stale_venv)},
+            )
+            self.assertEqual(explicit_inst.resolveVenvRoot(), stale_venv.resolve())
+
     def test_installEnv_isolated(self) -> None:
         """Install wrappers into venv/bin/metaxy, prune legacy shims, and verify."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -554,6 +581,132 @@ class TestWorkspaceEnvInstaller(unittest.TestCase):
             self.assertTrue(calls[-1][1].endswith("chatx/bin/chatx_server.py"))
             self.assertEqual(inst.dispatchCli("mfin", ["report"]), 0)
             self.assertTrue(calls[-1][1].endswith("finance/bin/finance_cli.py"))
+
+    def test_installEnv_syncDeps(self) -> None:
+        """Delegate unified .venv creation/sync and stamp .venv python shebang."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            ws_root = root / "ws_sync"
+            for proj in ("core", "tasks"):
+                for sub in ("bin", "data", "docs", "lib", "tests"):
+                    (ws_root / proj / sub).mkdir(parents=True, exist_ok=True)
+                (ws_root / proj / "lib" / "python" / "mxy" / proj).mkdir(
+                    parents=True, exist_ok=True
+                )
+            (ws_root / "core" / "requirements.txt").write_text(
+                "pypdf>=5.0\n", encoding="utf-8"
+            )
+            py_ver = f"python{sys.version_info.major}.{sys.version_info.minor}"
+            seen_cmds: List[List[str]] = []
+
+            def fake_run(
+                argv: List[str], cwd: str, env: Dict[str, str]
+            ) -> subprocess.CompletedProcess[str]:
+                seen_cmds.append(list(argv))
+                v_dir = ws_root / ".venv"
+                if "venv" in argv:
+                    (v_dir / "bin").mkdir(parents=True, exist_ok=True)
+                    (v_dir / "lib" / py_ver / "site-packages").mkdir(
+                        parents=True, exist_ok=True
+                    )
+                    (v_dir / "pyvenv.cfg").write_text(
+                        "home = /usr/bin\n", encoding="utf-8"
+                    )
+                    py_p = v_dir / "bin" / "python3"
+                    py_p.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+                    py_p.chmod(0o755)
+                return subprocess.CompletedProcess(argv, 0, stdout="ok\n", stderr="")
+
+            sync_eng = workspace.VenvSyncEngine(
+                projects_root=ws_root,
+                which_fn=lambda name: "/opt/bin/uv" if name == "uv" else None,
+                run_cmd=fake_run,
+            )
+            inst = workspace.WorkspaceEnvInstaller(
+                projects_root=ws_root,
+                environ={},
+                sys_prefix="/usr",
+                sys_base_prefix="/usr",
+                venv_sync=sync_eng,
+            )
+            res = inst.installEnv(require_venv=True, sync_deps=True)
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["venv_root"], (ws_root / ".venv").as_posix())
+            self.assertTrue(res["venv_sync"]["synced"])
+            self.assertTrue((ws_root / ".venv" / "requirements.stamp").is_file())
+            wrapper_head = (
+                ws_root / ".venv" / "bin" / "metaxy" / "mxy"
+            ).read_text(encoding="utf-8").splitlines()[0]
+            self.assertEqual(
+                wrapper_head, f"#!{(ws_root / '.venv' / 'bin' / 'python3').as_posix()}"
+            )
+            self.assertEqual(len(seen_cmds), 3)
+
+    def test_checkEnv_hygiene(self) -> None:
+        """Verify requirements.stamp, Node >= 22, and zero stray node_modules."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            ws_root = root / "ws_chk"
+            for proj in ("core", "tasks"):
+                for sub in ("bin", "data", "docs", "lib", "tests"):
+                    (ws_root / proj / sub).mkdir(parents=True, exist_ok=True)
+                (ws_root / proj / "lib" / "python" / "mxy" / proj).mkdir(
+                    parents=True, exist_ok=True
+                )
+            venv_dir = self._scaffoldVenv(root)
+            sync_eng = workspace.VenvSyncEngine(
+                projects_root=ws_root,
+                venv_root=venv_dir,
+                which_fn=lambda _n: None,
+                run_cmd=lambda argv, cwd, env: subprocess.CompletedProcess(
+                    argv, 0, stdout="", stderr=""
+                ),
+            )
+            good_dep = workspace.DependencyHygieneVerifier(
+                projects_root=ws_root,
+                which_fn=lambda n: "/usr/bin/node" if n == "node" else None,
+                run_cmd=lambda argv, cwd: subprocess.CompletedProcess(
+                    argv, 0, stdout="v22.14.0\n", stderr=""
+                ),
+            )
+            inst = workspace.WorkspaceEnvInstaller(
+                projects_root=ws_root,
+                venv_root=venv_dir,
+                environ={},
+                venv_sync=sync_eng,
+                dep_verifier=good_dep,
+            )
+            inst.installEnv(require_venv=True, sync_deps=True)
+            ok_res = inst.checkEnv(require_venv=True, check_deps=True, check_node=True)
+            self.assertTrue(ok_res["ok"], f"Errors: {ok_res['errors']}")
+            self.assertTrue(ok_res["venv_stamp"]["in_sync"])
+            self.assertTrue(ok_res["node_check"]["ok"])
+
+            (ws_root / "tasks" / "node_modules").mkdir(parents=True)
+            (ws_root / "core" / "requirements.txt").write_text(
+                "pypdf>=5.0\n", encoding="utf-8"
+            )
+            bad_dep = workspace.DependencyHygieneVerifier(
+                projects_root=ws_root,
+                which_fn=lambda n: "/usr/bin/node" if n == "node" else None,
+                run_cmd=lambda argv, cwd: subprocess.CompletedProcess(
+                    argv, 0, stdout="v18.0.0\n", stderr=""
+                ),
+            )
+            bad_inst = workspace.WorkspaceEnvInstaller(
+                projects_root=ws_root,
+                venv_root=venv_dir,
+                environ={},
+                venv_sync=sync_eng,
+                dep_verifier=bad_dep,
+            )
+            bad_res = bad_inst.checkEnv(
+                require_venv=True, check_deps=True, check_node=True
+            )
+            self.assertFalse(bad_res["ok"])
+            self.assertEqual(bad_res["stray_node_modules"], ["tasks/node_modules"])
+            self.assertFalse(bad_res["venv_stamp"]["in_sync"])
+            self.assertFalse(bad_res["node_check"]["ok"])
 
 
 if __name__ == "__main__":

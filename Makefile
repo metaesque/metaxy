@@ -2,7 +2,12 @@
 # Iterates standard targets across all formal sibling projects.
 
 PROJECTS_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+VENV_PYTHON := $(PROJECTS_ROOT)/.venv/bin/python3
+ifeq ($(shell test -x "$(VENV_PYTHON)" && echo yes),yes)
+PYTHON ?= $(VENV_PYTHON)
+else
 PYTHON ?= python3
+endif
 NODE ?= node
 ARGS ?=
 PROJECT ?=

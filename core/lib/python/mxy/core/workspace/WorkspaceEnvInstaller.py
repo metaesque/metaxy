@@ -1,3 +1,19 @@
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
+
+from .AtomicFileWriter import AtomicFileWriter
+from .BaseWorkspacePaths import BaseWorkspacePaths
+from .CliWrapperCatalog import CliWrapperCatalog
+from .DependencyHygieneVerifier import DependencyHygieneVerifier
+from .LocalOverlayLinker import LocalOverlayLinker
+from .VenvSyncEngine import VenvSyncEngine
+
+"""PEP 420 virtualenv .pth bootstrapper and zero-CWD named PATH CLI installer."""
+
 """PEP 420 virtualenv .pth bootstrapper and zero-CWD named PATH CLI installer."""
 
 import os
@@ -10,6 +26,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from .AtomicFileWriter import AtomicFileWriter
 from .BaseWorkspacePaths import BaseWorkspacePaths
 from .CliWrapperCatalog import CliWrapperCatalog
+from .LocalOverlayLinker import LocalOverlayLinker
 
 
 class WorkspaceEnvInstaller:
@@ -27,42 +44,30 @@ class WorkspaceEnvInstaller:
         "wmc"
     )
     PRIMARY_TARGETS: Dict[str, Optional[str]] = {
-        "mm": "metamedia/bin/metamedia.py",
-        "metamedia": "metamedia/bin/metamedia.py",
-        "qs": "qs/bin/qs_takeout.py",
-        "hcip": None,
-        "rfq": "rfq/bin/dispatch_rfqs.py",
-        "audiox": None,
-        "hays75": "hays75/bin/publish_portal.py",
-        "metafin": "metafin/bin/metafin_cli.py",
-        "sprint": "todo/bin/gemx_sprint.py",
-        "chelax": None,
-        "wmc": None,
+        "mm": "metamedia/bin/metamedia.py", "metamedia": "metamedia/bin/metamedia.py",
+        "qs": "qs/bin/qs_takeout.py", "hcip": None, "rfq": "rfq/bin/dispatch_rfqs.py",
+        "audiox": None, "hays75": "hays75/bin/publish_portal.py",
+        "metafin": "metafin/bin/metafin_cli.py", "sprint": "todo/bin/gemx_sprint.py",
+        "chelax": None, "wmc": None
     }
     SUBCOMMAND_TARGETS: Dict[str, Dict[str, str]] = {
         "metamedia": {
-            "serve-api": "metamedia/bin/serve_api.py",
-            "daemon": "metamedia/bin/run_daemon.py",
+            "serve-api": "metamedia/bin/serve_api.py", "daemon": "metamedia/bin/run_daemon.py",
             "ingest-social": "metamedia/bin/ingest_social.py",
             "deploy-cloudrun": "metamedia/bin/deploy_cloudrun.py",
             "web-shell": "metamedia/bin/generate_web_shell.py",
-            "capture-fixture": "metamedia/bin/capture_site_fixture.py",
+            "capture-fixture": "metamedia/bin/capture_site_fixture.py"
         },
-        "qs": {
-            "web": "qs/bin/qs_web.py",
-        },
+        "qs": {"web": "qs/bin/qs_web.py"},
         "rfq": {
-            "hub": "rfq/bin/metacomm_hub.py",
-            "auto": "rfq/bin/run_rfq_auto.py",
-            "dispatch": "rfq/bin/dispatch_rfqs.py",
+            "hub": "rfq/bin/metacomm_hub.py", "auto": "rfq/bin/run_rfq_auto.py",
+            "dispatch": "rfq/bin/dispatch_rfqs.py"
         },
         "hays75": {
             "deck": "hays75/bin/check_meeting_deck.py",
             "check-deck": "hays75/bin/check_meeting_deck.py",
         },
-        "metafin": {
-            "serve": "metafin/bin/serve_metafin.py",
-        },
+        "metafin": {"serve": "metafin/bin/serve_metafin.py"},
         "hcip": {
             "spec": "hcip/bin/build_spec.py",
             "site": "hcip/bin/build_site.py",
@@ -90,31 +95,22 @@ class WorkspaceEnvInstaller:
             "pipeline": "audiox/bin/run_meetings_pipeline.py",
             "import": "audiox/bin/import_recordings.py",
             "prep": "audiox/bin/prep_interview_audio.py",
-            "serve": "audiox/bin/prep_interview_audio.py",
-            "live": "audiox/bin/metaudio_live.py",
+            "serve": "audiox/bin/prep_interview_audio.py", "live": "audiox/bin/metaudio_live.py",
             "corpus": "audiox/bin/export_corpus_queue.py",
             "html": "audiox/bin/render_conversation_html.py",
             "speakers": "audiox/bin/resolve_speakers.py",
             "clean": "audiox/bin/clean_interview_audio.py",
-            "bundle": "audiox/bin/bundle_analysis.py",
-            "summaries": "audiox/bin/bundle_summaries.py",
+            "bundle": "audiox/bin/bundle_analysis.py", "summaries": "audiox/bin/bundle_summaries.py"
         },
         "chelax": {
-            "server": "todo/bin/chelax_server.py",
-            "bridge": "todo/bin/gemx_bridge.py",
-            "serve": "todo/bin/chelax_server.py",
-            "status": "todo/bin/wmc_services.py",
-            "tabs": "todo/bin/chelax_tabs.py",
-            "ingest": "todo/bin/sync_todos.py",
-            "hodo": "todo/bin/sync_todos.py",
-            "sprint": "todo/bin/chelax_sprint.py",
-            "exec": "todo/bin/chelax_exec.py",
-            "prompt": "todo/bin/chelax_prompt.py",
-            "services": "todo/bin/wmc_services.py",
-            "test": "todo/bin/run_tests.py",
-            "bundle": "todo/bin/bundle_project.py",
-            "scan": "todo/bin/scan_workspace.py",
-            "check-gemx": "gemx/bin/check_gemx.js",
+            "server": "todo/bin/chelax_server.py", "bridge": "todo/bin/gemx_bridge.py",
+            "serve": "todo/bin/chelax_server.py", "status": "todo/bin/wmc_services.py",
+            "tabs": "todo/bin/chelax_tabs.py", "ingest": "todo/bin/sync_todos.py",
+            "hodo": "todo/bin/sync_todos.py", "sprint": "todo/bin/chelax_sprint.py",
+            "exec": "todo/bin/chelax_exec.py", "prompt": "todo/bin/chelax_prompt.py",
+            "services": "todo/bin/wmc_services.py", "test": "todo/bin/run_tests.py",
+            "bundle": "todo/bin/bundle_project.py", "scan": "todo/bin/scan_workspace.py",
+            "check-gemx": "gemx/bin/check_gemx.js"
         },
         "wmc": {
             "env": "common/bin/install_workspace_env.py",
@@ -138,50 +134,38 @@ class WorkspaceEnvInstaller:
     }
 
     def __init__(
-        self,
-        projects_root: Optional[str | Path] = None,
-        venv_root: Optional[str | Path] = None,
-        default_venv: Optional[str | Path] = None,
-        site_packages_dir: Optional[str | Path] = None,
-        python_executable: Optional[str | Path] = None,
-        environ: Optional[Mapping[str, str]] = None,
-        sys_prefix: Optional[str | Path] = None,
-        sys_base_prefix: Optional[str | Path] = None,
+        self, projects_root: Optional[str | Path] = None, venv_root: Optional[str | Path] = None,
+        default_venv: Optional[str | Path] = None, site_packages_dir: Optional[str | Path] = None,
+        python_executable: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None,
+        sys_prefix: Optional[str | Path] = None, sys_base_prefix: Optional[str | Path] = None,
         runner: Optional[Callable[[List[str], Dict[str, str]], int]] = None,
+        venv_sync: Optional[VenvSyncEngine] = None,
+        dep_verifier: Optional[DependencyHygieneVerifier] = None
     ) -> None:
         """Configure workspace root, virtualenv seams, and subprocess runner."""
         self.environ: Mapping[str, str] = os.environ if environ is None else environ
         self.projects_root: Path = BaseWorkspacePaths.resolveWorkspaceRoot(
-            projects_root=projects_root,
-            environ=self.environ,
+            projects_root=projects_root, environ=self.environ
         )
-        self._explicit_venv = (
-            Path(venv_root).expanduser() if venv_root is not None else None
-        )
-        self._fallback_venv = (
-            Path(default_venv).expanduser() if default_venv is not None else None
-        )
+        self._explicit_venv = Path(venv_root).expanduser() if venv_root else None
+        self._fallback_venv = Path(default_venv).expanduser() if default_venv else None
         self._explicit_site_packages = (
-            Path(site_packages_dir).expanduser()
-            if site_packages_dir is not None
-            else None
+            Path(site_packages_dir).expanduser() if site_packages_dir else None
         )
         self._explicit_python = (
-            Path(python_executable).expanduser()
-            if python_executable is not None
-            else None
+            Path(python_executable).expanduser() if python_executable else None
         )
         self.sys_prefix: Path = (
             Path(sys_prefix).expanduser().resolve()
-            if sys_prefix is not None
-            else Path(sys.prefix).resolve()
+            if sys_prefix is not None else Path(sys.prefix).resolve()
         )
         self.sys_base_prefix: Path = (
             Path(sys_base_prefix).expanduser().resolve()
-            if sys_base_prefix is not None
-            else Path(sys.base_prefix).resolve()
+            if sys_base_prefix is not None else Path(sys.base_prefix).resolve()
         )
         self._runner = runner
+        self._venv_sync = venv_sync
+        self._dep_verifier = dep_verifier
 
     def _usesCoreCutover(self) -> bool:
         """Return True once common/ has been cut over to core/ on disk."""
@@ -214,12 +198,15 @@ class WorkspaceEnvInstaller:
         return lib_dirs
 
     def resolveVenvRoot(self) -> Optional[Path]:
-        """Resolve active virtualenv root from explicit path, env, or prefix."""
+        """Resolve virtualenv root preferring explicit arg or unified .venv."""
         if self._explicit_venv is not None:
             resolved = self._explicit_venv.resolve()
             if not resolved.is_dir():
                 raise FileNotFoundError(f"Virtualenv root not found: {resolved}")
             return resolved
+        ws_venv = self.projects_root / ".venv"
+        if (ws_venv / "pyvenv.cfg").is_file():
+            return ws_venv.resolve()
         raw_env = str(self.environ.get("VIRTUAL_ENV") or "").strip()
         if raw_env:
             env_venv = Path(raw_env).expanduser().resolve()
@@ -230,21 +217,12 @@ class WorkspaceEnvInstaller:
             or (self.sys_prefix / "pyvenv.cfg").is_file()
         ):
             return self.sys_prefix
-        if self._fallback_venv is not None and (
-            self._fallback_venv / "pyvenv.cfg"
-        ).is_file():
-            return self._fallback_venv.resolve()
-        for local_cand in (
-            self.projects_root / ".venv",
-            self.projects_root.parent / ".venv",
-        ):
-            if (local_cand / "pyvenv.cfg").is_file():
-                return local_cand.resolve()
+        for cand in (self._fallback_venv, self.projects_root.parent / ".venv"):
+            if cand is not None and (cand / "pyvenv.cfg").is_file():
+                return cand.resolve()
         return None
 
-    def resolveSitePackagesDir(
-        self, venv_root: Optional[Path] = None
-    ) -> Optional[Path]:
+    def resolveSitePackagesDir(self, venv_root: Optional[Path] = None) -> Optional[Path]:
         """Locate site-packages inside the resolved virtualenv root."""
         if self._explicit_site_packages is not None:
             return self._explicit_site_packages.resolve()
@@ -258,9 +236,7 @@ class WorkspaceEnvInstaller:
         lib_root = eff_venv / "lib"
         if lib_root.is_dir():
             matches = sorted(
-                p.resolve()
-                for p in lib_root.glob("python*/site-packages")
-                if p.is_dir()
+                p.resolve() for p in lib_root.glob("python*/site-packages") if p.is_dir()
             )
             if matches:
                 return matches[-1]
@@ -433,36 +409,41 @@ class WorkspaceEnvInstaller:
         target_path.chmod(0o755)
 
     def installEnv(
-        self, require_venv: bool = False, include_root_bin: bool = True
+        self,
+        require_venv: bool = False,
+        include_root_bin: bool = True,
+        sync_deps: bool = False,
     ) -> Dict[str, Any]:
-        """Write active .pth file, install CLI wrappers, and prune retired shims."""
-        venv_root = self.resolveVenvRoot()
+        """Write .pth, sync .venv deps, install CLI wrappers, and wire overlays."""
+        sync_res: Optional[Dict[str, Any]] = None
+        synced_venv: Optional[Path] = None
+        if sync_deps:
+            eng = self._venv_sync or VenvSyncEngine(
+                projects_root=self.projects_root,
+                venv_root=self._explicit_venv,
+                environ=self.environ,
+            )
+            sync_res = eng.syncRequirements()
+            if not sync_res["ok"]:
+                raise RuntimeError(str(sync_res.get("error") or "Venv sync failed."))
+            if (eng.venv_root / "pyvenv.cfg").is_file():
+                synced_venv = eng.venv_root
+        venv_root = synced_venv if synced_venv is not None else self.resolveVenvRoot()
         site_pkg = self.resolveSitePackagesDir(venv_root)
         if require_venv and (venv_root is None or site_pkg is None):
-            raise RuntimeError(
-                "No active Python virtualenv with site-packages detected."
-            )
+            raise RuntimeError("No active Python virtualenv with site-packages detected.")
         py_exe = self.resolvePythonExecutable(venv_root)
         lib_dirs = self.discoverPythonLibDirs()
-        pth_name = self._activePthFilename()
-        active_bins = self._activeBinaries()
+        pth_name, active_bins = self._activePthFilename(), self._activeBinaries()
         pth_path: Optional[Path] = None
         if site_pkg is not None:
             site_pkg.mkdir(parents=True, exist_ok=True)
             pth_path = site_pkg / pth_name
             AtomicFileWriter.writeTextAtomic(pth_path, self.renderPthContent())
-
-        bin_targets: List[Path] = []
-        if include_root_bin:
-            bin_targets.append(self.projects_root / "bin")
-        venv_metaxy = (
-            self._resolveMetaxyVenvBinDir(venv_root)
-            if venv_root is not None
-            else None
-        )
+        bin_targets: List[Path] = [self.projects_root / "bin"] if include_root_bin else []
+        venv_metaxy = self._resolveMetaxyVenvBinDir(venv_root) if venv_root else None
         if venv_metaxy is not None and venv_metaxy not in bin_targets:
             bin_targets.append(venv_metaxy)
-
         written_wrappers: List[str] = []
         for bin_dir in bin_targets:
             bin_dir.mkdir(parents=True, exist_ok=True)
@@ -473,13 +454,13 @@ class WorkspaceEnvInstaller:
                 )
                 self._writeExecutableAtomic(wrapper_path, script_text)
                 written_wrappers.append(wrapper_path.as_posix())
-
         pruned_legacy = self._pruneLegacyVenvWrappers(
             venv_root, site_pkg=site_pkg, include_root_bin=include_root_bin
         )
+        overlay = LocalOverlayLinker(self.projects_root, environ=self.environ).installLinks()
         venv_bin_str = venv_metaxy.as_posix() if venv_metaxy is not None else None
         return {
-            "ok": True,
+            "ok": bool(overlay["ok"]),
             "projects_root": self.projects_root.as_posix(),
             "venv_detected": venv_root is not None,
             "venv_root": venv_root.as_posix() if venv_root is not None else None,
@@ -487,14 +468,14 @@ class WorkspaceEnvInstaller:
             "pth_written": pth_path is not None,
             "pth_path": pth_path.as_posix() if pth_path is not None else None,
             "lib_dirs": [p.as_posix() for p in lib_dirs],
-            "root_bin_dir": (self.projects_root / "bin").as_posix()
-            if include_root_bin
-            else None,
+            "root_bin_dir": (self.projects_root / "bin").as_posix() if include_root_bin else None,
             "venv_bin_dir": venv_bin_str,
             "venv_metaxy_bin_dir": venv_bin_str,
             "binaries": list(active_bins),
             "written_wrappers": written_wrappers,
             "pruned_legacy_wrappers": pruned_legacy,
+            "overlay_links": overlay,
+            "venv_sync": sync_res,
         }
 
     def _verifyPthEntries(
@@ -532,9 +513,13 @@ class WorkspaceEnvInstaller:
         return pth_path, len(errors) == 0, errors
 
     def checkEnv(
-        self, require_venv: bool = False, include_root_bin: bool = True
+        self,
+        require_venv: bool = False,
+        include_root_bin: bool = True,
+        check_deps: bool = False,
+        check_node: bool = False,
     ) -> Dict[str, Any]:
-        """Verify .pth, isolated Metaxy CLI wrappers, and absence of retired shims."""
+        """Verify .pth, CLI wrappers, stamps, Node >= 22, and overlay symlinks."""
         venv_root = self.resolveVenvRoot()
         site_pkg = self.resolveSitePackagesDir(venv_root)
         lib_dirs = [p.as_posix() for p in self.discoverPythonLibDirs()]
@@ -542,18 +527,10 @@ class WorkspaceEnvInstaller:
             venv_root, site_pkg, lib_dirs, require_venv
         )
         active_bins = self._activeBinaries()
-
-        bin_dirs: List[Path] = []
-        if include_root_bin:
-            bin_dirs.append(self.projects_root / "bin")
-        venv_metaxy = (
-            self._resolveMetaxyVenvBinDir(venv_root)
-            if venv_root is not None
-            else None
-        )
+        bin_dirs: List[Path] = [self.projects_root / "bin"] if include_root_bin else []
+        venv_metaxy = self._resolveMetaxyVenvBinDir(venv_root) if venv_root else None
         if venv_metaxy is not None and venv_metaxy not in bin_dirs:
             bin_dirs.append(venv_metaxy)
-
         missing_binaries: List[str] = []
         installed_binaries: List[str] = []
         for bin_dir in bin_dirs:
@@ -564,17 +541,36 @@ class WorkspaceEnvInstaller:
                 else:
                     missing_binaries.append(cand.as_posix())
         if missing_binaries:
-            errors.append(
-                f"Missing or non-executable CLI wrappers: {missing_binaries}"
-            )
+            errors.append(f"Missing or non-executable CLI wrappers: {missing_binaries}")
         legacy_wrappers = self._findLegacyVenvWrappers(
             venv_root, include_root_bin=include_root_bin
         )
         if legacy_wrappers:
             errors.append(
-                "Legacy or retired CLI wrappers still present "
-                f"(run --install to prune): {legacy_wrappers}"
+                f"Legacy or retired CLI wrappers still present (run --install to prune): {legacy_wrappers}"
             )
+        venv_stamp: Optional[Dict[str, Any]] = None
+        if check_deps and venv_root is not None:
+            eng = self._venv_sync or VenvSyncEngine(
+                projects_root=self.projects_root, venv_root=venv_root, environ=self.environ
+            )
+            venv_stamp = eng.checkStamp()
+            if not venv_stamp["in_sync"]:
+                errors.append("Virtualenv requirements.stamp is missing or out of date.")
+        node_check: Optional[Dict[str, Any]] = None
+        stray_nm: List[str] = []
+        if check_node:
+            dep_ver = self._dep_verifier or DependencyHygieneVerifier(
+                projects_root=self.projects_root
+            )
+            node_check = dep_ver.checkNodeVersion()
+            stray_nm = dep_ver.findStrayNodeModules()
+            if not node_check["ok"]:
+                errors.extend(node_check["errors"])
+            if stray_nm:
+                errors.append(f"Stray node_modules directories present: {stray_nm}")
+        overlay = LocalOverlayLinker(self.projects_root, environ=self.environ).checkLinks()
+        errors.extend(overlay["errors"])
         venv_bin_str = venv_metaxy.as_posix() if venv_metaxy is not None else None
         return {
             "ok": len(errors) == 0,
@@ -585,14 +581,16 @@ class WorkspaceEnvInstaller:
             "pth_path": pth_path.as_posix() if pth_path is not None else None,
             "pth_ok": pth_ok,
             "lib_dirs": lib_dirs,
-            "root_bin_dir": (self.projects_root / "bin").as_posix()
-            if include_root_bin
-            else None,
+            "root_bin_dir": (self.projects_root / "bin").as_posix() if include_root_bin else None,
             "venv_bin_dir": venv_bin_str,
             "venv_metaxy_bin_dir": venv_bin_str,
             "installed_binaries": installed_binaries,
             "missing_binaries": missing_binaries,
             "legacy_wrappers": legacy_wrappers,
+            "overlay_links": overlay,
+            "venv_stamp": venv_stamp,
+            "node_check": node_check,
+            "stray_node_modules": stray_nm,
             "errors": errors,
         }
 
