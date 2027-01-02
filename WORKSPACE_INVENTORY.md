@@ -1,12 +1,12 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
+Scope: ALL | Listed Files: 2620 | Collapsed Cache Dirs: 24 (65930 files)
 
 ## / (7 files, 1.17M)
 - .gitignore | 2.7K 140L 2026-12
 - .Makefile.inherit | 4.3K 82L 2026-12
 - AGENTS.md | 24.9K 380L 2026-12
 - Makefile | 8.5K 166L 2026-12
-- project_state.json | 41.5K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- project_state.json | 41.4K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
 - WORKSPACE_CLI.md | 34.1K 624L 01-01
 - WORKSPACE_INTERFACE.md | 1.06M 9283L 01-01
 
@@ -863,7 +863,7 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - chunk_prompt_templates.md | 2.3K 35L
 - prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 
-## audio/docs (8 files, 242.6K)
+## audio/docs (8 files, 242.5K)
 - AGENTS.md | 3.4K 52L
 - CHANGELOG.md | 17.4K 296L
 - CLI.md | 14.5K 273L
@@ -969,7 +969,7 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - RecorderMediaProber.py | 14.6K 374L | ✓test; cls:RecorderMediaProber(5m:computeFileSha256,slugifyTitle,probeMediaMeta,deriveEdmontonTimestamp,discoverSources)
 - SymlinkMaintainer.py | 14.8K 403L | ✓test; cls:SymlinkMaintainer(8m:parseLayerBVersion,listConversationVersions,resolveLayerBPath,resolveActiveLayerBPath,findHighestCompleteVersion,syncItemSymlink,syncRollupSymlinks,syncTree)
 
-## audio/lib/python/mxy/audio/corpus (23 files, 368.9K)
+## audio/lib/python/mxy/audio/corpus (23 files, 367.9K)
 - __init__.py | 994B 23L
 - AnalysisRollupBundler.py | 19.1K 513L | ✓test; cls:AnalysisRollupBundler(11m:resolveBundleKind,normalizeYmdBound,extractItemDateYmd,formatIsoDate,isLegacyLayerASummary,extractAnalysisSection1,resolveExplicitItemPath,discoverCandidates,+3)
 - BridgeWaveClient.py | 8.5K 226L | ✓test; cls:BridgeWaveClient(6m:buildHeaders,isLoopbackUrl,buildOpener,resolvePackName,postJson,stageWave)
@@ -990,7 +990,7 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - SpeakerContextInferrer.py | 21.3K 503L | ✓test; cls:SpeakerContextInferrer(9m:isCandidatePerson,extractSlugCandidates,extractMarkdownCandidates,loadProjectRoster,extractCandidateHints,samePerson,inferTwoUnknownOrder,inferAutoContextItem,+1)
 - SpeakerInteractivePrompt.py | 5.7K 153L | ✓test; cls:SpeakerInteractivePrompt(4m:formatItemHeader,formatSampleLines,promptSingleUnknown,runInteractive)
 - SpeakerPatcher.py | 22.6K 594L | ✓test; cls:SpeakerPatcher(10m:parseMapSpecs,resolveItemMappings,rewriteTranscriptMarkdown,upsertContextSpeakers,patchItem,applyMappings,applyTriage,runInteractive,+2)
-- SpeakerSanitizerServer.py | 29.9K 742L | ✓test; cls:SpeakerSanitizerServer(11m:isLoopbackOrigin,parseTimestampSec,discoverAudioSources,mapTurnAudio,resolveItemDir,buildState,getSamples,applySpeakers,+3)
+- SpeakerSanitizerServer.py | 28.8K 715L | ✓test; cls:SpeakerSanitizerServer(11m:isLoopbackOrigin,parseTimestampSec,discoverAudioSources,mapTurnAudio,resolveItemDir,buildState,getSamples,applySpeakers,+3)
 - SpeakerTriage.py | 20.1K 536L | ✓test; cls:SpeakerTriage(6m:isMetadataNoise,filterCandidateNames,extractContextCandidates,exportTriage,loadResolutionMap,applyTriage)
 - SummaryRollupBundler.py | 2.7K 77L | ✓test; cls:SummaryRollupBundler(2m:discoverCandidates,bundleToFile)
 
@@ -1002,14 +1002,14 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - MetaudioWebPortal.py | 23.1K 643L | ✓test; cls:MetaudioWebPortal(7m:buildDefaultPolicy,issueTriggerToken,rewriteBorgAlias,authenticateLiveRequest,dispatchLiveApi,dispatchRequest,createHttpServer)
 - WarmKvVoiceCopilot.py | 20.0K 527L | ✓test; cls:WarmKvVoiceCopilot(9m:computePrefixHash,scrubSpokenText,mockTtsWav,mockChatAdapter,discoverProjectContextFiles,loadPinnedPrefix,buildMessages,synthesizeSpeech,+1)
 
-## audio/lib/python/mxy/audio/render (7 files, 114.7K)
+## audio/lib/python/mxy/audio/render (7 files, 116.9K)
 - __init__.py | 538B 16L
 - ConversationDomBuilder.py | 23.1K 612L | ✓test; cls:ConversationDomBuilder(9m:renderInline,buildSectionTree,computeSectionMetrics,speakerColorClass,renderListGroups,renderLeafBlock,renderSectionNode,renderTocNodes,+1)
 - ConversationHtmlRenderer.py | 14.8K 402L | ✓test; cls:ConversationHtmlRenderer(11m:parseTimestampSeconds,resolveNearestTurnSecond,stripSingleMatchedBackticks,renderInline,splitTableRow,parseMarkdownBlocks,buildSectionTree,renderMarkdownToHtml,+3)
 - ConversationHtmlTheme.py | 23.3K 452L | ✓test; cls:ConversationHtmlTheme(8m:buildElement,expandTags,renderThemeVariablesCss,renderLayoutChromeCss,renderSectionCardCss,renderContentCss,renderClientScript,buildShellTemplate)
 - ConversationMarkdownParser.py | 18.8K 514L | ✓test; cls:ConversationMarkdownParser(5m:parseTimestampSeconds,resolveNearestTurnSecond,stripSingleMatchedBackticks,splitTableRow,parseMarkdownBlocks)
 - ConversationSectionLayout.py | 8.8K 222L | ✓test; cls:ConversationSectionLayout(5m:classifyPillar,shouldExpandSection,annotateSectionRoots,computeNodeMetrics,computeTreeMetrics)
-- SpeakerSanitizerHtml.py | 25.3K 495L | ✓test; cls:SpeakerSanitizerHtml(8m:escape,openTag,closeTag,wrapTag,renderCss,renderClientJs,renderBody,renderPage)
+- SpeakerSanitizerHtml.py | 27.5K 530L | ✓test; cls:SpeakerSanitizerHtml(8m:escape,openTag,closeTag,wrapTag,renderCss,renderClientJs,renderBody,renderPage)
 
 ## audio/tests/javascript/mxy/audio (18 files, 167.4K)
 - TestAudioxBridgeClient.js | 3.3K 105L
@@ -1063,7 +1063,7 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - TestRecorderMediaProber.py | 5.1K 135L | cli; cls:TestRecorderMediaProber(3m)
 - TestSymlinkMaintainer.py | 5.0K 123L | cli; cls:TestSymlinkMaintainer(4m)
 
-## audio/tests/python/mxy/audio/corpus (22 files, 286.6K)
+## audio/tests/python/mxy/audio/corpus (22 files, 287.7K)
 - TestAnalysisRollupBundler.py | 8.5K 200L | cli; cls:TestAnalysisRollupBundler(4m)
 - TestBridgeWaveClient.py | 10.8K 282L | cli; cls:_FakeHttpResponse(3m),TestBridgeWaveClient(7m)
 - TestChainLockRecoverer.py | 17.8K 430L | cli; cls:TestChainLockRecoverer(13m)
@@ -1083,7 +1083,7 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - TestSpeakerContextInferrer.py | 7.5K 186L | cli; cls:TestSpeakerContextInferrer(10m)
 - TestSpeakerInteractivePrompt.py | 6.0K 154L | cli; cls:TestSpeakerInteractivePrompt(4m)
 - TestSpeakerPatcher.py | 15.2K 394L | cli; cls:TestSpeakerPatcher(10m)
-- TestSpeakerSanitizerServer.py | 18.1K 444L | cli; cls:TestSpeakerSanitizerServer(21m)
+- TestSpeakerSanitizerServer.py | 19.2K 470L | cli; cls:TestSpeakerSanitizerServer(22m)
 - TestSpeakerTriage.py | 10.9K 258L | cli; cls:TestSpeakerTriage(7m)
 - TestSummaryRollupBundler.py | 7.8K 188L | cli; cls:TestSummaryRollupBundler(3m)
 
@@ -1094,13 +1094,13 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - TestMetaudioWebPortal.py | 19.6K 537L | cli; cls:_StepClock(0m),TestMetaudioWebPortal(10m)
 - TestWarmKvVoiceCopilot.py | 16.6K 435L | cli; cls:_StepClock(0m),TestWarmKvVoiceCopilot(9m)
 
-## audio/tests/python/mxy/audio/render (6 files, 36.7K)
+## audio/tests/python/mxy/audio/render (6 files, 37.1K)
 - TestConversationDomBuilder.py | 5.5K 146L | cli; cls:TestConversationDomBuilder(4m)
 - TestConversationHtmlRenderer.py | 13.3K 329L | cli; cls:TestConversationHtmlRenderer(6m)
 - TestConversationHtmlTheme.py | 4.3K 119L | cli; cls:TestConversationHtmlTheme(4m)
 - TestConversationMarkdownParser.py | 5.0K 142L | cli; cls:TestConversationMarkdownParser(4m)
 - TestConversationSectionLayout.py | 4.7K 128L | cli; cls:TestConversationSectionLayout(3m)
-- TestSpeakerSanitizerHtml.py | 3.9K 96L | cli; cls:TestSpeakerSanitizerHtml(8m)
+- TestSpeakerSanitizerHtml.py | 4.3K 104L | cli; cls:TestSpeakerSanitizerHtml(8m)
 
 ## audio/web (4 files, 20.7K)
 - app.js | 12.3K 394L | fn:el,hydrateAuthFromLocation,buildAuthHeaders,+17
@@ -2405,16 +2405,16 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - quota_calibration.json | 30.8K 1003L | json:dict(schema_version,generated_at,accounts,+15)
 - [cache/archive] account/ | 5545 files, 3260.75M (collapsed)
 - [cache/archive] analysis/ | 1108 files, 75.18M (collapsed)
-- [cache/archive] bundles/ | 1766 files, 243.59M (collapsed)
+- [cache/archive] bundles/ | 1766 files, 243.65M (collapsed)
 - [cache/archive] hcip_chats/ | 244 files, 18.34M (collapsed)
 - [cache/archive] memory/ | 28 files, 41.2K (collapsed)
 - [cache/archive] portal_bundle/ | 23 files, 32.7K (collapsed)
 - [cache/archive] raw/ | 1 files, 664B (collapsed)
 - [cache/archive] sprints/ | 1 files, 516B (collapsed)
-- [cache/archive] stream/ | 56286 files, 3748.60M (collapsed)
+- [cache/archive] stream/ | 56298 files, 3749.30M (collapsed)
 - [cache/archive] stream_cas/ | 244 files, 1221.42M (collapsed)
 
-## qs/docs (12 files, 608.9K)
+## qs/docs (12 files, 610.8K)
 - AGENTS.md | 5.5K 83L
 - CHANGELOG.md | 51.1K 820L
 - CHROME.md | 7.8K 151L
@@ -2422,7 +2422,7 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - DECISIONS.md | 45.1K 837L
 - DESIGN.md | 53.8K 851L
 - IMPLEMENTATION.md | 5.7K 106L
-- INTERFACE.md | 371.7K 2940L
+- INTERFACE.md | 373.6K 2956L
 - ROADMAP.md | 2.1K 37L
 - STREAMS.md | 38.0K 675L
 - TKO_CHROME.md | 6.1K 117L
@@ -2698,9 +2698,10 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - MirrorHygieneRepairer.py | 30.8K 647L | ✓test; cls:MirrorHygieneRepairer(11m:clearTurnCache,captureSlotMap,dedupKeepSlots,archivedTurnNums,hudTurnStatus,stripChipLines,restoreDunders,detectSlotShifts,+3)
 - ProvenanceStore.py | 26.2K 703L | ✓test; cls:ProvenanceStore(10m:cleanChatId,provPath,intrinsicFlags,buildSnapshot,recomputeSlot,loadProv,recordTurns,recordChat,+2)
 
-## qs/lib/python/mxy/qs/takeout/gemini_cfg (5 files, 50.7K)
+## qs/lib/python/mxy/qs/takeout/gemini_cfg (6 files, 61.1K)
 - __init__.py | 1.2K 39L | cls:_ExportModule(0m)
 - ConfigStore.py | 16.0K 436L | ✓test; cls:ConfigStore(12m:entitiesPath,revisionsPath,daysDir,indexPath,loadEntities,loadRevisions,loadIndex,diffText,+4)
+- GeminiConfigStream.py | 10.4K 274L | ✓test; cls:GeminiConfigStream(9m:tier1Store,configStore,discoverTargets,getRaw,splitRaw,ingest,diffRevisions,stats,+1)
 - GemSkillParser.py | 14.4K 370L | ✓test; cls:GemSkillParser(8m:contentHash,normId,inferKind,parseGem,parseSkill,parseSavedInfo,parseFile,parseDir)
 - ScheduleParser.py | 8.7K 227L | ✓test; cls:ScheduleParser(6m:contentHash,isScheduleFile,normCadence,parseAction,parseFile,parseDir)
 - Tier1Store.py | 10.4K 278L | ✓test; cls:Tier1Store(8m:manifestPathFor,discoverFiles,buildUnit,readBySha,verifyParity,compactDir,iterManifest,stats)
@@ -2990,8 +2991,9 @@ Scope: ALL | Listed Files: 2618 | Collapsed Cache Dirs: 24 (65918 files)
 - TestMirrorHygieneRepairer.py | 34.1K 669L | cli; cls:TestMirrorHygieneRepairer(16m)
 - TestProvenanceStore.py | 9.6K 255L | cli; cls:TestProvenanceStore(5m)
 
-## qs/tests/python/mxy/qs/takeout/gemini_cfg (4 files, 21.8K)
+## qs/tests/python/mxy/qs/takeout/gemini_cfg (5 files, 28.8K)
 - TestConfigStore.py | 5.1K 128L | cli; cls:TestConfigStore(4m)
+- TestGeminiConfigStream.py | 7.0K 178L | cli; cls:TestGeminiConfigStream(5m)
 - TestGemSkillParser.py | 6.4K 153L | cli; cls:TestGemSkillParser(7m)
 - TestScheduleParser.py | 5.1K 123L | cli; cls:TestScheduleParser(6m)
 - TestTier1Store.py | 5.2K 123L | cli; cls:TestTier1Store(4m)
