@@ -6,9 +6,9 @@ Scope: ALL | Listed Files: 2637 | Collapsed Cache Dirs: 24 (63690 files)
 - .Makefile.inherit | 4.3K 82L 2026-12
 - AGENTS.md | 24.9K 380L 2026-12
 - Makefile | 8.5K 166L 2026-12
-- project_state.json | 41.3K 1129L 01-02 | json:dict(schema_version,projects_root,namespace_conventions,+4)
-- WORKSPACE_CLI.md | 34.1K 621L 01-01
-- WORKSPACE_INTERFACE.md | 1.06M 9317L 01-02
+- project_state.json | 41.2K 1129L 01-02 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- WORKSPACE_CLI.md | 34.2K 621L 01-02
+- WORKSPACE_INTERFACE.md | 1.07M 9367L 01-02
 
 ## config (7 files, 30.0K)
 - .gitignore | 10B 1L 2026-12
@@ -2706,12 +2706,12 @@ Scope: ALL | Listed Files: 2637 | Collapsed Cache Dirs: 24 (63690 files)
 - MirrorMerger.py | 9.1K 233L | ✓test; cls:MirrorMerger(4m:mirrorChatDir,loadMirrorChat,mergeWithMirror,mergeBatch)
 - ProvenanceStore.py | 26.2K 703L | ✓test; cls:ProvenanceStore(10m:cleanChatId,provPath,intrinsicFlags,buildSnapshot,recomputeSlot,loadProv,recordTurns,recordChat,+2)
 
-## qs/lib/python/mxy/qs/takeout/gemini_cfg (6 files, 61.1K)
+## qs/lib/python/mxy/qs/takeout/gemini_cfg (6 files, 64.3K)
 - __init__.py | 1.2K 39L | cls:_ExportModule(0m)
 - ConfigStore.py | 16.0K 436L | ✓test; cls:ConfigStore(12m:entitiesPath,revisionsPath,daysDir,indexPath,loadEntities,loadRevisions,loadIndex,diffText,+4)
 - GeminiConfigStream.py | 10.4K 274L | ✓test; cls:GeminiConfigStream(9m:tier1Store,configStore,discoverTargets,getRaw,splitRaw,ingest,diffRevisions,stats,+1)
-- GemSkillParser.py | 14.4K 370L | ✓test; cls:GemSkillParser(8m:contentHash,normId,inferKind,parseGem,parseSkill,parseSavedInfo,parseFile,parseDir)
-- ScheduleParser.py | 8.7K 227L | ✓test; cls:ScheduleParser(6m:contentHash,isScheduleFile,normCadence,parseAction,parseFile,parseDir)
+- GemSkillParser.py | 16.2K 413L | ✓test; cls:GemSkillParser(8m:contentHash,normId,inferKind,parseGem,parseSkill,parseSavedInfo,parseFile,parseDir)
+- ScheduleParser.py | 10.1K 260L | ✓test; cls:ScheduleParser(6m:contentHash,isScheduleFile,normCadence,parseAction,parseFile,parseDir)
 - Tier1Store.py | 10.4K 278L | ✓test; cls:Tier1Store(8m:manifestPathFor,discoverFiles,buildUnit,readBySha,verifyParity,compactDir,iterManifest,stats)
 
 ## qs/lib/python/mxy/qs/takeout/gmail (9 files, 121.7K)
@@ -3006,11 +3006,11 @@ Scope: ALL | Listed Files: 2637 | Collapsed Cache Dirs: 24 (63690 files)
 - TestMirrorMerger.py | 7.1K 183L | cli; cls:TestMirrorMerger(5m)
 - TestProvenanceStore.py | 9.6K 255L | cli; cls:TestProvenanceStore(5m)
 
-## qs/tests/python/mxy/qs/takeout/gemini_cfg (5 files, 28.8K)
+## qs/tests/python/mxy/qs/takeout/gemini_cfg (5 files, 31.7K)
 - TestConfigStore.py | 5.1K 128L | cli; cls:TestConfigStore(4m)
 - TestGeminiConfigStream.py | 7.1K 179L | cli; cls:TestGeminiConfigStream(5m)
-- TestGemSkillParser.py | 6.4K 153L | cli; cls:TestGemSkillParser(7m)
-- TestScheduleParser.py | 5.1K 123L | cli; cls:TestScheduleParser(6m)
+- TestGemSkillParser.py | 7.8K 181L | cli; cls:TestGemSkillParser(8m)
+- TestScheduleParser.py | 6.6K 151L | cli; cls:TestScheduleParser(7m)
 - TestTier1Store.py | 5.2K 123L | cli; cls:TestTier1Store(4m)
 
 ## qs/tests/python/mxy/qs/takeout/gmail (8 files, 71.8K)

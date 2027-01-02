@@ -2083,7 +2083,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static stripAttachmentChipLines(markdown="",chipNames=[]): Strips standalone attachment-chip filename lines outside fenced code blocks
 - static restoreDunderIdentifiers(markdown=""): Restores bold-corrupted Python dunders (**init** -> __init__) outside fences and inline code
 - static sanitizeResponseMarkdown(markdown="",opts={}): Runs attachment-chip line stripping and Python dunder restoration on serialized Markdown
-### ModelTierExecutionHelper.js (739L) - Resolves 4-tier routing, KV affinity, escalation, quota fallback, and drift
+### ModelTierExecutionHelper.js (746L) - Resolves 4-tier routing, KV affinity, escalation, quota fallback, and drift
 - static slugifyModel(rawModel=""): Normalizes a model label or ID into a canonical lowercase slug
 - static extractModelFamily(rawModel=""): Extracts the KV-cache model family key (such as neon or carbon)
 - static normalizeTier(rawTier="",fallback=""): Normalizes a capability tier name into one of the 4 canonical tiers
@@ -2457,7 +2457,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static async launchDriver(ctrl,initialStep): Runs the sprint step loop inside a Web Lock while capturing uncaught errors into state.lastError
 - static formatHandoffPackName(sprintId="sprint",batchId="next"): Formats a deterministic <= 20-char safe handoff pack_name strictly from sprintId and batchId
 - static async spawnFreshChatAndContinue(ctrl): Packs pruned active-batch sprint context (<=240 KB, >300 KB guarded) and spawns a fresh tab
-### SprintController.js (3431L) - Orchestrates autonomous Stage-0 discovery, safe-branch batch execution, and disk reconciliation
+### SprintController.js (3447L) - Orchestrates autonomous Stage-0 discovery, safe-branch batch execution, and disk reconciliation
 - constructor(opts={}): Initializes sprint state machine, timeouts, and HUD callbacks
 - static createDefaultState(): Returns clean IDLE default sprint state with activeModel and ledger
 - static isBusyStatus(status): Returns true when status represents an actively executing sprint step
@@ -2522,10 +2522,11 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static async hydrateBatchInputSpecs(batch=null,{sprintId="",bridge=null,packSharedFiles=[],existingFileSpecs=[],provenance={},opts={}}={}): Packs text inputs and hydrates per-batch /raw-file media specs
 - static buildSeedSprintState(manifest,{plan=null,prompt="",gear="",packName="",fileSpecs=[],shouldSend=true}={}): Builds seedSprintState for direct EXECUTE_SPRINT_HANDOFF launch
 - static async prepareRelayQueueItem(item={},bridge=null,opts={}): Normalizes and hydrates a claimed /composer-queue sprint item
-### SprintDiscoveryCoalescer.js (653L) - Coalesces SprintController READ and PROBE discovery turns into single-pack POST /probe calls
+### SprintDiscoveryCoalescer.js (718L) - Coalesces SprintController READ and PROBE discovery turns into single-pack POST /probe calls
 - static clampTurnNumber(rawTurn,fallback=1): Clamps rawTurn to a positive integer >= 1 using fallback when invalid
 - static resolveTurnNumber(blocks=[],turns=[],fallback=1): Resolves a positive 1-indexed turn number across capture blocks, turns, or fallback
-- static stripLeadingGearHeader(rawReply=""): Strips a leading [HIGH|MED|LOW|NONE] gear line from formatted reply text
+- static stripLeadingGearHeader(rawReply=""): Strips a leading slash model header or [XHIGH|HIGH|MED|LOW|NONE] gear line from reply text
+- static resolveBlueprintFollowupRouting(seed={},opts={}): Resolves Turn-2 Blueprint discovery follow-up routing switching Carbon-T1 Recon to 4 Neon HIGH
 - static resolveNextFilePadId(guardOrLedger=null): Resolves next monotonic F{n} file-pad ID from compactionGuard or ledger, defaulting to F1
 - static ownsYoloTab(ctrl,turns=null): Returns true when ctrl owns an active or Turn-0 YOLO sprint plan or Stage-0 seed on the tab
 - static countConsecutiveReadTurns(turns=[],currentBlocks=null): Counts contiguous trailing pure discovery READ turns across turns and optional currentBlocks
@@ -2890,13 +2891,13 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - async sendTabMessage(tabId,payload,opts={}): Dispatches a 1-in-flight 4s timeout-guarded chrome.tabs.sendMessage call to tabId
 - async executeScript(tabId,injectSpec,opts={}): Dispatches a 1-in-flight 4s timeout-guarded chrome.scripting.executeScript call on tabId
 - async tickHeartbeatTab(tabId,payload,opts={}): Dispatches a heartbeat tick unless tabId is in-flight or hung, classifying closed tabs
-### TabPickerSeeder.js (652L) - Coordinates MAIN-world model+thinking picker sync and unconditional paused handoff seeding
+### TabPickerSeeder.js (664L) - Coordinates MAIN-world model+thinking picker sync and unconditional paused handoff seeding
 - static getMainWorldPickerRunner(): Returns the zero-closure MAIN-world model and thinking picker runner function
 - static getMainWorldWakeBridgeRunner(): Returns the zero-closure MAIN-world unfocused sleep-bridge arming function
 - static async preWakeDiscoveryTab(tabId,opts={}): Pre-attaches CDP focus keep-awake (screencast off by default) and arms sleep bridge
 - static normalizeModelPrefix(rawModel=""): Normalizes leading Gemini version prefixes and hyphens into a canonical family label
 - static normalizePickerResult(rawRes={}): Normalizes MAIN-world model and thinking picker output without coercing unverified UI
-- static resolvePickerRequest(msg={},seedState=null): Resolves explicit or 4-Neon default model, tier, gear, and family-switch routing
+- static resolvePickerRequest(msg={},seedState=null): Resolves explicit or Turn-1 Carbon Recon / 4-Neon default picker routing
 - static buildPickerPayload(msg={},seedState=null): Builds a normalized MAIN-world picker execution payload from a request message
 - static resetPickerMutex(): Resets the cross-tab FIFO picker mutex, default IPC guard, and verified tab cache
 - static async syncTabPicker(tabId,msg={},scriptingApi=globalThis.chrome?.scripting,opts={}): Synchronizes target model and thinking level in tabId via MAIN-world picker runtime
@@ -2952,7 +2953,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - markFirstChunk(ctx={}): Records monotonic first_chunk_at_ms (>= sent_at_ms) on initial stream delta
 - settleTurn(ctx={}): Finalizes completed_at_ms, scrapes live picker model/gear, and caches by chat/turn
 - getTurnTelemetry(chatId="",turnIndex=1): Retrieves cached settled turn telemetry for (chatId, turnIndex) or null when absent
-### WarmupHandshakeHelper.js (369L) - Coordinates opt-in Turn-1 warm-up checkbox UI, launch plans, and WARMING_TAB promotion
+### WarmupHandshakeHelper.js (380L) - Coordinates opt-in Turn-1 warm-up checkbox UI, launch plans, and WARMING_TAB promotion
 - static resolveWarmupFlag(source=null,opts={},isNewSpawn=undefined): Resolve opt-in warmupTurn1 boolean (default false; always false when not new-chat)
 - static mountWarmupCheckbox(doc,block,state,onChange=null,opts={}): Render an unchecked-by-default Warm-up checkbox (data-attach-warmup) beside Auto-send
 - static extractKvPadTrailer(promptText=""): Extract any trailing Turn-1 WMC-KV-PAD (and optional WMC-KV t=1) lines from promptText
@@ -3547,7 +3548,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resolveOverlayRoot(): Resolve the private local overlay root for this workspace
 - formatRel(path): Format path relative to projects_root or active local overlay
 - resolveContainedPath(base_root,rel_str): Resolve rel_str inside base_root; return None on empty or escape
-### workspace/CliWrapperCatalog.py (295L) - Defines metaxy_workspace.pth constants, 19 CLI wrappers, and targets
+### workspace/CliWrapperCatalog.py (297L) - Defines metaxy_workspace.pth constants, 20 CLI wrappers, and targets
 - primaryTarget(binary_name): Return primary relative entrypoint for binary_name, or None
 - subcommandTargets(binary_name): Return subcommand-to-script mapping for binary_name
 - prependArgs(binary_name,subcommand): Return prepended CLI arguments for (binary_name, subcommand)
@@ -3716,7 +3717,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - checkStamp(): Compare live requirements SHA-256 against .venv/requirements.stamp
 - syncRequirements(force=False): Ensure .venv, compile/sync sibling requirements, and write stamp
 - ensureSynced(create_if_missing=False): Re-sync requirements automatically when requirements.stamp drifts
-### workspace/WorkspaceEnvInstaller.py (746L) - Installs metaclaw_workspace.pth and zero-CWD named CLI wrappers
+### workspace/WorkspaceEnvInstaller.py (731L) - Installs metaclaw_workspace.pth and zero-CWD named CLI wrappers
 - __init__(projects_root=None,venv_root=None,default_venv=None,site_packages_dir=None,python_executable=None,environ=None,sys_prefix=None,sys_base_prefix=None,runner=None,venv_sync=None,dep_verifier=None): Configure workspace root, virtualenv seams, and subprocess runner
 - discoverPythonLibDirs(): Return ordered <project>/lib/python paths with core/common first
 - resolveVenvRoot(): Resolve virtualenv root preferring explicit arg or unified .venv
@@ -5444,9 +5445,9 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 ---
 # qs Project Interface Index
 ## 1. CLI (bin/)
-### qs/bin/qs.py (35L) - Zero-CWD primary CLI entrypoint for MetaClaw Quantified Self (qs)
+### qs/bin/qs.py (36L) - Zero-CWD primary CLI entrypoint for MetaClaw Quantified Self (qs)
 - build_parser(): Build clean 7-command noun/verb CLI parser via QsCli
-- main(argv=None): Execute qs CLI command via QsCli
+- main(argv=None): Execute qs CLI command via QsCli with resolved executable path
 ### qs/bin/qs_chrome.py (27L) - Zero-CWD CLI entrypoint for the mxy.qs.streams.chrome pipeline
 - main(argv=None): Invoke ChromeCli using zero-CWD qs.Paths resolution
 ### qs/bin/qs_diary.py (28L) - Zero-CWD CLI and loopback web entrypoint for the local-farm QS diary
@@ -5520,7 +5521,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - cleanRaw(**kwargs): Transform Tier-2 intermediary records into Tier-3 DB payloads
 - runPipeline(includeClean=False,**kwargs): Execute getRaw -> splitRaw (and optional cleanRaw)
 ### WorkspacePaths.py (7L) - Backward-compatible WorkspacePaths alias shim for mxy.qs.Paths
-### cli/ChatCmd.py (590L) - Implements the qs chat noun/verb command family and shared handlers
+### cli/ChatCmd.py (597L) - Implements the qs chat noun/verb command family and shared handlers
 - configureParser(sub): Register the qs chat subcommand family on the root CLI parser
 - runList(paths,args): Execute chat list/ls or 3-source provenance report
 - runStats(paths,args): Print warm cached Tier-2 chat statistics summary or JSON
@@ -5530,6 +5531,15 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runIndex(paths,args): Compile WORKSPACE_CHATS.md and monthly CHATS_TURNS_YYYY_MM.md shards
 - runRename(paths,args): Update a chat title in place across mirror, Tier-2, and HeaderCache
 - runCli(paths,args): Dispatch parsed qs chat <action> arguments to the matching handler
+### cli/HelpFormatter.py (276L) - Renders col-28 dnd-style mqs help and rewrites pipe aliases
+- categories(): Return ordered canonical mqs CLI category names
+- resolveCat(token): Resolve a category name or short alias to its canonical name
+- resolveVerb(category,token): Resolve a verb or short alias inside category to canonical verb
+- defaultExecPath(): Resolve canonical qs/bin/mqs or qs/bin/qs.py path without CWD
+- renderHelpsh(max_cols=80,exec_path=None): Render canonical dnd-style pipe-alias help with col-28 alignment
+- renderCatHelp(category,max_cols=80): Render <=80-col dnd-style pipe-alias help for one category
+- inspectHelp(argv): Return ('top', '') or ('category', cat) when argv asks for help
+- expandArgv(argv): Expand category and verb pipe-aliases into canonical CLI tokens
 ### cli/MaintCmd.py (363L) - Implements qs maint {10 tools} and qs get {guide,catalog,takeout}
 - configMaint(sub): Register qs maint subcommands (pb, migrate, audit, pack, shims)
 - configGet(sub): Register qs get [<stream_or_takeout>...] acquisition and unpacker CLI
@@ -5542,13 +5552,18 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - configQuota(sub): Register qs quota {status,calibrate} subcommands
 - runMemory(paths,args): Dispatch parsed qs memory <action> command
 - runQuota(paths,args): Dispatch parsed qs quota {status,calibrate} command
-### cli/QsCli.py (410L) - Routes clean 7-command noun/verb CLI calls plus hidden legacy aliases
+### cli/QsCli.py (494L) - Routes clean 7-command noun/verb CLI calls plus hidden legacy aliases
 - buildParser(): Build clean 7-command parser (get, stream, daily, chat, memory, quota, maint)
 - buildLegacyParser(registry=None): Build hidden compatibility parser for deprecated flat subcommands
 - normalizeArgv(argv): Classify argv into ('clean', rewritten) or ('legacy', original)
 - runClean(paths,args,registry=None): Dispatch one of the 7 clean noun/verb commands
 - runLegacy(paths,args,registry=None): Dispatch deprecated flat commands for backward compatibility
-- main(argv=None): Parse argv via clean or hidden legacy dispatcher and execute
+- main(argv=None,*,exec_path=None,in_stream=None,out_stream=None,err_stream=None): Parse argv via dnd help, shell REPL, or clean/legacy router
+### cli/ShellRepl.py (94L) - Runs an interactive command loop delegating lines to an executor
+- __init__(executor,prompt='mqs> ',in_stream=None,out_stream=None,err_stream=None): Initialize REPL with executor callable, prompt, and IO streams
+- parseLine(raw): Parse one raw REPL line into argv tokens, or None if blank
+- executeLine(raw): Execute one REPL line and return (keep_running, exit_code)
+- run(initial_args=None): Run optional initial_args once or loop interactively until EOF
 ### cli/StreamCmd.py (684L) - Implements qs stream {build,stats,search,list} across registered plugins
 - configureParser(sub): Register the qs stream subcommand family (build/stats/search/list)
 - buildStreams(paths,streams_arg=None,*,host='',account=None,tz=DEFAULT_TZ,dry_run=False,from_scratch=False,registry=None): Build Tier-2 ledgers for specified or all dynamically registered streams
@@ -6609,6 +6624,34 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - evalCandidateNeeds(a_dir,ver_int,eligible_hcip,force_reanalyze,mode,reanalyze_below_epoch=None,dry_run=False,projects_root=None,archived_details_out=None): Evaluate (needs_turn1, needs_turn2) and rotate stale artifacts
 - selectPilotItems(candidates,limit=1): Select bounded limit (default 1) newest eligible pilot candidates
 - resolveBaseFiles(projects_root,project_id='hcip',version=None): Resolve categorized project.json and audiox_project.json baselines
+### takeout/gemini/corpus/HcipRubricPacker.py (384L) - Packs full 5-file synthesis rubrics and syncs conversation.md views
+- rubricPaths(paths): Return canonical Layer-A and Layer-B rubric bundle paths
+- buildRubricText(projects_root,layer,fallback_root=_ANCHOR_PROJECTS_ROOT): Assemble non-truncated Layer-A or Layer-B synthesis schema rubric
+- compileRubrics(paths,*,dry_run=False,fallback_root=_ANCHOR_PROJECTS_ROOT): Compile and optionally persist Layer-A and Layer-B rubric packs
+- cleanPromptMd(raw_prompt): Strip stamps, discovery dumps, and attached packs from user prompt
+- cleanResponseMd(raw_response): Preserve full assistant prose/tables while stripping Mode-B fences
+- renderConversation(chat): Render non-truncated reader-friendly conversation.md for one Chat
+- ensureConversation(chat,paths,*,dest_dir=None,dry_run=False,force=False): Write missing conversation.md to analysis and optional HCIP folder
+- syncFiveFiles(paths,chat_id,*,dest_dir=None,dry_run=False): Synchronize 5-file artifacts across analysis and HCIP chat folders
+### takeout/gemini/corpus/HcipWaveChainer.py (599L) - Filters clean HCIP chats and chains non-truncated 5-file waves
+- manifestPath(paths): Return canonical hcip_chat_waves_manifest.json path
+- statePath(paths): Return canonical hcip_chat_waves_state.json cursor path
+- isTainted(chat,paths=None): Return (is_sensitive, reasons) enforcing [X] and /x quarantine
+- filterHcipChats(paths,*,account=None,chat_ids=None,since_ymd=None,until_ymd=None,include_sprints=False,include_duds=False): Load catalog and return clean HCIP chats plus skip tallies
+- buildWaves(paths,*,account=None,chat_ids=None,since_ymd=None,until_ymd=None,version=None,include_sprints=False,include_duds=False,force=False,materialize=True,dry_run=False): Filter clean HCIP chats, export transcripts, and build 5-file waves
+- stageNext(paths,*,account=None,chat_ids=None,since_ymd=None,until_ymd=None,version=None,include_sprints=False,include_duds=False,force=False,reset_state=False,send=False,chat_scope=None,bridge_url=digest.ForensicPacker.DEFAULT_BRIDGE_URL,dry_run=False,urlopen_fn=None): Build missing transcripts/waves and stage the next pending HCIP wave
+- formatStatus(report,max_width=80): Render <=80-col zero-backtick HCIP 5-file synthesis status report
+- formatPreflight(report,max_width=80): Render <=80-col zero-backtick wave preflight table and receipts
+- configureParser(sub): Register the mqs chat hcip-waves subcommand parser
+- runCli(paths,args,*,urlopen_fn=None): Execute mqs chat hcip-waves across status, preflight, and stage-next
+### takeout/gemini/corpus/HcipWaveEmitter.py (394L) - Packs non-truncated HCIP Layer-A/Layer-B waves and renders tables
+- expandLayerA(items,paths,force=False): Expand Layer-A items into non-truncated whole or turn-part entries
+- expandLayerB(items): Expand ready Layer-B items verbatim with zero _clipUtf8Lines cuts
+- buildBatchSpec(b_idx,entry,*,rubric_rel,pack_rel,ver_int,epoch,sha12): Build a <=800-char zero-backtick Section-6 BatchSpec for one entry
+- resolveCtxFiles(root,layer,ver_int,rubric_rel,pack_rel): Assemble <=10 existing context_files attaching full rubric bundle
+- emitLayerWaves(paths,layer,entries,*,rubric_rel,ver_int,epoch,sha12,dry_run): Partition entries without truncation, validate schema, and emit waves
+- formatStatus(report,max_width=80): Render <=80-col zero-backtick HCIP 5-file synthesis status report
+- formatPreflight(report,max_width=80): Render <=80-col zero-backtick wave preflight table and receipts
 ### takeout/gemini/corpus/LegacyMigrator.py (416L) - Promotes legacy Layer-A summaries and rotates 5-file epoch artifacts
 - parseLayerA(markdown_text): Extract layer_a_epoch and prompt_sha12 from top header lines
 - parseLayerB(markdown_text): Extract project_version, layer_b_epoch, and prompt_sha12 from header
@@ -7119,7 +7162,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - upsertSnapshot(snapshot_id,entities,*,recorded_at=''): Upsert parsed entities, append unified diffs, and update day ledgers
 - diffEntity(entity_id): Return chronological revision records with unified diffs for entity_id
 - stats(): Return Tier-2 gemini_config summary statistics for this account
-### takeout/gemini_cfg/GemSkillParser.py (370L) - Parses Takeout/Gemini Gems, Skills, and Saved Info into canonical dicts
+### takeout/gemini_cfg/GemSkillParser.py (413L) - Parses Takeout/Gemini Gems, Skills, and Saved Info into canonical dicts
 - contentHash(text): Return lowercase SHA-256 hex digest for normalized UTF-8 text
 - normId(raw_id,kind,name): Build a deterministic lowercase entity_id for a Gem, Skill, or rule
 - inferKind(rel_path='',payload=None): Infer canonical entity kind ('gem', 'skill', or 'saved_info')
@@ -7139,12 +7182,12 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - diffRevisions(entity_id=None,account=None): Return chronological prompt/config revision diffs for account
 - stats(account=None): Return combined Tier-1 pack-shard and Tier-2 config store stats
 - cleanRaw(**kwargs): Audit Tier-2 gemini_config readiness for downstream indexing
-### takeout/gemini_cfg/ScheduleParser.py (227L) - Parses Takeout/Gemini Scheduled Actions into canonical schedule dicts
+### takeout/gemini_cfg/ScheduleParser.py (260L) - Parses Takeout/Gemini Scheduled Actions into canonical schedule dicts
 - contentHash(text): Return lowercase SHA-256 hex digest for normalized UTF-8 text
 - isScheduleFile(rel_path): Return True when rel_path identifies a Scheduled Actions artifact
 - normCadence(raw_cadence): Normalize cadence label or cron expression to a compact string
 - parseAction(raw,source_rel=''): Normalize one Scheduled Action mapping into canonical schema dict
-- parseFile(file_path,rel_path=''): Parse one Scheduled Actions JSON, Markdown, or text file
+- parseFile(file_path,rel_path=''): Parse one Scheduled Actions JSON, HTML, Markdown, or text file
 - parseDir(gemini_dir): Recursively parse Scheduled Action files under Takeout/Gemini
 ### takeout/gemini_cfg/Tier1Store.py (278L) - Compacts Takeout/Gemini files into seekable Tier-1 pack shards
 - __init__(paths=None): Bind Paths, SeekablePackShard, and MutationDetector for gemini_config
@@ -7896,10 +7939,10 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - validateAttachTarget(raw_target,valid_targets=('new','current')): Validate [ATTACH] target ('new', 'current', or 'alias:<slug>')
 - resolveTargetAlias(target,chat_scope,tab_id,valid_targets=('current','new')): Resolve symbolic target=<alias> into (target, scope, tab_id, slug)
 - matchSwitchSelector(raw_selector,tabs): Match an alias selector against open tabs or return None if unaliased
-### ChatPresetCatalog.py (744L) - Resolves Quick-Seed project tiers, version preflights, and workflows
+### ChatPresetCatalog.py (648L) - Resolves Quick-Seed project tiers, version preflights, and workflows
 - __init__(paths,config_path=None): Bind WorkspacePaths, ProjectBundler, PromptLoader, and config path
 - load_config(): Load config/presets/chat_presets.json and merge built-in tiers/workflows
-- cap_recon_seed_files(resolved_files,profile=None,max_bytes=RECON_SEED_PACK_MAX_BYTES,exclude_files=None): Cap Recon or baseline seed files at max_bytes via router indexes
+- cap_recon_seed_files(resolved_files,profile=None,max_bytes=RECON_SEED_PACK_MAX_BYTES,exclude_files=None): Cap Recon or baseline seed files at max_bytes via PresetPackCapper
 - resolve_preset_files(preset,profile=None,stage_dynamic=False): Resolve required, optional, and dynamic version/audit bundle files
 - compose_preset_prompt(preset,gear=None,include_audit_suffix=True,steering_note=''): Hydrate a preset prompt with optional audit suffix and steering
 - get_preset(preset_id=None,project=None,tier=None): Look up a single preset definition by preset_id or (project, tier)
@@ -8483,6 +8526,13 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - inspect_symbol_retention(expected_files,sprint_id='',batch_id='',remaining_batches=None,session_id=None,tab_id=None,chat_scope=None): Warn when intra-project symbols in expected_files are referenced by remaining batches
 - format_markdown(semver_advisory=None,symbol_warnings=()): Render zero-backtick Markdown sections for lockstep semver and symbol retention
 - inspect_batch_guards(expected_files,sprint_id='',batch_id='',remaining_batches=None,session_id=None,tab_id=None,chat_scope=None): Run lockstep semver and cross-batch symbol retention guards in one pass
+### PresetPackCapper.py (363L) - Caps dev/baseline presets at 250 KB and Recon seeds at 120 KB
+- __init__(resolve_fn): Bind single-token file resolver callback
+- isBaselineOrRecon(preset): Return True when preset targets a baseline or Recon seed pack
+- isCappedPreset(preset): Return True when preset enforces the <=250 KB dev/baseline cap
+- expandBundleDocs(bundle_tok,profile,excl_set): Resolve <proj>/docs/{AGENTS,DESIGN,DECISIONS,CLI,INVENTORY}.md
+- capPackFiles(preset,resolved_files,profile=None,max_bytes=DEFAULT_PACK_MAX_BYTES,exclude_files=None,required_files=None): Enforce <=250 KB cap on dev/baseline packs with @bundle fallback
+- capReconFiles(resolved_files,profile=None,max_bytes=RECON_PACK_MAX_BYTES,exclude_files=None): Cap Recon or baseline seed files at max_bytes via router indexes
 ### ProbeBlockLexer.py (435L) - Lexes [PROBE] blocks while tracking quotes, backslash continuations, and heredocs
 - has_unescaped_trailing_backslash(line): Return True when line ends with an odd count of trailing backslashes
 - collapse_command_continuations(raw_cmd): Collapse unquoted and double-quoted trailing backslash continuations in raw_cmd
@@ -9027,9 +9077,9 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 ### WorkCardLauncher.py (483L) - Dispatches work cards to ChatX sprint composer-queue or magent harness
 - __init__(projects_root=None,work_dir=None,environ=None,http_post_fn=None,run_cmd_fn=None): Bind zero-CWD workspace root, catalog, and injectable I/O seams
 - buildMvipPack(card,max_bytes=MAX_MVIP_BYTES): Select <= max_bytes MVIP router files for card target_projects
-- buildSprintPayload(card,max_bytes=MAX_MVIP_BYTES,*,same_window=False,warmup_turn1=True): Build /composer-queue enqueue payload with 4 Neon MED Recon seed
+- buildSprintPayload(card,max_bytes=MAX_MVIP_BYTES,*,same_window=False,warmup_turn1=False): Build /composer-queue enqueue payload with 4 Carbon MED Recon seed
 - buildHarnessArgv(card,via): Build zero-CWD magent harness run argv with --provider and --verify
-- launch(work_id,via='sprint',*,dry_run=False,same_window=False,warmup_turn1=True,bridge_url=DEFAULT_BRIDGE_URL,work_dir=None): Launch work_id via sprint, agy, or local_farm (or dry-run)
+- launch(work_id,via='sprint',*,dry_run=False,same_window=False,warmup_turn1=False,bridge_url=DEFAULT_BRIDGE_URL,work_dir=None): Launch work_id via sprint, agy, or local_farm (or dry-run)
 - formatLaunchReport(result): Render a concise zero-backtick ASCII launch receipt or preview
 ### WorkCardReconciler.py (461L) - Moves completed or superseded active work cards into completed/YYYY-MM/
 - __init__(projects_root=None,work_dir=None,sprints_dir=None,completed_doc=None,environ=None,clock_fn=None): Bind zero-CWD workspace paths, optional overrides, and clock seam
@@ -9052,18 +9102,18 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - formatReceiptLines(result): Format structured execution receipt with chat_scope and output tail
 - handleLine(raw_line,stdout=None,stderr=None,as_json=False): Parse and dispatch one interactive REPL command line
 - runShell(stdin=None,stdout=None,stderr=None,once=False,include_terminal=False,as_json=False): Run one-shot snapshot or interactive /exec-queue approval REPL
-### WorkIndexCompiler.py (508L) - Scans work cards, compiles WORK_INDEX.md, and solves N-slot waves
+### WorkIndexCompiler.py (560L) - Scans work cards, compiles WORK_INDEX.md, and solves N-slot waves
 - __init__(projects_root=None,work_dir=None,environ=None): Bind zero-CWD workspace paths and optional work directory override
 - resolveWorkDir(work_dir=None): Resolve work portfolio root defaulting to config/local/work
 - priorityWeight(raw_priority): Map priority token or positive integer string to numeric weight
 - expandLockScopes(target_projects): Expand target projects into sorted mutex lock scopes
 - scanCards(work_dir=None): Scan active/, completed/, and done/ card trees under work_dir
 - evaluateReadiness(active_cards,completed_ids=()): Annotate active cards with readiness state and missing blockers
-- solveWave(ready_cards,slots=DEFAULT_SLOTS,exclude_ids=()): Compute up to slots mutually lock-disjoint ready cards
-- selectNextWave(slots=DEFAULT_SLOTS,work_dir=None,exclude_ids=()): Scan work_dir and solve the next N-slot mutually disjoint wave
+- solveWave(ready_cards,slots=DEFAULT_SLOTS,exclude_ids=(),include_projects=None,exclude_projects=None): Compute up to slots disjoint ready cards with project backfill
+- selectNextWave(slots=DEFAULT_SLOTS,work_dir=None,exclude_ids=(),include_projects=None,exclude_projects=None): Scan work_dir and solve the next N-slot mutually disjoint wave
 - renderIndexMarkdown(scan_result,wave_result=None): Render a concise, token-lean, zero-backtick WORK_INDEX.md overview
 - compileIndex(work_dir=None,output_path=None,write=True,slots=DEFAULT_SLOTS): Scan active cards, solve top wave, and compile WORK_INDEX.md
-### WorkPortfolioCli.py (737L) - Implements split, index, and next subcommands for mxy work
+### WorkPortfolioCli.py (726L) - Implements split, index, and next subcommands for mxy work
 - __init__(projects_root=None,environ=None): Bind zero-CWD workspace root and optional environment seam
 - buildParser(): Build backtick-free argparse parser for mxy work subcommands
 - formatSplitReport(result): Format a concise ASCII summary for split results
