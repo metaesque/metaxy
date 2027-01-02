@@ -23,6 +23,7 @@ docs/{INTERFACE,INVENTORY}.md routers.
   touching subtle subsystems; grep tests/ for semantic blast radius on changed
   behaviors, flags, or constants; check shared path/spec single-source
   constants; and calibrate any stricter verifier against the live corpus first.
+- **Text-Only Guard:** Emit plain text only; invoke zero Canvas or image tools.
 
 ### SPRINT OBJECTIVE & SCOPE
 
