@@ -5,6 +5,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - Single-class headers: ### <Class.ext> (NL[, !test]) - summary relative to section base (<proj>/lib/{python,javascript}/wmc/<proj>/).
 - Contracts & Synced Copies: - fn(a,b=None): summary; Read-Only Synced Copies map <proj>/lib/javascript/mxy/core/* -> core/.
 
+---
 # agent Project Interface Index
 ## 1. CLI (bin/)
 ### agent/bin/audit_conduits.py (147L) - Zero-CWD 3-segment cable, switch, router, WAN, USB hub, and SSD auditor
@@ -310,6 +311,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - async sweepSubnet(subnet_prefix='10.0.0.'): Run bounded concurrent /24 unicast discovery for Kasa power strips
 - async discoverStrips(devices): Resolve Kasa strips via ARP cache, static IP, broadcast, and sweep
 - async exportMetrics(): Poll Kasa HS300 strips on control plane and emit Influx power lines
+### services/DiaryRouteGuard.py (227L) - Resolves local-farm litellm-proxy routes and blocks cloud endpoints/models
+- __init__(agent_root=None,*,environ=None): Bind zero-CWD HostPaths anchor and optional environment mapping
+- isLocalHost(host): Return True strictly for loopback, RFC1918 LAN, or Tailscale hosts
+- isCloudModel(model): Return True when model slug maps to a hosted cloud LLM provider
+- validateEndpoint(url,*,allow_cloud=False): Validate proxy URL and fail closed on non-LAN destinations
+- validateModel(model,*,allow_cloud=False): Validate model route and fail closed on cloud upstream prefixes
+- resolveLocalProxyUrl(explicit_url=None,*,allow_cloud=False): Resolve local-farm litellm-proxy /v1 URL via HostPaths and validate
+- guardRoute(model,*,explicit_url=None,allow_cloud=False): Resolve and validate both local proxy URL and model route atomically
 ### services/GatewayConfigPatcher.py (606L) - Patches OpenClaw state config, evacuated plugins, and agent scratch
 - __init__(agent_root=None,secret_store=None,environ=None,tailscale_runner=None): Bind agent root, SecretStore, environment, and subprocess seam
 - resolveAgentTools(raw_tools,enabled_plugins=('searxng')): Map YAML tools to callable OpenClaw IDs or minimal profile
@@ -405,7 +414,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - destructure(struct_data,quiet=False): Split a monolithic taxonomy mapping into modular JSON fragment files
 - backupFile(file_path,quiet=False): Move an existing file into state/agent/.versions/ with mtime suffix
 - saveFile(file_path,content,backup=True,quiet=False): Write UTF-8 text atomically to file_path with optional .versions backup
-
+---
 # audio Project Interface Index
 ## 1. CLI (bin/)
 ### audio/bin/audio.py (55L) - Zero-CWD single-entrypoint categorized CLI for Metaxy Audio (maudio)
@@ -1261,7 +1270,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static resolveParseOptionsForMode(batchMode): Maps a 4-mode batch enum to summary/actions parser requirement flags
 - static async persistParsedBatchItem(colHandle,done,ver,batchMode,transcriptMd="",contextMd=null,opts={}): Persists one parsed 5-file or legacy item block from a batch/harvest turn
 - async harvestLastTurn(ctx): Extracts the latest completed response from the locked tab and saves it
-
+---
 # canary Project Interface Index
 ## 1. CLI (bin/)
 ### canary/bin/canary_cli.py (74L) - Zero-CWD CLI entrypoint for the canary proving-ground project
@@ -1275,12 +1284,12 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - seedPath(): Return resolved path to canary/data/seed.json
 - loadSeed(): Load and validate canary seed dictionary from seedPath
 - evaluatePing(label='ok'): Return readiness verdict combining seed metadata with label
-
+---
 # chatx Project Interface Index
 ## 1. CLI (bin/)
-### chatx/bin/chatx_ctl.py (135L) - Zero-CWD cross-OS lifecycle CLI for ChelaX Server
-- build_parser(): Build argument parser for chatx_ctl.py lifecycle subcommands
-- main(argv=None,stdout=None,stderr=None): Dispatch chatx_ctl.py lifecycle subcommands
+### chatx/bin/chatx_ctl.py (167L) - Zero-CWD cross-OS lifecycle CLI for ChelaX Server
+- build_parser(): Build argument parser for chatx_ctl.py lifecycle and alias subcommands
+- main(argv=None,stdout=None,stderr=None): Dispatch chatx_ctl.py lifecycle and alias subcommands
 ### chatx/bin/chatx_server.py (304L) - Zero-CWD canonical CLI entrypoint for ChelaX Server on 127.0.0.1:8766
 - build_parser(): Build zero-CWD CLI parser for ChelaX Server
 - main(argv=None,stdout=None,stderr=None,**kwargs): Execute ChelaX Server CLI (--serve, --self-check, --diagnose, or logs)
@@ -1298,6 +1307,21 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - formatReport(report): Formats a concise human-readable summary of a DomCanary audit report
 - main(argv=process.argv.slice(2),io={out: process.stdout,err: process.stderr}): Executes the dom_audit CLI and returns POSIX exit code 0 or 1
 ## 2. Python (chatx/lib/python/mxy/chatx/)
+### server/AliasCliController.py (361L) - Manages tasks/data/.composer_queue/chat_aliases.json for chatx_ctl
+- __init__(paths): Bind WorkspacePaths for zero-CWD chat_aliases.json resolution
+- utcNowIso(): Return current UTC timestamp formatted as YYYY-MM-DDTHH:MM:SSZ
+- aliasesPath(): Return canonical JSON path at tasks/data/.composer_queue/chat_aliases.json
+- normalizeSlug(raw_alias): Validate and normalize an alias slug, rejecting reserved targets
+- parseTargetSpec(raw_target,tab_id=None): Parse a chat_id, /app/ scope, URL, or @chat: token into fields
+- loadAliases(): Load and sanitize persisted symbolic chat aliases from disk
+- saveAliases(aliases): Atomically persist aliases map to chat_aliases.json
+- listAliases(): Return structured payload listing all persisted symbolic aliases
+- setAlias(alias,target='',tab_id=None): Bind or update a symbolic alias and persist atomically
+- removeAlias(alias): Remove a symbolic alias from chat_aliases.json
+- dispatch(ns): Dispatch parsed chatx_ctl.py alias list|set|rm namespace
+- formatTable(aliases): Render deterministic fixed-width ASCII table for persisted aliases
+- formatHuman(payload): Render human-readable output for alias list, set, or rm
+- registerSubparser(subparsers,shared_parent): Register the 'alias list|set|rm' subcommand tree on chatx_ctl.py
 ### server/BridgeHandler.py (729L) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows
 - checkRequestAuth(headers,require_client=False): Validate Origin CORS header and optional X-Chatx-Client header
 - buildStatusPayload(paths,runner,todo_hook): Build lightweight lock-free GET /status response payload
@@ -1446,7 +1470,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - async archiveMissingTurn(turnNum,opts={}): Archives a single missing turn by monotonic turn number and updates badge state
 - async runHarvestChat(opts={}): Starts an unconditional deep Harvest pass, or cancels immediately when already active
 - async observeLiveTurns(): Runs a non-overlapping passive live/aborted turn check when Archive: ON is enabled
-### AttachCardController.js (736L) - Coordinates Mode B [ATTACH] cards, companion file ingests, and new/current-tab staging
+### AttachCardController.js (749L) - Coordinates Mode B [ATTACH] cards, companion file ingests, and new/current-tab staging
 - constructor(opts={}): Initialize bridge, injector, relays, FIFO new-tab state, and history
 - syncPathScope(nextScope): Migrate /app -> /app/<id> evaluated IDs or reload on chat switch
 - hasAutoEvaluated(blockOrId,attachIndex=undefined): Return true when block or sub-card key was already auto-evaluated
@@ -1455,11 +1479,11 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resetChainCount(): Resets the consecutive auto-attach chain counter back to zero on manual user turns
 - static formatCompanionSummary(infoOrState=null): Format a compact companion mutation count hint for an [ATTACH] card
 - static parseBlockAttachInfo(block): Parse and validate Mode B [ATTACH] JSON payload(s) and companion counts
-- static formatPrimaryButtonLabel(target="new",shouldSend=false): Formats the primary action button label for new-tab vs current-tab stage or send
+- static formatPrimaryButtonLabel(target="new",shouldSend=false): Formats the primary action button label for new, current, or alias targets
 - static buildDiscoverySeedState(directive={},effectivePrompt="",effectiveGear=""): Build a validated Stage-0 seedDiscoveryState for [ATTACH] handoffs
 - static evaluateContextSelfContainment(directive={},promptText=undefined): Lint new-chat [ATTACH] prompts for back-references, AGENTS.md, and MVIP discovery seeds
 - ensureCardState(block): Return or initialize mutable UI card state keyed by blockId::attachIndex
-- setDraftTarget(blockOrKey,target): Update user-edited target tab mode ('new' or 'current') on card state
+- setDraftTarget(blockOrKey,target): Update user-edited target tab mode ('new', 'current', or 'alias:<slug>') on card state
 - setDraftGear(blockOrKey,gear): Update user-edited thinking gear ('HIGH', 'MED', 'LOW', or 'NONE')
 - setDraftPrompt(blockOrKey,promptText): Update user-edited outgoing prompt draft text on card state
 - setDraftAutoSend(blockOrKey,autoSend): Update inline Auto-send checkbox boolean on card state
@@ -1492,7 +1516,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static normalizeMimeType(pathOrName="",explicitMime="",isBinary=false): Normalize MIME to text/plain for UTF-8 text and canonical binary MIMEs
 - static normalizeSpec(spec=null): Return a normalized copy of one fileSpec with text/plain or binary MIME
 - static normalizeFileSpecs(fileSpecs=[]): Normalize an array of outgoing fileSpecs while preserving filenames
-### BackgroundComposerRelay.js (634L) - Polls hodo-serve every 1,500ms to stage or send queued composer items and post receipts
+### BackgroundComposerRelay.js (674L) - Polls hodo-serve every 1,500ms to stage or send queued composer items and post receipts
 - constructor(opts={}): Initializes Chrome API handles, bridge client, callbacks, and poller
 - static isGeminiUrl(urlStr=""): Returns true when urlStr belongs to https://gemini.google.com
 - static extractChatScope(urlStr=""): Extracts the normalized pathname chat scope from a Gemini tab URL
@@ -1587,6 +1611,15 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static clearNoThinkingMenu(responseEl,opts={}): Clears any in-memory has_no_thinking_menu marker for responseEl and optional turnKey
 - static async openMoreMenuAndFindThinking(responseEl,doc=globalThis.document,opts={}): Opens More menu respecting aria-expanded, matches thinking item, and caches misses
 - static async waitForThinkingSidePanel(doc=globalThis.document,opts={}): Polls until the right-hand Thinking steps side-panel mounts and populates content
+### ChatAliasHelper.js (329L) - Validates alias:<slug> targets, manages pending Seed binds, and resolves alias tabs
+- static isAliasTarget(rawTarget=""): Returns true when rawTarget uses the symbolic 'alias:<slug>' prefix
+- static parseAliasTarget(rawTarget=""): Extracts and validates the normalized lowercase slug from 'alias:<slug>', or null
+- static validateAttachTarget(rawTarget="new",validTargets=["new","current","window"]): Validates an [ATTACH] target ('new', 'current', 'window', or 'alias:<slug>')
+- static formatPrimaryButtonLabel(target="new",shouldSend=false): Formats the primary [ATTACH] button label for new, current, or alias:<slug> targets
+- static async armPendingAliasBind(storage=globalThis.chrome?.storage?.local || null,{tabId=null,alias="",presetId="",ttlMs=ChatAliasHelper.DEFAULT_PENDING_TTL_MS,nowMs=Date.now()}={}): Persists a short-TTL pending alias auto-bind entry for a newly spawned tabId
+- static async consumePendingAliasBind(storage=globalThis.chrome?.storage?.local || null,{tabId=null,nowMs=Date.now(),peekOnly=false}={}): Reads and optionally removes a pending alias auto-bind entry for tabId
+- static async maybeBindMountedTab({tabId=null,url="",chatScope="",storage=globalThis.chrome?.storage?.local || null,bridgeClient=null,nowMs=Date.now()}={}): Auto-binds a pending Seed alias via bridgeClient once tabId mounts /app/<chat_id>
+- static resolveAliasTab(item={},openTabs=[]): Resolves an alias-targeted queue item against open Gemini tabs or returns a clear error
 ### CompactionDomRescuer.js (178L) - Harvests intact pre-compaction DOM turns and stages a clean-room ATTACH rescue tab
 - static formatRescuePackName(opts={},chatId="",shorthand="",fallbackScope="chat"): Formats a deterministic <= 16-char rescue pack filename from chat scope or shorthand
 - static buildRescuePrompt(maxIntactTurn,compactedTurn,activePlan=null,evictedSummary=""): Builds the clean-room compaction rescue handoff prompt for intact DOM turns
@@ -1763,7 +1796,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - storeHarvest(chatId,entries=[],opts={}): Cache contiguous settled immutable turns 1..N-1 for chatId
 - clear(chatId=null): Clear cached harvest state for one chatId or all cached chats
 - async prepareIncrementalWalk(chatId,opts={}): Seed cached prefix 1..N-1 and seek minimally to the tail boundary
-### GemxConfig.js (721L) - Central configuration, protocol constants, and pure capture/telemetry parsers for gemx
+### GemxConfig.js (722L) - Central configuration, protocol constants, and pure capture/telemetry parsers for gemx
 - static get VERSION(): Returns the runtime Chrome manifest version when available, else FALLBACK_VERSION
 - static isCodeLikeFilename(filename=""): Returns true when filename represents code, structured config, or a multi-file bundle/pack
 - static isTestableWorkspacePath(relPath=""): Returns true when relPath targets code or build/manifest files covered by unit or static tests
@@ -2273,7 +2306,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static buildVerdict(tracker,turn,snapshot=null): Builds the classifyTurnFailure REFUSAL_STUB verdict for a zero-code refusal turn
 - static resolveState(turn,verdict,outsidePreText,tracker=null,restOpts={}): Resolves refusal-strike routing metadata for resolveTurnRecoverySpec
 - static formatRetryDraft(cleanPrompt="",emitTargetSentence="",opts={}): Formats a same-model refusal recovery prompt for discovery, corpus, or code turns
-### RelayAttachMapper.js (96L) - Resolves window geometry, model, and tier routing for new-chat relay items
+### RelayAttachMapper.js (100L) - Resolves window geometry, model, and tier routing for new-chat relay items
 - static isNewChatTarget(item={}): Returns true when a claimed queue item spawns a new tab or right-docked window
 - static resolveWindowSpawn(item={}): Computes target, spawnMode, and optional windowBounds for new-chat launches
 - static buildAttachRequest(item={},prepared={},opts={}): Builds an EXECUTE_ATTACH_WORKFLOW payload forwarding window, model, and tier fields
@@ -2298,7 +2331,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static buildAbortedRetryForwardOpts({spec=null,snap=null,turn=null,sprintController=null,tracker=null,readController=null,probeController=null,injector=null,turns=null,fileSpecs=null,model="",modelSlug="",tier="",allowFamilySwitch=undefined,committedUploadNames=null,filterSpecsFn=null}={}): Collects model, tier, allowFamilySwitch, and uncommitted fileSpecs for aborted-turn retries
 - static resolveForController(ctrl,lastOut=null,targetTurn=null,extraSpec=null): Resolves uncommitted retry fileSpecs for a SprintController aborted turn
 - static forwardToStep(stepSpec={},sourceOrSpecs=null): Returns a shallow copy of stepSpec with deduplicated fileSpecs forwarded from sourceOrSpecs
-### SeedHudRenderer.js (635L) - Renders the 3-tier Quick-Seed launcher drawer and dispatches /seed-preset workflows
+### SeedHudRenderer.js (663L) - Renders the 3-tier Quick-Seed launcher drawer and dispatches /seed-preset workflows
 - constructor(opts={}): Initializes Quick-Seed state, storage persistence, DOM factory, and bridge bindings
 - static getStyles(): Returns Shadow-DOM CSS rules for the 3-tier Quick-Seed drawer controls
 - mountRailButton(railEl,beforeEl=null,onToggle=null): Mounts the canonical Seed button onto the GemX top-right HUD rail
@@ -2951,7 +2984,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static serializeElement(el): Serializes a DOM element into its normalized structural HTML skeleton
 - static normalizeHtml(rawHtml=""): Normalizes a raw HTML snippet into a deterministic structural skeleton
 - static captureAncestorHtml(node,opts={}): Walks up N ancestors from node and captures bounded parent HTML
-
+---
 # core Project Interface Index
 ## 1. CLI (bin/)
 ### core/bin/codemod_style.py (716L) - Zero-CWD AST codemod for wmc module-only imports and Option 1B renames
@@ -4134,7 +4167,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - static rootModeBFiles(): Returns ordered root filenames permitted in Mode B operations
 - static rootGovernanceFiles(): Returns ordered root governance and build filenames for inventories
 - static isRootAllowedFile(relPath): Returns true when relPath is an allowed workspace-root filename
-
+---
 # finance Project Interface Index
 ## 1. CLI (bin/)
 ### finance/bin/finance_cli.py (474L) - Zero-CWD CLI for Metafin ingestion, reconciliation, CPA exports, and publishing
@@ -4248,7 +4281,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - isHumanLocked(entry,overrides=None): Return True when a human override locks entry to a non-transfer category
 - matchTransfers(entries=None,window_days=None,overrides=None): Match opposite-sign, same-currency, equal-cent legs across accounts
 - reconcileLedger(window_days=None,dry_run=False): Match cross-account transfers and reclassify paired contra legs atomically
-
+---
 # food Project Interface Index
 ## 1. CLI (bin/)
 ### food/bin/food.py (25L) - Zero-CWD CLI entrypoint for MetaFood nutrition DSL, DRI charts, and server
@@ -4326,7 +4359,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - chartsDir(): Return gitignored SVG and HTML band-chart output directory
 - webDir(): Return static zero-CDN web dashboard directory
 - portalBundleDir(): Return gitignored staged BorgWebServer bundle directory
-
+---
 # learn Project Interface Index
 ## 1. CLI (bin/)
 ### learn/bin/learn_server.py (137L) - Zero-CWD CLI entrypoint for the MetaLearn :7710 / Cloud Run Web Workbench
@@ -4514,13 +4547,13 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - isOwned(doc=this.doc): Return true when this guard currently owns the tab without conflicts
 - release(doc=this.doc): Release ownership attribute only when currently held by this guard
 - getStatus(doc=this.doc): Return a structured snapshot of current claim and conflict status
-
+---
 # mail Project Interface Index
 ## 1. CLI (bin/)
-### mail/bin/dispatch_rfqs.py (54L) - Zero-CWD CLI entrypoint for the project-isolated RFQ and outreach engine
+### mail/bin/dispatch_rfqs.py (59L) - Zero-CWD CLI entrypoint for the project-isolated RFQ and outreach engine
 - buildCliParser(vendor_epilog=''): Build project-first CLI parser via cli.Parser
 - parseCliArgs(raw_argv=None): Validate mandatory positional project slug and parse all CLI flags
-- main(raw_argv=None): Execute project-isolated RFQ and outreach workflow via Dispatcher
+- main(raw_argv=None): Execute categorized or legacy mail CLI workflow via Router
 ### mail/bin/mail_hub.py (27L) - Zero-CWD CLI entrypoint for the MetaComm multi-channel switchboard and hub
 - main(argv=None): Run cli.HubRunner with zero current-working-directory assumptions
 ### mail/bin/run_rfq_auto.py (319L) - Zero-CWD CLI entrypoint for the human-gated RFQ Sync-to-Gemini-to-Draft pipeline
@@ -4702,6 +4735,19 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - extractPosTokens(argv): Return positional tokens while skipping values bound to known flags
 - failMissingProj(projects_root,bad_subcmd=None,extra_reason=''): Print discovered RFQ projects and exit with status 2 pre-disk
 - parseArgs(raw_argv=None,default_root=None): Validate mandatory positional project and parse all CLI flags
+### cli/Router.py (453L) - Routes categorized mmail commands, dnd help, shell REPL, and legacy
+- __init__(default_root=None,dispatcher_factory=None,input_fn=None,out=None,err=None,allow_empty_help=True): Bind default workspace root, dispatcher factory, and I/O seams
+- categoryTokens(): Return all canonical category names and short aliases
+- resolveCategory(token): Resolve a category name or alias to its specification dictionary
+- resolveSubcommand(category,token): Resolve a subcommand name or alias inside a category
+- formatHelp(exe_path='mmail',category=None): Format canonical dnd-style help for top-level or one category
+- translateArgs(raw_argv,default_root=None): Classify raw CLI argv into help, shell, categorized, or legacy
+- run(raw_argv=None,exe_path=None): Execute categorized mmail CLI, dnd help, REPL, or legacy dispatch
+### cli/ShellRepl.py (150L) - Runs an interactive mmail shell with optional active project context
+- __init__(dispatch_fn,active_project=None,input_fn=None,out=None,err=None,category_tokens=None): Bind dispatcher callback, optional active project, and I/O seams
+- promptText(): Return interactive prompt reflecting any active project slug
+- runLine(raw_line): Parse and execute one REPL line, returning (continue, exit_code)
+- run(): Run interactive input loop until exit, quit, or EOF
 ### cli/WatchCommand.py (297L) - Implements offline 'rfq <project> watch {add,list,remove,suggest}'
 - syncCliFlags(base_subcommands,value_flags): Register watch subcommand and value flags onto cli.Parser
 - registerCli(subparsers,shared_factory,fmt_cls,sub_epilog=None): Attach offline watch subparser onto the main RFQ CLI parser
@@ -5170,7 +5216,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - syncCliFlags(base_subcommands,value_flags): Register export-corpus subcommand and value flags onto CliParser
 - registerCli(subparsers,shared_factory,fmt_cls,sub_epilog=None): Attach export-corpus subparser onto the main RFQ CLI parser
 - dispatchCli(args,paths,cfg,store,records,state): Execute export-corpus or --stitch-only CLI flow and print receipt
-
+---
 # node Project Interface Index
 ## 1. CLI (bin/)
 ### node/bin/node_cli.py (31L) - Zero-CWD CLI entrypoint for hostmon host telemetry and QS episode bridge
@@ -5386,7 +5432,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - formatRow(sample): Format one timestamped <=80-column watch sample line
 - summarize(samples,interrupted=False): Aggregate voltage range, max sag, peak watts, and PDO changes
 - watch(interval_sec=DEFAULT_INTERVAL_SEC,count=0,device_match='',drop_v_threshold=DEFAULT_DROP_V,outlet=0,tare_w=0.0,out_stream=None,quiet=False,json_mode=False): Stream live USB-C samples every interval_sec until count or Ctrl-C
-
+---
 # qs Project Interface Index
 ## 1. CLI (bin/)
 ### qs/bin/qs.py (35L) - Zero-CWD primary CLI entrypoint for MetaClaw Quantified Self (qs)
@@ -7036,6 +7082,46 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - recordChat(chat,snapshot_id='',only_missing_sources=False): Record all turns of a Chat under each turn's capture_source
 - recordBatch(chats,snapshot_id='',only_missing_sources=False): Record turn provenance across a batch of Chats and return count
 - accountCoverage(): Aggregate 3-source provenance coverage across mirrors for account
+### takeout/gemini_cfg/ConfigStore.py (406L) - Persists Tier-2 gemini_config entities, prompt diffs, and day ledgers
+- __init__(paths,account): Bind Paths and target Google account identifier
+- entitiesPath(): Return Tier-2 entities.json path inside store_root
+- revisionsPath(): Return Tier-2 revisions.jsonl path inside store_root
+- daysDir(): Return Tier-2 days/ directory for QsEvent daily ledgers
+- indexPath(): Return Tier-2 index.json catalog path inside store_root
+- loadEntities(): Load persisted entity map keyed by entity_id from entities.json
+- loadRevisions(): Load chronological entity revision records from revisions.jsonl
+- loadIndex(): Load index.json summary manifest if present, else return None
+- diffText(old_text,new_text,*,from_label='prev',to_label='curr'): Compute deterministic unified line diff between two instruction texts
+- entityToEvent(entity,account,snapshot_id,action,recorded_at='',memory_ref=''): Convert one config entity revision into a canonical QsEvent record
+- upsertSnapshot(snapshot_id,entities,*,recorded_at=''): Upsert parsed entities, append unified diffs, and update day ledgers
+- diffEntity(entity_id): Return chronological revision records with unified diffs for entity_id
+- stats(): Return Tier-2 gemini_config summary statistics for this account
+### takeout/gemini_cfg/GemSkillParser.py (370L) - Parses Takeout/Gemini Gems, Skills, and Saved Info into canonical dicts
+- contentHash(text): Return lowercase SHA-256 hex digest for normalized UTF-8 text
+- normId(raw_id,kind,name): Build a deterministic lowercase entity_id for a Gem, Skill, or rule
+- inferKind(rel_path='',payload=None): Infer canonical entity kind ('gem', 'skill', or 'saved_info')
+- parseGem(raw,source_rel=''): Normalize one raw Gem mapping into a canonical gem entity dict
+- parseSkill(raw,source_rel=''): Normalize one raw Skill mapping into a canonical skill entity dict
+- parseSavedInfo(raw,source_rel=''): Normalize Saved Info payload (string, list, or dict) into entity list
+- parseFile(file_path,rel_path=''): Parse one Takeout/Gemini Gem, Skill, or Saved Info file
+- parseDir(gemini_dir): Recursively parse all Gems, Skills, and Saved Info under Takeout/Gemini
+### takeout/gemini_cfg/ScheduleParser.py (227L) - Parses Takeout/Gemini Scheduled Actions into canonical schedule dicts
+- contentHash(text): Return lowercase SHA-256 hex digest for normalized UTF-8 text
+- isScheduleFile(rel_path): Return True when rel_path identifies a Scheduled Actions artifact
+- normCadence(raw_cadence): Normalize cadence label or cron expression to a compact string
+- parseAction(raw,source_rel=''): Normalize one Scheduled Action mapping into canonical schema dict
+- parseFile(file_path,rel_path=''): Parse one Scheduled Actions JSON, Markdown, or text file
+- parseDir(gemini_dir): Recursively parse Scheduled Action files under Takeout/Gemini
+### takeout/gemini_cfg/Tier1Store.py (244L) - Compacts Takeout/Gemini files into seekable Tier-1 pack shards
+- __init__(paths=None): Bind Paths, SeekablePackShard, and MutationDetector for gemini_config
+- manifestPathFor(gemini_dir): Return per-snapshot Tier-1 manifest path inside Takeout/Gemini
+- discoverFiles(gemini_dir): Return sorted non-hidden raw files inside Takeout/Gemini
+- buildUnit(rel_path,raw_bytes,*,account='',snapshot_id=''): Encode one Takeout/Gemini file into a deterministic Tier-1 unit
+- readBySha(sha256): Read and JSON-decode one Tier-1 unit from the seekable pack shard
+- verifyParity(gemini_dir): Verify every unit SHA listed in the snapshot manifest exists in CAS
+- compactDir(gemini_dir,account,snapshot_id,*,remove_original=False,dry_run=False): Compact Takeout/Gemini files into pack shards with parity-gated prune
+- iterManifest(manifest_path): Yield decoded Tier-1 unit dicts referenced by a snapshot manifest
+- stats(): Return Tier-1 pack-shard and mutation statistics for gemini_config
 ### takeout/gmail/EmailClassifier.py (414L) - Classifies emails into S/A/B/C tiers and builds sub-email exchange pairs
 - extractAddrs(raw_header): Extract deduplicated lowercase email addresses from a header string
 - normOwnerEmails(owner_emails=None,account=''): Resolve normalized lowercase owner email set from args and account
@@ -7283,7 +7369,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - createHttpServer(host='127.0.0.1',port=None,bind_and_activate=True): Create a ThreadingHTTPServer bound to WebServer.dispatch
 - buildParser(): Build zero-CWD CLI parser for qs_web.py subcommands
 - runCli(argv=None): Execute zero-CWD qs_web CLI subcommand via WebCli
-
+---
 # tasks Project Interface Index
 ## 1. CLI (bin/)
 ### tasks/bin/bump_version.py (238L) - Zero-CWD per-project SemVer parity verifier and bumper
@@ -9088,7 +9174,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - executeAction(action_id,payload=None): Execute run_health_sweep or stage_repair_prompt portal actions
 - dispatchRequest(method,raw_target,headers=None,body=b''): Dispatch HTTP requests across dashboard, API, and Borg routes
 - createHttpServer(host=DEFAULT_HOST,port=None,bind_and_activate=True): Create a ThreadingHTTPServer bound to this HealthPortalServer
-
+---
 # trawler Project Interface Index
 ## 1. CLI (bin/)
 ### trawler/bin/trawler_cli.py (592L) - Zero-CWD CLI entrypoint for the trawler scheduled URL execution engine

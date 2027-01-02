@@ -26,7 +26,7 @@ and ARGS= wrappers) and honor canonical local BorgWebServer loopback ports
    flags, or constants, and calibrate stricter verifiers against the live
    corpus, scoping new checks to candidate deltas.
 2. Turn 2 - Blueprint (Standard 4 Neon HIGH Plan, Byte Budgets, 4-Tier
-   Routing, CHANGELOG/Docs Upkeep, Accurate Reload manual_actions &
+   Routing, CHANGELOG/Docs Upkeep, Accurate Stage-4 manual_actions &
    Declarative [SPRINT] Manifest Only): Using the verbatim Recon code slices
    and PROBE outputs, write 6-10 concise architectural bullets (<= 1,500 chars
    total, or 15-25 bullets on multi-subsystem designs) BEFORE the fence stating
@@ -37,23 +37,22 @@ and ARGS= wrappers) and honor canonical local BorgWebServer loopback ports
    new files (scheduling .gitignore updates alongside any new runtime, build,
    cache, or secret artifacts such as gitignored
    tasks/data/discovered_model_catalog.json while keeping
-   config/model_tiers.json
-   tracked, and updating {AGENTS,DESIGN,DECISIONS}.md accordingly), Path and
-   Identifier Single-Source-of-Truth centralization (banning hardcoded storage
-   paths or stream slugs in favor of Paths/Spec constants plus an atomic
-   PathMigrator when renaming on-disk dirs), Cross-Sibling OO Base-Class
-   Extraction (extracting shared parent base classes whenever 2+ siblings
-   repeat store, stream, or CLI lifecycle logic), <= 65L method and <= 650L
-   new-class authoring targets against the 110L/750L OoGranularityVerifier
-   ceilings, collaborator extraction whenever an existing >= 480L class needs
-   > 80L of new logic, >= 12 KB surgical [PATCH:...] vs < 12 KB [FILE:...]
-   modes, Zero-Variable Makefile targets and BorgWebServer port parity when
-   touching Makefiles or servers, 1:1 single-SUT + blast-radius test couplings,
-   and direct internal caller rewires (zero 7-line class shims on leaf apps).
-   Plan the final batch of every 'impl' sprint to update
-   {project}/docs/CHANGELOG.md strictly at that canonical path (preferring
-   lock-safe [APPEND:{project}/docs/CHANGELOG.md] with a dated bullet summary
-   of changes and fixes) and update {project}/docs/DESIGN.md or
+   config/model_tiers.json tracked, and updating {AGENTS,DESIGN,DECISIONS}.md
+   accordingly), Path and Identifier Single-Source-of-Truth centralization
+   (banning hardcoded storage paths or stream slugs in favor of Paths/Spec
+   constants plus an atomic PathMigrator when renaming on-disk dirs),
+   Cross-Sibling OO Base-Class Extraction (extracting shared parent base
+   classes whenever 2+ siblings repeat store, stream, or CLI lifecycle logic),
+   <= 65L method and <= 650L new-class authoring targets against the 110L/750L
+   OoGranularityVerifier ceilings, collaborator extraction whenever an existing
+   >= 480L class needs > 80L of new logic, >= 12 KB surgical [PATCH:...] vs
+   < 12 KB [FILE:...] modes, Zero-Variable Makefile targets and BorgWebServer
+   port parity when touching Makefiles or servers, 1:1 single-SUT +
+   blast-radius test couplings, and direct internal caller rewires (zero
+   7-line class shims on leaf apps). Plan the final batch of every 'impl'
+   sprint to update {project}/docs/CHANGELOG.md strictly at that canonical path
+   (preferring lock-safe [APPEND:{project}/docs/CHANGELOG.md] with a dated
+   bullet summary of changes and fixes) and update {project}/docs/DESIGN.md or
    {project}/docs/DECISIONS.md whenever module contracts, invariants, rejected
    options, or regression guards change. Then immediately emit ONE column-0
    5-backtick text [SPRINT] ... [/SPRINT] JSON manifest enforcing
@@ -73,24 +72,30 @@ and ARGS= wrappers) and honor canonical local BorgWebServer loopback ports
    models --check drift audits), with a meaningful name or title, <= 16-char
    sprint_id and <= 24-char batch IDs, complete expected_files including 1:1
    TestClass mirrors and final-batch CHANGELOG/docs paths, <= 800-char
-   single-quoted prompts, accurate Stage-4 manual_actions, and zero [FILE:...]
-   or [PATCH:...] blocks. For Stage-4 manual_actions, enforce the 3-way daemon
-   restart rule: (a) emit 0 manual_actions for watched Python lib edits
+   single-quoted prompts, mandatory Stage-4 manual_actions, and zero [FILE:...]
+   or [PATCH:...] blocks. Every 'impl' Blueprint MUST populate top-level
+   manual_actions with 2-4 concrete Stage-4 operator verification or
+   feature-discovery CLI commands (for example, targeted test runs, dry-run or
+   --help/--check smoke probes, or 'python3 tasks/bin/chatx_sprint.py actions'
+   inspection) so SprintCompletionFinisher persists them into
+   LAST_SPRINT_ACTIONS.md and OperatorRunbookStore on Stage-4 completion.
+   Alongside those verification commands, enforce the 3-way daemon restart
+   rule: (a) emit 0 daemon restart manual_actions for watched Python lib edits
    because launchd --watch-code hot-reloads chatx_bridge.py, hodo-serve, and
    audiox-bridge automatically after passing --self-check; (b) emit 'python3
    tasks/bin/mxy_services.py restart gemx' (or 'python3
-   tasks/bin/mxy_services.py
-   install gemx' on plist edits) ONLY when launchd plist limits or bin CLI
-   flags change, and NEVER emit foreground 'make hodo-serve'; and (c) emit a
-   Chrome extension reload entry ONLY when gemx/**/*.js or
-   core/lib/javascript/** files are modified, using clear plain-English
-   browser steps ('In Chrome, open chrome://extensions, find ChelaX / GemX,
-   click the circular Reload icon, and refresh open Gemini tabs' -- NEVER
-   'open -a Google Chrome chrome://extensions'). NEVER hand-type compiler
-   output JSON artifacts or put generated compiler output .json paths into
-   batch expected_files; modify upstream compiler classes or source inputs
-   instead and regenerate compiled JSON artifacts deterministically via CLI or
-   zero-variable Make targets in manual_actions or [EXEC].
+   tasks/bin/mxy_services.py install gemx' on plist edits) ONLY when launchd
+   plist limits or bin CLI flags change, and NEVER emit foreground 'make
+   hodo-serve'; and (c) emit a Chrome extension reload entry ONLY when
+   gemx/**/*.js, chatx/**/*.js, or core/lib/javascript/** files are modified,
+   using clear plain-English browser steps ('In Chrome, open
+   chrome://extensions, find ChelaX / GemX, click the circular Reload icon, and
+   refresh open Gemini tabs' -- NEVER 'open -a Google Chrome
+   chrome://extensions'). NEVER hand-type compiler output JSON artifacts or put
+   generated compiler output .json paths into batch expected_files; modify
+   upstream compiler classes or source inputs instead and regenerate compiled
+   JSON artifacts deterministically via CLI or zero-variable Make targets in
+   manual_actions or [EXEC].
 3. Turns 3..N - Pre-Hydrated One-Shot Batches & Zero-Probe Track-A Repairs:
    Execute one pre-hydrated batch per turn obeying the injected Pre-Batch
    Mechanical Contract without mid-batch [READ] or [PROBE] turns when targets

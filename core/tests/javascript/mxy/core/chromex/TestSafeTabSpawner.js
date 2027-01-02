@@ -635,3 +635,70 @@ test("test_openGeminiTab_macosBounds", async () => {
     updateInfo: { state: "normal", left: 1128, top: 0, width: 582 },
   });
 });
+
+test("test_openGeminiTab_windowBurstGate", async () => {
+  let now = 700_000;
+  let winCreates = 0;
+  let tabCreates = 0;
+  const chromeMock = {
+    windows: {
+      async create(props) {
+        winCreates += 1;
+        return { id: 600 + winCreates, tabs: [{ id: 1000 + winCreates, windowId: 600 + winCreates, url: props.url }] };
+      },
+    },
+    tabs: {
+      async create(props) {
+        tabCreates += 1;
+        return { id: 1100 + tabCreates, windowId: 1, url: props.url };
+      },
+    },
+  };
+  const spawner = new SafeTabSpawner({ minIntervalMs: 8000, maxPerMinute: 2, maxPerTenMinutes: 5, nowFn: () => now });
+
+  const first = await spawner.openGeminiTab({ url: "https://gemini.google.com/u/0/app", target: "window", chromeApi: chromeMock });
+  assert.equal(first.ok, true);
+  assert.equal(first.spawnedWindow, true);
+  assert.equal(winCreates, 1);
+
+  now += 9000;
+  const second = await spawner.openGeminiTab({ url: "https://gemini.google.com/u/0/app", spawnMode: "right_docked_window", chromeApi: chromeMock });
+  assert.equal(second.ok, true);
+  assert.equal(second.spawnedWindow, true);
+  assert.equal(winCreates, 2);
+
+  now += 9000;
+  const thirdTargetWin = await spawner.openGeminiTab({ url: "https://gemini.google.com/u/0/app", target: "window", chromeApi: chromeMock });
+  assert.equal(thirdTargetWin.ok, false);
+  assert.equal(thirdTargetWin.rateLimited, true);
+  assert.equal(thirdTargetWin.statusCode, "TAB_SPAWN_RATE_LIMITED");
+  assert.equal(winCreates, 2);
+
+  const thirdSpawnMode = await spawner.openGeminiTab({ url: "https://gemini.google.com/u/0/app", spawnMode: "right_docked_window", chromeApi: chromeMock });
+  assert.equal(thirdSpawnMode.ok, false);
+  assert.equal(thirdSpawnMode.statusCode, "TAB_SPAWN_RATE_LIMITED");
+  assert.equal(winCreates, 2);
+
+  const autoOverrideBlocked = await spawner.openGeminiTab({
+    url: "https://gemini.google.com/u/0/app",
+    spawnMode: "right_docked_window",
+    autonomous: true,
+    humanOverride: true,
+    chromeApi: chromeMock,
+  });
+  assert.equal(autoOverrideBlocked.ok, false);
+  assert.equal(autoOverrideBlocked.statusCode, "TAB_SPAWN_RATE_LIMITED");
+  assert.equal(winCreates, 2);
+
+  const humanAllowed = await spawner.openGeminiTab({
+    url: "https://gemini.google.com/u/0/app",
+    target: "window",
+    humanOverride: true,
+    chromeApi: chromeMock,
+  });
+  assert.equal(humanAllowed.ok, true);
+  assert.equal(humanAllowed.spawnedWindow, true);
+  assert.equal(humanAllowed.humanOverride, true);
+  assert.equal(winCreates, 3);
+  assert.equal(tabCreates, 0);
+});

@@ -1383,7 +1383,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - install() - Attach capture-phase keydown and click listeners idempotently.
   - uninstall() - Remove capture-phase listeners and close any open modal cleanly.
 
-### core/lib/javascript/mxy/core/chromex/SafeTabSpawner.js (467 lines, 20,272 bytes | Test: OK (core/tests/javascript/mxy/core/chromex/TestSafeTabSpawner.js))
+### core/lib/javascript/mxy/core/chromex/SafeTabSpawner.js (478 lines, 20,464 bytes | Test: OK (core/tests/javascript/mxy/core/chromex/TestSafeTabSpawner.js))
 
 - Class SafeTabSpawner - Coordinates rate-limited, same-window, WAF-aware Gemini tab creation across Chrome MV3 extensions.
   - constructor(opts = {}) - Initialize rate-limit windows, bound sleep, WAF cooldown, and clock.

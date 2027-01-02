@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "core",
-  "version": "1.13.62",
+  "version": "1.13.63",
   "tag_prefix": "core-v",
   "changelog": "core/docs/CHANGELOG.md",
   "lockstep_group": "metaclaw_core",

@@ -22,9 +22,9 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - vendor_targets.json | 3.5K 99L | json:dict(schemaVersion,sourceDir,targets)
 - workspace_root_policy.json | 1.9K 83L | json:dict(schemaVersion,files)
 
-## core/docs (8 files, 249.9K)
+## core/docs (8 files, 250.4K)
 - AGENTS.md | 3.2K 50L
-- CHANGELOG.md | 27.0K 493L
+- CHANGELOG.md | 27.6K 503L
 - CLI.md | 8.5K 162L
 - DECISIONS.md | 5.9K 107L
 - DESIGN.md | 6.6K 106L
@@ -32,7 +32,7 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - INTERFACE.md | 195.2K 1607L
 - ROADMAP.md | 1007B 21L
 
-## core/lib/javascript/mxy/core/chromex (33 files, 787.5K)
+## core/lib/javascript/mxy/core/chromex (33 files, 787.7K)
 - AlternatePickerAdapter.js | 71.5K 744L | ✓test; cls:AlternatePickerAdapter(6m:name,ensureThinkingLevel,ensureModelAndThinking,getMainWorldBootstraps,getMainWorldBootstrap,installInCurrentContext)
 - CdpTabKeepAwake.js | 56.8K 746L | ✓test; cls:CdpTabKeepAwake(14m:bindChromeApi,isHeld,isSuppressedByUser,clearUserSuppression,getTabStatus,createIpcBreaker,acquire,syncActive,+6); fn:installCdpTabKeepAwakeRouter
 - DomFileChipHelper.js | 25.9K 309L | ✓test; cls:DomFileChipHelper(11m:toSafeUploadName,extractUploadStem,doesChipEntryMatchSpec,hasNewChipForSpec,findMissingSpecsAgainstChips,hasUploadAffordanceInDoc,collectAttachmentChips,collectPriorityDropTargets,+3)
@@ -58,7 +58,7 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - PickerClosedPillResolver.js | 35.5K 605L | ✓test; cls:PickerClosedPillResolver(14m:isExplicitModeSwitcher,unoccludeMobileSidenav,normalizeSlotKey,normalizeModelAndGear,parseCurrentlyAriaLabel,readPickerSpans,recordVerifiedPickerState,invalidateVerifiedPickerCache,+6)
 - PickerSubmenuHelper.js | 17.3K 309L | ✓test; cls:PickerSubmenuHelper(12m:FAMILY_TOKENS,normalizeModelText,extractFamily,normalizeGear,parseCurrentlyAriaLabel,isThinkingSubmenuRow,findThinkingSubmenuRow,expandThinkingSubmenu,+4)
 - PromptAttachmentGuard.js | 30.0K 740L | ✓test; cls:PromptAttachmentGuard(12m:stripIgnoredRegions,normalizeAttachmentToken,editDistance,doesCandidateMatchClaim,extractAttachmentClaims,evaluatePrompt,collectAvailableAttachments,inspectCurrentComposer,+4)
-- SafeTabSpawner.js | 19.8K 467L | ✓test; cls:SafeTabSpawner(12m:isSorryOrWafUrl,isUnusualTrafficError,formatWafBlockMessage,formatRetryWait,sanitizeWindowBounds,recordWafBlock,clearWafBlock,getWafStatus,+4)
+- SafeTabSpawner.js | 20.0K 478L | ✓test; cls:SafeTabSpawner(12m:isSorryOrWafUrl,isUnusualTrafficError,formatWafBlockMessage,formatRetryWait,sanitizeWindowBounds,recordWafBlock,clearWafBlock,getWafStatus,+4)
 - TabIpcBreaker.js | 9.8K 218L | ✓test; cls:TabIpcBreaker(10m:isInFlight,isTabHung,shouldSkipTick,getTabState,resetTab,clearTab,runWithGuard,sendMessage,+2)
 - TabOwnerMutex.js | 10.2K 235L | ✓test; cls:TabOwnerMutex(10m:normalizeOwner,generateToken,isLeaseStale,readLease,acquire,heartbeat,release,forceTakeover,+2)
 - TabSidePanelRouter.js | 12.9K 398L | ✓test; cls:TabSidePanelRouter(11m:install,parseTabIdFromSearch,deriveAccountScopedUrl,isTabOpen,resolveInitialTabId,resolveLockedTab,formatTabStateKey,loadIsolatedTabState,+3)
@@ -185,7 +185,7 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - WorkspaceEnvInstaller.py | 33.0K 746L | ✓test; cls:WorkspaceEnvInstaller(10m:discoverPythonLibDirs,resolveVenvRoot,resolveSitePackagesDir,resolvePythonExecutable,renderPthContent,renderWrapperScript,installEnv,checkEnv,+2)
 - WorkspaceStagingCleaner.py | 9.4K 233L | ✓test; cls:WorkspaceStagingCleaner(5m:validateTarget,trashDirFor,rotateToTrash,prepareCleanDir,replaceFromStaging)
 
-## core/tests/javascript/mxy/core/chromex (34 files, 574.8K)
+## core/tests/javascript/mxy/core/chromex (34 files, 577.3K)
 - TestAlternatePickerAdapter.js | 51.9K 795L | cls:SyntheticPickerEl,FakeCustomEvent,+1
 - TestCdpTabKeepAwake.js | 37.8K 799L | cls:FakeFile,FakeDataTransfer
 - TestColdTabUploadSettle.js | 8.5K 251L
@@ -212,7 +212,7 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - TestPickerClosedPillResolver.js | 27.4K 552L | cls:MockPillEl,FakeKeyboardEvent
 - TestPickerSubmenuHelper.js | 11.3K 281L
 - TestPromptAttachmentGuard.js | 17.0K 531L
-- TestSafeTabSpawner.js | 20.8K 637L
+- TestSafeTabSpawner.js | 23.3K 704L
 - TestTabIpcBreaker.js | 8.2K 217L
 - TestTabOwnerMutex.js | 9.7K 273L
 - TestTabSidePanelRouter.js | 4.3K 138L

@@ -236,6 +236,11 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 - **Project Make Targets:** import, import-%*, prep, transcribe, synthesize, meetings-status, meetings-transcribe, meetings-analyze-all, meetings-preflight, meetings-audit-speakers, meetings-sanitize-speakers, meetings-fix, meetings-export-triage, meetings-apply-triage, meetings-repair-timestamps, meetings-transcribe-waves, meetings-synthesize-waves, meetings-html, serve, live-serve, live-status, chunk, chunk-%*, html, html-%*, html-all, assemble-conversations, corpus-queue, meetings-bundle, rollup-analysis, rollup-summaries, clean-chunks, clean-chunks-dry, clean-top-shims-dry, clean-top-shims, migrate-dry, migrate
 
+### audio/bin/audio.py
+
+- **Summary:** Zero-CWD single-entrypoint categorized CLI for Metaxy Audio (maudio).
+- **Invoke:** python3 audio/bin/audio.py
+
 ### audio/bin/audio_live.py
 
 - **Summary:** Zero-CWD CLI for Metaudio Live Opus ingest, triggers, and co-pilot.
@@ -615,7 +620,5 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 - **Summary:** Zero-CWD project version manifest, preflight delta, and release tag CLI.
 - **Invoke:** python3 tasks/bin/mxy_release.py
 - **Subcommands:** check, preflight, init, bump, tag
-- **Flags:** --projects-root, project, --version, --stage, --strict, --overwrite, version, --create-manifest, -m, --message, --confirm, --allow-dirty
-
 
 - **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.

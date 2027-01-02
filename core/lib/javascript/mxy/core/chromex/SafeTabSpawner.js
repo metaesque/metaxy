@@ -225,11 +225,7 @@ export class SafeTabSpawner {
       waitedTotalMs += 25;
     }
     await this._hydrateSessionStateOnce(slot, chromeApi);
-    const isAuto = Boolean(opts.autonomous || opts.isAutonomous || opts.autoAttach || opts.yolo);
-    const allowOverride = Boolean(opts.humanOverride === true && !isAuto);
-    const enforce =
-      !allowOverride &&
-      (opts.enforceRateLimit !== undefined ? Boolean(opts.enforceRateLimit) : chromeApi === globalThis.chrome);
+    const enforce = this._shouldEnforceRateLimit(opts, chromeApi);
     for (let step = 0; enforce && step < 8; step++) {
       const waf = this.getWafStatus(chromeApi);
       if (waf.blocked) break;
@@ -248,6 +244,62 @@ export class SafeTabSpawner {
     const t = String(opts?.target || "").trim().toLowerCase();
     const m = String(opts?.spawnMode || "").trim().toLowerCase();
     return t === "window" || m === "right_docked_window";
+  }
+
+  _isAutonomousSpawn(opts = {}) {
+    return Boolean(opts?.autonomous || opts?.isAutonomous || opts?.autoAttach || opts?.yolo);
+  }
+
+  _shouldEnforceRateLimit(opts = {}, chromeApi = globalThis.chrome) {
+    const isAuto = this._isAutonomousSpawn(opts);
+    const allowOverride = Boolean(opts?.humanOverride === true && !isAuto);
+    if (allowOverride) return false;
+    if (opts?.enforceRateLimit !== undefined) return Boolean(opts.enforceRateLimit);
+    return chromeApi === globalThis.chrome || this._wantsDedicatedWindow(opts) || isAuto;
+  }
+
+  _finalizeCreatedTab(slot, created, opts, allowOverride, chromeApi) {
+    const createdTab = created.tab;
+    if (!createdTab || !createdTab.id) {
+      return {
+        ok: false,
+        error: created.spawnedWindow ? "Failed to open new Gemini window." : "Failed to open new Gemini tab.",
+      };
+    }
+    const wantClaim = Boolean(opts.exclusiveClaim || opts.claimId);
+    const claimKey = String(opts.claimId || `claim:${createdTab.id}:${this.nowFn()}`);
+    if (wantClaim && !this.claimTab(createdTab.id, claimKey, chromeApi)) {
+      return {
+        ok: false,
+        statusCode: "TAB_ALREADY_CLAIMED",
+        error: `TAB_ALREADY_CLAIMED: Gemini tab ${createdTab.id} is already claimed by another workflow.`,
+      };
+    }
+    const now = this.nowFn();
+    slot.spawnTimestamps.push(now);
+    slot.spawnTimestamps = slot.spawnTimestamps.filter((ts) => now - ts < 600000);
+    this._persistSessionState(slot, chromeApi);
+    const initialUrl = String(createdTab.url || createdTab.pendingUrl || "");
+    if (SafeTabSpawner.isSorryOrWafUrl(initialUrl)) {
+      const tripped = this.recordWafBlock(initialUrl, chromeApi);
+      return {
+        ok: false,
+        tabId: createdTab.id,
+        wafBlocked: true,
+        statusCode: "GOOGLE_WAF_SORRY_BLOCK",
+        error: SafeTabSpawner.formatWafBlockMessage("redirected to /sorry/", tripped.remainingMs),
+      };
+    }
+    return {
+      ok: true,
+      tab: createdTab,
+      tabId: createdTab.id,
+      windowId: created.windowId,
+      spawnedWindow: created.spawnedWindow,
+      ...(created.windowBounds ? { windowBounds: created.windowBounds } : {}),
+      ...(wantClaim ? { claimed: true, claimId: claimKey } : {}),
+      ...(allowOverride ? { humanOverride: true } : {}),
+    };
   }
 
   async _createWindowOrTab(opts, chromeApi) {
@@ -317,54 +369,13 @@ export class SafeTabSpawner {
           error: SafeTabSpawner.formatWafBlockMessage(waf.reason, waf.remainingMs),
         };
       }
-      const isAuto = Boolean(opts.autonomous || opts.isAutonomous || opts.autoAttach || opts.yolo);
-      const allowOverride = Boolean(opts.humanOverride === true && !isAuto);
-      const enforce =
-        !allowOverride &&
-        (opts.enforceRateLimit !== undefined ? Boolean(opts.enforceRateLimit) : chromeApi === globalThis.chrome);
-      if (enforce) {
+      const allowOverride = Boolean(opts.humanOverride === true && !this._isAutonomousSpawn(opts));
+      if (this._shouldEnforceRateLimit(opts, chromeApi)) {
         const limitErr = this._checkSlidingWindow(slot);
         if (limitErr) return limitErr;
       }
       const created = await this._createWindowOrTab(opts, chromeApi);
-      const createdTab = created.tab;
-      if (!createdTab || !createdTab.id) {
-        return { ok: false, error: created.spawnedWindow ? "Failed to open new Gemini window." : "Failed to open new Gemini tab." };
-      }
-      const wantClaim = Boolean(opts.exclusiveClaim || opts.claimId);
-      const claimKey = String(opts.claimId || `claim:${createdTab.id}:${this.nowFn()}`);
-      if (wantClaim && !this.claimTab(createdTab.id, claimKey, chromeApi)) {
-        return {
-          ok: false,
-          statusCode: "TAB_ALREADY_CLAIMED",
-          error: `TAB_ALREADY_CLAIMED: Gemini tab ${createdTab.id} is already claimed by another workflow.`,
-        };
-      }
-      const now = this.nowFn();
-      slot.spawnTimestamps.push(now);
-      slot.spawnTimestamps = slot.spawnTimestamps.filter((ts) => now - ts < 600000);
-      this._persistSessionState(slot, chromeApi);
-      const initialUrl = String(createdTab.url || createdTab.pendingUrl || "");
-      if (SafeTabSpawner.isSorryOrWafUrl(initialUrl)) {
-        const tripped = this.recordWafBlock(initialUrl, chromeApi);
-        return {
-          ok: false,
-          tabId: createdTab.id,
-          wafBlocked: true,
-          statusCode: "GOOGLE_WAF_SORRY_BLOCK",
-          error: SafeTabSpawner.formatWafBlockMessage("redirected to /sorry/", tripped.remainingMs),
-        };
-      }
-      return {
-        ok: true,
-        tab: createdTab,
-        tabId: createdTab.id,
-        windowId: created.windowId,
-        spawnedWindow: created.spawnedWindow,
-        ...(created.windowBounds ? { windowBounds: created.windowBounds } : {}),
-        ...(wantClaim ? { claimed: true, claimId: claimKey } : {}),
-        ...(allowOverride ? { humanOverride: true } : {}),
-      };
+      return this._finalizeCreatedTab(slot, created, opts, allowOverride, chromeApi);
     } finally {
       slot.inFlightScopes.delete(scopeKey);
       slot.globalInFlight = false;

@@ -491,3 +491,13 @@
   registered in common/data/vendor_targets.json, wired dwell delays into
   UploadSpinnerTimeoutHelper and GeminiComposerUploader, and integrated
   HumanPaceClock and TabIpcBreaker into GeminiPageRuntime.
+
+## 2027-01-01 (Sprint SPRINT-STAGE4-RL)
+
+- **Pre-Spawn Right-Docked Window Rate-Limit Gate (SafeTabSpawner):** Added
+  _isAutonomousSpawn, _shouldEnforceRateLimit, and _finalizeCreatedTab in
+  SafeTabSpawner so automated TAB_SPAWN_RATE_LIMITED sliding-window checks
+  default on for target window, spawnMode right_docked_window, and autonomous
+  launches strictly before chrome.windows.create (blocking 3rd burst launches
+  unless non-autonomous humanOverride is true), covered by
+  test_openGeminiTab_windowBurstGate in TestSafeTabSpawner.
