@@ -1,14 +1,14 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
+Scope: ALL | Listed Files: 2607 | Collapsed Cache Dirs: 24 (65692 files)
 
-## / (7 files, 1.82M)
+## / (7 files, 1.17M)
 - .gitignore | 2.7K 140L 2026-12
 - .Makefile.inherit | 4.3K 82L 2026-12
 - AGENTS.md | 24.9K 380L 2026-12
 - Makefile | 8.5K 166L 2026-12
-- project_state.json | 41.4K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- project_state.json | 41.3K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
 - WORKSPACE_CLI.md | 34.1K 621L 01-01
-- WORKSPACE_INTERFACE.md | 1.71M 13700L 01-01
+- WORKSPACE_INTERFACE.md | 1.05M 9197L 01-01
 
 ## config (7 files, 30.0K)
 - .gitignore | 10B 1L 2026-12
@@ -2100,9 +2100,10 @@ Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
 - project.json | 293B 14L | json:dict(schema_version,name,version,+6)
 - README.md | 529B 21L
 
-## mail/bin (3 files, 13.1K)
-- dispatch_rfqs.py | 1.8K 54L | cli; fn:buildCliParser,parseCliArgs,main
+## mail/bin (4 files, 14.1K)
+- dispatch_rfqs.py | 2.0K 59L | cli; fn:buildCliParser,parseCliArgs,main
 - mail_hub.py | 828B 27L | cli; fn:main
+- mmail | 928B bin
 - run_rfq_auto.py | 10.4K 319L | cli; fn:buildParser,parseArgs,run,+1
 
 ## mail/data (4 files, 3.56M)
@@ -2115,14 +2116,14 @@ Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
 ## mail/data/prompts (0 files, 0B)
 - [cache/archive] archive/ | 14 files, 469.3K (collapsed)
 
-## mail/docs (8 files, 194.2K)
+## mail/docs (8 files, 197.6K)
 - AGENTS.md | 7.9K 114L
-- CHANGELOG.md | 12.8K 230L
+- CHANGELOG.md | 13.9K 247L
 - CLI.md | 10.4K 142L
 - DECISIONS.md | 15.2K 236L
 - DESIGN.md | 16.0K 248L
 - IMPLEMENTATION.md | 2.3K 39L
-- INTERFACE.md | 128.1K 972L
+- INTERFACE.md | 130.5K 994L
 - ROADMAP.md | 1.5K 26L
 
 ## mail/lib/python/mxy/mail (1 files, 1.5K)
@@ -2138,7 +2139,7 @@ Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
 - ProfileCatalog.py | 16.3K 443L | ✓test; cls:ProfileCatalog(8m:profilesPath,builtinProfiles,loadProfiles,getProfile,saveProfile,resolveHooks,validateOutbound,renderDraft)
 - ShardLoader.py | 17.6K 449L | ✓test; cls:ShardLoader(8m:normalizeSlug,personKey,parseRoles,filterByCategory,compileRegex,filterByRegex,parseShard,buildContacts)
 
-## mail/lib/python/mxy/mail/cli (11 files, 208.2K)
+## mail/lib/python/mxy/mail/cli (13 files, 231.9K)
 - __init__.py | 592B 21L
 - AstImportAudit.py | 14.0K 389L | ✓test; cls:AstImportAudit(10m:clearCache,parseFile,hasPackageExports,enclosingContext,scanRetiredRefs,checkImportTree,checkClassSpanTree,inspectImports,+2)
 - CyclePackager.py | 27.7K 639L | ✓test; cls:CyclePackager(12m:outputPath,inspectPrompt,resolveContext,resolveTierSpec,renderAlignmentBlock,enrichPrompt,buildAttachSpec,buildPayload,+4)
@@ -2149,6 +2150,8 @@ Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
 - OfflineHandlers.py | 10.8K 296L | ✓test; cls:OfflineHandlers(6m:printPaths,runAdd,runLog,runShow,runAck,runMigrate)
 - PackageAudit.py | 17.5K 444L | ✓test; cls:PackageAudit(10m:collectTargets,auditSubpackages,auditFlatShims,auditPart1Refs,auditPart2Refs,inspectImports,inspectClassSpans,auditSourceText,+2)
 - Parser.py | 28.7K 636L | ✓test; cls:Parser(7m:buildParser,extractRoot,extractDataDir,loadVendorEpilog,extractPosTokens,failMissingProj,parseArgs)
+- Router.py | 17.9K 453L | ✓test; cls:Router(6m:categoryTokens,resolveCategory,resolveSubcommand,formatHelp,translateArgs,run)
+- ShellRepl.py | 5.7K 150L | ✓test; cls:ShellRepl(3m:promptText,runLine,run)
 - WatchCommand.py | 10.9K 297L | ✓test; cls:WatchCommand(4m:syncCliFlags,registerCli,formatRules,dispatchCli)
 
 ## mail/lib/python/mxy/mail/core (10 files, 191.8K)
@@ -2219,7 +2222,7 @@ Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
 - TestProfileCatalog.py | 9.2K 232L | cli; cls:TestProfileCatalog(5m)
 - TestShardLoader.py | 4.5K 125L | cli; cls:TestShardLoader(4m)
 
-## mail/tests/python/mxy/mail/cli (10 files, 160.3K)
+## mail/tests/python/mxy/mail/cli (12 files, 175.5K)
 - TestAstImportAudit.py | 5.1K 130L | cli; cls:TestAstImportAudit(6m)
 - TestCyclePackager.py | 16.3K 395L | cli; cls:TestCyclePackager(8m)
 - TestCycleRunner.py | 18.3K 497L | cli; cls:TestCycleRunner(9m)
@@ -2229,6 +2232,8 @@ Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
 - TestOfflineHandlers.py | 10.4K 277L | cli; cls:TestOfflineHandlers(7m)
 - TestPackageAudit.py | 24.1K 589L | cli; cls:TestPackageAudit(11m)
 - TestParser.py | 16.2K 424L | cli; cls:TestParser(13m)
+- TestRouter.py | 9.2K 225L | cli; cls:_StubDispatcher(1m),TestRouter(11m)
+- TestShellRepl.py | 6.0K 156L | cli; cls:TestShellRepl(11m)
 - TestWatchCommand.py | 7.6K 174L | cli; cls:TestWatchCommand(6m)
 
 ## mail/tests/python/mxy/mail/core (9 files, 89.5K)
@@ -2398,13 +2403,13 @@ Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
 - quota_calibration.json | 30.8K 1003L | json:dict(schema_version,generated_at,accounts,+15)
 - [cache/archive] account/ | 5545 files, 3260.75M (collapsed)
 - [cache/archive] analysis/ | 1108 files, 75.18M (collapsed)
-- [cache/archive] bundles/ | 1749 files, 242.51M (collapsed)
+- [cache/archive] bundles/ | 1757 files, 243.26M (collapsed)
 - [cache/archive] hcip_chats/ | 244 files, 18.34M (collapsed)
 - [cache/archive] memory/ | 28 files, 41.2K (collapsed)
 - [cache/archive] portal_bundle/ | 23 files, 32.7K (collapsed)
 - [cache/archive] raw/ | 1 files, 664B (collapsed)
 - [cache/archive] sprints/ | 1 files, 516B (collapsed)
-- [cache/archive] stream/ | 55727 files, 3733.62M (collapsed)
+- [cache/archive] stream/ | 56074 files, 3743.31M (collapsed)
 - [cache/archive] stream_cas/ | 244 files, 1221.42M (collapsed)
 
 ## qs/docs (12 files, 602.8K)
@@ -3046,18 +3051,18 @@ Scope: ALL | Listed Files: 2602 | Collapsed Cache Dirs: 24 (65337 files)
 - setup_gcloud_probe_ro.py | 3.4K 95L | cli; fn:build_parser,main
 - sync_todos.py | 25.9K 627L | cli; fn:build_parser,read_clipboard_capture,main
 
-## tasks/data (8 files, 15.04M)
+## tasks/data (8 files, 15.05M)
 - .gitignore | 152B 11L
-- file_attributions.json | 1.33M 32087L
+- file_attributions.json | 1.34M 32147L
 - index_mtime_cache.json | 1.82M 241L
-- operator_runbook.json | 299.7K 7152L | json:dict(schema_version,updated_at,sprints)
-- OPERATOR_RUNBOOK.md | 201.9K 3586L
+- operator_runbook.json | 300.6K 7183L | json:dict(schema_version,updated_at,sprints)
+- OPERATOR_RUNBOOK.md | 202.5K 3602L
 - RECENT_FEATURES.md | 120.7K 2298L
-- symbol_index.json | 11.28M large
-- vcs_seals.json | 2.1K 53L | json:dict(schema_version,seals)
+- symbol_index.json | 11.29M large
+- vcs_seals.json | 5.5K 140L | json:dict(schema_version,seals)
 - [cache/archive] handoffs/ | 8 files, 88.1K (collapsed)
-- [cache/archive] logs/ | 11 files, 26.52M (collapsed)
-- [cache/archive] sprints/ | 372 files, 10.66M (collapsed)
+- [cache/archive] logs/ | 11 files, 26.57M (collapsed)
+- [cache/archive] sprints/ | 372 files, 10.67M (collapsed)
 - [cache/archive] ui_snapshots/ | 3 files, 44.0K (collapsed)
 
 ## tasks/data/health (1 files, 3.9K)
