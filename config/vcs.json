@@ -1,8 +1,9 @@
 {
   "schema_version": 1,
   "default_provider": "github",
-  "auto_seal_on_complete": false,
-  "auto_ff_main": false,
+  "auto_seal_on_complete": true,
+  "auto_ff_main": true,
+  "auto_push_on_complete": true,
   "branch_prefix": "sprint/",
   "author_name": "MetaClaw Sprint Sealer",
   "author_email": "metaclaw@localhost",
