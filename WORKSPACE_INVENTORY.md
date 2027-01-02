@@ -1,39 +1,119 @@
 # WORKSPACE INVENTORY: projects
-Scope: ALL | Projects: 13 | Listed Files: 2493
+Scope: ALL | Listed Files: 2580 | Collapsed Cache Dirs: 24 (65336 files)
 
-## Table of Contents
+## / (7 files, 1.82M)
+- .gitignore | 2.7K 140L 2026-12
+- .Makefile.inherit | 4.3K 82L 2026-12
+- AGENTS.md | 24.9K 380L 2026-12
+- Makefile | 8.5K 166L 2026-12
+- project_state.json | 41.3K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- WORKSPACE_CLI.md | 34.1K 621L 01-01
+- WORKSPACE_INTERFACE.md | 1.71M 13700L 01-01
 
-- root: Root governance files (7 files)
-- agent: agent/docs/INVENTORY.md (364 files, 25.0K)
-- audio: audio/docs/INVENTORY.md (210 files, 25.2K)
-- canary: canary/docs/INVENTORY.md (20 files, 1.2K)
-- chatx: chatx/docs/INVENTORY.md (340 files, 40.7K)
-- core: core/docs/INVENTORY.md (262 files, 30.3K)
-- finance: finance/docs/INVENTORY.md (78 files, 5.6K)
-- food: food/docs/INVENTORY.md (32 files, 2.7K)
-- learn: learn/docs/INVENTORY.md (56 files, 5.2K)
-- mail: mail/docs/INVENTORY.md (154 files, 15.9K)
-- node: node/docs/INVENTORY.md (62 files, 5.8K)
-- qs: qs/docs/INVENTORY.md (492 files, 51.8K)
-- tasks: tasks/docs/INVENTORY.md (375 files, 49.7K)
-- trawler: trawler/docs/INVENTORY.md (41 files, 3.7K)
+## config (7 files, 30.0K)
+- .gitignore | 10B 1L 2026-12
+- init.sh | 3.9K 125L 2026-12
+- LOOKAT.md | 11.4K 179L 2026-11
+- model_tiers.json | 4.5K 211L 2026-12 | json:dict(schema_version,provider,default_tier,+13)
+- OPERATOR_ACTIONS.md | 2.7K 70L 2026-12
+- repos.json | 6.2K 278L 2026-12 | json:dict(schema_version,public_owner,repos)
+- vcs.json | 1.2K 54L 01-01 | json:dict(schema_version,default_provider,auto_seal_on_complete,+7)
 
----
+## config/docs (3 files, 13.6K)
+- CHANGELOG.md | 1.3K 25L 2026-12
+- PROMPT_CRAFT.md | 9.0K 144L 2026-12
+- WORK_AUTHORING.md | 3.3K 83L 01-01
 
-## / (7 files, 1.8M)
-- AGENTS.md | 24.9K
-- Makefile | 8.5K
-- .Makefile.inherit | 4.3K
-- .gitignore | 2.7K
-- project_state.json | 41.2K
-- WORKSPACE_INTERFACE.md | 1.7M
-- WORKSPACE_CLI.md | 34.1K
+## config/emacs (1 files, 29.7K)
+- mxy-chatx-prompt.el | 29.7K 666L 2026-12
 
----
+## config/network (1 files, 1.2K)
+- network_coexistence.json | 1.2K 53L 2026-12 | json:dict(schema_version,egress_probes,loopback,+4)
 
-## Project: agent
+## config/presets (1 files, 25.7K)
+- chat_presets.json | 25.7K 497L 01-01 | json:dict(schema_version,default_profile,tiers,+3)
 
-Source: agent/docs/INVENTORY.md
+## config/probe (1 files, 3.8K)
+- allowlist.json | 3.8K 225L 2026-12 | json:dict(_doc,schema_version,sandbox_jailed_local,+8)
+
+## config/prompts (45 files, 75.2K)
+- audiox_chunk_transcription.md | 1.6K 33L 2026-12
+- audiox_voice_copilot.md | 750B 13L 2026-12
+- compactorx_overflow_continue.md | 778B 15L 2026-12
+- compactorx_prefill_task_suffix.md | 36B 2L 2026-11
+- compactorx_sentinel_head.md | 441B 1L 2026-11
+- compactorx_sentinel_turn1.md | 613B 1L 2026-11
+- compactorx_steering_note.md | 60B 2L 2026-11
+- compile_project_agents_md.md | 1.9K 34L 2026-12
+- corpus_chat_details_turn2_v11.md | 3.4K 68L 2026-12
+- corpus_chat_summary_turn1_v11.md | 4.9K 83L 2026-12
+- corpus_megachat_part.md | 607B 8L 2026-12
+- corpus_recording_synthesis_v28.md | 8.5K 142L 2026-12
+- corpus_wave_combined.md | 707B 11L 2026-12
+- corpus_wave_layer_a.md | 347B 5L 01-01
+- corpus_wave_layer_b.md | 380B 5L 01-01
+- gemini_saved_info_anti_gag_override.md | 1.7K 32L 2026-11
+- pack_header_guide.md | 592B 11L 2026-12
+- portal_form_capture.md | 3.1K 70L 2026-12
+- probe_followup.md | 708B 11L 2026-12
+- probe_round_cap.md | 539B 9L 2026-12
+- retry_aborted_with_draft.md | 312B 6L 2026-12
+- rfq_draft_json_schema.md | 1.9K 62L 2026-12
+- rfq_pending_draft_prompt.md | 1.7K 34L 2026-12
+- seed_audiox_dev.md | 2.0K 40L 2026-12
+- seed_rfq_engine_dev.md | 1.5K 28L 2026-12
+- seed_sprint_audit.md | 740B 17L 2026-12
+- seed_todo_workspace_dev.md | 1.2K 24L 2026-12
+- seed_update_version.md | 1.8K 33L 2026-12
+- sprint_batch_step.md | 6.3K 100L 2026-12
+- sprint_design.md | 3.1K 51L 2026-12
+- sprint_discovery_followup.md | 1.6K 29L 2026-12
+- sprint_forensic_reducer.md | 1.2K 32L 2026-12
+- sprint_handoff_new_chat.md | 950B 25L 2026-12
+- sprint_missing_files.md | 656B 8L 2026-11
+- sprint_oo_trim.md | 1.3K 30L 2026-12
+- sprint_part_continue.md | 528B 6L 2026-11
+- sprint_plan.md | 7.8K 119L 2026-12
+- sprint_prebatch_contract.md | 1.1K 26L 2026-12
+- sprint_project_arch_sweep.md | 3.6K 62L 2026-12
+- sprint_recon.md | 1.4K 29L 2026-12
+- sprint_repair_syntax.md | 921B 20L 2026-12
+- sprint_repair_tests.md | 473B 12L 2026-12
+- sprint_stream_retry.md | 569B 12L 2026-12
+- triage_track_a.md | 635B 10L 2026-12
+- triage_track_b.md | 556B 13L 2026-12
+
+## config/prompts/profiles (3 files, 10.1K)
+- gemini_web.md | 5.4K 85L 2026-12
+- local_farm.md | 2.3K 39L 2026-12
+- openclaw_api.md | 2.4K 41L 2026-12
+
+## config/prompts/snippets (25 files, 11.5K)
+- acok_attach_turn_n.md | 427B 6L 2026-12
+- acok_capsule_6sections.md | 543B 7L 2026-12
+- acok_handoff_capsule.md | 350B 8L 2026-12
+- corpus_5file_contract.md | 528B 7L 2026-12
+- corpus_layer_a_charter.md | 458B 7L 2026-12
+- corpus_layer_b_brief_rule.md | 486B 7L 2026-12
+- corpus_layer_b_h1_meta.md | 468B 7L 2026-12
+- mode_b_capture_rules.md | 254B 4L 2026-12
+- opsec_min_disclosure_test.md | 460B 6L 2026-12
+- probe_single_round_gate.md | 385B 5L 2026-12
+- retry_timeout.md | 462B 6L 2026-12
+- rfq_capture_block_file.md | 350B 10L 2026-12
+- rfq_capture_block_json.md | 507B 15L 2026-12
+- rfq_default_campaign_rule.md | 286B 4L 2026-12
+- rfq_default_voice_rule.md | 231B 3L 2026-12
+- rfq_quote_schema_cad.md | 357B 7L 2026-11
+- rfq_quote_schema_usd.md | 410B 7L 2026-11
+- rfq_scanned_pdf_alert.md | 236B 6L 2026-12
+- rfq_thread_summary_schema.md | 584B 7L 2026-11
+- schema_person_mem_story.md | 597B 9L 2026-12
+- schema_qa_and_gems_index.md | 512B 8L 2026-12
+- schema_records_jsonl_9kind.md | 508B 7L 2026-12
+- schema_topics_default_24.md | 580B 9L 2026-12
+- telemetry_and_effort_gate.md | 1.3K 1L 2026-11
+- tier1_outbound_email_hygiene.md | 503B 7L 2026-12
 
 ## agent (6 files, 41.7K)
 - .gitignore | 775B 59L
@@ -753,12 +833,6 @@ Source: agent/docs/INVENTORY.md
 - TestDocCompiler.py | 7.7K 190L | cli; cls:TestDocCompiler(7m)
 - TestServiceCatalog.py | 7.8K 185L | cli; cls:TestServiceCatalog(8m)
 
----
-
-## Project: audio
-
-Source: audio/docs/INVENTORY.md
-
 ## audio (5 files, 20.3K)
 - .gitignore | 1.3K 79L
 - LICENSE | 10.5K 190L
@@ -1011,12 +1085,6 @@ Source: audio/docs/INVENTORY.md
 - manifest.json | 819B 19L | json:dict(name,short_name,description,+7)
 - styles.css | 4.0K 277L
 
----
-
-## Project: canary
-
-Source: canary/docs/INVENTORY.md
-
 ## canary (3 files, 2.1K)
 - .gitignore | 844B 62L
 - Makefile | 1.1K 28L
@@ -1052,12 +1120,6 @@ Source: canary/docs/INVENTORY.md
 
 ## canary/tests/python/mxy/canary (1 files, 2.7K)
 - TestCanaryProbe.py | 2.7K 71L | cli; cls:TestCanaryProbe(5m)
-
----
-
-## Project: chatx
-
-Source: chatx/docs/INVENTORY.md
 
 ## chatx (9 files, 16.3K)
 - .gitignore | 482B 36L
@@ -1430,12 +1492,6 @@ Source: chatx/docs/INVENTORY.md
 - TestTodoPluginHook.py | 17.1K 361L | cli; cls:TestTodoPluginHook(8m)
 - TestWorkspacePaths.py | 5.1K 118L | cli; cls:TestWorkspacePaths(8m)
 
----
-
-## Project: core
-
-Source: core/docs/INVENTORY.md
-
 ## core (5 files, 2.1K)
 - .gitignore | 904B 65L
 - Makefile | 712B 15L
@@ -1768,12 +1824,6 @@ Source: core/docs/INVENTORY.md
 - TestWorkspaceEnvInstaller.py | 32.6K 737L | cli; cls:TestWorkspaceEnvInstaller(14m)
 - TestWorkspaceStagingCleaner.py | 6.2K 150L | cli; cls:TestWorkspaceStagingCleaner(6m)
 
----
-
-## Project: finance
-
-Source: finance/docs/INVENTORY.md
-
 ## finance (5 files, 13.3K)
 - .gitignore | 843B 54L
 - LICENSE | 10.5K 190L
@@ -1882,12 +1932,6 @@ Source: finance/docs/INVENTORY.md
 - index.html | 8.5K 189L
 - styles.css | 3.8K 249L
 
----
-
-## Project: food
-
-Source: food/docs/INVENTORY.md
-
 ## food (5 files, 13.4K)
 - .gitignore | 714B 39L
 - LICENSE | 10.5K 190L
@@ -1939,12 +1983,6 @@ Source: food/docs/INVENTORY.md
 
 ## food/web (1 files, 6.0K)
 - index.html | 6.0K 123L
-
----
-
-## Project: learn
-
-Source: learn/docs/INVENTORY.md
 
 ## learn (7 files, 14.8K)
 - .gitignore | 802B 49L
@@ -2033,12 +2071,6 @@ Source: learn/docs/INVENTORY.md
 - app.js | 19.8K 523L | fn:initSessionToken,showBanner,apiFetch,+10
 - index.html | 6.7K 158L
 - styles.css | 5.5K 381L
-
----
-
-## Project: mail
-
-Source: mail/docs/INVENTORY.md
 
 ## mail (5 files, 28.3K)
 - .gitignore | 1.3K 71L
@@ -2238,12 +2270,6 @@ Source: mail/docs/INVENTORY.md
 - status_report.css | 4.4K 90L
 - styles.css | 3.2K 211L
 
----
-
-## Project: node
-
-Source: node/docs/INVENTORY.md
-
 ## node (5 files, 13.9K)
 - .gitignore | 546B 36L
 - LICENSE | 10.5K 190L
@@ -2326,12 +2352,6 @@ Source: node/docs/INVENTORY.md
 - TestUsbcCli.py | 26.5K 743L | cli; cls:_StubProbe(1m),_StubStorage(1m),+1
 - TestUsbcFormatter.py | 4.9K 132L | cli; cls:TestUsbcFormatter(5m)
 - TestUsbcWatch.py | 6.8K 196L | cli; cls:TestUsbcWatch(8m)
-
----
-
-## Project: qs
-
-Source: qs/docs/INVENTORY.md
 
 ## qs (6 files, 31.3K)
 - .gitignore | 1.8K 81L
@@ -2975,12 +2995,6 @@ Source: qs/docs/INVENTORY.md
 - index.html | 6.8K 163L
 - styles.css | 5.8K 380L
 
----
-
-## Project: tasks
-
-Source: tasks/docs/INVENTORY.md
-
 ## tasks (5 files, 17.0K)
 - .gitignore | 1.3K 73L
 - LICENSE | 10.5K 190L
@@ -3011,17 +3025,17 @@ Source: tasks/docs/INVENTORY.md
 - setup_gcloud_probe_ro.py | 3.4K 95L | cli; fn:build_parser,main
 - sync_todos.py | 25.9K 627L | cli; fn:build_parser,read_clipboard_capture,main
 
-## tasks/data (7 files, 14.91M)
+## tasks/data (7 files, 15.01M)
 - .gitignore | 152B 11L
-- file_attributions.json | 1.31M 31517L
-- index_mtime_cache.json | 1.80M 241L
-- operator_runbook.json | 297.0K 7069L | json:dict(schema_version,updated_at,sprints)
-- OPERATOR_RUNBOOK.md | 200.3K 3551L
+- file_attributions.json | 1.33M 31917L
+- index_mtime_cache.json | 1.82M 241L
+- operator_runbook.json | 299.2K 7138L | json:dict(schema_version,updated_at,sprints)
+- OPERATOR_RUNBOOK.md | 201.6K 3578L
 - RECENT_FEATURES.md | 120.7K 2298L
-- symbol_index.json | 11.19M large
+- symbol_index.json | 11.26M large
 - [cache/archive] handoffs/ | 8 files, 88.1K (collapsed)
-- [cache/archive] logs/ | 11 files, 25.94M (collapsed)
-- [cache/archive] sprints/ | 369 files, 10.60M (collapsed)
+- [cache/archive] logs/ | 11 files, 26.47M (collapsed)
+- [cache/archive] sprints/ | 371 files, 10.64M (collapsed)
 - [cache/archive] ui_snapshots/ | 3 files, 44.0K (collapsed)
 
 ## tasks/data/health (1 files, 3.9K)
@@ -3030,17 +3044,17 @@ Source: tasks/docs/INVENTORY.md
 ## tasks/data/network (1 files, 505B)
 - metaclaw_network.pac | 505B bin
 
-## tasks/docs (8 files, 460.1K)
+## tasks/docs (8 files, 460.3K)
 - AGENTS.md | 2.4K 37L
 - CHANGELOG.md | 38.4K 658L
 - CLI.md | 26.3K 453L
 - DECISIONS.md | 10.5K 167L
 - DESIGN.md | 7.8K 129L
 - IMPLEMENTATION.md | 1.8K 34L
-- INTERFACE.md | 371.6K 2466L
+- INTERFACE.md | 371.8K 2467L
 - ROADMAP.md | 1.2K 23L
 
-## tasks/lib/python/mxy/tasks (160 files, 3.26M)
+## tasks/lib/python/mxy/tasks (160 files, 3.27M)
 - __init__.py | 2.9K 92L | cls:_TodoPackageModule(0m)
 - AddendumNumberer.py | 4.4K 106L | ✓test; cls:AddendumNumberer(3m:get_counters,assign_ids,normalize_file_in_place)
 - AppendDirectiveApplier.py | 20.8K 465L | ✓test; cls:AppendDirectiveApplier(8m:supports_path,parse_append_tag_arg,validate_append_directive,normalize_for_dedup,compute_append_hash,is_already_in_tail,apply_append_entries,reconcile_parse_result)
@@ -3089,7 +3103,7 @@ Source: tasks/docs/INVENTORY.md
 - CliTestPlanner.py | 7.8K 197L | ✓test; cls:CliTestPlanner(6m:parseAffectedPaths,validateSlowestLimit,discoverFormalProjects,inferAffectedProjects,planAffectedSpecs,formatSlowestReport)
 - CodeValidator.py | 32.1K 743L | ✓test; cls:CodeValidator(16m:clear_js_syntax_cache,clean_zero_width,unescape_brackets,normalize_pipe_escapes,unwrap_stream_links,unwrap_inline_code_stream_links,count_leading_backticks,strip_outer_fence,+8)
 - CollaboratorAstCardBuilder.py | 18.6K 440L | ✓test; cls:CollaboratorAstCardBuilder(7m:clear_cache,summarize_file_card,discover_unhydrated_collaborators,collect_cards,detect_import_cycles,format_markdown,inspect_collaborators)
-- ComposerSprintSeedNormalizer.py | 22.4K 564L | ✓test; cls:ComposerSprintSeedNormalizer(5m:extract_standalone_sprint_json,resolve_file_specs,normalize_enqueue_fields,build_runtime_plan_and_seed_state,normalize_enqueue_request)
+- ComposerSprintSeedNormalizer.py | 26.6K 677L | ✓test; cls:ComposerSprintSeedNormalizer(6m:extract_standalone_sprint_json,dedupePromptHeaders,resolve_file_specs,normalize_enqueue_fields,build_runtime_plan_and_seed_state,normalize_enqueue_request)
 - ContinuousTestScheduler.py | 11.5K 319L | ✓test; cls:ContinuousTestScheduler(5m:discoverProjects,runProjectTests,runCanaries,runOnce,runLoop)
 - CorpusPostBatchHookDispatcher.py | 26.4K 593L | ✓test; cls:CorpusPostBatchHookDispatcher(9m:register_hook,clear_hooks,is_builtin_hook,load_audiox_module,verify_summary_zero_jsonl,run_transcribe_chunk,run_corpus_layer_a,run_corpus_layer_b,+1)
 - DaemonCodeWatchdog.py | 23.3K 577L | ✓test; cls:DaemonCodeWatchdog(16m:buildSelfCheckArgv,runSelfCheck,snapshot,latestMtimeNs,diffSnapshot,noteIngestActivity,beginInFlight,endInFlight,+8)
@@ -3163,7 +3177,7 @@ Source: tasks/docs/INVENTORY.md
 - SingleTestTargetResolver.py | 14.6K 380L | ✓test; cls:SingleTestTargetResolver(6m:discoverProjects,validateKeywordRegex,filterTestCaseNames,buildSiblingPythonpaths,buildPythonpathEnv,resolveTargets)
 - SprintArchetypeValidator.py | 18.5K 434L | ✓test; cls:SprintArchetypeValidator(13m:normalize_kind,normalize_post_batch_hook,normalize_gear,normalize_tier,normalize_model,enrich_model_routing,normalize_autonomy_mode,normalize_max_discovery_turns,+5)
 - SprintAuditSeedBuilder.py | 11.4K 260L | ✓test; cls:SprintAuditSeedBuilder(6m:build_audit_preset_def,version_tier_template,default_fallback_config,ensure_workflow_list,peek_delta_bundle,stage_delta_bundle)
-- SprintCompletionFinisher.py | 22.3K 495L | ✓test; cls:SprintCompletionFinisher(7m:pruneProjectBackups,collectOwnedPaths,partitionDirtyWorktree,commitWorktreesOnMain,reconcileWorkCards,buildManualCommitAction,finishSprint)
+- SprintCompletionFinisher.py | 24.4K 561L | ✓test; cls:SprintCompletionFinisher(7m:pruneProjectBackups,collectOwnedPaths,partitionDirtyWorktree,commitWorktreesOnMain,reconcileWorkCards,buildManualCommitAction,finishSprint)
 - SprintFeatureDigestCompiler.py | 24.1K 651L | ✓test; cls:SprintFeatureDigestCompiler(7m:sanitizeText,parseChangelog,compileDigest,renderMarkdown,writeDigest,registerSubcommand,runCliCommand)
 - SprintGitSealer.py | 31.2K 709L | ✓test; cls:SprintGitSealer(5m:collectSprintPaths,sealSprint,getStatus,listSeals,pushSprint)
 - SprintLedgerSuperseder.py | 15.0K 370L | ✓test; cls:SprintLedgerSuperseder(4m:sync_index_statuses,resolve_parent_sprint_ids,supersede_for_registration,supersede_sprint)
@@ -3191,7 +3205,7 @@ Source: tasks/docs/INVENTORY.md
 - WorkBacklogSplitter.py | 20.4K 543L | ✓test; cls:WorkBacklogSplitter(6m:resolveSourcePath,resolveWorkDir,parseBacklog,loadSplitState,planSplit,split)
 - WorkCardCatalog.py | 12.6K 331L | ✓test; cls:WorkCardCatalog(6m:resolveWorkDir,findCard,showCard,addCard,formatShowReport,formatAddReport)
 - WorkCardCodec.py | 22.1K 621L | ✓test; cls:WorkCardCodec(15m:normalizeLf,computeSha256,normalizeId,normalizeProject,normalizeProjects,extractProjectsFromProse,canonicalIdKeys,normalizeDeps,+7)
-- WorkCardLauncher.py | 17.9K 481L | ✓test; cls:WorkCardLauncher(5m:buildMvipPack,buildSprintPayload,buildHarnessArgv,launch,formatLaunchReport)
+- WorkCardLauncher.py | 18.0K 483L | ✓test; cls:WorkCardLauncher(5m:buildMvipPack,buildSprintPayload,buildHarnessArgv,launch,formatLaunchReport)
 - WorkCardReconciler.py | 17.9K 461L | ✓test; cls:WorkCardReconciler(9m:resolveWorkDir,resolveSprintsDir,resolveCompletedDoc,extractMonth,collectLedgerEvidence,parseCompletedDoc,collectEvidence,planReconcile,+1)
 - WorkIndexCompiler.py | 18.5K 508L | ✓test; cls:WorkIndexCompiler(9m:resolveWorkDir,priorityWeight,expandLockScopes,scanCards,evaluateReadiness,solveWave,selectNextWave,renderIndexMarkdown,+1)
 - WorkPortfolioCli.py | 24.9K 690L | ✓test; cls:WorkPortfolioCli(10m:buildParser,formatSplitReport,formatIndexReport,formatWaveReport,formatReconcileReport,formatShowReport,formatAddReport,formatLaunchReport,+2)
@@ -3259,7 +3273,7 @@ Source: tasks/docs/INVENTORY.md
 - TestCliTestPlanner.py | 8.3K 180L | cli; cls:TestCliTestPlanner(7m)
 - TestCodeValidator.py | 24.0K 544L | cli; cls:TestCodeValidator(17m)
 - TestCollaboratorAstCardBuilder.py | 8.1K 168L | cli; cls:TestCollaboratorAstCardBuilder(8m)
-- TestComposerSprintSeedNormalizer.py | 10.7K 271L | cli; cls:TestComposerSprintSeedNormalizer(8m)
+- TestComposerSprintSeedNormalizer.py | 12.9K 323L | cli; cls:TestComposerSprintSeedNormalizer(10m)
 - TestContinuousTestScheduler.py | 8.0K 198L | cli; cls:TestContinuousTestScheduler(6m)
 - TestCorpusPostBatchHookDispatcher.py | 25.6K 577L | cli; cls:TestCorpusPostBatchHookDispatcher(13m)
 - TestDaemonCodeWatchdog.py | 25.8K 666L | cli; cls:TestDaemonCodeWatchdog(18m)
@@ -3336,7 +3350,7 @@ Source: tasks/docs/INVENTORY.md
 - TestSingleTestTargetResolver.py | 8.8K 224L | cli; cls:TestSingleTestTargetResolver(8m)
 - TestSprintArchetypeValidator.py | 10.9K 256L | cli; cls:TestSprintArchetypeValidator(11m)
 - TestSprintAuditSeedBuilder.py | 9.8K 204L | cli; cls:TestSprintAuditSeedBuilder(4m)
-- TestSprintCompletionFinisher.py | 10.4K 239L | cli; cls:TestSprintCompletionFinisher(8m)
+- TestSprintCompletionFinisher.py | 12.7K 284L | cli; cls:TestSprintCompletionFinisher(9m)
 - TestSprintFeatureDigestCompiler.py | 11.5K 273L | cli; cls:TestSprintFeatureDigestCompiler(8m)
 - TestSprintGitSealer.py | 16.1K 378L | cli; cls:TestSprintGitSealer(10m)
 - TestSprintLedgerSuperseder.py | 9.4K 229L | cli; cls:TestSprintLedgerSuperseder(5m)
@@ -3364,7 +3378,7 @@ Source: tasks/docs/INVENTORY.md
 - TestWorkBacklogSplitter.py | 11.1K 273L | cli; cls:TestWorkBacklogSplitter(13m)
 - TestWorkCardCatalog.py | 8.5K 225L | cli; cls:TestWorkCardCatalog(13m)
 - TestWorkCardCodec.py | 9.8K 245L | cli; cls:TestWorkCardCodec(16m)
-- TestWorkCardLauncher.py | 18.1K 456L | cli; cls:TestWorkCardLauncher(16m)
+- TestWorkCardLauncher.py | 19.2K 480L | cli; cls:TestWorkCardLauncher(17m)
 - TestWorkCardReconciler.py | 8.4K 223L | cli; cls:TestWorkCardReconciler(7m)
 - TestWorkIndexCompiler.py | 11.9K 325L | cli; cls:TestWorkIndexCompiler(12m)
 - TestWorkPortfolioCli.py | 18.3K 534L | cli; cls:TestWorkPortfolioCli(16m)
@@ -3379,12 +3393,6 @@ Source: tasks/docs/INVENTORY.md
 - TestHealthDashboardRenderer.py | 6.6K 169L | cli; cls:TestHealthDashboardRenderer(3m)
 - TestHealthMatrixAssets.py | 3.3K 87L | cli; cls:TestHealthMatrixAssets(4m)
 - TestHealthPortalServer.py | 7.2K 163L | cli; cls:TestHealthPortalServer(5m)
-
----
-
-## Project: trawler
-
-Source: trawler/docs/INVENTORY.md
 
 ## trawler (5 files, 12.9K)
 - .gitignore | 727B 48L
