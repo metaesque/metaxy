@@ -6,7 +6,7 @@ Scope: ALL | Listed Files: 2607 | Collapsed Cache Dirs: 24 (65692 files)
 - .Makefile.inherit | 4.3K 82L 2026-12
 - AGENTS.md | 24.9K 380L 2026-12
 - Makefile | 8.5K 166L 2026-12
-- project_state.json | 41.3K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
+- project_state.json | 41.2K 1129L 01-01 | json:dict(schema_version,projects_root,namespace_conventions,+4)
 - WORKSPACE_CLI.md | 34.1K 621L 01-01
 - WORKSPACE_INTERFACE.md | 1.05M 9197L 01-01
 
