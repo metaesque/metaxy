@@ -540,11 +540,11 @@ class TestWorkspaceEnvInstaller(unittest.TestCase):
         )
 
     def test_installEnv_coreCutover(self) -> None:
-        """Install metaxy_workspace.pth and 19 m* CLIs once core/ exists."""
+        """Install metaxy_workspace.pth and 20 m* CLIs once core/ exists."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             ws_root = root / "ws_mxy"
-            for proj in ("core", "tasks", "chatx", "audio", "finance"):
+            for proj in ("core", "tasks", "chatx", "audio", "finance", "hcip", "mail"):
                 for sub in ("bin", "data", "docs", "lib", "tests"):
                     (ws_root / proj / sub).mkdir(parents=True, exist_ok=True)
                 (ws_root / proj / "lib" / "python" / "mxy" / proj).mkdir(
@@ -566,9 +566,11 @@ class TestWorkspaceEnvInstaller(unittest.TestCase):
                     encoding="utf-8",
                 )
             for rel_s in (
-                "tasks/bin/mxy_services.py",
-                "chatx/bin/chatx_server.py",
-                "finance/bin/finance_cli.py",
+                "tasks/bin/mxy_services.py", "chatx/bin/chatx_server.py",
+                "finance/bin/finance_cli.py", "audio/bin/audio.py",
+                "audio/bin/audio_live.py", "hcip/bin/hcip.py",
+                "hcip/bin/build_spec.py", "mail/bin/dispatch_rfqs.py",
+                "mail/bin/mail_hub.py",
             ):
                 sp = ws_root / rel_s
                 sp.parent.mkdir(parents=True, exist_ok=True)
@@ -576,26 +578,21 @@ class TestWorkspaceEnvInstaller(unittest.TestCase):
 
             calls: List[List[str]] = []
             inst = workspace.WorkspaceEnvInstaller(
-                projects_root=ws_root,
-                venv_root=venv_dir,
-                environ={},
+                projects_root=ws_root, venv_root=venv_dir, environ={},
                 runner=lambda cmd, _e: (calls.append(cmd) or 0),
             )
+            self.assertEqual(inst.PRIMARY_TARGETS["maudio"], "audio/bin/audio.py")
+            self.assertEqual(inst.PRIMARY_TARGETS["hcip"], "hcip/bin/hcip.py")
+            self.assertEqual(inst.PRIMARY_TARGETS["mmail"], "mail/bin/dispatch_rfqs.py")
             res = inst.installEnv(require_venv=True)
             self.assertTrue(res["ok"])
             self.assertEqual(Path(res["pth_path"]).name, "metaxy_workspace.pth")
             self.assertFalse(old_pth.exists())
-            self.assertEqual(
-                len(res["binaries"]),
-                len(workspace.CliWrapperCatalog.NAMED_BINARIES),
-            )
+            self.assertEqual(len(res["binaries"]), len(workspace.CliWrapperCatalog.NAMED_BINARIES))
             self.assertFalse((ws_root / "bin" / "sprint").exists())
             self.assertFalse((venv_dir / "bin" / "metaxy" / "chelax").exists())
             self.assertFalse((venv_dir / "bin" / "wmc").exists())
-            self.assertTrue(
-                "from mxy.core import workspace"
-                in (ws_root / "bin" / "mxy").read_text(encoding="utf-8")
-            )
+            self.assertTrue("from mxy.core import workspace" in (ws_root / "bin" / "mxy").read_text(encoding="utf-8"))
             self.assertTrue(inst.checkEnv(require_venv=True)["ok"])
 
             self.assertEqual(inst.dispatchCli("mxy", ["status", "--json"]), 0)
@@ -605,6 +602,18 @@ class TestWorkspaceEnvInstaller(unittest.TestCase):
             self.assertTrue(calls[-1][1].endswith("chatx/bin/chatx_server.py"))
             self.assertEqual(inst.dispatchCli("mfin", ["report"]), 0)
             self.assertTrue(calls[-1][1].endswith("finance/bin/finance_cli.py"))
+            self.assertEqual(inst.dispatchCli("maudio", ["--help"]), 0)
+            self.assertTrue(calls[-1][1].endswith("audio/bin/audio.py") and calls[-1][2:] == ["--help"])
+            self.assertEqual(inst.dispatchCli("maudio", ["live"]), 0)
+            self.assertTrue(calls[-1][1].endswith("audio/bin/audio_live.py"))
+            self.assertEqual(inst.dispatchCli("hcip", []), 0)
+            self.assertTrue(calls[-1][1].endswith("hcip/bin/hcip.py") and calls[-1][2:] == [])
+            self.assertEqual(inst.dispatchCli("hcip", ["spec", "--verify"]), 0)
+            self.assertTrue(calls[-1][1].endswith("hcip/bin/build_spec.py"))
+            self.assertEqual(inst.dispatchCli("mmail", ["--help"]), 0)
+            self.assertTrue(calls[-1][1].endswith("mail/bin/dispatch_rfqs.py") and calls[-1][2:] == ["--help"])
+            self.assertEqual(inst.dispatchCli("mmail", ["hub"]), 0)
+            self.assertTrue(calls[-1][1].endswith("mail/bin/mail_hub.py"))
 
     def test_installEnv_syncDeps(self) -> None:
         """Delegate unified .venv creation/sync and stamp .venv python shebang."""

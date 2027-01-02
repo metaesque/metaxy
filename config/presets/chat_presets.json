@@ -27,14 +27,12 @@
       "audit_suffix": "### INITIAL TURN-1 TASK — CONTEXT VERIFICATION & READINESS:\n1. Verify runtime thinking effort against [{GEAR}] and confirm 100% EOF across all attached files.\n2. Summarize {PROJECT}'s core architectural boundaries in 3 concise bullets, append telemetry, and wait for instructions."
     },
     "dev": {
-      "label_suffix": "Dev (Slim @bundle + Workspace Router Indexes)",
+      "label_suffix": "Dev (Slim @bundle or <=250 KB Docs Pack)",
       "gear": "HIGH",
       "default_mode": "auto",
       "files": [
         "AGENTS.md",
         "config/prompts/profiles/{PROFILE}.md",
-        "WORKSPACE_INTERFACE.md",
-        "WORKSPACE_INVENTORY.md",
         "WORKSPACE_CLI.md",
         "@bundle:{PROJECT}"
       ],
@@ -42,7 +40,7 @@
         "config/local/work/WORK_INDEX.md",
         "config/docs/WORK_AUTHORING.md"
       ],
-      "base_prompt": "[{GEAR}]\n\n### SESSION ROLE & CONTEXT: {PROJECT_UPPER} ACTIVE DEVELOPMENT WORKBENCH\nAttached are root AGENTS.md, the active runtime profile, slim WORKSPACE_INTERFACE.md, WORKSPACE_INVENTORY.md, WORKSPACE_CLI.md, and @bundle:{PROJECT} (docs, manifests, CLI entrypoints, and production library modules).\n\n1. Maintain Deep-Module OO bounds (classes <= 750L / <= 16 public methods, methods <= 90L with 1-line docstrings/JSDoc, 1:1 TestClass parity).\n2. Prefer surgical [PATCH:{PROJECT}/path] blocks on existing modules >= 12 KB and [READ] path#Symbol for unattached test or peer slices.\n3. {{SNIPPET:telemetry_and_effort_gate}}",
+      "base_prompt": "[{GEAR}]\n\n### SESSION ROLE & CONTEXT: {PROJECT_UPPER} ACTIVE DEVELOPMENT WORKBENCH\nAttached are root AGENTS.md, the active runtime profile, WORKSPACE_CLI.md, and {PROJECT} development context (@bundle:{PROJECT} when <= 250 KB, or lean {PROJECT}/docs/{AGENTS,DESIGN,DECISIONS,CLI,INVENTORY}.md briefings).\n\n1. Maintain Deep-Module OO bounds (classes <= 750L / <= 16 public methods, methods <= 90L with 1-line docstrings/JSDoc, 1:1 TestClass parity).\n2. Prefer surgical [PATCH:{PROJECT}/path] blocks on existing modules >= 12 KB and [READ] path#Symbol for unattached test or peer slices.\n3. {{SNIPPET:telemetry_and_effort_gate}}",
       "audit_suffix": "### INITIAL TURN-1 TASK — MODULE & INVARIANT READY CHECK:\n1. Verify runtime thinking effort against [{GEAR}] and confirm 100% EOF across the attached bundle.\n2. List the primary entrypoints and library classes in {PROJECT} in 3-4 concise bullets, append telemetry, and wait for the development task."
     },
     "comprehensive": {
@@ -52,8 +50,6 @@
       "files": [
         "AGENTS.md",
         "config/prompts/profiles/{PROFILE}.md",
-        "WORKSPACE_INTERFACE.md",
-        "WORKSPACE_INVENTORY.md",
         "@bundle_all:{PROJECT}"
       ],
       "optional_files": [
@@ -61,7 +57,7 @@
         "config/local/work/WORK_INDEX.md",
         "config/docs/WORK_AUTHORING.md"
       ],
-      "base_prompt": "[{GEAR}]\n\n### SESSION ROLE & CONTEXT: {PROJECT_UPPER} COMPREHENSIVE REFACTOR, AUDIT, & SPRINT SUITE\nAttached are root AGENTS.md, the active runtime profile, WORKSPACE_INTERFACE.md, WORKSPACE_INVENTORY.md, @bundle_all:{PROJECT} (complete source + 1:1 unit tests), and any curated project data.\n\n1. Enforce Deep-Module OO bounds, zero silent truncation, and 100% unit/static test verification via Mode B capture blocks.\n2. For multi-batch sprints, NEVER emit a raw in-place [SPRINT] block inside this heavy comprehensive session; instead emit a standalone new-tab Recon [ATTACH] launcher (target 'new', gear 'MED', start_sprint_discovery true, max_discovery_turns 1, a <= 500-char single-objective prompt, and a lean MVIP files list of AGENTS.md, active runtime profile, Makefiles, {PROJECT}/docs/AGENTS.md, and INTERFACE.md/INVENTORY.md routers with zero pre-baked batch splits). For localized single-turn edits, emit surgical [PATCH] or complete [FILE] blocks with regression tests.\n3. {{SNIPPET:telemetry_and_effort_gate}}",
+      "base_prompt": "[{GEAR}]\n\n### SESSION ROLE & CONTEXT: {PROJECT_UPPER} COMPREHENSIVE REFACTOR, AUDIT, & SPRINT SUITE\nAttached are root AGENTS.md, the active runtime profile, @bundle_all:{PROJECT} (complete source + 1:1 unit tests), and any curated project data.\n\n1. Enforce Deep-Module OO bounds, zero silent truncation, and 100% unit/static test verification via Mode B capture blocks.\n2. For multi-batch sprints, NEVER emit a raw in-place [SPRINT] block inside this heavy comprehensive session; instead emit a standalone new-tab Recon [ATTACH] launcher (target 'new', gear 'MED', start_sprint_discovery true, max_discovery_turns 1, a <= 500-char single-objective prompt, and a lean MVIP files list of AGENTS.md, active runtime profile, Makefiles, {PROJECT}/docs/AGENTS.md, and INTERFACE.md/INVENTORY.md routers with zero pre-baked batch splits). For localized single-turn edits, emit surgical [PATCH] or complete [FILE] blocks with regression tests.\n3. {{SNIPPET:telemetry_and_effort_gate}}",
       "audit_suffix": "### INITIAL TURN-1 TASK — FULL-SUITE AUDIT & SPRINT READINESS:\n1. Verify runtime thinking effort against [{GEAR}] and confirm 100% EOF across all attached source, test, and data entries.\n2. Note total module/test coverage and any high-priority architectural constraints in 3-5 concise bullets, append telemetry, and wait for instructions."
     },
     "rfq": {
@@ -492,6 +488,36 @@
       ],
       "base_prompt": "[{GEAR}]\n\n### SESSION ROLE & WORKFLOW: MISSION CONTROL WORKSPACE ORCHESTRATION\nAttached are root AGENTS.md, the active runtime profile, WORKSPACE_INTERFACE.md, WORKSPACE_INVENTORY.md, and WORKSPACE_CLI.md (including env/bin/metaxy CLI wrappers and Make targets).\n\n1. Coordinate cross-project architecture, sprint triage, and CLI/Make operations using the attached workspace routers before requesting source slices via [READ] path#Symbol or [PROBE].\n2. For multi-batch implementation sprints, emit a standalone new-tab Recon [ATTACH] launcher (target 'new', gear 'MED', start_sprint_discovery true, max_discovery_turns 1, <= 500-char single-objective prompt, and lean MVIP files including target docs/AGENTS.md) rather than raw in-place [SPRINT] blocks.\n3. {{SNIPPET:telemetry_and_effort_gate}}",
       "audit_suffix": "### INITIAL TURN-1 TASK — MISSION CONTROL PREFLIGHT:\n1. Verify runtime thinking effort against [{GEAR}] and confirm 100% EOF across all attached workspace routers.\n2. Summarize top active sprint priorities and CLI/wrapper surfaces in 3 concise bullets, append telemetry, and wait for instructions."
+    },
+    {
+      "id": "media_mission_control",
+      "project": "media",
+      "tier": "dev",
+      "category": "workflow",
+      "label": "[X] media_mission_control",
+      "gear": "HIGH",
+      "default_mode": "auto",
+      "pack_name": "seed_media_mc_pack.txt",
+      "files": [
+        "AGENTS.md",
+        "config/prompts/profiles/{PROFILE}.md",
+        "media/docs/AGENTS.md",
+        "media/docs/DESIGN.md",
+        "media/docs/DECISIONS.md",
+        "media/docs/CLI.md",
+        "media/docs/INVENTORY.md"
+      ],
+      "optional_files": [
+        "config/local/work/WORK_INDEX.md",
+        "config/docs/WORK_AUTHORING.md"
+      ],
+      "exclude_files": [
+        "WORKSPACE_INTERFACE.md",
+        "WORKSPACE_INVENTORY.md",
+        "media/docs/INTERFACE.md"
+      ],
+      "base_prompt": "[{GEAR}]\n\n### SESSION ROLE & WORKFLOW: MEDIA MISSION CONTROL & SPRINT ORCHESTRATOR\nAttached are root AGENTS.md, the active runtime profile, lean media governance, design, decision, CLI, and inventory briefings (media/docs/{AGENTS,DESIGN,DECISIONS,CLI,INVENTORY}.md), and active work portfolio guides.\n\n1. Coordinate media architecture, face-gallery and multimodal pipelines, mmedia/mm CLI workflows, and work-card planning without attaching oversized full bundles upfront; inspect target symbols on demand via [READ] path#Symbol or [PROBE].\n2. For multi-batch implementation sprints, emit a standalone new-tab Recon [ATTACH] launcher (target 'new', gear 'MED', start_sprint_discovery true, max_discovery_turns 1, <= 500-char single-objective prompt, and lean MVIP files including media/docs/AGENTS.md).\n3. {{SNIPPET:telemetry_and_effort_gate}}",
+      "audit_suffix": "### INITIAL TURN-1 TASK — MEDIA MISSION CONTROL PREFLIGHT:\n1. Verify runtime thinking effort against [{GEAR}] and confirm 100% EOF across all attached media briefings.\n2. Summarize media's active architectural subsystems, CLI surfaces, and top priorities in 3 concise bullets, append telemetry, and wait for instructions."
     }
   ]
 }

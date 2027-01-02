@@ -234,7 +234,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ## Project: audio (audio/docs/CLI.md)
 
-- **Project Make Targets:** import, import-%*, prep, transcribe, synthesize, meetings-status, meetings-transcribe, meetings-analyze-all, meetings-preflight, meetings-audit-speakers, meetings-sanitize-speakers, meetings-fix, meetings-export-triage, meetings-apply-triage, meetings-repair-timestamps, meetings-transcribe-waves, meetings-synthesize-waves, meetings-html, serve, live-serve, live-status, chunk, chunk-%*, html, html-%*, html-all, assemble-conversations, corpus-queue, meetings-bundle, rollup-analysis, rollup-summaries, clean-chunks, clean-chunks-dry, clean-top-shims-dry, clean-top-shims, migrate-dry, migrate
+- **Project Make Targets:** import, import-%*, prep, transcribe, synthesize, meetings-status, meetings-transcribe, meetings-analyze-all, meetings-preflight, meetings-audit-speakers, meetings-sanitize-speakers, meetings-fix, meetings-export-triage, meetings-apply-triage, meetings-repair-timestamps, meetings-repair-timestamps-dry, meetings-transcribe-waves, meetings-synthesize-waves, meetings-html, serve, live-serve, live-status, chunk, chunk-%*, html, html-%*, html-all, assemble-conversations, corpus-queue, meetings-bundle, rollup-analysis, rollup-summaries, clean-chunks, clean-chunks-dry, clean-top-shims-dry, clean-top-shims, migrate-dry, migrate
 
 ### audio/bin/audio.py
 
@@ -266,9 +266,9 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### audio/bin/clean_interview_audio.py
 
-- **Summary:** Zero-CWD CLI for audiox chunk cleanup, timestamp repair, and retirement.
+- **Summary:** Zero-CWD CLI for audiox chunk cleanup, timestamp alignment, and retirement.
 - **Invoke:** python3 audio/bin/clean_interview_audio.py
-- **Flags:** paths, --projects-root PATH, --project, --repair-timestamps, --retire-ext, --retire-shims, -n, --dry-run, -q, --quiet
+- **Flags:** paths, --projects-root PATH, --project, --collections, --repair-timestamps, --acoustic, --no-acoustic, --json, --retire-ext, --retire-shims, -n, --dry-run, -q, --quiet
 
 ### audio/bin/export_corpus_queue.py
 
@@ -489,7 +489,7 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ## Project: qs (qs/docs/CLI.md)
 
-- **Project Make Targets:** daily, daily-all, diary, diary-web, stream-list, stream-build, stream-stats, takeout-catalog, audit-privacy, list, list-%*, chat-sources, sync-audit, clean-shims-dry, clean-shims, pb-verify, pb-residuals, inspect-latest, last-turn, index-chats, quota, quota-chats, quota-graphs, quota-verbose, quota-7d, quota-30d, quota-%*, calibrate-quota, audit-titles, audit-titles-apply, sprint-pack, sprint-pack-last4, sprint-pack-unreviewed, sprint-pareto, sprint-audit, memory, harvest-memories, story-weaver, web-stage, web-serve, web-local, web, takeout-import, migrate-tier1-dry, migrate-tier1, migrate-paths-dry, migrate-paths, reconstruct-takeout, gmail-ingest, gmail-status, gmail-reconstruct, gchat-ingest, gchat-status, gchat-reconstruct, contacts-ingest, contacts-stats, contacts-search-%*, contacts-reconstruct, myactivity-ingest, myactivity-stats, myactivity-products, myactivity-search-%*, myactivity-reconstruct, bash-ingest, bash-ingest-%*, bash-stats, bash-search-%*, emacs-ingest, emacs-ingest-%*, emacs-stats, emacs-search-%*, vlc-ingest, vlc-stats, vlc-search-%*, chrome-ingest, chrome-stats, chrome-search-%*, tko-chrome-ingest, tko-chrome-stats, tko-chrome-search-%*, tko-chrome-bookmarks, tko-chrome-reconstruct, food-ingest, food-stats, food-search-%*, journal-ingest, journal-stats, journal-search-%*, hostmon-ingest, hostmon-ingest-%*, hostmon-stats, hostmon-search-%*, dmarc-ingest, dmarc-audit, dmarc-stats, pilot-chat, pilot-chat-preflight, synthesize, chats-queue, chats-queue-summaries, chats-queue-details, export-hcip-chats, gemini-ingest, gemini-stats, gemini-list, gemini-bundle, gemini-audit, transcript, gemini-transcript, gemini-debloat, search-%*, chats-index, gemini-quota
+- **Project Make Targets:** daily, daily-all, diary, diary-web, stream-list, stream-build, stream-stats, takeout-catalog, audit-privacy, list, list-%*, chat-sources, sync-audit, clean-shims-dry, clean-shims, pb-verify, pb-residuals, inspect-latest, last-turn, index-chats, quota, quota-chats, quota-graphs, quota-verbose, quota-7d, quota-30d, quota-%*, calibrate-quota, audit-titles, audit-titles-apply, sprint-pack, sprint-pack-last4, sprint-pack-unreviewed, sprint-pareto, sprint-audit, memory, harvest-memories, story-weaver, web-stage, web-serve, web-local, web, takeout-import, migrate-tier1-dry, migrate-tier1, migrate-paths-dry, migrate-paths, reconstruct-takeout, gmail-ingest, gmail-status, gmail-reconstruct, gchat-ingest, gchat-status, gchat-reconstruct, contacts-ingest, contacts-stats, contacts-search-%*, contacts-reconstruct, myactivity-ingest, myactivity-stats, myactivity-products, myactivity-search-%*, myactivity-reconstruct, bash-ingest, bash-ingest-%*, bash-stats, bash-search-%*, emacs-ingest, emacs-ingest-%*, emacs-stats, emacs-search-%*, vlc-ingest, vlc-stats, vlc-search-%*, chrome-ingest, chrome-stats, chrome-search-%*, tko-chrome-ingest, tko-chrome-stats, tko-chrome-search-%*, tko-chrome-bookmarks, tko-chrome-reconstruct, food-ingest, food-stats, food-search-%*, journal-ingest, journal-stats, journal-search-%*, hostmon-ingest, hostmon-ingest-%*, hostmon-stats, hostmon-search-%*, dmarc-ingest, dmarc-audit, dmarc-stats, pilot-chat, pilot-chat-preflight, synthesize, chats-queue, chats-queue-summaries, chats-queue-details, classify-chats, export-hcip-chats, gemini-ingest, gemini-stats, gemini-config-ingest, gemini-config-stats, gemini-list, gemini-bundle, gemini-audit, transcript, gemini-transcript, gemini-debloat, search-%*, chats-index, gemini-quota
 
 ### qs/bin/qs.py
 
@@ -617,8 +617,5 @@ Consolidated Zero-CWD CLI and Make target router. See PROJECT/docs/CLI.md for fu
 
 ### tasks/bin/mxy_release.py
 
-- **Summary:** Zero-CWD project version manifest, preflight delta, and release tag CLI.
-- **Invoke:** python3 tasks/bin/mxy_release.py
-- **Subcommands:** check, preflight, init, bump, tag
 
 - **Truncated:** Inspect PROJECT/docs/CLI.md for remaining details.

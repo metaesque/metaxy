@@ -501,3 +501,13 @@
   launches strictly before chrome.windows.create (blocking 3rd burst launches
   unless non-autonomous humanOverride is true), covered by
   test_openGeminiTab_windowBurstGate in TestSafeTabSpawner.
+
+## 2027-01-02 (Sprint MC-ROUTING-SEED)
+
+- **Single-Entrypoint CLI Wrapper Targets (CliWrapperCatalog,
+  WorkspaceEnvInstaller):** Promoted maudio to audio/bin/audio.py and hcip to
+  hcip/bin/hcip.py alongside mmail on mail/bin/dispatch_rfqs.py in
+  CliWrapperCatalog.PRIMARY_TARGETS, and synchronized
+  WorkspaceEnvInstaller.PRIMARY_TARGETS with pre-cutover fallback isolation so
+  bare invocations and flag calls dispatch directly while preserving
+  SUBCOMMAND_TARGETS routes.

@@ -5,7 +5,7 @@ from typing import Dict, Optional, Tuple
 
 
 class CliWrapperCatalog:
-    """Defines metaxy_workspace.pth constants, 19 CLI wrappers, and targets."""
+    """Defines metaxy_workspace.pth constants, 20 CLI wrappers, and targets."""
 
     PTH_FILENAME: str = "metaxy_workspace.pth"
     LEGACY_PTH_FILENAMES: Tuple[str, ...] = ("metaclaw_workspace.pth",)
@@ -71,7 +71,7 @@ class CliWrapperCatalog:
         "mtasks": "tasks/bin/sync_todos.py",
         "mchatx": None,
         "chatx": None,
-        "maudio": None,
+        "maudio": "audio/bin/audio.py",
         "mmail": "mail/bin/dispatch_rfqs.py",
         "mqs": "qs/bin/qs.py",
         "mfinance": "finance/bin/finance_cli.py",
@@ -84,7 +84,7 @@ class CliWrapperCatalog:
         "mtrawler": "trawler/bin/trawler_cli.py",
         "trawler": "trawler/bin/trawler_cli.py",
         "magent": "agent/bin/magent.py",
-        "hcip": None,
+        "hcip": "hcip/bin/hcip.py",
         "mhays": "hays/bin/publish_portal.py",
         "hays": "hays/bin/publish_portal.py",
     }
@@ -125,6 +125,7 @@ class CliWrapperCatalog:
         "deck": "hays/bin/check_meeting_deck.py",
         "check-deck": "hays/bin/check_meeting_deck.py",
     }
+
     _AGENT_SUBCOMMANDS: Dict[str, str] = {
         "status": "agent/bin/cluster_status.py",
         "pull": "agent/bin/pull_sync.py",
@@ -134,6 +135,7 @@ class CliWrapperCatalog:
         "env": "agent/bin/env_instantiate.py",
         "todo": "agent/bin/todo.py",
     }
+
     SUBCOMMAND_TARGETS: Dict[str, Dict[str, str]] = {
         "mxy": {
             "env": "core/bin/install_workspace_env.py",

@@ -758,10 +758,10 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - formatRel(self, path: Path) -> str - Format path relative to projects_root or active local overlay.
   - resolveContainedPath(base_root: Path, rel_str: str) -> Optional[Path] - Resolve rel_str inside base_root; return None on empty or escape.
 
-### core/lib/python/mxy/core/workspace/CliWrapperCatalog.py (295 lines, 11,295 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestCliWrapperCatalog.py))
+### core/lib/python/mxy/core/workspace/CliWrapperCatalog.py (297 lines, 11,327 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestCliWrapperCatalog.py))
 
 - Summary: Declarative Stage-6 Metaxy PATH CLI wrapper roster and route catalog.
-- Class CliWrapperCatalog - Defines metaxy_workspace.pth constants, 19 CLI wrappers, and targets.
+- Class CliWrapperCatalog - Defines metaxy_workspace.pth constants, 20 CLI wrappers, and targets.
   - primaryTarget(cls, binary_name: str) -> Optional[str] - Return primary relative entrypoint for binary_name, or None.
   - subcommandTargets(cls, binary_name: str) -> Dict[str, str] - Return subcommand-to-script mapping for binary_name.
   - prependArgs(cls, binary_name: str, subcommand: str) -> Tuple[str, ...] - Return prepended CLI arguments for (binary_name, subcommand).
@@ -998,7 +998,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - syncRequirements(self, force: bool = False) -> Dict[str, Any] - Ensure .venv, compile/sync sibling requirements, and write stamp.
   - ensureSynced(self, create_if_missing: bool = False) -> Dict[str, Any] - Re-sync requirements automatically when requirements.stamp drifts.
 
-### core/lib/python/mxy/core/workspace/WorkspaceEnvInstaller.py (746 lines, 33,762 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestWorkspaceEnvInstaller.py))
+### core/lib/python/mxy/core/workspace/WorkspaceEnvInstaller.py (731 lines, 32,937 bytes | Test: OK (core/tests/python/mxy/core/workspace/TestWorkspaceEnvInstaller.py))
 
 - Class WorkspaceEnvInstaller - Installs metaclaw_workspace.pth and zero-CWD named CLI wrappers.
   - __init__(self, projects_root: Optional[str | Path] = None, venv_root: Optional[str | Path] = None, default_venv: Optional[str | Path] = None, site_packages_dir: Optional[str | Path] = None, python_executable: Optional[str | Path] = None, environ: Optional[Mapping[str, str]] = None, sys_prefix: Optional[str | Path] = None, sys_base_prefix: Optional[str | Path] = None, runner: Optional[Callable[[List[str], Dict[str, str]], int]] = None, venv_sync: Optional[VenvSyncEngine] = None, dep_verifier: Optional[DependencyHygieneVerifier] = None) -> None - Configure workspace root, virtualenv seams, and subprocess runner.

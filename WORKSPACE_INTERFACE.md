@@ -450,10 +450,10 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runCli(argv=None): Forward CLI args to bundle_analysis.runCli with --summary default
 - run_cli(argv=None): Compatibility wrapper for runCli
 - main(argv=None): CLI entrypoint exiting on non-zero runCli status
-### audio/bin/clean_interview_audio.py (218L) - Zero-CWD CLI for audiox chunk cleanup, timestamp repair, and retirement
+### audio/bin/clean_interview_audio.py (261L) - Zero-CWD CLI for audiox chunk cleanup, timestamp alignment, and retirement
 - buildParser(paths): Build CLI argument parser anchored via AudioxWorkspacePaths
 - build_parser(paths): Compatibility wrapper for buildParser
-- runCli(argv=None): Execute timestamp repair, chunk cleanup, or shim/ext retirement
+- runCli(argv=None): Execute timestamp calibration, chunk cleanup, or shim/ext retirement
 - run_cli(argv=None): Compatibility wrapper for runCli
 - main(argv=None): CLI entrypoint exiting with runCli status code
 ### audio/bin/export_corpus_queue.py (726L) - Zero-CWD CLI preparing chunks, exporting waves, and compiling HTML
@@ -571,12 +571,12 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runHook(projects_root,body,resolved_targets=None): Execute transcribe_chunk normalization, truncation, and stitching
 - repairProjectTimestamps(projects_root,project_name='hcip',collections=None,item_paths=None,dry_run=False): Re-normalize part*_of_*.md timestamps and re-stitch transcript.md offline
 - registerWithDispatcher(dispatcher_cls): Register ChunkTranscriptPostHook on CorpusPostBatchHookDispatcher
-### chunk/ChunkTranscriptRepairer.py (311L) - Stitches completed chunk parts and repairs drifted timestamps offline
+### chunk/ChunkTranscriptRepairer.py (418L) - Stitches completed chunk parts and repairs drifted timestamps offline
 - stitchCompleteTranscript(projects_root,item_dir,total_parts): Atomically stitch and overlap-dedupe part01..partNN files
 - assembleConversationIfEligible(projects_root,item_dirs): Refresh conversation.md when transcript.md and syntheses coexist
-- discoverRepairItemDirs(root,project_name,collections=None,item_paths=None): Discover unique item directories containing part*_of_*.md files
-- repairItemDir(root,item_dir,dry_run=False): Re-normalize part files and re-stitch transcript.md for one item
-- repairProjectTimestamps(projects_root,project_name='hcip',collections=None,item_paths=None,dry_run=False): Re-normalize part*_of_*.md timestamps and re-stitch transcript.md
+- discoverRepairItemDirs(root,project_name,collections=None,item_paths=None): Discover item dirs with part*_of_*.md or transcript.md + original.m4a
+- repairItemDir(root,item_dir,dry_run=False,run_cmd=None,use_acoustic=True): Re-normalize part files or standalone transcript.md for one item
+- repairProjectTimestamps(projects_root,project_name='hcip',collections=None,item_paths=None,dry_run=False,run_cmd=None,use_acoustic=True): Re-normalize part*_of_*.md and standalone transcript.md timestamps
 ### chunk/ChunkWaveManifestBuilder.py (604L) - Prepares profile='auto' chunks and emits transcribe_chunk SPRINT waves
 - __init__(paths=None,engine=None): Bind AudioxWorkspacePaths and injectable FfmpegChunkEngine
 - buildRawFileSpec(file_path,rel_path,base_url=''): Build streaming GET /raw-file attachment metadata for one chunk
@@ -607,6 +607,15 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runFfmpegWithProgress(cmd,total_sec,chunk_sec,total_chunks,out_dir,job_key,phase,planned_chunks,pct_start,pct_span,job_id='',started_at=None,fixed_chunk_index=None): Stream ffmpeg -progress pipe:1 while draining stderr concurrently
 - processAudioFile(in_path,chunk_mins=None,overlap_secs=AudioChunkPlanner.DEFAULT_OVERLAP_DURATION_SECS,job_id='',started_at=None,profile=AudioChunkPlanner.PROFILE_AUTO,switch_profiles=None): Filter, level, and slice in_path into canonical partXX_of_NN chunks
 - queueAsyncPrepare(target_path,chunk_mins=None,overlap_secs=AudioChunkPlanner.DEFAULT_OVERLAP_DURATION_SECS,profile=AudioChunkPlanner.PROFILE_AUTO,switch_profiles=None): Validate profile, deduplicate active dir jobs, and spawn worker
+### chunk/TimestampCalibrator.py (693L) - Anchors transcript timestamps to ffprobe durations and speech windows
+- __init__(run_cmd=None,use_acoustic=True): Initialize calibrator with injectable subprocess runner
+- probeMediaMeta(media_path,fallback_sec=None): Probe media duration and PTS start offset via ffprobe with fallback
+- detectSpeechWindows(media_path,duration_sec=None,noise_db=DEFAULT_NOISE_DB,min_silence_sec=DEFAULT_MIN_SILENCE_SECS): Detect active speech intervals by inverting ffmpeg silencedetect
+- buildChunkTimeline(item_dir,descriptors=None): Anchor chunk bounds to probed durations, overlaps, and original.m4a
+- calibratePartMarkdown(markdown_text,chunk_bounds,speech_windows=None): Calibrate one chunk part markdown against true chunk boundaries
+- calibrateTranscriptMarkdown(markdown_text,master_duration_sec,speech_windows=None): Calibrate standalone transcript.md against original.m4a duration
+- alignItemDir(projects_root,item_dir,dry_run=False,use_acoustic=None): Calibrate part files or standalone transcript.md inside item_dir
+- discoverAudioSources(item_dir): Discover original.m4a or canonical chunk .m4a files with cached spans
 ### cli/CorpusCommands.py (85L) - Dispatch corpus|co subcommands to in-process audio/bin scripts
 - __init__(invoker=None,err=None): Initialize corpus handler with an injectable ScriptInvoker
 - subcommands(): Return (label, description) rows for dnd-style help rendering
@@ -619,7 +628,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - aliases(): Return category name and short alias tokens
 - flatVerbs(): Return supported flat subcommand and alias tokens
 - dispatch(subcmd,argv=()): Route a media subcommand and arguments to its target script
-### cli/MeetingsCommands.py (137L) - Dispatch meetings|mt subcommands to in-process audio/bin scripts
+### cli/MeetingsCommands.py (157L) - Dispatch meetings|mt subcommands to in-process audio/bin scripts
 - __init__(invoker=None,err=None): Initialize meetings handler with an injectable ScriptInvoker
 - subcommands(): Return (label, description) rows for dnd-style help rendering
 - aliases(): Return category name and short alias tokens
@@ -907,11 +916,11 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - runInteractive(project_name=SpeakerAuditor.DEFAULT_PROJECT,collections=None,audiox_root=None,input_fn=input,out_stream=None,dry_run=False): Interactively resolve unknown speakers across flagged meetings
 - evaluateWaveGate(project_name=SpeakerAuditor.DEFAULT_PROJECT,collections=None,queued_items=None,allow_unknown=False,dry_run=False): Evaluate unknown-speaker warning or synthesis wave blocking gate
 - stageWaveToBridge(projects_root,wave,bridge_url=DEFAULT_BRIDGE_URL,http_post_fn=None,mode='stage',target_selector='new'): Stage a synthesis or transcription wave onto /composer-queue
-### corpus/SpeakerSanitizerServer.py (742L) - Serves the loopback speaker sanitizer UI, Range audio, and patch APIs
+### corpus/SpeakerSanitizerServer.py (715L) - Serves the loopback speaker sanitizer UI, Range audio, and patch APIs
 - __init__(paths=None,project_name=DEFAULT_PROJECT,collections=None,audiox_root=None,auditor=None,inferrer=None,patcher=None,host=DEFAULT_HOST,port=DEFAULT_PORT,out_stream=None): Bind workspace paths, speaker collaborators, and loopback endpoint
 - isLoopbackOrigin(origin): Return True when Origin is absent or targets a loopback host
 - parseTimestampSec(raw_ts): Parse [MM:SS] or [HH:MM:SS] text into non-negative integer seconds
-- discoverAudioSources(item_dir): Inspect item_dir for original.m4a or canonical chunk .m4a fallbacks
+- discoverAudioSources(item_dir): Delegate audio source discovery to TimestampCalibrator
 - mapTurnAudio(timestamp_str,audio_info): Map a transcript timestamp to (audio_filename, offset_seconds)
 - resolveItemDir(collection,item_name): Resolve a contained meeting directory under audiox_root, or None
 - buildState(): Audit scoped collections and build the browser UI state payload
@@ -1027,7 +1036,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - annotateSectionRoots(roots,collapse_transcript=True): Classify root pillars and set default_open across the section tree
 - computeNodeMetrics(sec_node): Count nested subsections and transcript dialogue turns in sec_node
 - computeTreeMetrics(roots): Aggregate total root pillars, nested subsections, and turns
-### render/SpeakerSanitizerHtml.py (495L) - Renders the sanitizer-safe zero-CDN HTML5 speaker sanitizer page
+### render/SpeakerSanitizerHtml.py (530L) - Renders the sanitizer-safe zero-CDN HTML5 speaker sanitizer page
 - escape(value): Escape arbitrary text safely for HTML body and attribute contexts
 - openTag(name,attrs=None): Build an opening HTML5 tag without raw angle brackets in source
 - closeTag(name): Build a closing HTML5 tag without raw angle brackets in source
@@ -3993,7 +4002,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - async forceSubmitPending(): Close the modal and submit the pending prompt with guard bypassed
 - install(): Attach capture-phase keydown and click listeners idempotently
 - uninstall(): Remove capture-phase listeners and close any open modal cleanly
-### chromex/SafeTabSpawner.js (467L) - Coordinates rate-limited, same-window, WAF-aware Gemini tab creation across Chrome MV3 extensions
+### chromex/SafeTabSpawner.js (478L) - Coordinates rate-limited, same-window, WAF-aware Gemini tab creation across Chrome MV3 extensions
 - constructor(opts={}): Initialize rate-limit windows, bound sleep, WAF cooldown, and clock
 - static isSorryOrWafUrl(urlStr=""): Returns true when urlStr points to Google's /sorry rate-limit challenge endpoint
 - static isUnusualTrafficError(errOrText=""): Returns true when an error message or page text indicates a Google /sorry unusual-traffic block
@@ -5511,7 +5520,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - cleanRaw(**kwargs): Transform Tier-2 intermediary records into Tier-3 DB payloads
 - runPipeline(includeClean=False,**kwargs): Execute getRaw -> splitRaw (and optional cleanRaw)
 ### WorkspacePaths.py (7L) - Backward-compatible WorkspacePaths alias shim for mxy.qs.Paths
-### cli/ChatCmd.py (587L) - Implements the qs chat noun/verb command family and shared handlers
+### cli/ChatCmd.py (590L) - Implements the qs chat noun/verb command family and shared handlers
 - configureParser(sub): Register the qs chat subcommand family on the root CLI parser
 - runList(paths,args): Execute chat list/ls or 3-source provenance report
 - runStats(paths,args): Print warm cached Tier-2 chat statistics summary or JSON
@@ -5667,7 +5676,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - formatReport(result,max_width=80): Render <=80-col TextTable privacy audit summary and config hint
 - configureParser(sub): Register audit-privacy subcommand parser
 - runCli(paths,args): Execute audit-privacy CLI command and emit TextTable or JSON
-### privacy/SensitivityClassifier.py (731L) - Assigns PUBLIC < PERSONAL < CONFIDENTIAL < SENSITIVE tiers read-only
+### privacy/SensitivityClassifier.py (734L) - Assigns PUBLIC < PERSONAL < CONFIDENTIAL < SENSITIVE tiers read-only
 - __init__(config_path=None,rules=None): Load built-in scope defaults merged with optional git-isolated JSON
 - fromPaths(paths=None,config_path=None): Build a classifier anchored to Paths.privacyConfigPath()
 - normalizeTier(raw_tier): Normalize a tier or legacy privacy label to a canonical tier
@@ -6216,7 +6225,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - recordEntry(count=1,is_novel=None,stage=None): Advance counters and emit progress when entry or time cadence hits
 - finish(stage=None): Emit final summary update if unemitted entries remain active
 - startTable(title,total,columns=None,every=None,heartbeat_sec=5.0,repeat_header_every=40,json_mode=False,eager_header=True): Create a section-local mxy.core.log.ProgressTable bound to this reporter
-### takeout/StreamRouter.py (418L) - Routes secondary Takeout snapshots and host stream CLI subcommands
+### takeout/StreamRouter.py (480L) - Routes secondary Takeout snapshots and host stream CLI subcommands
 - __init__(paths): Bind qs.Paths resolver for secondary Takeout stream discovery
 - registerHostClis(sub): Register host stream CLI subcommands (bash, emacs) on subparsers
 - hostCliHandlers(): Return CLI subcommand name to runCli handler map for host streams
@@ -6225,7 +6234,8 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - ingestContacts(account,newly_unpacked,remove_original=True,skip_ingested=True,dry_run=False,progress=None): Auto-detect and ingest Takeout/Contacts/*.vcf snapshots when present
 - ingestMyActivity(account,newly_unpacked,remove_original=True,skip_ingested=True,dry_run=False,progress=None): Auto-detect and ingest non-Gemini Takeout/My Activity sub-streams
 - ingestChrome(account,newly_unpacked,remove_original=True,skip_ingested=True,dry_run=False,progress=None): Auto-detect and ingest Takeout/Chrome snapshots when present
-- ingestSecondary(account,newly_unpacked,remove_original=True,skip_ingested=True,dry_run=False,progress=None): Run auto-detected Gmail, Gchat, Contacts, MyActivity, Chrome ingest
+- ingestGeminiConfig(account,newly_unpacked,remove_original=True,skip_ingested=True,dry_run=False,progress=None): Auto-detect and ingest Takeout/Gemini config snapshots when present
+- ingestSecondary(account,newly_unpacked,remove_original=True,skip_ingested=True,dry_run=False,progress=None): Run auto-detected Gmail, Gchat, Contacts, MyActivity, Chrome, GeminiCfg
 - formatLines(res): Render concise <=80-col summary lines for secondary Takeout streams
 ### takeout/TakeoutCatalog.py (239L) - Encodes Google Takeout's 60 services, data-ids, folders, and tiers A..F
 - allServices(): Return copies of all 60 canonical Google Takeout service records
@@ -6237,7 +6247,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - resolve(token): Resolve a data-id, stream slug, alias, folder, or service name
 - tierSummary(): Return per-tier service counts across priority tiers A..F
 - formatTable(services=None,max_width=80,title='[GOOGLE TAKEOUT CATALOG]'): Render <=80-column TextTable listing services, data-ids, and tiers
-### takeout/TakeoutExtractor.py (592L) - Unpacks ~/Downloads Takeout archives across all 60 cataloged services
+### takeout/TakeoutExtractor.py (600L) - Unpacks ~/Downloads Takeout archives across all 60 cataloged services
 - __init__(paths=None,clock_fn=None,cas_store=None): Bind Paths, deterministic UTC clock, and CasArchiveStore
 - resolveAccount(account=None): Resolve explicit --account or single discovered local account
 - classifyServices(takeout_dir): Inspect Takeout/<Service>/ folders and match against TakeoutCatalog
@@ -6481,6 +6491,14 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - classifyChat(chat): Return structured archetype classification and routing flags
 - classifyArchetype(chat): Return canonical archetype slug ('rd', 'sprint', 'worker', 'dud', 'other')
 - summarizeCatalog(chats): Classify chats and aggregate counts and chat_ids per archetype
+### takeout/gemini/catalog/BucketClassifier.py (411L) - Tags archived chats into hcip, metaxy:<project>, personal, or sensitive
+- stripBoilerplate(prompt_md): Strip attached packs, discovery blocks, and code fences from prompt
+- classifyChat(chat,paths=None): Classify one Chat into sensitive, hcip, metaxy:<project>, or personal
+- classifyBucket(chat,paths=None): Return canonical 4-bucket tag string for one Chat
+- classifyCatalog(paths,account=None,*,bucket=None,limit=None): Classify all archived chats for account and tally 4-bucket counts
+- formatReport(result,max_width=80): Render <=80-column 4-bucket summary and TextTable with zero backticks
+- configureParser(sub): Register qs chat classify audit subcommand parser
+- runCli(paths,args): Execute qs chat classify audit and print TextTable or JSON
 ### takeout/gemini/catalog/ChatCatalog.py (647L) - Discovers, filters, formats, and bundles chats across local accounts
 - discoverAccounts(paths,account=None): Discover sorted account slugs across Takeout, Tier-2, and mirrors
 - normSelector(raw_selector): Normalize a CLI selector by stripping @chat:, URLs, and #Turn anchors
@@ -6627,7 +6645,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - archivePreV29(audiox_root,version=11,collections=None): Move pre-v2.9 AudioX artifacts lacking RECORDS_JSONL to archive
 - buildChatWaves(paths,manifest,version=11,wave_mode=None,dry_run=False): Write <=200 KB newest-first wave packs and SPRINT files for chats
 - buildAudioxWaves(projects_root,audiox_root,manifest,version=11,wave_mode=None,dry_run=False): Write <=200 KB AudioX wave packs and SPRINT files across modes
-### takeout/gemini/corpus/StrategyChatExporter.py (690L) - Exports tagged HCIP strategy chats into normalized 5-file folders
+### takeout/gemini/corpus/StrategyChatExporter.py (611L) - Exports tagged HCIP strategy chats into normalized 5-file folders
 - defaultOutDir(paths): Return default qs/data/hcip_chats root for normalized 5-file folders
 - manifestPath(paths): Return canonical qs/data/bundles/hcip_strategy_chats.json path
 - stripBoilerplate(prompt_md): Strip attached packs, discovery blocks, and code fences from prompt
@@ -7023,7 +7041,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - collapseTurns(turns): Collapse shifted suffix-duplicate and ghost turns preserving fields
 - findGhostDuplicates(slots,prov_doc=None): Detect shifted suffix-duplicate runs, verbatim ghosts, and stale prov
 - archiveGhostSlots(mirror_dir,ghost_records,dry_run=False,valid_turn_count=None): Non-destructively move duplicate turns/{NNN} folders to _ghost_archive/
-### takeout/gemini/store/GeminiStream.py (515L) - Orchestrates Tier-1 CAS archival and Tier-2 chat/day merging
+### takeout/gemini/store/GeminiStream.py (522L) - Orchestrates Tier-1 CAS archival and Tier-2 chat/day merging
 - __init__(paths=None,account='',cas_store=None,default_privacy_tier='private'): Initialize GeminiStream with Paths and shared CasArchiveStore
 - listSnapshotFiles(activity_dir): List non-core files and symlinks inside a Takeout activity dir
 - archiveAttachments(act_path,chats,all_disk_filenames,account,snapshot_id,cas_store,archive_files,archive_unlinked_tokens=True,dry_run=False): Archive linked and unlinked -16hex Takeout files into CAS
@@ -7070,6 +7088,11 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - inspectChatDir(mirror_dir,inter_chat=None,prov_doc=None): Audit one mirror directory for shifts, chips, dunders, shadows, and ghosts
 - repairChatDir(mirror_dir,inter_chat=None,prov_doc=None,dry_run=False): Repair or dry-run simulate slot shifts, chips, dunders, dates, and ghosts
 - repairAccount(paths,account,mirror_root=None,dry_run=False,sync_intermediary=True,inter_by_id=None,progress=None,progress_every=None,simulated_out=None): Audit, dry-run simulate, or repair mirrors without touching CAS
+### takeout/gemini/store/MirrorMerger.py (233L) - Hydrates local ChatX mirrors and union-merges missing Takeout turns
+- mirrorChatDir(paths,account,chat_id): Return safe mirror directory for chat_id under chatMirrorsDir
+- loadMirrorChat(mirror_dir,account=''): Load a local ChatX mirror directory into a model.Chat, or None
+- mergeWithMirror(takeout_chat,mirror_chat): Union-merge Takeout chat onto mirror chat preserving richer ChatX data
+- mergeBatch(paths,account,chats,*,sync_mirror=False,dry_run=False): Hydrate matching local ChatX mirrors for a batch of Takeout chats
 ### takeout/gemini/store/ProvenanceStore.py (703L) - Persists zero-blob takeout, gemx_live, and gemx_harvest snapshots
 - __init__(paths=None,account='',clock_fn=None): Bind Paths, target account slug, and optional ISO-8601 UTC clock
 - cleanChatId(raw_chat_id): Validate and normalize chat_id into a lowercase safe path stem
@@ -7082,7 +7105,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - recordChat(chat,snapshot_id='',only_missing_sources=False): Record all turns of a Chat under each turn's capture_source
 - recordBatch(chats,snapshot_id='',only_missing_sources=False): Record turn provenance across a batch of Chats and return count
 - accountCoverage(): Aggregate 3-source provenance coverage across mirrors for account
-### takeout/gemini_cfg/ConfigStore.py (406L) - Persists Tier-2 gemini_config entities, prompt diffs, and day ledgers
+### takeout/gemini_cfg/ConfigStore.py (436L) - Persists Tier-2 gemini_config entities, prompt diffs, and day ledgers
 - __init__(paths,account): Bind Paths and target Google account identifier
 - entitiesPath(): Return Tier-2 entities.json path inside store_root
 - revisionsPath(): Return Tier-2 revisions.jsonl path inside store_root
@@ -7105,6 +7128,17 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - parseSavedInfo(raw,source_rel=''): Normalize Saved Info payload (string, list, or dict) into entity list
 - parseFile(file_path,rel_path=''): Parse one Takeout/Gemini Gem, Skill, or Saved Info file
 - parseDir(gemini_dir): Recursively parse all Gems, Skills, and Saved Info under Takeout/Gemini
+### takeout/gemini_cfg/GeminiConfigStream.py (274L) - Ingests Takeout/Gemini into Tier-1 pack shards and Tier-2 config store
+- __init__(paths=None,account='',default_privacy_tier='private'): Initialize GeminiConfigStream bound to Paths and account scope
+- tier1Store(): Return Tier1Store bound to active qs.Paths
+- configStore(account=None): Return Tier-2 ConfigStore bound to the effective account
+- discoverTargets(account=None,snapshot_ids=None): Discover Takeout/Gemini snapshot directories for the target account
+- getRaw(**kwargs): Compact Takeout/Gemini snapshots into Tier-1 seekable pack shards
+- splitRaw(**kwargs): Parse Takeout/Gemini snapshots and upsert versioned Tier-2 entities
+- ingest(account=None,snapshot_ids=None,*,remove_original=True,skip_ingested=False,dry_run=False,progress=None): Run end-to-end Tier-1 compaction and Tier-2 entity/diff ingestion
+- diffRevisions(entity_id=None,account=None): Return chronological prompt/config revision diffs for account
+- stats(account=None): Return combined Tier-1 pack-shard and Tier-2 config store stats
+- cleanRaw(**kwargs): Audit Tier-2 gemini_config readiness for downstream indexing
 ### takeout/gemini_cfg/ScheduleParser.py (227L) - Parses Takeout/Gemini Scheduled Actions into canonical schedule dicts
 - contentHash(text): Return lowercase SHA-256 hex digest for normalized UTF-8 text
 - isScheduleFile(rel_path): Return True when rel_path identifies a Scheduled Actions artifact
@@ -7112,12 +7146,12 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - parseAction(raw,source_rel=''): Normalize one Scheduled Action mapping into canonical schema dict
 - parseFile(file_path,rel_path=''): Parse one Scheduled Actions JSON, Markdown, or text file
 - parseDir(gemini_dir): Recursively parse Scheduled Action files under Takeout/Gemini
-### takeout/gemini_cfg/Tier1Store.py (244L) - Compacts Takeout/Gemini files into seekable Tier-1 pack shards
+### takeout/gemini_cfg/Tier1Store.py (278L) - Compacts Takeout/Gemini files into seekable Tier-1 pack shards
 - __init__(paths=None): Bind Paths, SeekablePackShard, and MutationDetector for gemini_config
 - manifestPathFor(gemini_dir): Return per-snapshot Tier-1 manifest path inside Takeout/Gemini
 - discoverFiles(gemini_dir): Return sorted non-hidden raw files inside Takeout/Gemini
 - buildUnit(rel_path,raw_bytes,*,account='',snapshot_id=''): Encode one Takeout/Gemini file into a deterministic Tier-1 unit
-- readBySha(sha256): Read and JSON-decode one Tier-1 unit from the seekable pack shard
+- readBySha(sha256): Read one Tier-1 unit dict from the seekable pack shard by SHA-256
 - verifyParity(gemini_dir): Verify every unit SHA listed in the snapshot manifest exists in CAS
 - compactDir(gemini_dir,account,snapshot_id,*,remove_original=False,dry_run=False): Compact Takeout/Gemini files into pack shards with parity-gated prune
 - iterManifest(manifest_path): Yield decoded Tier-1 unit dicts referenced by a snapshot manifest
@@ -8714,7 +8748,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - ensure_workflow_list(parsed_cfg,projects_root): Inject qs_sprint_audit into parsed_cfg workflows when qs exists
 - peek_delta_bundle(paths): Inspect cached sprint_audit_delta_pack.txt without rebuilding on GET
 - stage_delta_bundle(paths,overhead_bytes=0): Compile <=120 KB SprintAuditWaveExporter delta bundle for /seed-preset
-### SprintCompletionFinisher.py (561L) - Prunes .bak files, seals clean main commits, and reconciles work cards
+### SprintCompletionFinisher.py (605L) - Prunes .bak files, seals clean main commits, and reconciles work cards
 - __init__(paths,config_store=None,attr_ledger=None,sprint_ledger=None,sealer=None,reconciler=None,index_compiler=None,runbook_store=None,git_bin=None,run_cmd=None,clock_fn=None,work_dir=None,sprints_dir=None): Bind workspace paths, VCS/work collaborators, and injectable seams
 - pruneProjectBackups(projects=()): Remove .bak backup files under target project trees outside prompts
 - collectOwnedPaths(sprint_id,ledger=None,extra_paths=(),target_projects=()): Collect sprint-owned paths including SemVer, project docs, and root docs
@@ -8722,7 +8756,7 @@ Legend (full types in <proj>/docs/INTERFACE.md or [READ] <proj>/path#Symbol):
 - commitWorktreesOnMain(sprint_id,ledger=None,extra_paths=(),target_projects=(),auto_push=None): Path-scoped commit of sprint-owned files on main, optionally pushing
 - reconcileWorkCards(sprint_id): Archive active work card for sprint_id and recompile WORK_INDEX.md
 - buildManualCommitAction(sprint_id,reason,foreign_files=(),target_projects=()): Build a concrete fallback manual git commit action without backticks
-- finishSprint(sprint_id,title='',manual_actions=None,completed_batches=None,version_bumps=None,auto_seal=None,auto_push=None,autonomy_mode=None): Run Stage-4 .bak cleanup, work-card reconciliation, and main seal
+- finishSprint(sprint_id,title='',manual_actions=None,completed_batches=None,version_bumps=None,auto_seal=None,auto_push=None,autonomy_mode=None): Run Stage-4 .bak cleanup, card reconcile, main seal, and actions
 ### SprintFeatureDigestCompiler.py (651L) - Scans completed sprint ledgers, changelogs, and CLI indexes into a digest
 - __init__(paths,ledger_store=None,cli_index=None,today_fn=None): Bind WorkspacePaths, SprintStateLedger, WorkspaceCliIndex, and clock
 - sanitizeText(raw): Collapse whitespace and strip all backticks from prose text

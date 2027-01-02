@@ -22,9 +22,9 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - vendor_targets.json | 3.5K 99L | json:dict(schemaVersion,sourceDir,targets)
 - workspace_root_policy.json | 1.9K 83L | json:dict(schemaVersion,files)
 
-## core/docs (8 files, 250.4K)
+## core/docs (8 files, 250.9K)
 - AGENTS.md | 3.2K 50L
-- CHANGELOG.md | 27.6K 503L
+- CHANGELOG.md | 28.0K 513L
 - CLI.md | 8.5K 162L
 - DECISIONS.md | 5.9K 107L
 - DESIGN.md | 6.6K 106L
@@ -160,12 +160,12 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - PortalBundlePublisher.py | 11.8K 346L | ✓test; cls:PortalBundlePublisher(5m:computeFileSha256,stageRoleBundles,buildRsyncCommand,publishStagedDir,publishArtifacts)
 - RolePolicyEngine.py | 13.7K 362L | ✓test; cls:RolePolicyEngine(13m:fromDict,toDict,defineRole,bindUser,isUserAuthorized,resolveUserRoles,expandRoles,effectiveScopes,+5)
 
-## core/lib/python/mxy/core/workspace (23 files, 386.6K)
+## core/lib/python/mxy/core/workspace (23 files, 385.8K)
 - __init__.py | 385B 13L
 - AtomicFileWriter.py | 3.2K 105L | ✓test; cls:AtomicFileWriter(2m:writeTextAtomic,writeJsonAtomic)
 - BacktickPolicy.py | 5.0K 133L | ✓test; cls:BacktickPolicy(4m:isAllowedSpan,inspectLine,inspectMarkdown,formatErrors)
 - BaseWorkspacePaths.py | 17.7K 458L | ✓test; cls:BaseWorkspacePaths(14m:inferProjectsRoot,resolveWorkspaceRoot,discoverFormalProjects,clearRootPolicyCache,loadRootPolicy,rootModeBFiles,rootGovernanceFiles,rootCatalogFiles,+6)
-- CliWrapperCatalog.py | 11.0K 295L | ✓test; cls:CliWrapperCatalog(6m:primaryTarget,subcommandTargets,prependArgs,projectDirForSuite,allPrunableNames,isGeneratedWrapper)
+- CliWrapperCatalog.py | 11.1K 297L | ✓test; cls:CliWrapperCatalog(6m:primaryTarget,subcommandTargets,prependArgs,projectDirForSuite,allPrunableNames,isGeneratedWrapper)
 - DependencyHygieneVerifier.py | 18.2K 455L | ✓test; cli; cls:DependencyHygieneVerifier(10m:normalizeDistName,parseRequirements,inspectPythonFile,verifyProject,checkNodeVersion,findStrayNodeModules,verifyWorkspace,formatReport,+2)
 - GeminiTokenCounter.py | 16.4K 458L | ✓test; cls:GeminiTokenCounter(10m:getDefault,resetSingleton,discoverHfTokenizerJson,resolveTokenizerPath,ensureWorkspaceCache,estimateTokensFromBytes,countText,countTokens,+2)
 - LocalOverlayLinker.py | 5.7K 157L | ✓test; cls:LocalOverlayLinker(3m:discoverLinkSpecs,installLinks,checkLinks)
@@ -182,7 +182,7 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - Stage6Cutover.py | 31.9K 712L | ✓test; cls:Stage6Cutover(6m:mapPostMovePath,planMoves,shouldTransformFile,transformText,planWorkspace,validatePlan)
 - VendorSyncEngine.py | 24.4K 634L | ✓test; cls:VendorSyncEngine(7m:computeSha12,renderVendoredModule,parseVendoredModule,loadConfig,renderRootPolicyModule,syncTargets,checkTargets)
 - VenvSyncEngine.py | 13.4K 363L | ✓test; cls:VenvSyncEngine(9m:venvPythonPath,lockPath,stampPath,discoverRequirements,computeRequirementsSha256,ensureVenv,checkStamp,syncRequirements,+1)
-- WorkspaceEnvInstaller.py | 33.0K 746L | ✓test; cls:WorkspaceEnvInstaller(10m:discoverPythonLibDirs,resolveVenvRoot,resolveSitePackagesDir,resolvePythonExecutable,renderPthContent,renderWrapperScript,installEnv,checkEnv,+2)
+- WorkspaceEnvInstaller.py | 32.2K 731L | ✓test; cls:WorkspaceEnvInstaller(10m:discoverPythonLibDirs,resolveVenvRoot,resolveSitePackagesDir,resolvePythonExecutable,renderPthContent,renderWrapperScript,installEnv,checkEnv,+2)
 - WorkspaceStagingCleaner.py | 9.4K 233L | ✓test; cls:WorkspaceStagingCleaner(5m:validateTarget,trashDirFor,rotateToTrash,prepareCleanDir,replaceFromStaging)
 
 ## core/tests/javascript/mxy/core/chromex (34 files, 577.3K)
@@ -307,12 +307,12 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - TestPortalBundlePublisher.py | 8.6K 216L | cli; cls:TestPortalBundlePublisher(6m)
 - TestRolePolicyEngine.py | 7.0K 176L | cli; cls:TestRolePolicyEngine(7m)
 
-## core/tests/python/mxy/core/workspace (24 files, 309.6K)
+## core/tests/python/mxy/core/workspace (24 files, 311.0K)
 - __init__.py | 1003B 27L
 - TestAtomicFileWriter.py | 4.1K 115L | cli; cls:TestAtomicFileWriter(3m)
 - TestBacktickPolicy.py | 5.9K 152L | cli; cls:TestBacktickPolicy(7m)
 - TestBaseWorkspacePaths.py | 22.9K 543L | cli; cls:TestBaseWorkspacePaths(17m)
-- TestCliWrapperCatalog.py | 6.9K 148L | cli; cls:TestCliWrapperCatalog(7m)
+- TestCliWrapperCatalog.py | 7.0K 150L | cli; cls:TestCliWrapperCatalog(7m)
 - TestCodemodStyle.py | 11.2K 277L | cli; cls:TestCodemodStyle(7m)
 - TestDependencyHygieneVerifier.py | 7.2K 174L | cli; cls:TestDependencyHygieneVerifier(10m)
 - TestGeminiTokenCounter.py | 13.3K 339L | cli; cls:_FakeEncoded(0m),_FakeRustTokenizer(3m),+1
@@ -330,5 +330,5 @@ Scope: core | Listed Files: 262 (3.51M) | Collapsed Cache Dirs: 2 (8 files)
 - TestStage6Cutover.py | 18.0K 416L | cli; cls:TestStage6Cutover(10m)
 - TestVendorSyncEngine.py | 19.1K 469L | cli; cls:TestVendorSyncEngine(9m)
 - TestVenvSyncEngine.py | 10.5K 284L | cli; cls:TestVenvSyncEngine(11m)
-- TestWorkspaceEnvInstaller.py | 32.6K 737L | cli; cls:TestWorkspaceEnvInstaller(14m)
+- TestWorkspaceEnvInstaller.py | 33.8K 746L | cli; cls:TestWorkspaceEnvInstaller(14m)
 - TestWorkspaceStagingCleaner.py | 6.2K 150L | cli; cls:TestWorkspaceStagingCleaner(6m)

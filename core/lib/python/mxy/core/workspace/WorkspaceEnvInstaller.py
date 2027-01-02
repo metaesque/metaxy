@@ -43,64 +43,57 @@ class WorkspaceEnvInstaller:
         "mm", "metamedia", "qs", "hcip", "rfq", "audiox", "hays75", "metafin", "sprint", "chelax",
         "wmc"
     )
+    _LEGACY_PRIMARY_TARGETS: Dict[str, Optional[str]] = {
+        "mm": "metamedia/bin/metamedia.py",
+        "metamedia": "metamedia/bin/metamedia.py",
+        "qs": "qs/bin/qs_takeout.py",
+        "hcip": None,
+        "rfq": "rfq/bin/dispatch_rfqs.py",
+        "audiox": None,
+        "hays75": "hays75/bin/publish_portal.py",
+        "metafin": "metafin/bin/metafin_cli.py",
+        "sprint": "todo/bin/gemx_sprint.py",
+        "chelax": None,
+        "wmc": None,
+    }
     PRIMARY_TARGETS: Dict[str, Optional[str]] = {
-        "mm": "metamedia/bin/metamedia.py", "metamedia": "metamedia/bin/metamedia.py",
-        "qs": "qs/bin/qs_takeout.py", "hcip": None, "rfq": "rfq/bin/dispatch_rfqs.py",
-        "audiox": None, "hays75": "hays75/bin/publish_portal.py",
-        "metafin": "metafin/bin/metafin_cli.py", "sprint": "todo/bin/gemx_sprint.py",
-        "chelax": None, "wmc": None
+        **_LEGACY_PRIMARY_TARGETS,
+        **CliWrapperCatalog.PRIMARY_TARGETS,
     }
     SUBCOMMAND_TARGETS: Dict[str, Dict[str, str]] = {
         "metamedia": {
-            "serve-api": "metamedia/bin/serve_api.py", "daemon": "metamedia/bin/run_daemon.py",
+            "serve-api": "metamedia/bin/serve_api.py",
+            "daemon": "metamedia/bin/run_daemon.py",
             "ingest-social": "metamedia/bin/ingest_social.py",
             "deploy-cloudrun": "metamedia/bin/deploy_cloudrun.py",
             "web-shell": "metamedia/bin/generate_web_shell.py",
-            "capture-fixture": "metamedia/bin/capture_site_fixture.py"
+            "capture-fixture": "metamedia/bin/capture_site_fixture.py",
         },
         "qs": {"web": "qs/bin/qs_web.py"},
         "rfq": {
-            "hub": "rfq/bin/metacomm_hub.py", "auto": "rfq/bin/run_rfq_auto.py",
-            "dispatch": "rfq/bin/dispatch_rfqs.py"
+            "hub": "rfq/bin/metacomm_hub.py",
+            "auto": "rfq/bin/run_rfq_auto.py",
+            "dispatch": "rfq/bin/dispatch_rfqs.py",
         },
         "hays75": {
             "deck": "hays75/bin/check_meeting_deck.py",
             "check-deck": "hays75/bin/check_meeting_deck.py",
         },
         "metafin": {"serve": "metafin/bin/serve_metafin.py"},
-        "hcip": {
-            "spec": "hcip/bin/build_spec.py",
-            "site": "hcip/bin/build_site.py",
-            "website": "hcip/bin/build_website.py",
-            "web": "hcip/bin/build_website.py",
-            "bom": "hcip/bin/compile_bom.py",
-            "era": "hcip/bin/build_era_eoi.py",
-            "deck": "hcip/bin/build_deck.py",
-            "family": "hcip/bin/build_family_guide.py",
-            "portal": "hcip/bin/publish_hip_portal.py",
-            "yt": "hcip/bin/fetch_yt_markdown.py",
-            "test": "hcip/bin/run_hcip_tests.py",
-            "tests": "hcip/bin/run_hcip_tests.py",
-            "gantt": "hcip/bin/render_gantt.py",
-            "dot": "hcip/bin/render_dot.py",
-            "blueprint": "hcip/bin/render_site_blueprint.py",
-            "corpus": "hcip/bin/compile_corpus_indexes.py",
-            "cpa": "hcip/bin/compile_cpa_workbook.py",
-            "atmb": "hcip/bin/scrape_atmb.py",
-            "migrate": "hcip/bin/migrate_hcip_data.py",
-            "split-md": "hcip/bin/split_md_for_gemini.py",
-        },
+        "hcip": dict(CliWrapperCatalog.SUBCOMMAND_TARGETS["hcip"]),
         "audiox": {
             "meetings": "audiox/bin/run_meetings_pipeline.py",
             "pipeline": "audiox/bin/run_meetings_pipeline.py",
             "import": "audiox/bin/import_recordings.py",
             "prep": "audiox/bin/prep_interview_audio.py",
-            "serve": "audiox/bin/prep_interview_audio.py", "live": "audiox/bin/metaudio_live.py",
+            "serve": "audiox/bin/prep_interview_audio.py",
+            "live": "audiox/bin/metaudio_live.py",
             "corpus": "audiox/bin/export_corpus_queue.py",
             "html": "audiox/bin/render_conversation_html.py",
             "speakers": "audiox/bin/resolve_speakers.py",
             "clean": "audiox/bin/clean_interview_audio.py",
-            "bundle": "audiox/bin/bundle_analysis.py", "summaries": "audiox/bin/bundle_summaries.py"
+            "bundle": "audiox/bin/bundle_analysis.py",
+            "summaries": "audiox/bin/bundle_summaries.py",
         },
         "chelax": {
             "server": "todo/bin/chelax_server.py", "bridge": "todo/bin/gemx_bridge.py",
@@ -110,25 +103,17 @@ class WorkspaceEnvInstaller:
             "exec": "todo/bin/chelax_exec.py", "prompt": "todo/bin/chelax_prompt.py",
             "services": "todo/bin/wmc_services.py", "test": "todo/bin/run_tests.py",
             "bundle": "todo/bin/bundle_project.py", "scan": "todo/bin/scan_workspace.py",
-            "check-gemx": "gemx/bin/check_gemx.js"
+            "check-gemx": "gemx/bin/check_gemx.js",
         },
         "wmc": {
-            "env": "common/bin/install_workspace_env.py",
-            "test": "todo/bin/run_tests.py",
-            "tests": "todo/bin/run_tests.py",
-            "sprint": "todo/bin/gemx_sprint.py",
-            "bridge": "todo/bin/gemx_bridge.py",
-            "ingest": "todo/bin/sync_todos.py",
-            "hodo": "todo/bin/sync_todos.py",
-            "bundle": "todo/bin/bundle_project.py",
-            "scan": "todo/bin/scan_workspace.py",
-            "release": "todo/bin/wmc_release.py",
-            "bump-version": "todo/bin/bump_version.py",
-            "services": "todo/bin/wmc_services.py",
-            "exec": "todo/bin/gemx_exec.py",
-            "prompt": "todo/bin/gemx_prompt.py",
-            "sync-vendor": "common/bin/sync_vendor.py",
-            "fill-pdf": "common/bin/fill_pdf.py",
+            "env": "common/bin/install_workspace_env.py", "test": "todo/bin/run_tests.py",
+            "tests": "todo/bin/run_tests.py", "sprint": "todo/bin/gemx_sprint.py",
+            "bridge": "todo/bin/gemx_bridge.py", "ingest": "todo/bin/sync_todos.py",
+            "hodo": "todo/bin/sync_todos.py", "bundle": "todo/bin/bundle_project.py",
+            "scan": "todo/bin/scan_workspace.py", "release": "todo/bin/wmc_release.py",
+            "bump-version": "todo/bin/bump_version.py", "services": "todo/bin/wmc_services.py",
+            "exec": "todo/bin/gemx_exec.py", "prompt": "todo/bin/gemx_prompt.py",
+            "sync-vendor": "common/bin/sync_vendor.py", "fill-pdf": "common/bin/fill_pdf.py",
             "codemod": "common/bin/codemod_style.py",
         },
     }
@@ -630,7 +615,7 @@ class WorkspaceEnvInstaller:
         primary_rel = (
             CliWrapperCatalog.primaryTarget(clean)
             if is_core
-            else self.PRIMARY_TARGETS.get(clean)
+            else self._LEGACY_PRIMARY_TARGETS.get(clean)
         )
         suite_proj = (
             CliWrapperCatalog.projectDirForSuite(clean) if is_core else clean
@@ -685,7 +670,7 @@ class WorkspaceEnvInstaller:
         primary_rel = (
             CliWrapperCatalog.primaryTarget(binary_name)
             if self._usesCoreCutover()
-            else self.PRIMARY_TARGETS.get(binary_name)
+            else self._LEGACY_PRIMARY_TARGETS.get(binary_name)
         )
         if target is None:
             is_help = not args_list or args_list[0] in ("-h", "--help", "help")

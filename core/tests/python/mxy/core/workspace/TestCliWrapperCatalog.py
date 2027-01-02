@@ -1,4 +1,4 @@
-"""Unit tests for mxy.common.workspace.CliWrapperCatalog."""
+"""Unit tests for mxy.core.workspace.CliWrapperCatalog."""
 
 import sys
 import tempfile
@@ -13,17 +13,19 @@ from mxy.core import workspace  # CliWrapperCatalog, RepoManifest  # noqa: E402
 
 
 class TestCliWrapperCatalog(unittest.TestCase):
-    """Verifies Stage-6 19-binary Metaxy CLI catalog, routes, and pruning."""
+    """Verifies Stage-6 20-binary Metaxy CLI catalog, routes, and pruning."""
 
     def test_primaryTarget(self) -> None:
         """Resolve primary scripts and return None for suite dispatchers."""
         cat = workspace.CliWrapperCatalog
         self.assertIsNone(cat.primaryTarget("mxy"))
+        self.assertIsNone(cat.primaryTarget("mchatx"))
         self.assertIsNone(cat.primaryTarget("chatx"))
-        self.assertIsNone(cat.primaryTarget("maudio"))
-        self.assertIsNone(cat.primaryTarget("hcip"))
+        self.assertEqual(cat.primaryTarget("maudio"), "audio/bin/audio.py")
+        self.assertEqual(cat.primaryTarget("hcip"), "hcip/bin/hcip.py")
         self.assertEqual(cat.primaryTarget("mtasks"), "tasks/bin/sync_todos.py")
         self.assertEqual(cat.primaryTarget("mmail"), "mail/bin/dispatch_rfqs.py")
+        self.assertEqual(cat.primaryTarget("mqs"), "qs/bin/qs.py")
         self.assertEqual(cat.primaryTarget("mfin"), "finance/bin/finance_cli.py")
         self.assertEqual(cat.primaryTarget("mm"), "media/bin/media.py")
         self.assertEqual(cat.primaryTarget("mlearn"), "learn/bin/learn_server.py")
